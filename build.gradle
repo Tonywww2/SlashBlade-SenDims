@@ -223,6 +223,9 @@ dependencies {
         compileOnly fg.deobf(files(project.property('bumblezoneJar')))
     }
 
+    // Stargate Journey: compile only. compat/sgjourney is loaded only when the mod is installed.
+    compileOnly fg.deobf(files('libs/Stargate.Journey-1.20.1-0.6.52.jar'))
+
     if (project.hasProperty('includeBossRefactorIntegration')) {
         bossIntegrationCompileOnly files('../BossRefactorAether/libs/nitrogen_internals-1.20.1-1.0.12-neoforge.jar')
     }

@@ -51,6 +51,10 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.IntValue TF_ACID_RAIN_MINING_FATIGUE;
     public static final ForgeConfigSpec.IntValue TF_ACID_RAIN_EFFECT_TICKS;
     public static final ForgeConfigSpec.BooleanValue TF_THORNS_BREAKABLE;
+    public static final ForgeConfigSpec.BooleanValue STARGATE_AUTOGEN;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> STARGATE_AUTOGEN_EXCLUDED;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> STARGATE_AUTOGEN_RINGS;
+    public static final ForgeConfigSpec.ConfigValue<String> STARGATE_AUTOGEN_THEME_POOLS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -172,6 +176,18 @@ public final class SenDimsConfig {
         TF_THORNS_BREAKABLE = builder.comment("Players can break Twilight Forest thorns instead of making them grow more thorns. Hardness is set by the modpack.")
                 .define("thornsBreakable", true);
         builder.pop();
+
+        builder.push("stargateAutogen");
+        STARGATE_AUTOGEN = builder.comment("When a Stargate dials a solar system that has no Stargate, build one in the first eligible dimension of that system. Requires Stargate Journey.")
+                .define("enabled", true);
+        STARGATE_AUTOGEN_EXCLUDED = builder.comment("Dimensions that never receive a generated Stargate. Dimensions whose path ends in _orbit are always skipped.")
+                .defineList("excludedDimensions", List.of("ae2:spatial_storage", "sgjourney:destiny"), SenDimsConfig::isResourceId);
+        STARGATE_AUTOGEN_RINGS = builder.comment("Search distance from the dimension origin in blocks. Format: <dimension>=<min>-<max>. Other dimensions use 48-256.")
+                .defineList("searchRings", List.of("minecraft:the_end=1100-1600"), SenDimsConfig::isSearchRing);
+        STARGATE_AUTOGEN_THEME_POOLS = builder.comment("Template pool prefix for themed pedestals. <prefix><namespace>/<path> is used for that dimension when it exists;",
+                        "otherwise the Stargate Journey pedestal, or the Pegasus Stargate for Pegasus-only systems.")
+                .define("themePoolPrefix", "sdbf:stargate/autogen/", SenDimsConfig::isResourceId);
+        builder.pop();
         SPEC = builder.build();
     }
 
@@ -179,6 +195,24 @@ public final class SenDimsConfig {
 
     private static boolean isResourceId(Object value) {
         return value instanceof String id && ResourceLocation.tryParse(id) != null;
+    }
+
+    private static boolean isSearchRing(Object value) {
+        if (!(value instanceof String entry)) {
+            return false;
+        }
+        int split = entry.indexOf('=');
+        int dash = entry.indexOf('-', split + 1);
+        if (split <= 0 || dash <= split || !isResourceId(entry.substring(0, split))) {
+            return false;
+        }
+        try {
+            int min = Integer.parseInt(entry.substring(split + 1, dash).trim());
+            int max = Integer.parseInt(entry.substring(dash + 1).trim());
+            return min >= 0 && max >= min;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     private static boolean isSpawnerGate(Object value) {
