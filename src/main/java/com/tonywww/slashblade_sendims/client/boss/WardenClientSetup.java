@@ -22,12 +22,12 @@ public final class WardenClientSetup {
         event.register(TwilightBladeWardenRenderer.SWORD_MODEL);
     }
 
-    /** 红刀招架窗口的「危」、粒子环与钟声由 Leader 核心绘制，这里只提供前摇进度。只注册一次。 */
+    /** Leader 客户端负责红刀预警与钟声，这里提供可按渲染帧插值的前摇进度。 */
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ClientLeaderIndicatorApi.registerExternalWarningProvider(entity ->
+        event.enqueueWork(() -> ClientLeaderIndicatorApi.registerExternalWarningProvider((entity, partialTick) ->
                 entity instanceof TwilightBladeWarden warden
-                        ? warden.redWarningProgress()
+                        ? warden.redWarningProgress(partialTick)
                         : OptionalDouble.empty()));
     }
 }

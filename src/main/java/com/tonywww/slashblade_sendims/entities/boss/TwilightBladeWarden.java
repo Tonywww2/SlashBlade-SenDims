@@ -85,7 +85,6 @@ public class TwilightBladeWarden extends Monster {
     private int invulnerableTicks;
     private boolean phaseChanged;
     private boolean allowLethal;
-    private long telegraphEnd;
     private long redWindowAt;
     private boolean redWindowOpened;
     @Nullable
@@ -290,7 +289,6 @@ public class TwilightBladeWarden extends Monster {
         this.entityData.set(DATA_TELEGRAPH, (byte) kind.ordinal());
         this.entityData.set(DATA_TELEGRAPH_START, (int) now);
         this.entityData.set(DATA_TELEGRAPH_DURATION, Math.max(1, duration));
-        this.telegraphEnd = now + duration;
         this.redWindowAt = now + duration - SBSDValues.PARRY_TICK;
         this.redWindowOpened = false;
     }
@@ -299,25 +297,13 @@ public class TwilightBladeWarden extends Monster {
         this.entityData.set(DATA_TELEGRAPH, (byte) TelegraphKind.NONE.ordinal());
     }
 
-    /**
-     * 蓝刀：整段前摇显示 Leader 预警蓝火环（不可招架的信号）。
-     * 红刀：不显示蓝火环，出招前 PARRY_TICK 打开招架窗口，之后由 Leader 核心在客户端绘制「危」、
-     * 白→暗红粒子环并播放钟声（进度由 {@link #redWarningProgress()} 提供），与 MANAGED Leader 特殊攻击前一致。
-     */
+    /** 红刀的招架时机保持由服务端判定，蓝刀前摇直接读取已同步的招式计时。 */
     private void tickTelegraph(ServerLevel level) {
-        TelegraphKind kind = this.getTelegraphKind();
-        if (kind == TelegraphKind.NONE) {
-            return;
+        if (this.getTelegraphKind() == TelegraphKind.RED
+                && level.getGameTime() >= this.redWindowAt && !this.redWindowOpened) {
+            this.redWindowOpened = true;
+            LeaderApi.openParryWindow(this, SBSDValues.PARRY_TICK + 2);
         }
-        long now = level.getGameTime();
-        if (kind == TelegraphKind.RED) {
-            if (now >= this.redWindowAt && !this.redWindowOpened) {
-                this.redWindowOpened = true;
-                LeaderApi.openParryWindow(this, SBSDValues.PARRY_TICK + 2);
-            }
-            return;
-        }
-        SBSDLeader.doLeaderPreAttackIndicator(this, level, (int) (this.telegraphEnd - now));
     }
 
     public TelegraphKind getTelegraphKind() {
@@ -326,13 +312,26 @@ public class TwilightBladeWarden extends Monster {
 
     /** 红刀招架窗口内的前摇进度（0 到 1），供 ClientLeaderIndicatorApi 提供器读取；没有红刀前摇时为空。 */
     public OptionalDouble redWarningProgress() {
+        return redWarningProgress(0.0F);
+    }
+
+    public OptionalDouble redWarningProgress(float partialTick) {
         if (this.getTelegraphKind() != TelegraphKind.RED) {
             return OptionalDouble.empty();
         }
-        long windowStart = (long) this.entityData.get(DATA_TELEGRAPH_START)
-                + this.entityData.get(DATA_TELEGRAPH_DURATION) - SBSDValues.PARRY_TICK;
-        double elapsed = (int) this.level().getGameTime() - windowStart;
-        return OptionalDouble.of(elapsed / SBSDValues.PARRY_TICK);
+        int elapsed = (int) this.level().getGameTime() - this.entityData.get(DATA_TELEGRAPH_START);
+        int duration = this.entityData.get(DATA_TELEGRAPH_DURATION);
+        return OptionalDouble.of((elapsed + partialTick - duration + SBSDValues.PARRY_TICK)
+                / SBSDValues.PARRY_TICK);
+    }
+
+    public OptionalDouble blueWarningProgress(float partialTick) {
+        if (this.getTelegraphKind() != TelegraphKind.BLUE) {
+            return OptionalDouble.empty();
+        }
+        int elapsed = (int) this.level().getGameTime() - this.entityData.get(DATA_TELEGRAPH_START);
+        int duration = this.entityData.get(DATA_TELEGRAPH_DURATION);
+        return elapsed < duration ? OptionalDouble.of((elapsed + partialTick) / duration) : OptionalDouble.empty();
     }
 
     // ===================== 阶段与锁血 =====================

@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.tonywww.slashblade_sendims.SenDims;
-import com.tonywww.slashblade_sendims.client.leader.LeaderStatusCharacterRenderer;
 import com.tonywww.slashblade_sendims.entities.boss.TelegraphKind;
 import com.tonywww.slashblade_sendims.entities.boss.TwilightBladeWarden;
 import net.minecraft.client.Minecraft;
@@ -81,8 +80,6 @@ public class TwilightBladeWardenRenderer extends EntityRenderer<TwilightBladeWar
             poseStack.popPose();
         }
         poseStack.popPose();
-        // 不是 LivingEntityRenderer，不会触发 RenderLivingEvent，「危」「晕」要在这里自己画。
-        LeaderStatusCharacterRenderer.renderStatusCharacter(entity, partialTick, poseStack, buffers);
         super.render(entity, entityYaw, partialTick, poseStack, buffers, packedLight);
     }
 

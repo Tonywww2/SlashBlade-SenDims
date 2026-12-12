@@ -1,0 +1,71 @@
+{
+  "title": {"zh_cn": "改造拔刀剑", "en_us": "Reforging a SlashBlade"},
+  "trigger": {"type": "screen_open", "screen": "tetra:workbench", "has_item": "#slashbladetetra:replacement"},
+  "once": true,
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench",
+      "text": {"zh_cn": "对准 Tetra 加工台，右键打开它。", "en_us": "Right-click a Tetra workbench to open it."},
+      "done": {"type": "screen_open", "screen": "tetra:workbench"}
+    },
+    {
+      "id": "place",
+      "anchor": "tetra:item",
+      "dim": true,
+      "text": {"zh_cn": "把拔刀剑放进中间这一格。", "en_us": "Put your SlashBlade in the center slot."},
+      "requires": {"type": "screen_open", "screen": "tetra:workbench"},
+      "done": {"type": "any", "of": [
+        {"type": "slot_item", "slot": 0, "item": "#slashbladetetra:replacement"},
+        {"type": "slot_item", "slot": 0, "item": "slashbladetetra:slashblade"}
+      ]}
+    },
+    {
+      "id": "module",
+      "anchor": "tetra:module/slashblade/blade",
+      "text": {"zh_cn": "拔刀剑分成刀柄、刀条、刀镡和刀鞘四个部件。点「刀条」，看看能怎么改。", "en_us": "The blade has four parts: handle, blade, tsuba and scabbard. Click the blade to see what you can do with it."},
+      "requires": {"type": "any", "of": [
+        {"type": "slot_item", "slot": 0, "item": "#slashbladetetra:replacement"},
+        {"type": "slot_item", "slot": 0, "item": "slashbladetetra:slashblade"}
+      ]},
+      "done": {"type": "tetra_module_selected", "slot": "slashblade/blade"}
+    },
+    {
+      "id": "schematic",
+      "anchor": "tetra:schematic/slashblade/blade/blade",
+      "text": {"zh_cn": "选「基础刀条」图纸，用新材料重铸刀条。", "en_us": "Pick the basic blade schematic to reforge the blade from a new material."},
+      "requires": {"type": "tetra_module_selected", "slot": "slashblade/blade"},
+      "done": {"type": "tetra_schematic_selected", "schematic": "slashblade/blade/blade"}
+    },
+    {
+      "id": "material",
+      "anchor": "tetra:material/0",
+      "text": {"zh_cn": "放入材料：金属锭、木板或骨头都可以。数量不够时按钮是灰的。", "en_us": "Add a material: ingots, planks or bones all work. The button stays grey until you have enough."},
+      "requires": {"type": "tetra_schematic_selected", "schematic": "slashblade/blade/blade"},
+      "done": {"type": "tetra_material_ready"}
+    },
+    {
+      "id": "craft",
+      "anchor": "tetra:craft",
+      "text": {"zh_cn": "点这里完成改造。", "en_us": "Click here to reforge."},
+      "requires": {"type": "any", "of": [
+        {"type": "tetra_craft_pending"},
+        {"type": "all", "of": [
+          {"type": "tetra_schematic_selected", "schematic": "slashblade/blade/blade"},
+          {"type": "tetra_material_ready"}
+        ]}
+      ]},
+      "done": {"type": "tetra_crafted"}
+    },
+    {
+      "id": "finish",
+      "anchor": "tetra:item",
+      "text": {"zh_cn": "刀条换好了。刀柄、刀镡和刀鞘也能用同样的方法改造。", "en_us": "Done. The handle, tsuba and scabbard can be reforged the same way."},
+      "done": {"type": "any", "of": [
+        {"type": "timer", "seconds": 8},
+        {"type": "not", "of": {"type": "screen_open", "screen": "tetra:workbench"}}
+      ]}
+    }
+  ]
+}

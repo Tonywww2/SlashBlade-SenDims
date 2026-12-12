@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "slashblade_sendims:block/proud_soul_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

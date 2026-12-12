@@ -27,6 +27,29 @@ import java.util.*;
 public final class YakumanVisualClient {
     /** Shared opacity for all yakuman effect meshes; lifetime fades multiply this value. */
     public static final float EFFECT_OPACITY=.65F;
+    private static final ThreadLocal<Boolean> NATIVE_SLASH_OPACITY = new ThreadLocal<>();
+
+    public static void withNativeSlashOpacity(boolean enabled, Runnable render) {
+        Boolean previous = NATIVE_SLASH_OPACITY.get();
+        if (Boolean.TRUE.equals(previous) == enabled) {
+            render.run();
+            return;
+        }
+        NATIVE_SLASH_OPACITY.set(enabled);
+        try {
+            render.run();
+        } finally {
+            if (previous == null) NATIVE_SLASH_OPACITY.remove();
+            else NATIVE_SLASH_OPACITY.set(previous);
+        }
+    }
+
+    public static int applyNativeSlashOpacity(int argb) {
+        if (!Boolean.TRUE.equals(NATIVE_SLASH_OPACITY.get())) return argb;
+        int alpha = Math.round((argb >>> 24) * EFFECT_OPACITY);
+        return (argb & 0xffffff) | (alpha << 24);
+    }
+
     private record Lease(Visual v,double began,double born,Vec3 correction) {
         Vec3 point(double now) {
             if(!moving(v))return v.pos();

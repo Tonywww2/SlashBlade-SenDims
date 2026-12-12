@@ -19,7 +19,9 @@ public abstract class SlashBladeReloadMixin {
     private void sendims$parallelReload(PreparableReloadListener.PreparationBarrier barrier, ResourceManager resources,
                                         ProfilerFiller preparationProfiler, ProfilerFiller applicationProfiler,
                                         Executor preparation, Executor application, CallbackInfoReturnable<CompletableFuture<Void>> callback) {
-        if (StartupSettings.INSTANCE.parallelObjPreparation) {
+        if (StartupSettings.INSTANCE.skipSlashBladeModels()) {
+            callback.setReturnValue(barrier.wait((Void) null));
+        } else if (StartupSettings.INSTANCE.parallelObjPreparation) {
             callback.setReturnValue(ParallelObjReload.reload(barrier, resources, preparation, application));
         }
     }

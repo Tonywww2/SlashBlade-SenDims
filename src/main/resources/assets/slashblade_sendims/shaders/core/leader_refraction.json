@@ -1,0 +1,12 @@
+{
+  "vertex": "slashblade_sendims:leader_indicator",
+  "fragment": "slashblade_sendims:leader_refraction",
+  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
+  "attributes": ["Position", "UV0", "Color"],
+  "samplers": [{"name": "SceneSampler"}],
+  "uniforms": [
+    {"name": "InvScreenSize", "type": "float", "count": 2, "values": [0.0, 0.0]},
+    {"name": "RippleSize", "type": "float", "count": 2, "values": [0.0, 0.0]},
+    {"name": "RipplePhase", "type": "float", "count": 1, "values": [0.0]}
+  ]
+}

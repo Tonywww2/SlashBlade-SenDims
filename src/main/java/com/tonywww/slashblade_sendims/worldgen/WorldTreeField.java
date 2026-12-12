@@ -14,6 +14,10 @@ public final class WorldTreeField {
         MANGROVE_LOG, MANGROVE_ROOTS, MANGROVE_LEAVES, MANGROVE_PROPAGULE }
     public final long seed;
     public final int seaLevel, spacing, crownRadius;
+    /** One tree in this many is hallowed; 0 disables hallowed trees. */
+    public final int hallowRarity;
+    /** A hallowed tree's domain reaches this far past its shore (in the warped distance metric). */
+    private static final double HALLOW_MARGIN = 40;
     private final ConcurrentHashMap<Long, Tree> trees = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Long, Column> columns = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Long, Optional<Mangrove>> mangroves = new ConcurrentHashMap<>();
@@ -27,9 +31,19 @@ public final class WorldTreeField {
     }
 
     public WorldTreeField(long seed, int seaLevel, int spacing, int crownRadius) {
-        if (seaLevel < 16 || seaLevel > 96 || spacing < 280 || spacing > 600 || crownRadius < 120 || crownRadius > 400)
+        this(seed, seaLevel, spacing, crownRadius, 0);
+    }
+
+    public WorldTreeField(long seed, int seaLevel, int spacing, int crownRadius, int hallowRarity) {
+        if (seaLevel < 16 || seaLevel > 96 || spacing < 280 || spacing > 600 || crownRadius < 120 || crownRadius > 400 || hallowRarity < 0)
             throw new IllegalArgumentException("Invalid world-tree layout parameters");
         this.seed = seed; this.seaLevel = seaLevel; this.spacing = spacing; this.crownRadius = crownRadius;
+        this.hallowRarity = hallowRarity;
+    }
+
+    /** Hallowed trees are picked per tree cell, independent of the terrain layout. */
+    public boolean hallowed(Tree t) {
+        return hallowRarity > 0 && Math.floorMod(mix(cellSeed(t.cellX, t.cellZ) ^ 0x5a1c0f3e7b2d9461L), (long) hallowRarity) == 0;
     }
 
     public static long mix(long v) {
@@ -92,17 +106,32 @@ public final class WorldTreeField {
         return floor>=seaLevel ? Zone.ROOTS : floor>=seaLevel-11 ? Zone.SHALLOWS : Zone.DEPTHS;
     }
     public int floorAt(int x, int z) { return floorAt(x,z,nearby(x,z)); }
-    private int floorAt(int x, int z, List<Tree> candidates) {
+    private int floorAt(int x, int z, List<Tree> candidates) { return (int)surfaceAt(x,z,candidates); }
+    /** Floor height and hallow flag in one pass; see {@link #surfaceAt(int, int, List)}. */
+    public long surfaceAt(int x, int z) { return surfaceAt(x,z,nearby(x,z)); }
+    public static int surfaceFloor(long surface) { return (int)surface; }
+    public static boolean surfaceHallowed(long surface) { return (surface>>>32)!=0; }
+    /**
+     * Floor height in the low 32 bits; bit 32 is set when the column belongs to a hallowed tree:
+     * the tree with the smallest distance past its shore is hallowed and the column is at most
+     * {@link #HALLOW_MARGIN} past that shore. The floor itself is computed exactly as before.
+     */
+    private long surfaceAt(int x, int z, List<Tree> candidates) {
         double top=seabedAt(x,z);
+        Tree owner=null;double ownerMargin=Double.POSITIVE_INFINITY;
         for(Tree t:candidates) {
             // Distant crowns still contribute leaves, but cannot contribute island terrain.
             if(Math.abs(x-t.x)>t.shore*t.stretch*1.5+70 || Math.abs(z-t.z)>t.shore/t.stretch*1.5+70)continue;
-            top=Math.max(top,terrain(t,x,z));
+            double d=distance(t,x,z);
+            top=Math.max(top,terrain(t,x,z,d));
+            if(hallowRarity>0&&d-t.shore<ownerMargin){ownerMargin=d-t.shore;owner=t;}
         }
-        return Math.max(-61,(int)Math.floor(top));
+        int floor=Math.max(-61,(int)Math.floor(top));
+        boolean hallow=owner!=null&&ownerMargin<HALLOW_MARGIN&&hallowed(owner);
+        return (floor&0xffffffffL)|(hallow?1L<<32:0L);
     }
-    private double terrain(Tree t,double x,double z) {
-        double d=distance(t,x,z);
+    private double terrain(Tree t,double x,double z) { return terrain(t,x,z,distance(t,x,z)); }
+    private double terrain(Tree t,double x,double z,double d) {
         double bottom=seabedAt(x,z);
         if(d>=t.shore)return bottom;
         double land=seaLevel+2+10*smooth(1-d/t.rootIsland)
@@ -136,6 +165,8 @@ public final class WorldTreeField {
     public final class Column {
         public final int x,z,floor;
         public final Zone zone;
+        /** The column belongs to a hallowed tree (always false when hallowed trees are disabled). */
+        public final boolean hallowed;
         private final List<Tree> trunks=new ArrayList<>(2);
         private final List<Segment> wood=new ArrayList<>();
         private final List<Lobe> leaves=new ArrayList<>();
@@ -144,7 +175,9 @@ public final class WorldTreeField {
         private final Lobe[][] leavesBySection;
         private final int highestOccupiedY;
         Column(int x,int z,List<Tree> candidates) {
-            this.x=x;this.z=z;floor=floorAt(x,z,candidates);
+            this.x=x;this.z=z;
+            long surface=surfaceAt(x,z,candidates);
+            floor=surfaceFloor(surface);hallowed=surfaceHallowed(surface);
             zone=floor>=seaLevel ? Zone.ROOTS : floor>=seaLevel-11 ? Zone.SHALLOWS : Zone.DEPTHS;
             for(Tree t:candidates) {
                 if(Math.abs(x-t.x)<t.radius*1.7+Math.abs(t.leanX)+35 && Math.abs(z-t.z)<t.radius*1.7+Math.abs(t.leanZ)+35) trunks.add(t);

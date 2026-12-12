@@ -34,7 +34,7 @@ import java.util.function.Consumer;
  * Native SlashBlade slash entities whose area damage is centred on the slash itself.
  *
  * <p>A native owned slash attacks around its owner. The slashes made here are marked indirect,
- * and {@code YakumanSlashMixin} sends their periodic area attack to {@link #damage}: every enemy
+ * and {@code PositionedSlashAttackMixin} sends their periodic area attack to {@link #damage}: every enemy
  * within {@code radius} of the slash entity takes {@link AttackManager#doMeleeAttack} with the
  * slash's damage as the combo ratio. The native melee formula therefore applies in full
  * (rank, enchantments, SE hit hooks, proud souls, durability), and the slash's own
@@ -125,7 +125,7 @@ public final class PositionedSlashes {
             EntitySlashEffect slash = new EntitySlashEffect(SlashBlade.RegistryEvents.SlashEffect, level);
             slash.setPos(position);
             slash.setOwner(user);
-            // Indirect selects the slash-centred area attack redirected by YakumanSlashMixin.
+            // Indirect selects the slash-centred area attack handled by PositionedSlashAttackMixin.
             slash.setIndirect(true);
             slash.setCycleHit(false);
             slash.setYRot(yaw);

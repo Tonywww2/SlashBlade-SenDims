@@ -1,11 +1,7 @@
 package com.tonywww.slashblade_sendims.mixin.slashblade;
 
-import com.tonywww.slashblade_sendims.utils.PositionedSlashes;
 import com.tonywww.slashblade_sendims.yakuman.YakumanArts;
 import mods.flammpfeil.slashblade.entity.EntitySlashEffect;
-import mods.flammpfeil.slashblade.util.AttackManager;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -14,14 +10,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import java.util.List;
-import java.util.function.Consumer;
 
 /**
- * Yakuman slashes sync their lifetime to the client. Slashes from {@link PositionedSlashes}
- * (all pack SA slash damage) attack around themselves; other slashes keep the native pipeline.
+ * Yakuman slashes sync their lifetime to the client.
  */
 @Mixin(EntitySlashEffect.class)
 public abstract class YakumanSlashMixin {
@@ -43,13 +35,5 @@ public abstract class YakumanSlashMixin {
         var slash=(EntitySlashEffect)(Object)this;
         if(slash.level().isClientSide()&&(slash.getColor()&0xff000000)==YakumanArts.NATIVE_COLOR_MARKER)
             lifetime=slash.getEntityData().get(yakumanLifetime);
-    }
-    @Redirect(method="tick",at=@At(value="INVOKE",target="Lmods/flammpfeil/slashblade/util/AttackManager;areaAttack(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Consumer;DZZLjava/util/List;)Ljava/util/List;",remap=false))
-    private List<Entity> positionedDamage(Entity entity,Consumer<LivingEntity> beforeHit,
-                                       double reach,boolean force,boolean reset,List<Entity> excluded) {
-        var slash=(EntitySlashEffect)entity;
-        if(PositionedSlashes.isPositioned(slash))
-            return PositionedSlashes.damage(slash,beforeHit,force,reset,excluded);
-        return AttackManager.areaAttack(slash,beforeHit,reach,force,reset,excluded);
     }
 }

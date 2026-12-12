@@ -12,6 +12,8 @@ import java.util.Optional;
 import java.util.OptionalInt;
 
 public final class LeaderStateStorage {
+    private static final String BLUE_RELEASE_PATH = "sbsd.leader.blue_release";
+    private static final String CLIENT_PARRY_START_PATH = "sbsd.leader.client_parry_start";
     private static final String PROFILE_PATH = "sbsd.leader.profile";
     private static final String EXTERNAL_WINDOW_END_PATH = "sbsd.leader.window_end";
     private static final String EXTERNAL_WINDOW_INDEFINITE_PATH = "sbsd.leader.window_indefinite";
@@ -127,8 +129,33 @@ public final class LeaderStateStorage {
                 entity.getPersistentData().getLong(PARRIED_END_PATH));
     }
 
+    public static long blueReleaseTime(LivingEntity entity) {
+        return entity.getPersistentData().getLong(BLUE_RELEASE_PATH);
+    }
+
+    static void updateBlueRelease(LivingEntity entity, long releaseTime) {
+        if (blueReleaseTime(entity) != releaseTime) {
+            entity.getPersistentData().putLong(BLUE_RELEASE_PATH, releaseTime);
+            LeaderStateSynchronizer.sync(entity);
+        }
+    }
+
+    public static long clientParryStart(LivingEntity entity) {
+        return entity.getPersistentData().getLong(CLIENT_PARRY_START_PATH);
+    }
+
     public static void applyClientSnapshot(LivingEntity entity, LeaderSnapshot snapshot, long serverGameTime) {
+        applyClientSnapshot(entity, snapshot, serverGameTime, 0L);
+    }
+
+    public static void applyClientSnapshot(LivingEntity entity, LeaderSnapshot snapshot,
+                                           long serverGameTime, long blueReleaseTime) {
         CompoundTag data = entity.getPersistentData();
+        if (snapshot.phase() == LeaderPhase.PARRIED
+                && readEnum(data, CLIENT_PHASE_PATH, LeaderPhase.NORMAL) != LeaderPhase.PARRIED) {
+            data.putLong(CLIENT_PARRY_START_PATH, serverGameTime);
+        }
+        data.putLong(BLUE_RELEASE_PATH, blueReleaseTime);
         data.putBoolean(CLIENT_SNAPSHOT_PATH, true);
         data.putString(PROFILE_PATH, snapshot.profile().name().toLowerCase(Locale.ROOT));
         data.putString(CLIENT_PHASE_PATH, snapshot.phase().name().toLowerCase(Locale.ROOT));

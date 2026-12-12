@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.mixin.minecraft;
 
+import com.tonywww.slashblade_sendims.client.leader.LeaderStatusCharacterRenderer;
 import com.tonywww.slashblade_sendims.client.ritual.RitualScreenEffect;
 import com.tonywww.slashblade_sendims.client.zenith.ZenithRiftScreen;
 import net.minecraft.client.Minecraft;
@@ -24,16 +25,24 @@ public abstract class GameRendererRitualScreenMixin {
             target = "Lnet/minecraft/client/renderer/GameRenderer;renderLevel(FJLcom/mojang/blaze3d/vertex/PoseStack;)V"))
     private void sendims$ritualScreenEffect(float partialTick, long nanoTime, boolean renderLevel, CallbackInfo ci) {
         RitualScreenEffect.render(partialTick);
+        LeaderStatusCharacterRenderer.renderRefraction();
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui && mc.screen == null) ZenithRiftScreen.render(partialTick);
+        if (mc.options.hideGui && mc.screen == null) {
+            ZenithRiftScreen.render(partialTick);
+            LeaderStatusCharacterRenderer.render(partialTick);
+        }
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;F)V"))
     private void sendims$zenithRiftScreen(float partialTick, long nanoTime, boolean renderLevel, CallbackInfo ci) {
-        if (!ZenithRiftScreen.active()) return;
-        // HUD 有一部分还在批处理缓冲里，先画出来，定格和碎裂才包含完整的 HUD。
-        Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
-        ZenithRiftScreen.render(partialTick);
+        if (ZenithRiftScreen.active()) {
+            // 先提交 HUD 批次，让次元斩的画面快照包含完整的 HUD。
+            Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
+            ZenithRiftScreen.render(partialTick);
+        }
+        if (renderLevel) {
+            LeaderStatusCharacterRenderer.render(partialTick);
+        }
     }
 }

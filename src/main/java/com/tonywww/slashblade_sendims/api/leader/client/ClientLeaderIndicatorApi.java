@@ -13,7 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * frequently and must remain fast, side-effect free, and safe for every living entity.
  */
 public final class ClientLeaderIndicatorApi {
-    private static final List<ExternalWarningProvider> EXTERNAL_WARNING_PROVIDERS =
+    private static final List<TimedExternalWarningProvider> EXTERNAL_WARNING_PROVIDERS =
             new CopyOnWriteArrayList<>();
 
     private ClientLeaderIndicatorApi() {
@@ -25,6 +25,12 @@ public final class ClientLeaderIndicatorApi {
      * There is no unregister or duplicate-registration suppression.
      */
     public static void registerExternalWarningProvider(ExternalWarningProvider provider) {
+        Objects.requireNonNull(provider, "provider");
+        registerExternalWarningProvider((entity, partialTick) -> provider.getProgress(entity));
+    }
+
+    /** Registers a provider that can interpolate progress between client ticks. */
+    public static void registerExternalWarningProvider(TimedExternalWarningProvider provider) {
         EXTERNAL_WARNING_PROVIDERS.add(Objects.requireNonNull(provider, "provider"));
     }
 
@@ -33,15 +39,24 @@ public final class ClientLeaderIndicatorApi {
      * Non-finite values are ignored. A provider must never return {@code null}.
      */
     public static OptionalDouble getExternalWarningProgress(LivingEntity entity) {
+        return getExternalWarningProgress(entity, 0.0F);
+    }
+
+    public static OptionalDouble getExternalWarningProgress(LivingEntity entity, float partialTick) {
         Objects.requireNonNull(entity, "entity");
-        for (ExternalWarningProvider provider : EXTERNAL_WARNING_PROVIDERS) {
+        for (TimedExternalWarningProvider provider : EXTERNAL_WARNING_PROVIDERS) {
             OptionalDouble progress = Objects.requireNonNull(
-                    provider.getProgress(entity), "provider result");
+                    provider.getProgress(entity, partialTick), "provider result");
             if (progress.isPresent() && Double.isFinite(progress.getAsDouble())) {
                 return OptionalDouble.of(Math.max(0.0, Math.min(1.0, progress.getAsDouble())));
             }
         }
         return OptionalDouble.empty();
+    }
+
+    @FunctionalInterface
+    public interface TimedExternalWarningProvider {
+        OptionalDouble getProgress(LivingEntity entity, float partialTick);
     }
 
     @FunctionalInterface

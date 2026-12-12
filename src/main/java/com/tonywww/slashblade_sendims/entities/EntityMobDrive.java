@@ -218,7 +218,7 @@ public class EntityMobDrive extends EntityDrive {
             }
 
             if (accessor.getInGround() && !disallowedHitBlock) {
-                if (accessor.getInBlockState() != blockstate && this.level().noCollision(this.getBoundingBox().inflate(0.06))) {
+                if (accessor.getSendimsInBlockState() != blockstate && this.level().noCollision(this.getBoundingBox().inflate(0.06))) {
                     this.burst();
                 } else if (!this.level().isClientSide()) {
                     this.tryDespawn();

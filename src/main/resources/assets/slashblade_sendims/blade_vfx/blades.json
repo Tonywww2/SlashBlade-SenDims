@@ -1,0 +1,1247 @@
+{
+ "_comment": "Blade VFX styles. Blades not listed keep SlashBlade's original slash and hit effects.",
+ "blades": {
+  "blades_derby:uma_black": {
+   "style": "shadow",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "blades_derby:uma_hishi": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#6FB8FF",
+   "edge": 0.297,
+   "trail": 0.78
+  },
+  "blades_derby:uma_odachi_halo": {
+   "style": "holy",
+   "stage": 2,
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "blades_derby:uma_odachi_haru": {
+   "style": "sakura",
+   "stage": 2,
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "cialloblade:ciallo": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FF9EC7",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "energyblade:hf_blade": {
+   "style": "tech",
+   "stage": 3,
+   "edge": 0.25,
+   "trail": 0.83
+  },
+  "foxextra:foxex_black": {
+   "style": "fox",
+   "stage": 3,
+   "primary": "#6A7BFF",
+   "secondary": "#1A1040",
+   "edge": 0.188,
+   "trail": 0.74
+  },
+  "foxextra:foxex_white": {
+   "style": "fox",
+   "stage": 3,
+   "primary": "#F700FF",
+   "edge": 0.188,
+   "trail": 0.74
+  },
+  "foxextra:foxexfinal": {
+   "style": "fox",
+   "stage": 4,
+   "primary": "#F700FF",
+   "edge": 0.172,
+   "trail": 0.75
+  },
+  "last_smith:amagumo_kaze": {
+   "style": "wind",
+   "stage": 4,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:amagumo_kumo": {
+   "style": "wind",
+   "stage": 4,
+   "primary": "#C8D8E8",
+   "secondary": "#50607A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:amagumo_munin": {
+   "style": "cursed",
+   "stage": 4,
+   "primary": "#FF1111",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:bamboo_hermit": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#B8F08A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:bunshi": {
+   "style": "sakura",
+   "stage": 4,
+   "primary": "#FFB7C5",
+   "edge": 0.25,
+   "trail": 0.76
+  },
+  "last_smith:evil_kataware": {
+   "style": "cursed",
+   "stage": 2,
+   "primary": "#990000",
+   "edge": 0.266,
+   "trail": 0.78
+  },
+  "last_smith:evil_shura": {
+   "style": "blood",
+   "stage": 3,
+   "primary": "#6B0000",
+   "edge": 0.266,
+   "trail": 0.78
+  },
+  "last_smith:exorcism_ginkgo": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFD84A",
+   "secondary": "#C98A00",
+   "edge": 0.266,
+   "trail": 0.78
+  },
+  "last_smith:exorcism_sakura": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFB7C5",
+   "edge": 0.266,
+   "trail": 0.78
+  },
+  "last_smith:exorcism_yuki": {
+   "style": "frost",
+   "stage": 2,
+   "edge": 0.266,
+   "trail": 0.78
+  },
+  "last_smith:fushigiri": {
+   "style": "cursed",
+   "stage": 3,
+   "primary": "#FF2A2A",
+   "edge": 0.25,
+   "trail": 0.77
+  },
+  "last_smith:goldenbamboo": {
+   "style": "holy",
+   "stage": 3,
+   "primary": "#FFD84A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:hakurouken": {
+   "style": "moon",
+   "stage": 3,
+   "primary": "#F2F2F2",
+   "edge": 0.25,
+   "trail": 0.81
+  },
+  "last_smith:hakurouken_nether": {
+   "style": "shadow",
+   "stage": 4,
+   "primary": "#F2F2F2",
+   "secondary": "#2A1A22",
+   "edge": 0.25,
+   "trail": 0.81
+  },
+  "last_smith:muramasa_kagura": {
+   "style": "cursed",
+   "stage": 3,
+   "primary": "#C070FF",
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "last_smith:nameless_odachi": {
+   "style": "steel",
+   "stage": 3,
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "last_smith:oboro_muramasa": {
+   "style": "void",
+   "stage": 3,
+   "primary": "#B8A0FF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:roukanken": {
+   "style": "sakura",
+   "stage": 3,
+   "primary": "#FFB7C5",
+   "edge": 0.34,
+   "trail": 0.76
+  },
+  "last_smith:roukanken_nether": {
+   "style": "sakura",
+   "stage": 4,
+   "primary": "#FF8FB0",
+   "secondary": "#3A0A1A",
+   "edge": 0.34,
+   "trail": 0.76
+  },
+  "last_smith:sagequoia": {
+   "style": "life",
+   "stage": 2,
+   "primary": "#D8B070",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:sakuragiri": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFB7C5",
+   "edge": 0.31,
+   "trail": 0.85
+  },
+  "last_smith:silverbamboo_blood": {
+   "style": "blood",
+   "stage": 3,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:silverbamboo_top": {
+   "style": "steel",
+   "stage": 3,
+   "primary": "#E8EEF5",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:uma_cafe": {
+   "style": "shadow",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:uma_digital": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFB7C5",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "last_smith:uma_rice_shower": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#6A7BFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:uma_tachyon": {
+   "style": "void",
+   "stage": 5,
+   "primary": "#E8F07A",
+   "secondary": "#1A1A10",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:yamato_neo": {
+   "style": "void",
+   "stage": 4,
+   "primary": "#6E8BFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:blackpixie": {
+   "style": "void",
+   "stage": 2,
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "pseudoedge_break_dawn:blade_diamond": {
+   "style": "steel",
+   "stage": 5,
+   "primary": "#6FF1E6",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:blade_gold": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFD84A",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:blade_iron": {
+   "style": "steel",
+   "stage": 5,
+   "primary": "#E8E8E8",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:blade_netherite": {
+   "style": "shadow",
+   "stage": 5,
+   "primary": "#8A7A8E",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:blade_stone": {
+   "style": "steel",
+   "stage": 5,
+   "primary": "#B0B0B0",
+   "secondary": "#404040",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:blade_wood": {
+   "style": "steel",
+   "stage": 5,
+   "primary": "#C8A26B",
+   "secondary": "#5A3A18",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:dimension": {
+   "style": "void",
+   "stage": 5,
+   "primary": "#D800FF",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:dragonblade": {
+   "style": "flame",
+   "stage": 3,
+   "primary": "#FF2A1A",
+   "edge": 0.297,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:kingblade": {
+   "style": "blood",
+   "stage": 2,
+   "primary": "#FF0000",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:latent": {
+   "style": "moon",
+   "stage": 2,
+   "primary": "#8FB8FF",
+   "secondary": "#1A2340",
+   "edge": 0.39,
+   "trail": 0.75
+  },
+  "pseudoedge_break_dawn:magicblade": {
+   "style": "void",
+   "stage": 2,
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "pseudoedge_break_dawn:pseudosword": {
+   "style": "shadow",
+   "stage": 2,
+   "edge": 0.328,
+   "trail": 0.8
+  },
+  "pseudoedge_break_dawn:purplesblade": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#9501FF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:vitex": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#9501FF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "pseudoedge_break_dawn:whitesword": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFFFFF",
+   "edge": 0.328,
+   "trail": 0.8
+  },
+  "pseudoedge_break_dawn:xblades": {
+   "style": "blood",
+   "stage": 2,
+   "primary": "#FF0000",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "redtassel:redtassel_slashblade": {
+   "style": "sakura",
+   "stage": 5,
+   "primary": "#FF2B3A",
+   "secondary": "#5A0010",
+   "edge": 0.22,
+   "trail": 0.82
+  },
+  "sjap_adder:agito_ex": {
+   "style": "cursed",
+   "stage": 2,
+   "primary": "#FFC24A",
+   "secondary": "#6A0A00",
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "sjap_adder:agito_true_ex": {
+   "style": "cursed",
+   "stage": 3,
+   "primary": "#FF2A2A",
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "sjap_adder:black_soul": {
+   "style": "shadow",
+   "stage": 3,
+   "primary": "#FFFFFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:blue_dream": {
+   "style": "thunder",
+   "stage": 4,
+   "primary": "#3A6BFF",
+   "edge": 0.344,
+   "trail": 0.74
+  },
+  "sjap_adder:break_moon": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#1FD8C8",
+   "secondary": "#0B2A33",
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "sjap_adder:crimsoncherryex": {
+   "style": "sakura",
+   "stage": 4,
+   "primary": "#FF2B4E",
+   "secondary": "#4A0010",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:dragon_bone_fire": {
+   "style": "flame",
+   "stage": 3,
+   "primary": "#FB6E0F",
+   "edge": 0.3,
+   "trail": 1.0
+  },
+  "sjap_adder:dragon_bone_ice": {
+   "style": "frost",
+   "stage": 3,
+   "primary": "#00B3FF",
+   "edge": 0.3,
+   "trail": 1.0
+  },
+  "sjap_adder:dragon_bone_lightning": {
+   "style": "thunder",
+   "stage": 3,
+   "primary": "#8700FF",
+   "edge": 0.3,
+   "trail": 1.0
+  },
+  "sjap_adder:dragon_steel_fire": {
+   "style": "flame",
+   "stage": 4,
+   "primary": "#FB6E0F",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "sjap_adder:dragon_steel_ice": {
+   "style": "frost",
+   "stage": 5,
+   "primary": "#00B3FF",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "sjap_adder:dragon_steel_lightning": {
+   "style": "thunder",
+   "stage": 4,
+   "primary": "#8700FF",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "sjap_adder:frostbane_moonveil": {
+   "style": "frost",
+   "stage": 2,
+   "primary": "#0021FF",
+   "edge": 0.344,
+   "trail": 0.74
+  },
+  "sjap_adder:kamuy_dark": {
+   "style": "void",
+   "stage": 4,
+   "primary": "#FF00FF",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuy_death": {
+   "style": "shadow",
+   "stage": 5,
+   "primary": "#808080",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuy_life": {
+   "style": "life",
+   "stage": 4,
+   "primary": "#00FF13",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_dark": {
+   "style": "void",
+   "stage": 5,
+   "primary": "#FF00FF",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_death": {
+   "style": "shadow",
+   "stage": 5,
+   "primary": "#808080",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_fire": {
+   "style": "flame",
+   "stage": 5,
+   "primary": "#FF0000",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_life": {
+   "style": "life",
+   "stage": 5,
+   "primary": "#00FF13",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_ligghtning": {
+   "style": "thunder",
+   "stage": 5,
+   "primary": "#FFD700",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:kamuyex_water": {
+   "style": "water",
+   "stage": 5,
+   "primary": "#0021FF",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:nihil_soul": {
+   "style": "blood",
+   "stage": 3,
+   "primary": "#FF0000",
+   "edge": 0.344,
+   "trail": 0.74
+  },
+  "sjap_adder:nihilbxex": {
+   "style": "cursed",
+   "stage": 5,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:nihilulex": {
+   "style": "cursed",
+   "stage": 4,
+   "primary": "#F700FF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rainbow_slash": {
+   "style": "prism",
+   "stage": 2,
+   "edge": 0.344,
+   "trail": 0.74
+  },
+  "sjap_adder:toyoko": {
+   "style": "sakura",
+   "stage": 3,
+   "primary": "#FF00FF",
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "sjap_adder:white_sword": {
+   "style": "holy",
+   "stage": 2,
+   "primary": "#FFFFFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:air_sword": {
+   "style": "wind",
+   "stage": 3,
+   "primary": "#8FE8A0",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:bizen_osafune_nagamitsu": {
+   "style": "steel",
+   "stage": 3,
+   "primary": "#E50B00",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:clothesline": {
+   "style": "steel",
+   "stage": 3,
+   "primary": "#E4E4E4",
+   "edge": 0.188,
+   "trail": 0.73
+  },
+  "slashblade:dissociator": {
+   "style": "tech",
+   "stage": 3,
+   "primary": "#E4AB40",
+   "edge": 0.3,
+   "trail": 0.74
+  },
+  "slashblade:dojikiri_yasutsuna": {
+   "style": "moon",
+   "stage": 3,
+   "primary": "#6AE5E5",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:egg_lan": {
+   "style": "fox",
+   "stage": 2,
+   "primary": "#EA67DD",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:fox_black": {
+   "style": "fox",
+   "stage": 2,
+   "primary": "#B07CFF",
+   "secondary": "#2A1050",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:fox_white": {
+   "style": "fox",
+   "stage": 2,
+   "primary": "#FFFFFF",
+   "secondary": "#B48CFF",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:greatsword_of_damnation": {
+   "style": "madflame",
+   "stage": 3,
+   "primary": "#FF8000",
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "slashblade:greatsword_of_damnation_full": {
+   "style": "madflame",
+   "stage": 4,
+   "primary": "#FF8000",
+   "edge": 0.25,
+   "trail": 0.92
+  },
+  "slashblade:greatsword_of_damnation_plus": {
+   "style": "madflame",
+   "stage": 3,
+   "primary": "#FF8000",
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "slashblade:hand_of_malenia": {
+   "style": "sakura",
+   "stage": 3,
+   "primary": "#FF6A3D",
+   "secondary": "#6A1408",
+   "edge": 0.25,
+   "trail": 0.79
+  },
+  "slashblade:kanze_masamune": {
+   "style": "water",
+   "stage": 3,
+   "primary": "#2751B1",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:koseki": {
+   "style": "shadow",
+   "stage": 3,
+   "primary": "#303030",
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "slashblade:light_sword": {
+   "style": "tech",
+   "stage": 2,
+   "primary": "#FF3B2E",
+   "edge": 0.25,
+   "trail": 1.0
+  },
+  "slashblade:mahakala_black": {
+   "style": "shadow",
+   "stage": 4,
+   "primary": "#D8C890",
+   "secondary": "#0E0E10"
+  },
+  "slashblade:mahakala_fortune": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFFF9C"
+  },
+  "slashblade:monster_muramasa": {
+   "style": "cursed",
+   "stage": 2,
+   "primary": "#2D98B1",
+   "secondary": "#08202A",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:moonveil": {
+   "style": "moon",
+   "stage": 3,
+   "primary": "#22E5D4",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:nameless_judgement": {
+   "style": "holy",
+   "stage": 4,
+   "primary": "#C9A63D",
+   "edge": 0.28,
+   "trail": 0.97
+  },
+  "slashblade:nameless_king": {
+   "style": "thunder",
+   "stage": 5,
+   "primary": "#F0D071",
+   "edge": 0.25,
+   "trail": 0.87
+  },
+  "slashblade:nameless_lone": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#9FD8A0",
+   "edge": 0.281,
+   "trail": 0.83
+  },
+  "slashblade:nameless_thunder": {
+   "style": "thunder",
+   "stage": 3,
+   "primary": "#4FC3FF",
+   "edge": 0.2,
+   "trail": 0.86
+  },
+  "slashblade:red_blade_black_soul": {
+   "style": "cursed",
+   "stage": 4,
+   "primary": "#FF3030",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:red_blade_raye": {
+   "style": "blood",
+   "stage": 4,
+   "primary": "#F0292B",
+   "edge": 0.297,
+   "trail": 0.78
+  },
+  "slashblade:rivers_of_blood": {
+   "style": "blood",
+   "stage": 3,
+   "primary": "#E50B00",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:rodai_golden": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFD84A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:ruined_sword": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#DC7CE5",
+   "edge": 0.3,
+   "trail": 0.92
+  },
+  "slashblade:sange": {
+   "style": "sakura",
+   "stage": 3,
+   "primary": "#FFF0F5",
+   "edge": 0.281,
+   "trail": 0.79
+  },
+  "slashblade:ssa_hayate": {
+   "style": "wind",
+   "stage": 3,
+   "primary": "#66FF66",
+   "edge": 0.22,
+   "trail": 1.0
+  },
+  "slashblade:ssa_kagari": {
+   "style": "flame",
+   "stage": 3,
+   "primary": "#FF9040",
+   "edge": 0.203,
+   "trail": 0.88
+  },
+  "slashblade:ssa_raye": {
+   "style": "blood",
+   "stage": 3,
+   "primary": "#6E0E0F",
+   "edge": 0.297,
+   "trail": 0.78
+  },
+  "slashblade:ssa_roze": {
+   "style": "frost",
+   "stage": 3,
+   "edge": 0.234,
+   "trail": 0.76
+  },
+  "slashblade:tagayasan": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#E8C48A",
+   "secondary": "#7A4A1C",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:wakizashi": {
+   "style": "steel",
+   "stage": 4,
+   "primary": "#E4E4E4",
+   "edge": 0.391,
+   "trail": 0.94
+  },
+  "slashblade:winchester": {
+   "style": "flame",
+   "stage": 2,
+   "primary": "#E5E017",
+   "edge": 0.3,
+   "trail": 0.83
+  },
+  "slashblade:yamato": {
+   "style": "void",
+   "stage": 3,
+   "primary": "#6E8BFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:yuzukitukumo": {
+   "style": "moon",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:aquablaze": {
+   "style": "water",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:blue": {
+   "style": "moon",
+   "stage": 3,
+   "primary": "#7FA8FF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:crimsoncherry": {
+   "style": "sakura",
+   "stage": 4,
+   "primary": "#FF3A5A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:dark_raven": {
+   "style": "shadow",
+   "stage": 5,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:fluorescent_bar": {
+   "style": "tech",
+   "stage": 2,
+   "primary": "#7CFF6B",
+   "edge": 0.2,
+   "trail": 0.81
+  },
+  "slashblade_addon:frosty_cherry": {
+   "style": "frost",
+   "stage": 3,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:green_mist": {
+   "style": "life",
+   "stage": 3,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:hf_murasama": {
+   "style": "tech",
+   "stage": 4,
+   "primary": "#FF2600",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:kamuy_fire": {
+   "style": "flame",
+   "stage": 4,
+   "primary": "#EE2600",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:kamuy_lightning": {
+   "style": "thunder",
+   "stage": 4,
+   "primary": "#FAE900",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:kamuy_none": {
+   "style": "steel",
+   "stage": 3,
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:kamuy_water": {
+   "style": "water",
+   "stage": 4,
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:kirisaya": {
+   "style": "shadow",
+   "stage": 2
+  },
+  "slashblade_addon:laemmle": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#C08CFF",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:moonlight_cherry": {
+   "style": "sakura",
+   "stage": 3,
+   "primary": "#FFE0EC",
+   "secondary": "#7A6AB8",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:murakumo": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#DDEBFF",
+   "secondary": "#5C7DB8",
+   "edge": 0.344,
+   "trail": 0.74
+  },
+  "slashblade_addon:nihil": {
+   "style": "blood",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:nihilbx": {
+   "style": "cursed",
+   "stage": 4,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:nihilex": {
+   "style": "blood",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:nihilul": {
+   "style": "blood",
+   "stage": 4,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:snow_crow": {
+   "style": "frost",
+   "stage": 3,
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:terra_blade": {
+   "style": "life",
+   "stage": 3,
+   "primary": "#35C611",
+   "edge": 0.34,
+   "trail": 1.0
+  },
+  "slashblade_sendims:caliburn": {
+   "style": "holy",
+   "stage": 4,
+   "primary": "#FFD66B",
+   "edge": 0.312,
+   "trail": 0.73
+  },
+  "slashblade_sendims:cf_bee_keeper": {
+   "style": "life",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_blade_of_grass": {
+   "style": "life",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_blood_butcherer": {
+   "style": "blood",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_breaker_blade": {
+   "style": "steel",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_excalibur": {
+   "style": "holy",
+   "stage": 2
+  },
+  "slashblade_sendims:cf_lights_bane": {
+   "style": "shadow",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_muramasa": {
+   "style": "water",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_nights_edge": {
+   "style": "shadow",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_phaseblade": {
+   "style": "tech",
+   "stage": 1
+  },
+  "slashblade_sendims:cf_phasesaber": {
+   "style": "prism",
+   "stage": 2
+  },
+  "slashblade_sendims:cf_terra_blade": {
+   "style": "jade",
+   "stage": 2
+  },
+  "slashblade_sendims:cf_true_excalibur": {
+   "style": "holy",
+   "stage": 2
+  },
+  "slashblade_sendims:cf_true_nights_edge": {
+   "style": "cursed",
+   "stage": 2
+  },
+  "slashblade_sendims:cf_volcano": {
+   "style": "flame",
+   "stage": 1
+  },
+  "slashblade_sendims:excalibur": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFD66B",
+   "edge": 0.297,
+   "trail": 0.73
+  },
+  "slashblade_sendims:greatsword_of_damnation_final": {
+   "style": "madflame",
+   "stage": 5,
+   "primary": "#FF8000",
+   "edge": 0.3,
+   "trail": 1.0
+  },
+  "slashblade_sendims:mizushi": {
+   "style": "cursed",
+   "stage": 4,
+   "primary": "#660B23",
+   "edge": 0.266,
+   "trail": 0.83
+  },
+  "slashblade_sendims:yakuman_chiihou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_chinrou_suukou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.88
+  },
+  "slashblade_sendims:yakuman_chinroutou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_chisei_chuuren": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_chuuren": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_daisangen": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "secondary": "#B8222A",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_daisuushii": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_hekigyoku_suukantsu": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.93
+  },
+  "slashblade_sendims:yakuman_kokushi": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_ryuuiisou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#3FCF7A",
+   "secondary": "#0E4A2A",
+   "edge": 0.34,
+   "trail": 0.93
+  },
+  "slashblade_sendims:yakuman_sangen_jirei": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_shishou_kiitsu": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_shousuushii": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_suuankou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.88
+  },
+  "slashblade_sendims:yakuman_suukantsu": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.93
+  },
+  "slashblade_sendims:yakuman_suushi_jikoku": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:yakuman_tenhou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_tenju_kokushi": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.89
+  },
+  "slashblade_sendims:yakuman_tsuuiisou": {
+   "style": "jade",
+   "stage": 5,
+   "primary": "#E3D6AA",
+   "edge": 0.34,
+   "trail": 0.9
+  },
+  "slashblade_sendims:zenith_false_black_crown": {
+   "style": "void",
+   "stage": 5,
+   "primary": "#635A85",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "slashblade_sendims:zenith_false_dark_curse": {
+   "style": "cursed",
+   "stage": 5,
+   "primary": "#9852B8",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "slashblade_sendims:zenith_false_divine_might": {
+   "style": "water",
+   "stage": 5,
+   "primary": "#63CBE1",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "slashblade_sendims:zenith_false_kingship": {
+   "style": "holy",
+   "stage": 5,
+   "primary": "#FFDF87",
+   "edge": 0.36,
+   "trail": 1.0
+  },
+  "slashblade_sendims:zenith_final": {
+   "style": "void",
+   "stage": 5,
+   "primary": "#5A8CFF",
+   "edge": 0.203,
+   "trail": 0.74
+  }
+ }
+}

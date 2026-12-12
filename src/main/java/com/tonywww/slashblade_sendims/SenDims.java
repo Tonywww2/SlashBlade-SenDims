@@ -34,7 +34,7 @@ public class SenDims {
 
     public static ServerScheduler serverScheduler;
 
-    private static final String PROTOCOL_VERSION = "9";
+    private static final String PROTOCOL_VERSION = "11";
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
             prefix("main"),
             () -> PROTOCOL_VERSION,
@@ -102,6 +102,17 @@ public class SenDims {
                 com.tonywww.slashblade_sendims.network.ZenithRiftPacket::encode,
                 com.tonywww.slashblade_sendims.network.ZenithRiftPacket::decode,
                 com.tonywww.slashblade_sendims.network.ZenithRiftPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        // 刀特效：命中 8，SA 9
+        NETWORK.registerMessage(8, com.tonywww.slashblade_sendims.network.BladeHitVfxPacket.class,
+                com.tonywww.slashblade_sendims.network.BladeHitVfxPacket::encode,
+                com.tonywww.slashblade_sendims.network.BladeHitVfxPacket::decode,
+                com.tonywww.slashblade_sendims.network.BladeHitVfxPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        NETWORK.registerMessage(9, com.tonywww.slashblade_sendims.network.SlashArtVfxPacket.class,
+                com.tonywww.slashblade_sendims.network.SlashArtVfxPacket::encode,
+                com.tonywww.slashblade_sendims.network.SlashArtVfxPacket::decode,
+                com.tonywww.slashblade_sendims.network.SlashArtVfxPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 

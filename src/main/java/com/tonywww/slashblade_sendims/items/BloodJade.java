@@ -34,17 +34,19 @@ public class BloodJade extends Item {
         if (action != ClickAction.SECONDARY) return false;
 
         if (!(other.getItem() instanceof ItemSlashBlade)) return false;
-        CompoundTag data = me.getOrCreateTag();
-        if (!data.contains(KILL_COUNT_PATH)) return false;
+        if (player.getCooldowns().isOnCooldown(this)) return false;
+        CompoundTag data = me.getTag();
+        if (data == null || !data.contains(KILL_COUNT_PATH)) return false;
         int countToIncrease = data.getInt(KILL_COUNT_PATH);
         ISlashBladeState bladeState = SlashBladeUtil.getState(other);
-        if (bladeState == null) return false;
+        CompoundTag bladeTag = other.getTag();
+        if (bladeState == null || bladeTag == null) return false;
         int newCount = bladeState.getKillCount() + countToIncrease;
+        bladeTag.getCompound("bladeState").putInt("killCount", newCount);
         bladeState.setKillCount(newCount);
-        if (other.getTag() == null) return false;
-        other.getTag().getCompound("bladeState").putInt("killCount", newCount);
 
         me.shrink(1);
+        player.getCooldowns().addCooldown(this, 20);
         player.playSound(SoundEvents.PLAYER_LEVELUP);
         slot.setChanged();
 

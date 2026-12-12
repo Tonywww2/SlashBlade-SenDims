@@ -8,7 +8,7 @@
 
 - 核心：悬浮、缓慢旋转的暮色森林紫色城堡符文砖（`twilightforest:violet_castle_rune_brick`，缺失时用哭泣的黑曜石）。
 - 武器：环绕核心的「符文终焉剑」，第一阶段 5 把，每进一个阶段多 1 把；前摇时剑阵收紧并加速旋转。剑为独立的实体模型 `models/entity/rune_finale_sword.json`（`item/generated`），贴图 `textures/item/rune_finale_sword.png`（32×32 占位），不是物品。
-- 渲染器不是 `LivingEntityRenderer`，头顶的「危」「晕」由渲染器末尾调用 `LeaderStatusCharacterRenderer.renderStatusCharacter` 绘制；换正式模型时要保留这一调用。
+- Leader 指示器在全局屏幕层绘制，模型渲染器负责实体和剑阵。
 - 正式模型完成后只需替换渲染器与贴图。曾讨论过的备选：刃角暮鹿（鹿角由刀组成的灵体巨鹿）、萤林刃蛾（刀形翅膀的巨蛾）。
 
 ## 基础数据
@@ -28,7 +28,7 @@
 
 - 在 common setup 中注册为 `EXTERNAL` Leader（`events/BossSetupEvents.java`），首个服务端 tick 调用 `SBSDLeader.initializeLeader` 获得与 Leader 相同的血量修饰与 `sbsd_leaders` 队伍。
 - 蓝刀：前摇期间每 tick 显示 Leader 的蓝火（灵魂火焰）预警环，不可招架。
-- 红刀：不显示蓝火预警环（那是不可招架的信号），与 MANAGED Leader 特殊攻击前一致；出招前 `PARRY_TICK`（20 tick）打开招架窗口（持续 22 tick，到出招后 1 tick），窗口内由 Leader 核心显示「危」、白→暗红粒子环并响钟（`client/boss/WardenClientSetup.java` 注册进度提供器）。
+- 红刀在出招前 20 tick 开始预警。招架窗口持续 22 tick。Leader 客户端绘制逐渐转为暗红色的「危」和碰撞箱中心闪点，并在预警开始与出招前分别播放金属提示音。
 - 被招架：破防（受到伤害 ×5）与眩晕都为 80 tick（4 秒，`WardenEvents` 改写 `LeaderParryAttemptEvent`），当前招式与后续连段全部取消，头顶显示「晕」。玩家照常获得反击斩、治疗与行动力（需装备赛马娘魂）。
 - 详细的标准特效与调用位置见 `leader_api.md` 的「标准前摇特效与调用位置」。
 

@@ -33,17 +33,26 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
         BlockState.CODEC.fieldOf("leaves").forGetter(g->g.leaves),
         BlockState.CODEC.listOf().fieldOf("soils").forGetter(g->g.soils),
         BlockState.CODEC.fieldOf("crystal").forGetter(g->g.crystal),
-        BlockState.CODEC.optionalFieldOf("filled_log").forGetter(g->g.filledLog)
+        BlockState.CODEC.optionalFieldOf("filled_log").forGetter(g->g.filledLog),
+        // Surface of hallowed trees (biome source hallow_*): soil, the top layers of shallow and deep sea floor, ground plants.
+        BlockState.CODEC.optionalFieldOf("hallow_soil").forGetter(g->g.hallowSoil),
+        BlockState.CODEC.optionalFieldOf("hallow_sand").forGetter(g->g.hallowSand),
+        BlockState.CODEC.optionalFieldOf("hallow_plant").forGetter(g->g.hallowPlant)
     ).apply(i,WorldTreeSeaChunkGenerator::new));
     private final WorldTreeSeaBiomeSource source;
     private final BlockState wood,leaves,crystal;
     private final List<BlockState> soils;
     private final Optional<BlockState> filledLog;
+    private final Optional<BlockState> hallowSoil,hallowSand,hallowPlant;
     private final WorldTreeEcology ecology;
     private static final Direction[] FACES={Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST};
     public WorldTreeSeaChunkGenerator(WorldTreeSeaBiomeSource source,BlockState wood,BlockState leaves,List<BlockState> soils,BlockState crystal,Optional<BlockState> filledLog){
+        this(source,wood,leaves,soils,crystal,filledLog,Optional.empty(),Optional.empty(),Optional.empty());
+    }
+    public WorldTreeSeaChunkGenerator(WorldTreeSeaBiomeSource source,BlockState wood,BlockState leaves,List<BlockState> soils,BlockState crystal,Optional<BlockState> filledLog,
+            Optional<BlockState> hallowSoil,Optional<BlockState> hallowSand,Optional<BlockState> hallowPlant){
         super(source);this.source=source;this.wood=wood;this.leaves=leaves;this.soils=List.copyOf(soils);this.crystal=crystal;
-        this.filledLog=filledLog;
+        this.filledLog=filledLog;this.hallowSoil=hallowSoil;this.hallowSand=hallowSand;this.hallowPlant=hallowPlant;
         this.ecology=new WorldTreeEcology(source.field,wood,leaves,crystal);
         if(soils.isEmpty())throw new IllegalArgumentException("World-tree soils must not be empty");
     }
@@ -65,9 +74,9 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
             case BEDROCK->Blocks.BEDROCK.defaultBlockState();
             case STONE->Blocks.DEEPSLATE.defaultBlockState();
             case DIRT->Blocks.DIRT.defaultBlockState();
-            case SOIL->soils.get(field().materialAt(c.x,c.z,soils.size()));
-            case MUD->Blocks.MUD.defaultBlockState();
-            case GRAVEL->((field().pointSeed(c.x/5,y/3,c.z/5)&7)==0?Blocks.CLAY:Blocks.GRAVEL).defaultBlockState();
+            case SOIL->c.hallowed&&hallowSoil.isPresent()?hallowSoil.get():soils.get(field().materialAt(c.x,c.z,soils.size()));
+            case MUD->c.hallowed&&hallowSand.isPresent()?hallowSand.get():Blocks.MUD.defaultBlockState();
+            case GRAVEL->c.hallowed&&hallowSand.isPresent()?hallowSand.get():((field().pointSeed(c.x/5,y/3,c.z/5)&7)==0?Blocks.CLAY:Blocks.GRAVEL).defaultBlockState();
             case WOOD->trunkWood(c,y);
             case LEAVES->leaves;
             case MANGROVE_LOG->Blocks.MANGROVE_LOG.defaultBlockState();
@@ -126,6 +135,11 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
             p.set(wx,y,wz);
             double patch=field().vegetationAt(wx,wz);
             if(c.zone==WorldTreeField.Zone.ROOTS){
+                if(c.hallowed&&hallowPlant.isPresent()){
+                    // Hallowed islands: one kind of ground plant on the hallowed soil, same density as elsewhere.
+                    if(chunk.getBlockState(p).isAir()&&h%100<25+50*patch&&hallowPlant.get().canSurvive(region,p))chunk.setBlockState(p,hallowPlant.get(),false);
+                    continue;
+                }
                 if(!chunk.getBlockState(p).isAir()||!chunk.getBlockState(p.below()).is(net.minecraft.tags.BlockTags.DIRT)||h%100>=25+50*patch)continue;
                 BlockState plant=(h%17<6?Blocks.FERN:Blocks.GRASS).defaultBlockState();
                 if(h%37==0)plant=(h%3==0?Blocks.BLUE_ORCHID:h%3==1?Blocks.LILY_OF_THE_VALLEY:Blocks.AZURE_BLUET).defaultBlockState();
@@ -200,8 +214,13 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
     }
     public static BlockPos findArrival(ServerLevel level,int x,int z){
         if(!(level.getChunkSource().getGenerator() instanceof WorldTreeSeaChunkGenerator generator))return new BlockPos(x,140,z);
+        // Arrivals prefer ordinary trees; hallowed trees are used only when no ordinary island nearby has a safe spot.
+        BlockPos ordinary=findArrival(generator,x,z,false);
+        return ordinary!=null?ordinary:findArrival(generator,x,z,true);
+    }
+    private static BlockPos findArrival(WorldTreeSeaChunkGenerator generator,int x,int z,boolean allowHallowed){
         WorldTreeField f=generator.field();BlockPos best=null;double bestDistance=Double.POSITIVE_INFINITY;
-        for(WorldTreeField.Tree t:f.nearby(x,z))for(int i=0;i<24;i++){
+        for(WorldTreeField.Tree t:f.nearby(x,z)){if(!allowHallowed&&f.hallowed(t))continue;for(int i=0;i<24;i++){
             double a=i*Math.PI/12, radius=t.rootIsland*.68;
             int px=(int)Math.round(t.x+Math.cos(a)*radius),pz=(int)Math.round(t.z+Math.sin(a)*radius);
             WorldTreeField.Column c=f.column(px,pz);int py=c.floor+1;
@@ -217,8 +236,8 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
                 for(var plan:generator.ecology.forChunk(new ChunkPos(px>>4,pz>>4)))if(plan.bounds().intersects(landing)){clear=false;break;}
             }
             if(clear&&distance<bestDistance){bestDistance=distance;best=new BlockPos(px,py,pz);}
-        }
-        if(best==null)throw new IllegalStateException("No safe world-tree arrival within neighboring islands");
+        }}
+        if(best==null&&allowHallowed)throw new IllegalStateException("No safe world-tree arrival within neighboring islands");
         return best;
     }
 }

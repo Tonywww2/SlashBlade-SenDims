@@ -27,12 +27,23 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.BooleanValue ZENITH_SCREEN_EFFECTS;
     public static final ForgeConfigSpec.DoubleValue ZENITH_FLASH_INTENSITY;
     public static final ForgeConfigSpec.BooleanValue ZENITH_BLADE_ANIMATION;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_TRAILS;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_HITS;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_SLASHES;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_SLASH_ARTS;
+    public static final ForgeConfigSpec.BooleanValue BLADE_VFX_SCREEN_EFFECTS;
+    public static final ForgeConfigSpec.DoubleValue BLADE_VFX_INTENSITY;
+    public static final ForgeConfigSpec.DoubleValue BLADE_VFX_SHAKE;
+    public static final ForgeConfigSpec.IntValue BLADE_VFX_PARTICLE_BUDGET;
+    public static final ForgeConfigSpec.IntValue BLADE_VFX_MAX_DISTANCE;
     public static final ForgeConfigSpec.EnumValue<ClientPerformanceConfig.HealthBars> HEALTH_BARS;
     public static final ForgeConfigSpec.BooleanValue COMPACT_HEALTH_TEXT;
     public static final ForgeConfigSpec.BooleanValue ATTRIBUTE_ICONS;
     public static final ForgeConfigSpec.BooleanValue GRINDER_GEOMETRY;
     public static final ForgeConfigSpec.IntValue GRINDER_CACHE_MIB;
     public static final ForgeConfigSpec.BooleanValue SLASHBLADE_OBJ;
+    public static final ForgeConfigSpec.EnumValue<ClientPerformanceConfig.SlashBladeVisualMode> SLASHBLADE_VISUAL_MODE;
     public static final ForgeConfigSpec.IntValue CAMPFIRE_SMOKE_DISTANCE;
     public static final ForgeConfigSpec.IntValue SPAWNER_CLIENT_TICK_DISTANCE;
     public static final ForgeConfigSpec.DoubleValue XAERO_WORLD_MAP_WRITE_RATE;
@@ -76,6 +87,11 @@ public final class SenDimsConfig {
                 .defineInRange("grinderCacheMiB", 2, 0, 16);
         SLASHBLADE_OBJ = builder.comment("Reuse OBJ face math scratch data. Live vertices, UV, light and render override events are preserved.")
                 .define("slashbladeObjSubmission", true);
+        SLASHBLADE_VISUAL_MODE = builder.worldRestart().comment(
+                        "Client only. Restart Minecraft after changing this setting.",
+                        "OFF loads and renders the normal models. TEXTURE and NAME_ONLY skip loading SlashBlade OBJ models.",
+                        "TEXTURE shows flat items and blade names. NAME_ONLY shows blade names in place of blade sprites.")
+                .defineEnum("slashbladeVisualMode", ClientPerformanceConfig.SlashBladeVisualMode.OFF);
         CAMPFIRE_SMOKE_DISTANCE = builder.comment("Campfires farther than this many blocks from the camera spawn no smoke. Vanilla campfire smoke ignores particle distance. Zero keeps vanilla.")
                 .defineInRange("campfireSmokeDistance", 64, 0, 512);
         SPAWNER_CLIENT_TICK_DISTANCE = builder.comment("Spawners farther than this many blocks from the camera skip their client tick (mob spin and flame particles). Vanilla draws spawners within 64 blocks and spawns their particles within 32. Zero keeps vanilla.")
@@ -137,6 +153,31 @@ public final class SenDimsConfig {
                 .defineInRange("flashIntensity", 1.0, 0.0, 1.0);
         ZENITH_BLADE_ANIMATION = builder.comment("Animate the shader-drawn rift on the Zenith Rift blade, guard and sheath. When off, one still frame is drawn.")
                 .define("bladeAnimation", true);
+        builder.pop();
+
+        builder.push("bladeVfx");
+        BLADE_VFX_ENABLED = builder.comment("New blade trails, hit feedback, slash crescents and Slash Art effects for the named blades listed in",
+                        "assets/slashblade_sendims/blade_vfx/blades.json. Other blades keep SlashBlade's original effects.",
+                        "On a server this also decides whether SlashBlade's original hit particles are removed for those blades.")
+                .define("enabled", true);
+        BLADE_VFX_TRAILS = builder.comment("Ribbon trail that follows the blade during attacks. Client only.")
+                .define("trails", true);
+        BLADE_VFX_HITS = builder.comment("Hit flash, sparks and embers. Client only.")
+                .define("hits", true);
+        BLADE_VFX_SLASHES = builder.comment("Redrawn slash crescents (the SlashBlade slash effect entity). Client only.")
+                .define("slashes", true);
+        BLADE_VFX_SLASH_ARTS = builder.comment("New Slash Art effects. Client only.")
+                .define("slashArts", true);
+        BLADE_VFX_SCREEN_EFFECTS = builder.comment("Impact frames and screen flashes of late Slash Arts. Client only.")
+                .define("screenEffects", true);
+        BLADE_VFX_INTENSITY = builder.comment("Overall brightness of the new blade effects. Client only.")
+                .defineInRange("intensity", 1.0, 0.25, 1.5);
+        BLADE_VFX_SHAKE = builder.comment("Camera shake on critical hits, combo finishers and Slash Art impacts; 0 turns it off. Client only.")
+                .defineInRange("cameraShake", 1.0, 0.0, 2.0);
+        BLADE_VFX_PARTICLE_BUDGET = builder.comment("Maximum live hit particles. Client only.")
+                .defineInRange("particleBudget", 1500, 200, 6000);
+        BLADE_VFX_MAX_DISTANCE = builder.comment("Trails, slashes and hits farther than this from the camera are skipped. Client only.")
+                .defineInRange("maxDistance", 64, 16, 160);
         builder.pop();
 
         builder.push("structureQuill");

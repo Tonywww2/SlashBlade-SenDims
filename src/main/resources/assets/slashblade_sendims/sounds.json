@@ -1,0 +1,27 @@
+{
+  "leader.warning": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:leader/warning",
+        "preload": true
+      }
+    ]
+  },
+  "leader.release": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:leader/release",
+        "preload": true
+      }
+    ]
+  },
+  "leader.parry": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:leader/parry",
+        "volume": 1.65,
+        "preload": true
+      }
+    ]
+  }
+}

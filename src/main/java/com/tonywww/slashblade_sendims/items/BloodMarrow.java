@@ -36,9 +36,11 @@ public class BloodMarrow extends Item {
     public boolean overrideOtherStackedOnMe(@NotNull ItemStack me, @NotNull ItemStack other, @NotNull Slot slot, @NotNull ClickAction action, @NotNull Player player, @NotNull SlotAccess slotAccess) {
         if (action != ClickAction.SECONDARY) return false;
         if (!(other.getItem() instanceof ItemSlashBlade)) return false;
+        if (player.getCooldowns().isOnCooldown(this)) return false;
         if (!addProudSoul(other, me)) return false;
 
         me.shrink(1);
+        player.getCooldowns().addCooldown(this, 20);
         player.playSound(SoundEvents.PLAYER_LEVELUP);
         slot.setChanged();
 

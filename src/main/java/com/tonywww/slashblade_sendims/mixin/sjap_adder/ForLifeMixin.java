@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 莉芙系列 SA「颂生者」「EX·段生铸念」：去掉抗性提升，并在效果施加后补上增幅与额外一刀。
+ * 莉芙系列 SA「颂生者」「EX·段生铸念」：抗性提升取消，生命恢复由持刀治疗结算，并补上增幅与额外一刀。
  */
 @Mixin(value = ForLife.class, remap = false)
 public abstract class ForLifeMixin {
@@ -21,8 +21,8 @@ public abstract class ForLifeMixin {
     @Redirect(method = {"doForLife", "doForLife2"}, at = @At(value = "INVOKE",
             target = "Lcom/dinzeer/legendreliclib/lib/util/FastMakeEntityUtil;FastEffect(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/effect/MobEffect;I)V"),
             require = 1)
-    private static void sendims$skipResistance(LivingEntity entity, MobEffect effect, int level) {
-        if (effect == MobEffects.DAMAGE_RESISTANCE) {
+    private static void sendims$skipReplacedEffects(LivingEntity entity, MobEffect effect, int level) {
+        if (effect == MobEffects.DAMAGE_RESISTANCE || effect == MobEffects.REGENERATION) {
             return;
         }
         FastMakeEntityUtil.FastEffect(entity, effect, level);

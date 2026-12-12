@@ -64,7 +64,7 @@ public final class ClientLeaderStateCache {
     private static void apply(LivingEntity entity, LeaderStateSyncPacket message) {
         Optional<LeaderSnapshot> oldSnapshot = LeaderStateStorage.getSnapshot(entity);
         LeaderSnapshot packetSnapshot = message.snapshot();
-        LeaderStateStorage.applyClientSnapshot(entity, packetSnapshot, message.serverGameTime());
+        LeaderStateStorage.applyClientSnapshot(entity, packetSnapshot, message.serverGameTime(), message.blueReleaseTime());
         LeaderSnapshot newSnapshot = LeaderStateStorage.getSnapshot(entity).orElseThrow();
         if (!oldSnapshot.filter(newSnapshot::equals).isPresent()) {
             MinecraftForge.EVENT_BUS.post(new ClientLeaderStateChangedEvent(entity, oldSnapshot, newSnapshot));

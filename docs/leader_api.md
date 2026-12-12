@@ -74,7 +74,7 @@ LeaderApi.getSnapshot(entity).ifPresent(snapshot -> {
 
 ## 客户端前摇指示器
 
-`EXTERNAL` Leader 的消费项目可以只提供当前招式的归一化前摇进度，由 SenDimS 统一绘制危字、脉冲和粒子环：
+`EXTERNAL` Leader 的消费项目可以只提供当前招式的归一化前摇进度，由 SenDimS 统一绘制头顶「危」和碰撞箱中心闪点：
 
 ```java
 import com.tonywww.slashblade_sendims.api.leader.client.ClientLeaderIndicatorApi;
@@ -93,7 +93,7 @@ ClientLeaderIndicatorApi.registerExternalWarningProvider(entity -> {
 
 提供器返回 `OptionalDouble.empty()` 表示当前不展示；可见进度约定为 `0.0` 到 `1.0`，核心会钳制有限的越界值并忽略 `NaN` 与无穷值。多个提供器按注册顺序查询，第一个返回有效进度的提供器生效。提供器及返回值不得为 `null`，提供器也不得抛出异常。
 
-核心只会为已同步为 `EXTERNAL/PARRYABLE` 的实体查询提供器。消费项目不需要自行查询 Leader 快照，也不应再订阅 `RenderLivingEvent` 或创建同类粒子环。`MANAGED` Leader 继续使用核心自身的倒计时进度。
+核心会为已同步为 EXTERNAL/PARRYABLE 的实体查询提供器并统一绘制。MANAGED Leader 使用核心自身的倒计时。
 
 提供器会在客户端 tick 和实体渲染期间被频繁查询，必须保持轻量、无副作用；只读取已经同步到实体的 telegraph/动画状态，不要播放音效、生成粒子、修改实体、发送网络包或输出逐帧日志。没有可见 telegraph 但仍希望展示固定警告时，可以返回 `OptionalDouble.of(1.0)`。
 
@@ -101,26 +101,24 @@ ClientLeaderIndicatorApi.registerExternalWarningProvider(entity -> {
 
 ## 标准前摇特效与调用位置
 
-Leader 的前摇、招架窗口与破防反馈由以下几部分组成。表中"剩余 tick"指距离特殊攻击的 tick 数（`SBSDLeader.tickNormal` 里的 `diff`），计时常量都在 `SBSDValues`：`PRE_N_ATTACK_TICK = 60`、`PRE_PARRY_TICK = 40`、`PARRY_TICK = 20`、`END_PARRIED_TICK = 180`、`MIN/MAX_SPECIAL_ATTACK_TICK = 100/200`。
+表中的剩余 tick 指距离 MANAGED Leader 特殊攻击的时间。计时常量见 SBSDValues。
 
-### MANAGED Leader 的完整时间线
+| 阶段 | 剩余 tick | 行为与指示器 |
+| --- | --- | --- |
+| 蓝刀预警 | 60～41 | 服务端同步普通攻击的释放时刻。头顶「危」与碰撞箱中心闪点由白色渐变为蓝色，释放前闪亮。起手和释放前各响一次提示音。 |
+| 普通攻击 | 40 | 两段交叉斩击，间隔 5 tick。 |
+| 间隙 | 39～21 | 无预警。 |
+| 红刀预警 | 20～-1 | 招架窗口开启。头顶「危」与碰撞箱中心闪点由白色渐变为暗红，释放前闪亮。起手和释放前各响一次偏低的金属提示音。 |
+| 特殊攻击 | 0 之后 | 从 SBSDValues.ALL_LEADER_SA 随机一招，并让 6 格内玩家重伤。 |
+| 破防 | PARRIED | 碰撞箱中心出现短促的金白闪光，同时播放金属撞击声，随后保留金色裂菱直到破防结束。 |
 
-| 阶段 | 剩余 tick | 服务端（`leader/SBSDLeader.java`） | 客户端（`client/leader/LeaderStatusCharacterRenderer.java`） |
-| --- | --- | --- | --- |
-| 预警 | 60 ~ 41 | `doLeaderPreAttackIndicator`：在实体半高处、半径 2 格画 16 个点的灵魂火焰（`SOUL_FIRE_FLAME`）粒子环，每 tick 一次 | 无 |
-| 普通攻击 | 40 | `doLeaderAttack`：两段交叉斩击（5 tick 间隔） | 无 |
-| 间隙 | 39 ~ 21 | 无指示，`setManagedParryable(false)` | 无 |
-| 招架窗口 | 20 ~ -1 | `doLeaderParryIndicator`：同位置 16 点 `DustColorTransitionOptions` 粒子环，颜色按剩余 tick 由白渐变为暗红（`LeaderIndicatorVisuals.dangerColor`）；`LeaderManager.setManagedParryable(true)`（`LeaderTiming.isManagedParryWindowOpen`） | 头顶「危」：白→暗红渐变、`1 + 0.08·sin` 脉冲、半透明底、满亮度，高度为碰撞箱顶部 + 1.05 格；窗口首次可见时在实体处播放一次 `NOTE_BLOCK_BELL` |
-| 特殊攻击 | 0 后 | `doLeaderSA`：从 `SBSDValues.ALL_LEADER_SA` 随机一招，并给 6 格内玩家重伤效果 | 无 |
-| 破防 | `PARRIED` 期间 | `tickParried` → `doLeaderParriedIndicator`：头顶上方 0.75 格愤怒村民粒子；招架成功时 `LeaderCombatHandler.applyParriedReaction` 调 `StunManager.setStun` | 头顶「晕」：金色 `0xFFFFC83D`，上下浮动 |
-
-客户端只为 96 格以内的 Leader 绘制。头顶的「危」「晕」挂在 `RenderLivingEvent.Post` 上，只有 `LivingEntityRenderer` 渲染的实体会自动显示；使用自定义 `EntityRenderer` 的 SenDimS 内部实体（例如暮刃守卫）要在 `render` 末尾调用 `LeaderStatusCharacterRenderer.renderStatusCharacter`。
+指示器的世界坐标会投影到屏幕，在世界与 HUD 特效合成完毕后绘制。实体渲染器无须单独绘制指示器。客户端只显示 96 格以内且正在追踪的 Leader。
 
 ### EXTERNAL Leader
 
-- 招架窗口由接入方调用 `LeaderApi.openParryWindow` 打开。窗口内的「危」、粒子环与钟声由核心在客户端完成：`LeaderStatusCharacterRenderer.onClientTick` 对 `EXTERNAL/PARRYABLE` 且提供器返回有效进度的实体，每 tick 生成 16 点 × 2 的粒子环（半径 2、实体半高、颜色 `dangerColor(progress)`、寿命 2 tick，下一 tick 清除重画），首次可见时响钟；`onRenderLiving` 用同一进度绘制「危」。
-- 窗口前的灵魂火预警环不会自动出现。SenDimS 内部实体需要同样的预警时，在服务端前摇期间每 tick 调用 `SBSDLeader.doLeaderPreAttackIndicator(entity, level, ticksBeforeAttack)`；外部项目只能使用公开 API，不应调用该方法。
-- 破防阶段与 MANAGED 相同：`ExternalLeaderController.tick` 在 `PARRIED` 时调用 `SBSDLeader.tickParried`（愤怒村民粒子与恢复计时），客户端显示「晕」。
+- 接入方调用 LeaderApi.openParryWindow 开启招架窗口。红刀预警使用 ClientLeaderIndicatorApi 提供的 0～1 进度。支持传入渲染帧插值的提供器，原来按游戏 tick 返回进度的提供器也可使用。
+- 破防提示由客户端根据同步的 PARRIED 状态绘制。
+- 暮刃守卫的蓝刀直接使用同步的招式起始时间与前摇时长，红刀仍在原招架窗口显示。
 
 ### 招架判定与反馈
 
@@ -131,7 +129,7 @@ Leader 的前摇、招架窗口与破防反馈由以下几部分组成。表中"
 
 ### 参考实现
 
-`entities/boss/TwilightBladeWarden.java`（暮刃守卫）是同时使用以上全部部分的 EXTERNAL Leader：蓝刀（不可招架）前摇期间调用 `doLeaderPreAttackIndicator`，红刀不显示该蓝火环，在出招前 `PARRY_TICK` 调用 `openParryWindow(entity, PARRY_TICK + 2)`（与 MANAGED 的 20 ~ -1 一致），通过 `ClientLeaderIndicatorApi` 提供窗口内进度，并在首个服务端 tick 调用 `initializeLeader` 获得相同的血量修饰与队伍。
+暮刃守卫的蓝刀读取实体同步的招式计时。红刀在出招前 PARRY_TICK 打开招架窗口，通过 ClientLeaderIndicatorApi 提供进度。
 
 ## 触发招架
 

@@ -32,7 +32,8 @@ final class LeaderStateSynchronizer {
                 entity.getId(),
                 entity.getUUID(),
                 snapshot,
-                entity.level().getGameTime()
+                entity.level().getGameTime(),
+                LeaderStateStorage.blueReleaseTime(entity)
         );
     }
 }

@@ -53,6 +53,12 @@ public class SBSDSlashArtRegistry {
             SBSDComboRegistry.CHAOTIC_RAPID_BLISTERING_SWORDS.getId()
     );
 
+    // ---- 汇流系列（Confluence 联动） ----
+    public static final RegistryObject<SlashArts> CF_NIGHT_SLASH = register("cf_night_slash", SBSDComboRegistry.CF_NIGHT_SLASH.getId());
+    public static final RegistryObject<SlashArts> CF_TRUE_NIGHT_SLASH = register("cf_true_night_slash", SBSDComboRegistry.CF_TRUE_NIGHT_SLASH.getId());
+    public static final RegistryObject<SlashArts> CF_HOLY_REND = register("cf_holy_rend", SBSDComboRegistry.CF_HOLY_REND.getId());
+    public static final RegistryObject<SlashArts> CF_TERRA_BEAM = register("cf_terra_beam", SBSDComboRegistry.CF_TERRA_BEAM.getId());
+
     public static RegistryObject<SlashArts> register(String name, ResourceLocation resourceLocation) {
         return SLASH_ARTS.register(name, () -> new SlashArts((e) -> resourceLocation));
     }

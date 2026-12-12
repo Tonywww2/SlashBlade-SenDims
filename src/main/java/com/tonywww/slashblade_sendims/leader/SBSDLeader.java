@@ -9,9 +9,6 @@ import com.tonywww.slashblade_sendims.utils.NBTUtils;
 import com.tonywww.slashblade_sendims.SBSDValues;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.util.KnockBacks;
-import net.minecraft.core.particles.DustColorTransitionOptions;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.ServerScoreboard;
@@ -28,7 +25,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import org.joml.Vector3f;
 import dev.shadowsoffire.attributeslib.api.ALObjects;
 
 import java.util.List;
@@ -42,13 +38,12 @@ public class SBSDLeader {
 
     public static void tickLeader(LivingEntity entity, ServerLevel serverLevel, CompoundTag persistentData, int currentTick) {
         if (LeaderApi.isParried(entity)) {
+            LeaderStateStorage.updateBlueRelease(entity, 0L);
             tickParried(entity, serverLevel, persistentData);
-            return;
-        }
-        if (entity instanceof Mob mob) {
-            if (mob.getTarget() != null) {
-                tickNormal(entity, serverLevel, persistentData);
-            }
+        } else if (entity instanceof Mob mob && mob.getTarget() != null) {
+            tickNormal(entity, serverLevel, persistentData);
+        } else {
+            LeaderStateStorage.updateBlueRelease(entity, 0L);
         }
     }
 
@@ -72,7 +67,6 @@ public class SBSDLeader {
     }
 
     public static boolean tickParried(LivingEntity entity, ServerLevel serverLevel, CompoundTag persistentData) {
-        doLeaderParriedIndicator(entity, serverLevel);
         if (LeaderStateStorage.hasParriedDeadline(entity)) {
             if (LeaderStateStorage.hasParriedDeadlineExpired(entity)) {
                 LeaderManager.recover(entity);
@@ -127,13 +121,15 @@ public class SBSDLeader {
         setLeaderActionTickCount(persistentData, saCurrentTick);
 
         int diff = saTargetTick - saCurrentTick;
+        long blueRelease = diff <= SBSDValues.PRE_N_ATTACK_TICK && diff > SBSDValues.PRE_PARRY_TICK
+                ? serverLevel.getGameTime() + diff - SBSDValues.PRE_PARRY_TICK : 0L;
+        LeaderStateStorage.updateBlueRelease(entity, blueRelease);
         if (diff <= SBSDValues.PRE_N_ATTACK_TICK) {
             if (diff <= SBSDValues.PRE_PARRY_TICK) {
                 if (diff == SBSDValues.PRE_PARRY_TICK) {
                     doLeaderAttack(entity, serverLevel);
                 }
                 if (diff <= SBSDValues.PARRY_TICK) {
-                    doLeaderParryIndicator(entity, serverLevel, diff);
                     if (LeaderTiming.isManagedParryWindowOpen(diff)) {
                         LeaderManager.setManagedParryable(entity, true);
                     }
@@ -142,7 +138,6 @@ public class SBSDLeader {
 
                 }
             } else {
-                doLeaderPreAttackIndicator(entity, serverLevel, diff);
                 LeaderManager.setManagedParryable(entity, false);
 
             }
@@ -206,48 +201,6 @@ public class SBSDLeader {
 
     }
 
-    public static void doLeaderParriedIndicator(LivingEntity entity, ServerLevel serverLevel) {
-        AABB boundBox = entity.getBoundingBox();
-        double xPos = entity.getX();
-        double yPos = boundBox.getYsize() + entity.getY() + 0.75d;
-        double zPos = entity.getZ();
-
-        spawnIndicatorParticles(serverLevel, ParticleTypes.ANGRY_VILLAGER, xPos, yPos, zPos, 1, 0.01d);
-    }
-
-    public static void doLeaderPreAttackIndicator(LivingEntity entity, ServerLevel serverLevel, int tickBeforeAttack) {
-        AABB boundBox = entity.getBoundingBox();
-        double xPos = entity.getX();
-        double yPos = boundBox.getYsize() / 2 + entity.getY();
-        double zPos = entity.getZ();
-
-        spawnIndicatorParticles(serverLevel, ParticleTypes.SOUL_FIRE_FLAME, xPos, yPos, zPos, 1, 0.01d);
-    }
-
-    public static void doLeaderParryIndicator(LivingEntity entity, ServerLevel serverLevel, int tickBeforeAttack) {
-        AABB boundBox = entity.getBoundingBox();
-        double xPos = entity.getX();
-        double yPos = boundBox.getYsize() / 2 + entity.getY();
-        double zPos = entity.getZ();
-
-        Vector3f color = LeaderIndicatorVisuals.dangerColor(tickBeforeAttack + 2);
-        DustColorTransitionOptions dustOptions = new DustColorTransitionOptions(
-            color, LeaderIndicatorVisuals.DANGER_END_COLOR, 1.0f);
-
-        spawnIndicatorParticles(serverLevel, dustOptions, xPos, yPos, zPos, 2, 10d);
-    }
-
-    public static void spawnIndicatorParticles(ServerLevel serverLevel, ParticleOptions particle, double xPos, double yPos, double zPos, int count, double speed) {
-        int points = 16;
-        double radius = 2.0d;
-        for (int i = 0; i < points; i++) {
-            double angle = 2 * Math.PI * i / points;
-            double px = xPos + radius * Math.cos(angle);
-            double pz = zPos + radius * Math.sin(angle);
-            serverLevel.sendParticles(particle, px, yPos, pz, count, 0d, 0d, 0d, speed);
-        }
-    }
-
     @Deprecated(forRemoval = false)
     public static boolean getParried(CompoundTag persistentData) {
         return NBTUtils.getSpecificBoolField(persistentData, SBSDValues.IS_PARRIED_PATH);
@@ -289,11 +242,12 @@ public class SBSDLeader {
         if (instance != null && !persistentData.contains(SBSDValues.IS_INITIALIZED)) {
 
             double scale = SBSDValues.LEADER_HP_SCALE;
-            ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(living.getType());
-            // TODO 等修
-            if (rl != null && "terra_entity".equals(rl.getNamespace())) {
-                scale = SBSDValues.LEADER_HP_SCALE_RT;
-            }
+            // 汇流实体作为首领时没有重复强化（2026-12-10 实测），按普通首领倍率。
+            // ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(living.getType());
+            // // TODO 等修
+            // if (rl != null && "confluence".equals(rl.getNamespace())) {
+            //     scale = SBSDValues.LEADER_HP_SCALE_RT;
+            // }
             instance.addPermanentModifier(new AttributeModifier("sbsd.leader.health", scale, AttributeModifier.Operation.MULTIPLY_TOTAL));
             persistentData.putBoolean(SBSDValues.IS_INITIALIZED, true);
         }

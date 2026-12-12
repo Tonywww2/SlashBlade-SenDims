@@ -68,6 +68,11 @@ public class SBSDCreativeTabs {
                         pOutput.accept(SBSDItems.SATURN_SANDSTONE.get());
                         pOutput.accept(SBSDItems.POROUS_SATURN_STONE.get());
                         pOutput.accept(SBSDItems.SOUL_CRYSTAL_CLUSTER.get());
+                        pOutput.accept(SBSDItems.PROUD_SOUL_SAMPLING.get());
+                        pOutput.accept(SBSDItems.PROUD_SOUL_LOG.get());
+                        pOutput.accept(SBSDItems.PROUD_SOUL_LEAVES.get());
+                        pOutput.accept(SBSDItems.PROUD_SOUL_ORE.get());
+                        pOutput.accept(SBSDItems.DEEP_PROUD_SOUL_ORE.get());
 
                     })
                     .build());

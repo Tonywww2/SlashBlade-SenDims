@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "slashblade_sendims:block/proud_soul_sampling"
+  },
+  "render_type": "minecraft:cutout"
+}

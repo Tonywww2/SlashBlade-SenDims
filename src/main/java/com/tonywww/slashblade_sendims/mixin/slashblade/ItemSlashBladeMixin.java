@@ -12,6 +12,7 @@ import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
@@ -47,6 +48,8 @@ public abstract class ItemSlashBladeMixin extends SwordItem {
     @Override
     public boolean overrideOtherStackedOnMe(@NotNull ItemStack me, @NotNull ItemStack other, @NotNull Slot slot, @NotNull ClickAction action, @NotNull Player player, @NotNull SlotAccess slotAccess) {
         if (action != ClickAction.SECONDARY) return false;
+        Item material = other.getItem();
+        if (player.getCooldowns().isOnCooldown(material)) return false;
         // 用 getTag：右键任意物品时不给它加空 NBT（空 NBT 会让它无法与同类物品堆叠）
         CompoundTag data = other.getTag();
         if (data == null) return false;
@@ -63,6 +66,7 @@ public abstract class ItemSlashBladeMixin extends SwordItem {
         }
 
         other.shrink(1);
+        player.getCooldowns().addCooldown(material, 20);
         player.playSound(SoundEvents.PLAYER_LEVELUP);
         slot.setChanged();
 

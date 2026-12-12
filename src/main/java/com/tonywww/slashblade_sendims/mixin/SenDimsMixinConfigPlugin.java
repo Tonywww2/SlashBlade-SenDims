@@ -33,6 +33,12 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
                 && classLoader.getResource("org/violetmoon/quark/content/management/module/ItemSharingModule.class") == null) {
             return false;
         }
+        if (mixinClassName.endsWith(".SimplifiedBladeLayerMixin")
+                && targetClassName.endsWith(".LayerMainBlade")
+                && classLoader.getResource("mods/flammpfeil/slashblade/client/renderer/layers/LayerSlashBlade.class") != null) {
+            // Resharped moved the shared render methods to LayerSlashBlade in 1.9.67.
+            return false;
+        }
         String targetResource = targetClassName.replace('.', '/') + ".class";
         return classLoader.getResource(targetResource) != null;
     }

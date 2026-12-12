@@ -1,0 +1,16 @@
+{
+  "key.categories.sdbf_guide": "SDBF Guides",
+  "key.sdbf_guide.skip": "Skip guide",
+  "sdbf_guide.hint": "%s to skip",
+  "sdbf_guide.command.start": "Started guide %1$s for %2$s player(s)",
+  "sdbf_guide.command.stop": "Stopped the guide for %s player(s)",
+  "sdbf_guide.command.reset": "Cleared guide records for %2$s player(s): %1$s",
+  "sdbf_guide.command.unknown": "Unknown guide %s",
+  "sdbf_guide.status.0": "Not started",
+  "sdbf_guide.status.1": "In progress, step %s/%s",
+  "sdbf_guide.status.2": "Completed",
+  "sdbf_guide.status.3": "Skipped",
+  "sdbf_guide.command.not_open": "This guide is unavailable: %s",
+  "sdbf_guide.command.busy": "A guide is already active. Finish or skip it first.",
+  "sdbf_guide.jei.bind": "bind this action in JEI's controls first"
+}

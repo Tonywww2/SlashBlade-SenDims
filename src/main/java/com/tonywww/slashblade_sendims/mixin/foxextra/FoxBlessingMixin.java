@@ -23,7 +23,6 @@ public abstract class FoxBlessingMixin extends AbstractSpecialEffect {
         if (this.isEffective(entity)) {
             entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 1));
             entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
-            entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1));
         }
         ci.cancel();
     }

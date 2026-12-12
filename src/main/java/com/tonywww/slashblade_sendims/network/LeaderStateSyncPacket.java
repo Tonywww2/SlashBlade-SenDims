@@ -14,11 +14,11 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public record LeaderStateSyncPacket(int entityId, UUID entityUuid, LeaderProfile profile,
-                                    LeaderPhase phase, int remainingTicks, long serverGameTime) {
+                                    LeaderPhase phase, int remainingTicks, long serverGameTime, long blueReleaseTime) {
     public LeaderStateSyncPacket(int entityId, UUID entityUuid, LeaderSnapshot snapshot,
-                                 long serverGameTime) {
+                                 long serverGameTime, long blueReleaseTime) {
         this(entityId, entityUuid, snapshot.profile(), snapshot.phase(),
-                snapshot.remainingTicks().orElse(-1), serverGameTime);
+                snapshot.remainingTicks().orElse(-1), serverGameTime, blueReleaseTime);
     }
 
     public LeaderSnapshot snapshot() {
@@ -35,6 +35,7 @@ public record LeaderStateSyncPacket(int entityId, UUID entityUuid, LeaderProfile
         buffer.writeEnum(message.phase);
         buffer.writeVarInt(message.remainingTicks + 1);
         buffer.writeLong(message.serverGameTime);
+        buffer.writeVarLong(message.blueReleaseTime);
     }
 
     public static LeaderStateSyncPacket decode(FriendlyByteBuf buffer) {
@@ -44,7 +45,8 @@ public record LeaderStateSyncPacket(int entityId, UUID entityUuid, LeaderProfile
                 buffer.readEnum(LeaderProfile.class),
                 buffer.readEnum(LeaderPhase.class),
                 buffer.readVarInt() - 1,
-                buffer.readLong()
+                buffer.readLong(),
+                buffer.readVarLong()
         );
     }
 

@@ -49,6 +49,19 @@ public class SjaComboStateMixin {
         return pairs == 6 ? 3 : pairs;
     }
 
+    // 终狱刀「绝念」：樱花波刃左右两段各放 5 道波刃，原版每道 3.0 倍（全中约 32.7 倍），下调为每道 2.0 倍（全中约 22.7 倍）。
+    @ModifyArg(
+            method = "*",
+            at = @At(value = "INVOKE", target = "Lmods/flammpfeil/slashblade/slasharts/WaveEdge;doSlash(Lnet/minecraft/world/entity/LivingEntity;FILnet/minecraft/world/phys/Vec3;ZDFFI)V"),
+            index = 5,
+            require = 2,
+            allow = 2,
+            remap = false
+    )
+    private static double sendimsSakuraWaveEdgeDamage(double damage) {
+        return 2.0D;
+    }
+
     @Redirect(
             method = "<clinit>",
             at = @At(

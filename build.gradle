@@ -159,6 +159,12 @@ repositories {
     mavenCentral()
 
     maven {
+        name = "Create Ponder"
+        url = "https://maven.createmod.net"
+        content { includeGroup "net.createmod.ponder" }
+    }
+
+    maven {
         name = "CurseMaven"
         url = "https://cursemaven.com"
     }
@@ -255,6 +261,13 @@ dependencies {
 
     implementation fg.deobf("curse.maven:nuclearcraft-neoteric-840010:7043527")
 
+    // The pack supplies Ponder through NuclearCraft. The override supports offline builds using that exact embedded JAR.
+    if (project.hasProperty("sdbfPonderJar")) {
+        compileOnly files(project.property("sdbfPonderJar"))
+    } else {
+        compileOnly fg.deobf("net.createmod.ponder:Ponder-Forge-1.20.1:1.0.91")
+    }
+
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
     runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
@@ -327,7 +340,6 @@ dependencies {
     implementation fg.deobf("curse.maven:common-capabilities-247007:7229322")
 
     implementation fg.deobf("curse.maven:ftb-chunks-forge-314906:8216874")
-    implementation fg.deobf("curse.maven:terra-entity-1173196:7800596")
 
     implementation fg.deobf("curse.maven:bossesrise-1314084:8123166")
 

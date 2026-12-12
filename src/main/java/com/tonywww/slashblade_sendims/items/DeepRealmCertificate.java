@@ -58,6 +58,7 @@ public class DeepRealmCertificate extends Item {
         if (action != ClickAction.SECONDARY) {
             return false;
         }
+        if (player.getCooldowns().isOnCooldown(this)) return false;
         CompoundTag drTag = getDRTag(self);
         int currentRank = getRank(drTag);
 
@@ -95,6 +96,7 @@ public class DeepRealmCertificate extends Item {
             drTag.putInt(RANK, targetRank);
             player.playSound(SoundEvents.PLAYER_LEVELUP);
             other.shrink(1);
+            player.getCooldowns().addCooldown(this, 20);
             return true;
         }
         player.playSound(SoundEvents.VILLAGER_NO);
@@ -139,6 +141,7 @@ public class DeepRealmCertificate extends Item {
         drTag.putInt(progressType, currentTotal + toConsume);
         player.playSound(SoundEvents.PLAYER_LEVELUP);
         other.shrink(toConsume);
+        player.getCooldowns().addCooldown(this, 20);
         return true;
     }
 

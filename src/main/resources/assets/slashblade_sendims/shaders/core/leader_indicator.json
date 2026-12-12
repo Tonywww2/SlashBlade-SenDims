@@ -1,0 +1,13 @@
+{
+  "vertex": "slashblade_sendims:leader_indicator",
+  "fragment": "slashblade_sendims:leader_indicator",
+  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
+  "attributes": ["Position", "UV0", "Color"],
+  "samplers": [{"name": "GlyphSampler"}],
+  "uniforms": [
+    {"name": "Shape", "type": "int", "count": 1, "values": [0]},
+    {"name": "Progress", "type": "float", "count": 1, "values": [0.0]},
+    {"name": "Blue", "type": "float", "count": 1, "values": [0.0]},
+    {"name": "ImpactAge", "type": "float", "count": 1, "values": [0.0]}
+  ]
+}

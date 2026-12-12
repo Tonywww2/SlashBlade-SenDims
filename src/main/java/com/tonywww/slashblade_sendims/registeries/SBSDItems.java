@@ -84,49 +84,49 @@ public class SBSDItems {
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.COMMON),
-                    10, 0f, 320
+                    10, 0f, 420
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_1 = ITEMS.register("estus_flask_1",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.UNCOMMON),
-                    20, 0.1f, 300
+                    16, 0.1f, 400
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_2 = ITEMS.register("estus_flask_2",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.UNCOMMON),
-                    40, 0.2f, 280
+                    32, 0.2f, 380
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_3 = ITEMS.register("estus_flask_3",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.RARE),
-                    80, 0.3f, 260
+                    64, 0.3f, 360
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_4 = ITEMS.register("estus_flask_4",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.RARE),
-                    160, 0.4f, 240
+                    128, 0.4f, 340
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_5 = ITEMS.register("estus_flask_5",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.EPIC),
-                    320, 0.5f, 220
+                    256, 0.5f, 320
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_6 = ITEMS.register("estus_flask_6",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.EPIC),
-                    640, 0.55f, 200
+                    512, 0.55f, 300
             ));
 
     public static final RegistryObject<Item> INTEGRAL_COMPONENT_5 = ITEMS.register("integral_component_5",
@@ -158,6 +158,15 @@ public class SBSDItems {
             () -> new BlockItem(SBSDBlocks.POROUS_SATURN_STONE.get(), new Item.Properties()));
     public static final RegistryObject<Item> SOUL_CRYSTAL_CLUSTER = ITEMS.register("soul_crystal_cluster",
             () -> new BlockItem(SBSDBlocks.SOUL_CRYSTAL_CLUSTER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PROUD_SOUL_LOG = blockItem(SBSDBlocks.PROUD_SOUL_LOG);
+    public static final RegistryObject<Item> PROUD_SOUL_LEAVES = blockItem(SBSDBlocks.PROUD_SOUL_LEAVES);
+    public static final RegistryObject<Item> PROUD_SOUL_SAMPLING = blockItem(SBSDBlocks.PROUD_SOUL_SAMPLING);
+    public static final RegistryObject<Item> PROUD_SOUL_ORE = blockItem(SBSDBlocks.PROUD_SOUL_ORE);
+    public static final RegistryObject<Item> DEEP_PROUD_SOUL_ORE = blockItem(SBSDBlocks.DEEP_PROUD_SOUL_ORE);
+
+    private static RegistryObject<Item> blockItem(RegistryObject<net.minecraft.world.level.block.Block> block) {
+        return ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
+    }
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

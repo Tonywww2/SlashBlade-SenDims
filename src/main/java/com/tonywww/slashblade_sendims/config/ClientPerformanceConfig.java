@@ -5,6 +5,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 /** Typed access to the shared local configuration. */
 public final class ClientPerformanceConfig {
     public enum HealthBars { ALL, DAMAGED_OR_TARGETED, TARGETED }
+    public enum SlashBladeVisualMode { OFF, TEXTURE, NAME_ONLY }
 
     public static final ForgeConfigSpec SPEC = SenDimsConfig.SPEC;
     public static final ForgeConfigSpec.EnumValue<HealthBars> HEALTH_BARS = SenDimsConfig.HEALTH_BARS;
@@ -13,6 +14,7 @@ public final class ClientPerformanceConfig {
     public static final ForgeConfigSpec.BooleanValue GRINDER_GEOMETRY = SenDimsConfig.GRINDER_GEOMETRY;
     public static final ForgeConfigSpec.IntValue GRINDER_CACHE_MIB = SenDimsConfig.GRINDER_CACHE_MIB;
     public static final ForgeConfigSpec.BooleanValue SLASHBLADE_OBJ = SenDimsConfig.SLASHBLADE_OBJ;
+    public static final ForgeConfigSpec.EnumValue<SlashBladeVisualMode> SLASHBLADE_VISUAL_MODE = SenDimsConfig.SLASHBLADE_VISUAL_MODE;
     public static final ForgeConfigSpec.IntValue CAMPFIRE_SMOKE_DISTANCE = SenDimsConfig.CAMPFIRE_SMOKE_DISTANCE;
     public static final ForgeConfigSpec.IntValue SPAWNER_CLIENT_TICK_DISTANCE = SenDimsConfig.SPAWNER_CLIENT_TICK_DISTANCE;
     public static final ForgeConfigSpec.DoubleValue XAERO_WORLD_MAP_WRITE_RATE = SenDimsConfig.XAERO_WORLD_MAP_WRITE_RATE;

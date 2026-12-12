@@ -4,6 +4,7 @@ import com.dinzeer.foxextra.se.SummonSword;
 import com.dinzeer.legendreliclib.lib.compat.slashblade.SwordRainGenerator;
 import com.dinzeer.legendreliclib.lib.compat.slashblade.entity.swordrain.BaseSwordRainEntity;
 import com.dinzeer.legendreliclib.lib.util.slashblade.AbstractSpecialEffect;
+import com.tonywww.slashblade_sendims.utils.SummonedSwordCombat;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,12 +27,13 @@ public abstract class SummonSwordMixin extends AbstractSpecialEffect {
             List<BaseSwordRainEntity> swords = SwordRainGenerator.generateFivePointSwordRain(event.getUser(), event.getUser().level(), 5);
             int count = 0;
             for (BaseSwordRainEntity sword : swords) {
-                count++;
+                if (++count > 2) {
+                    sword.discard();
+                    continue;
+                }
+                SummonedSwordCombat.markFoxArrow(sword);
                 sword.setColor(0xFFFFFF);
                 sword.setDelay(entity.getRandom().nextInt(10));
-                if (count > 2) {
-                    sword.discard();
-                }
             }
         }
         ci.cancel();

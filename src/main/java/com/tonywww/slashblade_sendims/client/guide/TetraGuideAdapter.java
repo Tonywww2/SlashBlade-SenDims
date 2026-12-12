@@ -1,0 +1,263 @@
+package com.tonywww.slashblade_sendims.client.guide;
+
+import com.google.gson.JsonObject;
+import net.minecraft.Util;
+import com.tonywww.slashblade_sendims.SenDims;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import se.mickelus.mutil.gui.GuiAttachment;
+import se.mickelus.mutil.gui.GuiElement;
+import se.mickelus.tetra.blocks.workbench.gui.CraftButtonGui;
+import se.mickelus.tetra.blocks.workbench.gui.GuiModule;
+import se.mickelus.tetra.blocks.workbench.gui.GuiSchematicList;
+import se.mickelus.tetra.blocks.workbench.gui.GuiSlotDetail;
+import se.mickelus.tetra.blocks.workbench.gui.WorkbenchScreen;
+import se.mickelus.tetra.items.modular.IModularItem;
+import se.mickelus.tetra.module.ItemModule;
+import se.mickelus.tetra.module.schematic.UpgradeSchematic;
+
+import java.lang.reflect.Field;
+import java.util.List;
+
+/**
+ * Tetra 加工台的锚点和条件。只在装了 Tetra 时才会加载这个类。
+ * 界面元素用 mutil 的布局规则算绝对坐标，每帧只遍历需要的那棵子树。
+ */
+final class TetraGuideAdapter {
+    private TetraGuideAdapter() {
+    }
+
+    private static CraftAttempt attempt;
+    private static final Field SELECTED_SLOT = field(WorkbenchScreen.class, "selectedSlot");
+    private static final Field CURRENT_SCHEMATIC = field(WorkbenchScreen.class, "currentSchematic");
+    private static final Field DEFAULT_GUI = field(WorkbenchScreen.class, "defaultGui");
+    private static final Field MODULE_LIST = field(WorkbenchScreen.class, "moduleList");
+    private static final Field SLOT_DETAIL = field(WorkbenchScreen.class, "slotDetail");
+    private static final Field SLOT_KEY = field(GuiModule.class, "slotKey");
+    private static final Field SCHEMATIC_LIST = field(GuiSlotDetail.class, "schematicList");
+    private static final Field LIST_GROUP = field(GuiSchematicList.class, "listGroup");
+    private static final Field LIST_SCHEMATICS = field(GuiSchematicList.class, "schematics");
+    private static final Field LIST_PAGE = field(GuiSchematicList.class, "page");
+    private static final int SCHEMATIC_PAGE = 8;
+    /** 中心格的菱形底图：48×48 贴图在 (136, 42)，菱形中心像素在贴图 (24, 23)、外沿半径 18，所以可见部分是 (142, 47) 起 37×37。 */
+    private static final int ITEM_X = 142, ITEM_Y = 47, ITEM_SIZE = 37;
+
+    private static Field field(Class<?> owner, String name) {
+        try {
+            Field f = owner.getDeclaredField(name);
+            f.setAccessible(true);
+            return f;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            SenDims.LOGGER.warn("[sdbf guide] tetra field {}.{} not found", owner.getSimpleName(), name);
+            return null;
+        }
+    }
+
+    private static Object get(Field f, Object o) {
+        if (f == null || o == null) return null;
+        try {
+            return f.get(o);
+        } catch (IllegalAccessException e) {
+            return null;
+        }
+    }
+
+    static boolean isWorkbench(Screen screen) {
+        return screen instanceof WorkbenchScreen;
+    }
+
+    // ---------------------------------------------------------------- 锚点
+
+    /** anchor 已去掉 "tetra:" 前缀，写出内容本身的范围（不含留白）。找不到时返回 false。 */
+    static boolean resolve(Screen screen, String anchor, GuideRect out) {
+        if (!(screen instanceof WorkbenchScreen wb)) return false;
+        int left = wb.getGuiLeft(), top = wb.getGuiTop();
+        if (anchor.equals("item")) {
+            out.set(left + ITEM_X, top + ITEM_Y, ITEM_SIZE, ITEM_SIZE);
+            return true;
+        }
+        if (anchor.startsWith("material/")) {
+            int index = parseInt(anchor.substring(9));
+            List<Slot> slots = wb.getMenu().slots;
+            if (index < 0 || index + 1 >= slots.size()) return false;
+            Slot slot = slots.get(index + 1);
+            if (!slot.isActive()) return false;
+            out.set(left + slot.x, top + slot.y, 16, 16);
+            return true;
+        }
+        GuiElement root = (GuiElement) get(DEFAULT_GUI, wb);
+        if (root == null || !root.isVisible()) return false;
+        int rx = left + root.getX(), ry = top + root.getY();
+        if (anchor.startsWith("module/")) {
+            String slotKey = anchor.substring(7);
+            GuiElement list = (GuiElement) get(MODULE_LIST, wb);
+            if (list == null || !list.isVisible()) return false;
+            return find(list, childX(root, list, rx), childY(root, list, ry), e -> e instanceof GuiModule && slotKey.equals(get(SLOT_KEY, e)), out);
+        }
+        GuiElement detail = (GuiElement) get(SLOT_DETAIL, wb);
+        if (detail == null || !detail.isVisible()) return false;
+        int dx = childX(root, detail, rx), dy = childY(root, detail, ry);
+        if (anchor.equals("craft")) {
+            return find(detail, dx, dy, e -> e instanceof CraftButtonGui, out);
+        }
+        if (anchor.startsWith("schematic/")) {
+            String key = anchor.substring(10);
+            GuiElement list = (GuiElement) get(SCHEMATIC_LIST, detail);
+            GuiElement group = (GuiElement) get(LIST_GROUP, list);
+            UpgradeSchematic[] schematics = (UpgradeSchematic[]) get(LIST_SCHEMATICS, list);
+            Object page = get(LIST_PAGE, list);
+            if (group == null || schematics == null || !(page instanceof Integer p)) return false;
+            int found = -1;
+            for (int i = 0; i < schematics.length; i++) {
+                if (key.equals(schematics[i].getKey())) {
+                    found = i - p * SCHEMATIC_PAGE;
+                    break;
+                }
+            }
+            if (found < 0 || found >= group.getNumChildren()) return false;
+            GuiElement target = group.getChild(found);
+            return locate(detail, dx, dy, target, out);
+        }
+        return false;
+    }
+
+    /** 深度优先找第一个可见且满足条件的元素，写出它的绝对范围。 */
+    private static boolean find(GuiElement e, int ex, int ey, java.util.function.Predicate<GuiElement> match, GuideRect out) {
+        List<GuiElement> children = e.getChildren();
+        for (int i = 0, n = children.size(); i < n; i++) {
+            GuiElement c = children.get(i);
+            if (!c.isVisible() || c.getOpacity() <= 0.05f) continue;
+            int cx = childX(e, c, ex), cy = childY(e, c, ey);
+            if (match.test(c)) {
+                out.set(cx, cy, c.getWidth(), c.getHeight());
+                return true;
+            }
+            if (find(c, cx, cy, match, out)) return true;
+        }
+        return false;
+    }
+
+    private static boolean locate(GuiElement e, int ex, int ey, GuiElement target, GuideRect out) {
+        return find(e, ex, ey, c -> c == target, out);
+    }
+
+    /** mutil 的布局：子元素位置 = 父位置 + 父上的锚点偏移 − 子上的挂点偏移 + 子 x。 */
+    private static int childX(GuiElement parent, GuiElement child, int parentX) {
+        return parentX + offX(parent.getWidth(), child.getAttachmentAnchor()) - offX(child.getWidth(), child.getAttachmentPoint()) + child.getX();
+    }
+
+    private static int childY(GuiElement parent, GuiElement child, int parentY) {
+        return parentY + offY(parent.getHeight(), child.getAttachmentAnchor()) - offY(child.getHeight(), child.getAttachmentPoint()) + child.getY();
+    }
+
+    private static int offX(int width, GuiAttachment a) {
+        return switch (a) {
+            case topCenter, middleCenter, bottomCenter -> width / 2;
+            case topRight, middleRight, bottomRight -> width;
+            default -> 0;
+        };
+    }
+
+    private static int offY(int height, GuiAttachment a) {
+        return switch (a) {
+            case middleLeft, middleCenter, middleRight -> height / 2;
+            case bottomLeft, bottomCenter, bottomRight -> height;
+            default -> 0;
+        };
+    }
+
+    private static int parseInt(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private record CraftAttempt(int version, Screen screen, ItemStack target, ItemStack material, long started) {}
+
+    static void cancelCraftAttempt() {
+        attempt = null;
+    }
+
+    static void craftClicked(Screen screen, double x, double y) {
+        GuideRect button = new GuideRect();
+        if (materialsReady() && resolve(screen, "craft", button)
+                && x >= button.x && y >= button.y && x < button.x + button.w && y < button.y + button.h) {
+            attempt = new CraftAttempt(GuideRuntime.version(), screen, GuideConditions.slotStack(0).copy(),
+                    GuideConditions.slotStack(1).copy(), Util.getMillis());
+        }
+    }
+
+    private static boolean craftingPending() {
+        if (attempt == null) return false;
+        if (attempt.version() == GuideRuntime.version() && attempt.screen() == Minecraft.getInstance().screen
+                && Util.getMillis() - attempt.started() <= 4000) return true;
+        attempt = null;
+        return false;
+    }
+
+    private static boolean crafted() {
+        if (!craftingPending()) return false;
+        ItemStack target = GuideConditions.slotStack(0);
+        ItemStack material = GuideConditions.slotStack(1);
+        return target != null && target.getItem() instanceof IModularItem && !ItemStack.matches(attempt.target(), target)
+                && material != null && (material.isEmpty() || (ItemStack.isSameItemSameTags(material, attempt.material())
+                && material.getCount() < attempt.material().getCount()));
+    }
+
+    private static boolean materialsReady() {
+        Screen screen = Minecraft.getInstance().screen;
+        if (!(screen instanceof WorkbenchScreen) || !(get(CURRENT_SCHEMATIC, screen) instanceof UpgradeSchematic schematic)
+                || !(get(SELECTED_SLOT, screen) instanceof String slot)) return false;
+        ItemStack target = GuideConditions.slotStack(0);
+        ItemStack material = GuideConditions.slotStack(1);
+        return target != null && !target.isEmpty() && material != null && !material.isEmpty()
+                && schematic.getNumMaterialSlots() == 1
+                && schematic.isMaterialsValid(target, slot, new ItemStack[]{material})
+                && material.getCount() >= schematic.getRequiredQuantity(target, 0, material);
+    }
+
+    // ---------------------------------------------------------------- 条件
+
+    static GuideConditions.Condition condition(String type, JsonObject o) {
+        switch (type) {
+            case "tetra_material_ready":
+                return TetraGuideAdapter::materialsReady;
+            case "tetra_craft_pending":
+                return TetraGuideAdapter::craftingPending;
+            case "tetra_crafted":
+                return TetraGuideAdapter::crafted;
+            case "tetra_module_selected": {
+                String slot = GsonHelper.getAsString(o, "slot");
+                return () -> {
+                    Screen s = Minecraft.getInstance().screen;
+                    return s instanceof WorkbenchScreen && slot.equals(get(SELECTED_SLOT, s));
+                };
+            }
+            case "tetra_schematic_selected": {
+                String key = GsonHelper.getAsString(o, "schematic");
+                return () -> {
+                    Screen s = Minecraft.getInstance().screen;
+                    return s instanceof WorkbenchScreen && get(CURRENT_SCHEMATIC, s) instanceof UpgradeSchematic us && key.equals(us.getKey());
+                };
+            }
+            case "tetra_item_has_module": {
+                int slot = GsonHelper.getAsInt(o, "item_slot", 0);
+                String moduleSlot = GsonHelper.getAsString(o, "slot");
+                String module = GsonHelper.getAsString(o, "module", "");
+                return () -> {
+                    ItemStack stack = GuideConditions.slotStack(slot);
+                    if (stack == null || !(stack.getItem() instanceof IModularItem item)) return false;
+                    ItemModule m = item.getModuleFromSlot(stack, moduleSlot);
+                    return m != null && (module.isEmpty() || module.equals(m.getKey()));
+                };
+            }
+            default:
+                throw new IllegalArgumentException("unknown guide condition " + type);
+        }
+    }
+}

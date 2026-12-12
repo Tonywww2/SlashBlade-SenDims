@@ -327,6 +327,66 @@ public class SBSDComboRegistry {
                     ::build
     );
 
+    // ---- 汇流系列（Confluence 联动），每一拍放出的东西见 ConfluenceBladeArts ----
+    /** 永夜刃「永夜斩」：连续三道永夜刃环斩，两道斜斩交叉后一道水平 */
+    public static final RegistryObject<ComboState> CF_NIGHT_SLASH = COMBO_STATES.register("cf_night_slash",
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+                    .motionLoc(DefaultResources.ExMotionLocation)
+                    .next(ComboState.TimeoutNext.buildFromFrame(18, entity -> SlashBlade.prefix("none")))
+                    .nextOfTimeout(entity -> SlashBlade.prefix("none"))
+                    .addTickAction(ComboState.TimeLineTickAction.getBuilder()
+                            .put(2, entity -> ConfluenceBladeArts.nightSlash(entity, -40.0F))
+                            .put(8, entity -> ConfluenceBladeArts.nightSlash(entity, 40.0F))
+                            .put(14, entity -> ConfluenceBladeArts.nightSlash(entity, 0.0F))
+                            .build())
+                    .addHitEffect(StunManager::setStun)
+                    ::build);
+
+    /** 真永夜刃「真·永夜斩」：三道永夜刃挥斩后射出巨大的真永夜刃光束 */
+    public static final RegistryObject<ComboState> CF_TRUE_NIGHT_SLASH = COMBO_STATES.register("cf_true_night_slash",
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+                    .motionLoc(DefaultResources.ExMotionLocation)
+                    .next(ComboState.TimeoutNext.buildFromFrame(18, entity -> SlashBlade.prefix("none")))
+                    .nextOfTimeout(entity -> SlashBlade.prefix("none"))
+                    .addTickAction(ComboState.TimeLineTickAction.getBuilder()
+                            .put(2, entity -> ConfluenceBladeArts.nightSlash(entity, -40.0F))
+                            .put(8, entity -> ConfluenceBladeArts.nightSlash(entity, 40.0F))
+                            .put(14, entity -> ConfluenceBladeArts.nightSlash(entity, 0.0F))
+                            .put(20, ConfluenceBladeArts::trueNightFinisher)
+                            .build())
+                    .addHitEffect(StunManager::setStun)
+                    ::build);
+
+    /** 断钢剑、真断钢剑「圣光裂斩」：连续三道剑形光束 */
+    public static final RegistryObject<ComboState> CF_HOLY_REND = COMBO_STATES.register("cf_holy_rend",
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+                    .motionLoc(DefaultResources.ExMotionLocation)
+                    .next(ComboState.TimeoutNext.buildFromFrame(18, entity -> SlashBlade.prefix("none")))
+                    .nextOfTimeout(entity -> SlashBlade.prefix("none"))
+                    .addTickAction(ComboState.TimeLineTickAction.getBuilder()
+                            .put(2, ConfluenceBladeArts::holyRend)
+                            .put(7, ConfluenceBladeArts::holyRend)
+                            .put(12, ConfluenceBladeArts::holyRend)
+                            .build())
+                    .addHitEffect(StunManager::setStun)
+                    ::build);
+
+    /** 泰拉刃「泰拉光刃」：连射泰拉光束，最后一道放大 */
+    public static final RegistryObject<ComboState> CF_TERRA_BEAM = COMBO_STATES.register("cf_terra_beam",
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+                    .motionLoc(DefaultResources.ExMotionLocation)
+                    .next(ComboState.TimeoutNext.buildFromFrame(18, entity -> SlashBlade.prefix("none")))
+                    .nextOfTimeout(entity -> SlashBlade.prefix("none"))
+                    .addTickAction(ComboState.TimeLineTickAction.getBuilder()
+                            .put(2, ConfluenceBladeArts::terraBeam)
+                            .put(5, ConfluenceBladeArts::terraBeam)
+                            .put(8, ConfluenceBladeArts::terraBeam)
+                            .put(11, ConfluenceBladeArts::terraBeam)
+                            .put(15, ConfluenceBladeArts::terraBeamFinal)
+                            .build())
+                    .addHitEffect(StunManager::setStun)
+                    ::build);
+
     public static void register(IEventBus bus) {
         COMBO_STATES.register(bus);
 

@@ -23,7 +23,6 @@ public abstract class FateBondMixin extends AbstractSpecialEffect {
         if (player.tickCount % 20 == 0) {
             if (this.isEffective(player)) {
                 FastMakeEntityUtil.FastEffect(player, MobEffects.DAMAGE_BOOST, 2);
-                FastMakeEntityUtil.FastEffect(player, MobEffects.REGENERATION, 1);
                 FastMakeEntityUtil.FastEffect(player, MobEffects.MOVEMENT_SPEED, 1);
                 FastMakeEntityUtil.FastEffect(player, MobEffects.JUMP, 1);
             }

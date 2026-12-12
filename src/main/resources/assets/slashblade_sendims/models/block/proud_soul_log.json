@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "slashblade_sendims:block/proud_soul_log",
+    "end": "slashblade_sendims:block/proud_soul_log_top"
+  }
+}

@@ -17,7 +17,7 @@ import vazkii.botania.common.item.BotaniaItems;
 public class InvinciblePierce extends SpecialEffect {
 
     public static final String HIT_COUNT_PATH = "sbsd.sb.invincible_pierce_hits";
-    public static final int MANA_COST_RATIO = 20;
+    public static final int MANA_COST = 20;
 
     public InvinciblePierce() {
         super(60, true, false);
@@ -30,7 +30,7 @@ public class InvinciblePierce extends SpecialEffect {
         float extraDamage = originalDamage * x;
 
         if (extraDamage >= 0.5f) {
-            int manaCost = (int) (extraDamage * MANA_COST_RATIO);
+            int manaCost = MANA_COST;
             if (ManaItemHandler.instance().requestManaExactForTool(BotaniaItems.terraSword.getDefaultInstance(), player, manaCost, true)) {
                 Level level = target.level();
                 if (isMagic) {

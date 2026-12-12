@@ -4,21 +4,16 @@ import com.tonywww.slashblade_sendims.compat.placebo.StoredEnchantmentScope;
 import mods.flammpfeil.slashblade.recipe.SlashBladeShapedRecipe;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
  * 拔刀剑有序合成把原刀附魔并入成品时，只转移存储的附魔，不把宝石、Tetra 材料等临时等级写进成品。
- * 包住整个 updateEnchantment 调用，因此其他模组替换该方法内容（如 slashblade_useful_addon）时同样生效。
+ * 同一附魔取较高等级，保留进阶刀配方允许继承的附魔组合。
  */
 @Mixin(value = SlashBladeShapedRecipe.class, remap = false)
 public abstract class SlashBladeShapedRecipeMixin {
-
-    @Shadow
-    private void updateEnchantment(ItemStack result, ItemStack ingredient) {
-        throw new AssertionError();
-    }
 
     // m_5874_ 为 assemble 的正式环境混淆名
     @Redirect(
@@ -34,6 +29,11 @@ public abstract class SlashBladeShapedRecipeMixin {
             remap = false
     )
     private void sendims$updateStoredEnchantments(SlashBladeShapedRecipe recipe, ItemStack result, ItemStack ingredient) {
-        StoredEnchantmentScope.run(() -> this.updateEnchantment(result, ingredient));
+        StoredEnchantmentScope.run(() -> {
+            var enchantments = EnchantmentHelper.getEnchantments(result);
+            EnchantmentHelper.getEnchantments(ingredient)
+                    .forEach((enchantment, level) -> enchantments.merge(enchantment, level, Math::max));
+            EnchantmentHelper.setEnchantments(enchantments, result);
+        });
     }
 }

@@ -14,7 +14,7 @@ public interface EntityAbstractSummonedSwordAccessor {
     void setInGround(boolean value);
 
     @Accessor(value = "inBlockState", remap = false)
-    BlockState getInBlockState();
+    BlockState getSendimsInBlockState();
 
     @Accessor(value = "ticksInAir", remap = false)
     int getTicksInAir();

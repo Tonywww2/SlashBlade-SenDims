@@ -9,23 +9,35 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import com.tonywww.slashblade_sendims.SenDims;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.Camera;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 
 import java.util.Random;
 
-@Mod.EventBusSubscriber(modid = SenDims.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class SaturnRingSkyRenderer {
+/**
+ * Saturn ring sky, drawn from {@link DimensionSpecialEffects#renderSky} (effects id
+ * {@code slashblade_sendims:saturn_ring}, see dimension_type/saturn_ring_type.json).
+ * Shader packs treat this as the custom sky and keep it behind the terrain; drawn in the
+ * AFTER_SKY event with depth testing off, it covered the whole screen under shader packs.
+ */
+@Mod.EventBusSubscriber(modid = SenDims.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+public class SaturnRingSkyRenderer extends DimensionSpecialEffects {
 
     private static final ResourceLocation SATURN_RING_DIMENSION = SenDims.prefix("saturn_ring");
+    public static final ResourceLocation EFFECTS = SATURN_RING_DIMENSION;
     private static final ResourceLocation SKY_TEXTURE = SenDims.prefix("textures/environment/saturn_sky.png");
     private static final ResourceLocation STARS_TEXTURE = SenDims.prefix("textures/environment/saturn_stars.png");
     private static final ResourceLocation NEBULA_1_TEXTURE = SenDims.prefix("textures/environment/saturn_nebula_1.png");
@@ -34,19 +46,50 @@ public class SaturnRingSkyRenderer {
     private static final ResourceLocation PLANET_TEXTURE = SenDims.prefix("textures/environment/saturn_planet.png");
     private static final ResourceLocation RING_SHARP_TEXTURE = SenDims.prefix("textures/environment/saturn_ring_sharp.png");
 
+    // Saturn is lit by the same faint sunlight (9.5 AU) as the ring ice, so it should not
+    // outshine the terrain around the player.
+    private static final float PLANET_BRIGHTNESS = 0.6F;
+
     private static final double SKY_RADIUS = 96.0D;
     private static final Star[] STARS = createStars();
 
+    public SaturnRingSkyRenderer() {
+        // Same cloud level, ground and lightmap settings as the End effects used before.
+        super(Float.NaN, false, SkyType.NONE, true, false);
+    }
+
     @SubscribeEvent
-    public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) return;
+    public static void register(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(EFFECTS, new SaturnRingSkyRenderer());
+    }
 
-        Minecraft mc = Minecraft.getInstance();
-        Level level = mc.level;
-        if (level == null || !level.dimension().location().equals(SATURN_RING_DIMENSION)) return;
+    @Override
+    public Vec3 getBrightnessDependentFogColor(Vec3 color, float daylight) {
+        return color.scale(0.15D);
+    }
 
-        double time = level.getGameTime() + event.getPartialTick();
-        double playerY = mc.player == null ? 96.0D : mc.player.position().y;
+    @Override
+    public boolean isFoggyAt(int x, int z) {
+        return false;
+    }
+
+    @Override
+    public float[] getSunriseColor(float time, float partialTick) {
+        return null;
+    }
+
+    @Override
+    public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, Camera camera,
+                             Matrix4f projection, boolean foggy, Runnable setupFog) {
+        if (!level.dimension().location().equals(SATURN_RING_DIMENSION)) return false;
+        setupFog.run();
+        FogType fluid = camera.getFluidInCamera();
+        if (foggy || fluid == FogType.LAVA || fluid == FogType.POWDER_SNOW) return true;
+        if (camera.getEntity() instanceof LivingEntity entity
+                && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return true;
+
+        double time = level.getGameTime() + partialTick;
+        double playerY = camera.getPosition().y;
         float ringAngle = Mth.clamp((float) (playerY - 96.0D) * 0.0006F, -0.03F, 0.03F);
         float dustAlpha = 0.35F + 0.15F * Mth.sin((float) time * 0.003F);
 
@@ -62,7 +105,6 @@ public class SaturnRingSkyRenderer {
         RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
 
-        PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
 
         renderBackground(poseStack);
@@ -80,6 +122,7 @@ public class SaturnRingSkyRenderer {
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
+        return true;
     }
 
     private static void renderBackground(PoseStack poseStack) {
@@ -138,7 +181,7 @@ public class SaturnRingSkyRenderer {
         poseStack.pushPose();
         poseStack.translate(0.0D, 18.0D, -100.0D);
         poseStack.mulPose(Axis.ZP.rotationDegrees(-3.0F));
-        drawBillboard(poseStack, 0.0F, 0.0F, 0.0F, 118.0F, 1.0F, 1.0F, 1.0F, 0.92F);
+        drawBillboard(poseStack, 0.0F, 0.0F, 0.0F, 118.0F, PLANET_BRIGHTNESS, PLANET_BRIGHTNESS, PLANET_BRIGHTNESS, 0.92F);
         poseStack.popPose();
     }
 

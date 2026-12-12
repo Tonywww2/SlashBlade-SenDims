@@ -2,6 +2,8 @@ package com.tonywww.slashblade_sendims.client.performance;
 
 import com.tonywww.slashblade_sendims.SenDims;
 import com.tonywww.slashblade_sendims.config.ClientPerformanceConfig;
+import com.tonywww.slashblade_sendims.config.ClientPerformanceConfig.SlashBladeVisualMode;
+import com.tonywww.slashblade_sendims.startup.StartupSettings;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -10,6 +12,7 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 /** Published once per config load/reload; hot vertex paths never query Forge's config maps. */
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ClientPerformanceOptions {
+    public static final SlashBladeVisualMode slashbladeVisualMode = StartupSettings.INSTANCE.slashbladeVisualMode;
     public static volatile boolean diagnostics;
     public static volatile boolean grinderGeometry = true;
     public static volatile boolean slashbladeObj = true;

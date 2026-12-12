@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.entities;
 
+import com.tonywww.slashblade_sendims.api.ComboHitContext;
 import com.mojang.math.Axis;
 import com.tonywww.slashblade_sendims.utils.MobAttackManager;
 import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
@@ -49,6 +50,16 @@ public class EntityMobSlashEffect extends EntitySlashEffect {
 
     @Override
     public void tick() {
+        // 不调用父类 tick，所以命中招式的上下文在这里设置（见 ComboHitContext）
+        ComboHitContext.Scope comboScope = ComboHitContext.enter(this);
+        try {
+            this.tickSlash();
+        } finally {
+            ComboHitContext.exit(comboScope);
+        }
+    }
+
+    private void tickSlash() {
         if (!this.hasBeenShot) {
             this.gameEvent(GameEvent.PROJECTILE_SHOOT, this.getOwner());
             this.hasBeenShot = true;

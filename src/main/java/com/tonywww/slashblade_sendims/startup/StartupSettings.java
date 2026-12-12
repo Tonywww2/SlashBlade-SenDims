@@ -1,14 +1,16 @@
 package com.tonywww.slashblade_sendims.startup;
 
+import com.electronwill.nightconfig.core.EnumGetMethod;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlParser;
+import com.tonywww.slashblade_sendims.config.ClientPerformanceConfig.SlashBladeVisualMode;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Immutable early snapshot of [startup] in the same file Forge later loads. */
+/** Immutable snapshot of settings needed before Forge finishes config loading. */
 public final class StartupSettings {
     public static final String FILE_NAME = "slashblade_sendims.toml";
     public static final StartupSettings INSTANCE = load(Path.of("config", FILE_NAME));
@@ -26,8 +28,11 @@ public final class StartupSettings {
     public final int objCacheMiB;
     public final int objMaxSourceBytes;
     public final int modelLocationEntries;
+    public final SlashBladeVisualMode slashbladeVisualMode;
 
-    private StartupSettings(UnmodifiableConfig values) {
+    private StartupSettings(UnmodifiableConfig config) {
+        Object section = config == null ? null : config.get("startup");
+        UnmodifiableConfig values = section instanceof UnmodifiableConfig startup ? startup : null;
         enabled = bool(values, "enabled", true);
         opcodeNameCache = enabled && bool(values, "opcodeNameCache", true);
         objParser = enabled && bool(values, "objParser", true);
@@ -44,19 +49,33 @@ public final class StartupSettings {
         objCacheMiB = integer(values, "objCacheMiB", 128, 0, 1024);
         objMaxSourceBytes = integer(values, "objMaxSourceMiB", 16, 1, 64) * 1024 * 1024;
         modelLocationEntries = integer(values, "modelLocationEntries", 262144, 0, 1048576);
+        slashbladeVisualMode = visualMode(config);
+    }
+
+    public boolean skipSlashBladeModels() {
+        return slashbladeVisualMode != SlashBladeVisualMode.OFF;
     }
 
     public static StartupSettings load(Path path) {
         if (Files.isRegularFile(path)) {
             try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
-                Object section = new TomlParser().parse(reader).get("startup");
-                if (section instanceof UnmodifiableConfig values) return new StartupSettings(values);
+                return new StartupSettings(new TomlParser().parse(reader));
             } catch (IOException | RuntimeException error) {
-                System.err.println("[SenDims Startup] Cannot read [startup]; using defaults: " + error.getMessage());
+                System.err.println("[SenDims Startup] Cannot read startup settings; using defaults: " + error.getMessage());
             }
         }
         // Forge creates the complete unified config later; the early reader never writes files.
         return new StartupSettings(null);
+    }
+
+    private static SlashBladeVisualMode visualMode(UnmodifiableConfig config) {
+        if (config == null) return SlashBladeVisualMode.OFF;
+        try {
+            return config.getEnumOrElse("performance.rendering.slashbladeVisualMode",
+                    SlashBladeVisualMode.OFF, EnumGetMethod.NAME_IGNORECASE);
+        } catch (IllegalArgumentException | ClassCastException invalid) {
+            return SlashBladeVisualMode.OFF;
+        }
     }
 
     private static Object value(UnmodifiableConfig values, String key) {

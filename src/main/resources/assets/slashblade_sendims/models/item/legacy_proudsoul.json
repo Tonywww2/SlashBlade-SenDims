@@ -1,0 +1,7 @@
+{
+  "__comment": "Original SlashBlade sprite by flammpfeil. https://raw.githubusercontent.com/flammpfeil/SlashBlade/ba1ef8604c0971f68336b882b42a868df7f32f0b/src/main/resources/assets/flammpfeil.slashblade/textures/items/proudsoul.png",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slashblade_sendims:item/legacy_proudsoul"
+  }
+}

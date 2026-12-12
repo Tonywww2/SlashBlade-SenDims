@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="aui-viewport" content="mode=gui,zoom=1,min-zoom=1,max-zoom=1,user-scalable=false">
+    <meta name="aui-mouse-events" content="none">
+    <!--
+        SenDims 引导卡的文字层。由 SenDims 离屏画一次、缓存成贴图，再叠到 Tetra 的提示面板上。
+        底色必须是纯黑（叠加时按加色混合，黑色等于透明）。宽度必须是 124px（面板 140 减左右各 8）。
+        为了性能，不要用 box-shadow、filter、backdrop、动画或定时器。
+    -->
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        * {
+            user-select: none;
+        }
+
+        #card {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 124px;
+            box-sizing: border-box;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Consolas", sans-serif;
+        }
+
+        #title {
+            font-size: 8px;
+            line-height: 11px;
+            color: #ffffcc;
+        }
+
+        #body {
+            margin-top: 3px;
+            font-size: 10px;
+            line-height: 14px;
+            color: #ffffff;
+        }
+
+        #hint {
+            margin-top: 4px;
+            font-size: 8px;
+            line-height: 10px;
+            color: #7f7f7f;
+        }
+    </style>
+</head>
+<body>
+<div id="card">
+    <div id="title"></div>
+    <div id="body"></div>
+    <div id="hint"></div>
+</div>
+</body>
+</html>
