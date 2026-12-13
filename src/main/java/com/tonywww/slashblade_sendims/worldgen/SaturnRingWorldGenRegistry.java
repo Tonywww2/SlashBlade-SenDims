@@ -1,10 +1,13 @@
 package com.tonywww.slashblade_sendims.worldgen;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.worldgen.relics.AisleClearance;
+import com.tonywww.slashblade_sendims.worldgen.relics.RelicPiece;
+import com.tonywww.slashblade_sendims.worldgen.relics.RelicStructure;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.registries.RegistryObject;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -64,7 +67,13 @@ public class SaturnRingWorldGenRegistry {
     public static final RegistryObject<StructurePieceType> ASTEROID_BASE_PIECE =
             STRUCTURE_PIECES.register("asteroid_base", () -> AsteroidBaseStructure.Piece::new);
 
+    public static final RegistryObject<StructureType<RelicStructure>> RELIC_SITE =
+            STRUCTURE_TYPES.register("relic_site", () -> () -> RelicStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> RELIC_PIECE =
+            STRUCTURE_PIECES.register("relic_piece", () -> RelicPiece::new);
+
     public static void register(IEventBus eventBus) {
+        MinecraftForge.EVENT_BUS.addListener(AisleClearance::onLoad);
         STRUCTURE_TYPES.register(eventBus);
         STRUCTURE_PIECES.register(eventBus);
         CHUNK_GENERATORS.register(eventBus);

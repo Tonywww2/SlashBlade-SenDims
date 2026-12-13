@@ -6,6 +6,7 @@
   "plugin": "com.tonywww.slashblade_sendims.mixin.SenDimsMixinConfigPlugin",
   "refmap": "slashblade_sendims.refmap.json",
   "mixins": [
+    "minecraft.MineshaftStructureMixin",
     "minecraft.ChunkGeneratorDungeonReferencesMixin",
     "minecraft.StructureStartDungeonWallsMixin",
     "biomespy.BiomeFinderInjectedBiomeMixin",
