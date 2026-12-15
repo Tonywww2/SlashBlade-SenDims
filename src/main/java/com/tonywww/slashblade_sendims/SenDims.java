@@ -6,6 +6,7 @@ import com.tonywww.slashblade_sendims.network.HolySwordVisualPacket;
 import net.minecraftforge.network.NetworkDirection;
 import java.util.Optional;
 import com.tonywww.slashblade_sendims.kubejs.SBSDPlugin;
+import com.tonywww.slashblade_sendims.network.LeaderParryFeedbackPacket;
 import com.tonywww.slashblade_sendims.network.LeaderStateSyncPacket;
 import com.tonywww.slashblade_sendims.network.MadnessSyncPacket;
 import com.tonywww.slashblade_sendims.registeries.*;
@@ -34,7 +35,7 @@ public class SenDims {
 
     public static ServerScheduler serverScheduler;
 
-    private static final String PROTOCOL_VERSION = "11";
+    private static final String PROTOCOL_VERSION = "12";
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
             prefix("main"),
             () -> PROTOCOL_VERSION,
@@ -114,6 +115,9 @@ public class SenDims {
                 com.tonywww.slashblade_sendims.network.SlashArtVfxPacket::decode,
                 com.tonywww.slashblade_sendims.network.SlashArtVfxPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        NETWORK.registerMessage(10, LeaderParryFeedbackPacket.class,
+                LeaderParryFeedbackPacket::encode, LeaderParryFeedbackPacket::decode,
+                LeaderParryFeedbackPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     static {

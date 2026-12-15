@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.mixin.slashblade;
 
 import com.tonywww.slashblade_sendims.SBSDValues;
+import com.tonywww.slashblade_sendims.network.LeaderParryFeedbackPacket;
 import com.tonywww.slashblade_sendims.utils.UmaUtils;
 import mods.flammpfeil.slashblade.ability.SlayerStyleArts;
 import mods.flammpfeil.slashblade.ability.Untouchable;
@@ -53,6 +54,7 @@ public class SlayerStyleArtsMixin {
                 state.updateComboSeq(serverPlayer, state.getComboRoot());
             });
             Untouchable.setUntouchable(serverPlayer, 10);
+            LeaderParryFeedbackPacket.sendDodge(serverPlayer);
             serverPlayer.getPersistentData().putBoolean(SBSDValues.SPRINT_SUCCESSED_PATH, true);
         }
         ci.cancel();
@@ -68,6 +70,7 @@ public class SlayerStyleArtsMixin {
     )
     private void redirectBasicTrickUntouchable(LivingEntity entity, int ticks) {
         Untouchable.setUntouchable(entity, SBSDValues.UNTOUCHABLE_TICK);
+        if (entity instanceof ServerPlayer player) LeaderParryFeedbackPacket.sendDodge(player);
     }
 
     @Redirect(

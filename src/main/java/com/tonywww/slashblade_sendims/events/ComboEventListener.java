@@ -1,8 +1,10 @@
 package com.tonywww.slashblade_sendims.events;
 
 import com.tonywww.slashblade_sendims.SBSDValues;
+import com.tonywww.slashblade_sendims.network.LeaderParryFeedbackPacket;
 import com.tonywww.slashblade_sendims.registeries.SBSDAttributes;
 import mods.flammpfeil.slashblade.event.BladeMotionEvent;
+import mods.flammpfeil.slashblade.slasharts.SlashArts;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.common.Mod;
@@ -20,6 +23,24 @@ import net.tracen.umapyoi.utils.UmaSoulUtils;
 
 @Mod.EventBusSubscriber
 public class ComboEventListener {
+
+    // Run after AP costs and combo substitutions. A rejected motion has become NONE or was canceled.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onParryMotion(BladeMotionEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || !SBSDValues.PARRY_COMBOS.contains(event.getCombo())) return;
+        var effect = ComboStateRegistry.UPPERSLASH.getId().equals(event.getCombo())
+                ? LeaderParryFeedbackPacket.Effect.RISE : LeaderParryFeedbackPacket.Effect.RUSH;
+        LeaderParryFeedbackPacket.sendMotion(player, effect);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onSuperArt(SlashBladeEvent.PerformSlashArtEvent event) {
+        if (event.getEntityLiving() instanceof ServerPlayer player && event.getType() == SlashArts.ArtsType.Super
+                && event.getComboState() != null && !ComboStateRegistry.NONE.getId().equals(event.getComboState())) {
+            LeaderParryFeedbackPacket.sendMotion(player, LeaderParryFeedbackPacket.Effect.SUPER);
+        }
+    }
 
     @SubscribeEvent
     public static void BladeMotionEventListener(BladeMotionEvent event) {

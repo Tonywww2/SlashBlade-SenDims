@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
+import net.povstalec.sgjourney.api.stargate.Stargate;
 import net.povstalec.sgjourney.common.data.StargateNetwork;
 import net.povstalec.sgjourney.common.data.Universe;
 import net.povstalec.sgjourney.common.events.custom.StargateEvent;
@@ -26,7 +27,6 @@ import net.povstalec.sgjourney.common.sgjourney.Dialing;
 import net.povstalec.sgjourney.common.sgjourney.Galaxy;
 import net.povstalec.sgjourney.common.sgjourney.SpaceLocation;
 import net.povstalec.sgjourney.common.sgjourney.stargate.SpawnerStargate;
-import net.povstalec.sgjourney.common.sgjourney.stargate.Stargate;
 
 /**
  * Builds a Stargate in a dialed solar system that has none.

@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure.GenerationContext;
 
@@ -96,8 +97,10 @@ final class Siting {
         rz=swap?width:length;
         int y=switch(site) {
             case "deep_roof","cloud","under" -> suspended(site,r,ties);
-            case "deep_shore","deep_acid" -> acid(site.equals("deep_shore")?13:16);
-            case "deep_mine","deep_cave","nether","hive" -> cavern(site,r,ties);
+            case "deep_apron" -> acid(sea-1);
+            case "deep_shore" -> acid(sea+1);
+            case "deep_acid" -> acid(sea+4);
+            case "deep_mine","deep_cave","deep_temple","nether","hive" -> cavern(site,r,ties);
             case "tree" -> lagoon(r,ties);
             case "ring" -> orbit();
             case "belt" -> asteroid(r,ties);
@@ -105,7 +108,7 @@ final class Siting {
         };
         if(y<0 || !site.startsWith("deep_"))return y;
         // Ice sheets are a late feature and can cover all the air in a room.
-        boolean cave=site.equals("deep_cave") || site.equals("deep_mine");
+        boolean cave=site.equals("deep_cave") || site.equals("deep_mine") || site.equals("deep_temple");
         for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
             if(!clearBiome(x+i*rx,y+2,z+j*rz,cave))return -1;
         }
@@ -161,9 +164,12 @@ final class Siting {
     }
 
     private int acid(int y) {
-        if(center.getBlock(11).getFluidState().isEmpty())return -1;
+        // Noise settings specify the first air layer. The last acid source is one below it.
+        var fluid=((NoiseBasedChunkGenerator)context.chunkGenerator()).generatorSettings()
+                .value().defaultFluid().getFluidState().getType();
+        if(!center.getBlock(sea-1).getFluidState().is(fluid))return -1;
         for(var a:grid(false)){
-            if(a.getBlock(11).getFluidState().isEmpty() || !clear(a,12,y+height))return -1;
+            if(!a.getBlock(sea-1).getFluidState().is(fluid) || !clear(a,sea,y+height-1))return -1;
         }
         return y;
     }
@@ -211,6 +217,7 @@ final class Siting {
 
     private int cavern(String site,Rotation r,List<BlockPos> ties) {
         boolean mine=site.equals("deep_mine"),hive=site.equals("hive"),nether=site.equals("nether");
+        boolean temple=site.equals("deep_temple");
         int min=nether?35:hive?Math.max(12,sea+1):151;
         int max=(nether?120:hive?Math.min(top-5,220):300)-height;
         if(max<min)return -1;
@@ -232,21 +239,33 @@ final class Siting {
                 if(clear(a,y+1,y+3))open++;
                 if(clear(a,y+1,y+gap))clearHead++;
             }
-            // Rock faces are desirable on mining spurs, but a sealed lab must have an approach.
-            if(open<(mine?4:9) || clearHead<(mine?3:7) || ground<(mine?6:8) || wet>0)continue;
-            if(!ties.isEmpty()){
-                boolean chasm=false;
-                for(var p:ties) {
-                    var q=p.rotate(r);
-                    int pier=y+q.getY(),stop=pier-(mine?32:24);
-                    if(floor(column(q.getX(),q.getZ()),pier,stop)<stop){chasm=true;break;}
-                }
-                if(chasm)continue;
+            // A temple can be cut into a cavern wall. The open side must face its doorway.
+            if(temple) {
+                if(wet>0 || ground<11 || open<6 || clearHead<4 || !solid(center,y-1))continue;
+                if(!templeApproach(y,r))continue;
+            } else if(open<(mine?4:9) || clearHead<(mine?3:7) || ground<(mine?6:8) || wet>0)continue;
+            boolean chasm=false;
+            for(var p:ties) {
+                var q=p.rotate(r);
+                int pier=y+q.getY(),stop=pier-(temple?17:mine?32:24);
+                if(floor(column(q.getX(),q.getZ()),pier,stop)<stop){chasm=true;break;}
             }
+            if(chasm)continue;
             int score=clearHead+2*ground+(mine?Math.min(open,8):open);
             if(score>rank){rank=score;best=y;}
         }
         return best;
+    }
+
+    private boolean templeApproach(int y,Rotation rotation) {
+        // Local west is the maze entrance. The outer probe lies two blocks beyond
+        // the template, so an open interior cannot conceal a sealed doorway.
+        for(int dx : new int[]{-20,-23}) {
+            var p=new BlockPos(dx,0,0).rotate(rotation);
+            var a=column(p.getX(),p.getZ());
+            if(!clear(a,y+2,y+5) || floor(a,y+1,y-4)<y-4)return false;
+        }
+        return true;
     }
 
     private int asteroid(Rotation rot,List<BlockPos> local) {

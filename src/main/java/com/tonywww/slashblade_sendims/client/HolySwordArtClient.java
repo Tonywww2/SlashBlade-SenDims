@@ -23,9 +23,9 @@ public final class HolySwordArtClient {
         event.enqueueWork(() -> {
             ResourceLocation motion = new ResourceLocation(SlashBlade.MODID, "model/pa/player_motion.vmd");
             var animations = PlayerAnimationOverrider.getInstance().getAnimation();
-            animations.put(HolySwordArts.CALIBURN, new VmdAnimation(motion, 400, 409, false));
-            animations.put(HolySwordArts.CALIBURN_FINISH, new VmdAnimation(motion, 1600, 1621, false));
-            animations.put(HolySwordArts.EXCALIBUR, new VmdAnimation(motion, 1600, 1618, false));
+            animations.put(HolySwordArts.CALIBURN, () -> new VmdAnimation(motion, 400, 409, false));
+            animations.put(HolySwordArts.CALIBURN_FINISH, () -> new VmdAnimation(motion, 1600, 1621, false));
+            animations.put(HolySwordArts.EXCALIBUR, () -> new VmdAnimation(motion, 1600, 1618, false));
         });
     }
 }

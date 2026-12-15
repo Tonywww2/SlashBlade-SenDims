@@ -341,7 +341,7 @@ final class StargatePlacer {
      */
     private static BlockPos finishBlockEntities(ServerLevel level, BoundingBox box, RandomSource random) {
         List<AbstractStargateEntity<?>> stargates = new ArrayList<>();
-        List<AbstractDHDEntity> dhds = new ArrayList<>();
+        List<AbstractDHDEntity<?>> dhds = new ArrayList<>();
         for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
             for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
                 LevelChunk chunk = level.getChunk(cx, cz);
@@ -351,7 +351,7 @@ final class StargatePlacer {
                     }
                     if (blockEntity instanceof AbstractStargateEntity<?> stargate) {
                         stargates.add(stargate);
-                    } else if (blockEntity instanceof AbstractDHDEntity dhd) {
+                    } else if (blockEntity instanceof AbstractDHDEntity<?> dhd) {
                         dhds.add(dhd);
                     }
                 }
@@ -367,7 +367,7 @@ final class StargatePlacer {
             stargate.setChanged();
             gate = stargate.getBlockPos();
         }
-        for (AbstractDHDEntity dhd : dhds) {
+        for (AbstractDHDEntity<?> dhd : dhds) {
             dhd.generateInStructure(level, random);
             dhd.setProtected(true);
             dhd.onLoad();

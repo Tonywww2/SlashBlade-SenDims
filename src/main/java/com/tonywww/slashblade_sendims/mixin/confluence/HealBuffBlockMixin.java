@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 @Mixin(targets = "org.confluence.mod.common.event.game.entity.LivingEntityEvents", remap = false)
 public abstract class HealBuffBlockMixin {
     @ModifyConstant(
-            method = "heal(Lorg/mesdag/portlib/event/entity/living/PortLivingHealEvent;)V",
+            method = "heal$Lowest(Lorg/mesdag/portlib/event/entity/living/PortLivingHealEvent;)V",
             constant = @Constant(floatValue = 1.1f),
             remap = false)
     private static float sendims$cozyFireMultiplier(float original) {
@@ -24,7 +24,7 @@ public abstract class HealBuffBlockMixin {
     }
 
     @ModifyConstant(
-            method = "heal(Lorg/mesdag/portlib/event/entity/living/PortLivingHealEvent;)V",
+            method = "heal$Lowest(Lorg/mesdag/portlib/event/entity/living/PortLivingHealEvent;)V",
             constant = @Constant(floatValue = 1.2f),
             slice = @Slice(from = @At(value = "FIELD", remap = false,
                     target = "Lorg/confluence/mod/common/init/ModEffects;HEART_LANTERN:Lnet/minecraftforge/registries/RegistryObject;")),

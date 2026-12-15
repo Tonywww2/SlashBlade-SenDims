@@ -10,49 +10,42 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-/** Reads live face data. Only temporary math objects are reused; custom alpha callbacks fall back. */
+/** Submits live OBJ data without retaining the model, render layer or consumer between draws. */
 public final class ObjFaceEmitter {
-    private final Matrix3f normalMatrix = new Matrix3f();
+    private final Vector4f position = new Vector4f();
     private final Vector3f normal = new Vector3f();
     private boolean rendering;
 
-    public boolean render(Face face, VertexConsumer consumer, float offset, Matrix4f pose, int light, int color) {
+    public boolean render(Face face, VertexConsumer consumer, float offset, Matrix4f pose, Matrix3f normalMatrix,
+                          int light, int color) {
         if (rendering || face.getClass() != Face.class || Face.alphaOverride != Face.alphaNoOverride
                 || face.vertices == null || face.vertices.length < 3
                 || (face.textureCoordinates != null && face.textureCoordinates.length != 0
-                    && face.textureCoordinates.length < face.vertices.length)
-                || (face.vertexNormals != null && face.vertexNormals.length < face.vertices.length)) return false;
+                    && face.textureCoordinates.length < face.vertices.length)) return false;
         rendering = true;
         try {
             if (face.faceNormal == null) face.faceNormal = face.calculateFaceNormal();
-            normalMatrix.set(pose);
             TextureCoordinate[] texture = face.textureCoordinates;
+            Vertex[] normals = face.vertexNormals;
+            // SlashBlade 1.9.67 precomputes the inset direction before applying the live UV transform.
+            boolean[] uSign = face.texUSign, vSign = face.texVSign;
             Vector4f uv = Face.uvOperator;
-            float averageU = 0, averageV = 0;
-            if (texture != null && texture.length > 0) {
-                for (TextureCoordinate coordinate : texture) {
-                    averageU += coordinate.u * uv.x() + uv.z();
-                    averageV += coordinate.v * uv.y() + uv.w();
-                }
-                averageU /= texture.length;
-                averageV /= texture.length;
-            }
-            int red = color >> 16 & 255, green = color >> 8 & 255, blue = color & 255, alpha = color >>> 24;
-            for (int index = 0; index < face.vertices.length; index++) {
-                Vertex vertex = face.vertices[index];
-                consumer.vertex(pose, vertex.x, vertex.y, vertex.z);
-                consumer.color(red, green, blue, alpha);
+            float red = (color >> 16 & 255) / 255.0f, green = (color >> 8 & 255) / 255.0f;
+            float blue = (color & 255) / 255.0f, alpha = (color >>> 24) / 255.0f;
+            for (int i = 0; i < face.vertices.length; i++) {
+                Vertex vertex = face.vertices[i];
+                position.set(vertex.x, vertex.y, vertex.z, 1.0f).mul(pose);
+                float u = 0, v = 0;
                 if (texture != null && texture.length > 0) {
-                    float u = texture[index].u * uv.x() + uv.z();
-                    float v = texture[index].v * uv.y() + uv.w();
-                    consumer.uv(u + (u > averageU ? -offset : offset), v + (v > averageV ? -offset : offset));
-                } else consumer.uv(0, 0);
-                consumer.overlayCoords(OverlayTexture.NO_OVERLAY);
-                consumer.uv2(light);
-                Vertex sourceNormal = face.vertexNormals == null ? face.faceNormal : face.vertexNormals[index];
-                normal.set(sourceNormal.x, sourceNormal.y, sourceNormal.z).mul(normalMatrix).normalize();
-                consumer.normal(normal.x, normal.y, normal.z);
-                consumer.endVertex();
+                    u = texture[i].u * uv.x() + uv.z() + (uSign != null && i < uSign.length && uSign[i] ? -offset : offset);
+                    v = texture[i].v * uv.y() + uv.w() + (vSign != null && i < vSign.length && vSign[i] ? -offset : offset);
+                }
+                Vertex source = normals != null && i < normals.length && normals[i] != null ? normals[i] : face.faceNormal;
+                normal.set(source.x, source.y, source.z);
+                if (normalMatrix != null) normal.mul(normalMatrix);
+                if (normal.lengthSquared() > 0) normal.normalize();
+                consumer.vertex(position.x, position.y, position.z, red, green, blue, alpha, u, v,
+                        OverlayTexture.NO_OVERLAY, light, normal.x, normal.y, normal.z);
             }
             if (ClientPerformanceOptions.diagnostics) RenderOptimizationCounters.objFaces++;
             return true;

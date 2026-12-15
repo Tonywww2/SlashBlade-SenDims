@@ -14,6 +14,7 @@ public final class ClientPerformanceConfig {
     public static final ForgeConfigSpec.BooleanValue GRINDER_GEOMETRY = SenDimsConfig.GRINDER_GEOMETRY;
     public static final ForgeConfigSpec.IntValue GRINDER_CACHE_MIB = SenDimsConfig.GRINDER_CACHE_MIB;
     public static final ForgeConfigSpec.BooleanValue SLASHBLADE_OBJ = SenDimsConfig.SLASHBLADE_OBJ;
+    public static final ForgeConfigSpec.BooleanValue SLASHBLADE_BATCHES = SenDimsConfig.SLASHBLADE_BATCHES;
     public static final ForgeConfigSpec.EnumValue<SlashBladeVisualMode> SLASHBLADE_VISUAL_MODE = SenDimsConfig.SLASHBLADE_VISUAL_MODE;
     public static final ForgeConfigSpec.IntValue CAMPFIRE_SMOKE_DISTANCE = SenDimsConfig.CAMPFIRE_SMOKE_DISTANCE;
     public static final ForgeConfigSpec.IntValue SPAWNER_CLIENT_TICK_DISTANCE = SenDimsConfig.SPAWNER_CLIENT_TICK_DISTANCE;

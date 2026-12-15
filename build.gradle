@@ -229,8 +229,13 @@ dependencies {
         compileOnly fg.deobf(files(project.property('bumblezoneJar')))
     }
 
+    // The Bumblezone crystal damage bridge uses the installed PortLib API only.
+    compileOnly files('libs/MesdagPortLib-1.3.4.jar')
+    compileOnly files('libs/ultraterraforged-1.0.4-1.20.1-forge.jar')
+    compileOnly files('libs/modernfix-forge-5.28.9+mc1.20.1.jar')
+
     // Stargate Journey: compile only. compat/sgjourney is loaded only when the mod is installed.
-    compileOnly fg.deobf(files('libs/Stargate.Journey-1.20.1-0.6.52.jar'))
+    compileOnly fg.deobf(files('libs/sgjourney-1.20.1-0.6.55.jar'))
 
     if (project.hasProperty('includeBossRefactorIntegration')) {
         bossIntegrationCompileOnly files('../BossRefactorAether/libs/nitrogen_internals-1.20.1-1.0.12-neoforge.jar')
@@ -252,7 +257,7 @@ dependencies {
 
     implementation fg.deobf("curse.maven:lendercataclysm-551586:7908487")
 
-    implementation fg.deobf("curse.maven:slashblade-resharped-1022428:8018222")
+    implementation fg.deobf("curse.maven:slashblade-resharped-1022428:9864144")
     implementation fg.deobf("curse.maven:the-last-smith-306385:7564978")
 
     implementation fg.deobf("curse.maven:zeta-968868:6432578")
@@ -275,6 +280,7 @@ dependencies {
     compileOnly(fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}:api"))
     runtimeOnly(fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}"))
 
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.3.6'
     implementation 'org.spongepowered:mixin:0.8.5' // Check for the latest version appropriate for your Forge version
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' // This is for the annotation processors
 
@@ -429,4 +435,9 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Keep ForgeGradle's reobfuscation classpath below the Windows command line limit.
+tasks.withType(net.minecraftforge.gradle.userdev.tasks.RenameJarInPlace).configureEach {
+    useArgsFile()
 }

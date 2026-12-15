@@ -5,6 +5,11 @@ public final class RenderOptimizationCounters {
     public static long grinderIdle;
     public static long grinderAnimated;
     public static long objFaces;
+    public static long objGroupCalls;
+    public static long objBatchEligible;
+    public static long objBatchHits;
+    public static long objBatchCaptures;
+    public static long objBatchFaces;
     public static long backgroundSlices;
     public static long trimmedTextHits;
 

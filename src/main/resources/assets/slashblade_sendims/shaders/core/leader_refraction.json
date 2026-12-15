@@ -7,6 +7,8 @@
   "uniforms": [
     {"name": "InvScreenSize", "type": "float", "count": 2, "values": [0.0, 0.0]},
     {"name": "RippleSize", "type": "float", "count": 2, "values": [0.0, 0.0]},
+    {"name": "Strength", "type": "float", "count": 1, "values": [1.0]},
+    {"name": "WaveRadius", "type": "float", "count": 1, "values": [0.0]},
     {"name": "RipplePhase", "type": "float", "count": 1, "values": [0.0]}
   ]
 }

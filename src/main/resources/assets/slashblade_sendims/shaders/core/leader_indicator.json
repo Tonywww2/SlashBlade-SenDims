@@ -3,8 +3,10 @@
   "fragment": "slashblade_sendims:leader_indicator",
   "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
   "attributes": ["Position", "UV0", "Color"],
-  "samplers": [{"name": "GlyphSampler"}],
+  "samplers": [{"name": "GlyphSampler"}, {"name": "SceneSampler"}],
   "uniforms": [
+    {"name": "SceneInfo", "type": "float", "count": 4, "values": [0.0, 0.0, 0.0, 0.0]},
+    {"name": "Optics", "type": "float", "count": 1, "values": [0.0]},
     {"name": "Shape", "type": "int", "count": 1, "values": [0]},
     {"name": "Progress", "type": "float", "count": 1, "values": [0.0]},
     {"name": "Blue", "type": "float", "count": 1, "values": [0.0]},

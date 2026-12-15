@@ -143,11 +143,14 @@ public final class LeaderManager {
                     || LeaderStateStorage.getPhase(target) != LeaderPhase.PARRYABLE) {
                 return ParryResult.NOT_PARRYABLE;
             }
-            if (attempt.getDecision() == LeaderParryDecision.ABSORB) {
-                return commitAbsorbed(target, actor, sourceId, oldSnapshot);
+            ParryResult result = attempt.getDecision() == LeaderParryDecision.ABSORB
+                    ? commitAbsorbed(target, actor, sourceId, oldSnapshot)
+                    : commitParried(target, actor, sourceId, oldSnapshot,
+                            attempt.getParriedTicks(), attempt.getStunTicks());
+            if (actor instanceof ServerPlayer player && result.isAccepted()) {
+                LeaderStateSynchronizer.confirmParry(player, target, result == ParryResult.ABSORBED);
             }
-            return commitParried(target, actor, sourceId, oldSnapshot,
-                    attempt.getParriedTicks(), attempt.getStunTicks());
+            return result;
         } finally {
             ACTIVE_PARRY_TRANSITIONS.remove(target.getUUID());
         }

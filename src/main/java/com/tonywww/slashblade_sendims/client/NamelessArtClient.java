@@ -73,8 +73,8 @@ public final class NamelessArtClient {
             event.enqueueWork(() -> {
                 ResourceLocation motion = new ResourceLocation(SlashBlade.MODID, "model/pa/player_motion.vmd");
                 var animations = PlayerAnimationOverrider.getInstance().getAnimation();
-                animations.put(NamelessThreefold.ID, new VmdAnimation(motion, 400, 451, false));
-                animations.put(NamelessThreefold.PURSUIT_ID, new VmdAnimation(motion, 918, 957, false));
+                animations.put(NamelessThreefold.ID, () -> new VmdAnimation(motion, 400, 451, false));
+                animations.put(NamelessThreefold.PURSUIT_ID, () -> new VmdAnimation(motion, 918, 957, false));
             });
         }
     }

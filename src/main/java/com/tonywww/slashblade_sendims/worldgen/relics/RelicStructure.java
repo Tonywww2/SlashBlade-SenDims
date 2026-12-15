@@ -6,6 +6,7 @@ import com.tonywww.slashblade_sendims.worldgen.SaturnRingWorldGenRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
@@ -22,7 +23,11 @@ public final class RelicStructure extends Structure {
             Registries.NOISE_SETTINGS, ResourceLocation.fromNamespaceAndPath("sdbf", "deep_realm_level_1"));
 
     public static boolean isDeepOne(GenerationContext context) {
-        return context.chunkGenerator() instanceof NoiseBasedChunkGenerator noise && noise.stable(DEEP_ONE);
+        return isDeepOne(context.chunkGenerator());
+    }
+
+    public static boolean isDeepOne(ChunkGenerator generator) {
+        return generator instanceof NoiseBasedChunkGenerator noise && noise.stable(DEEP_ONE);
     }
 
     private record Part(ResourceLocation id, BlockPos offset) {
@@ -77,7 +82,7 @@ public final class RelicStructure extends Structure {
         this.wings=List.copyOf(wings);
         this.ties=List.copyOf(ties);
         this.buffers=List.copyOf(buffers);
-        if (ids.isEmpty() || !Set.of("deep_mine","deep_cave","deep_acid","deep_roof","deep_shore",
+        if (ids.isEmpty() || !Set.of("deep_mine","deep_cave","deep_temple","deep_apron","deep_acid","deep_roof","deep_shore",
             "under","cloud","ring","belt","tree","surface","end","nether","hive").contains(site))
             throw new IllegalArgumentException("Invalid site " + site);
     }

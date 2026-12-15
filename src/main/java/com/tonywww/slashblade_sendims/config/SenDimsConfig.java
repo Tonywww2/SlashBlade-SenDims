@@ -43,6 +43,7 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.BooleanValue GRINDER_GEOMETRY;
     public static final ForgeConfigSpec.IntValue GRINDER_CACHE_MIB;
     public static final ForgeConfigSpec.BooleanValue SLASHBLADE_OBJ;
+    public static final ForgeConfigSpec.BooleanValue SLASHBLADE_BATCHES;
     public static final ForgeConfigSpec.EnumValue<ClientPerformanceConfig.SlashBladeVisualMode> SLASHBLADE_VISUAL_MODE;
     public static final ForgeConfigSpec.IntValue CAMPFIRE_SMOKE_DISTANCE;
     public static final ForgeConfigSpec.IntValue SPAWNER_CLIENT_TICK_DISTANCE;
@@ -87,6 +88,8 @@ public final class SenDimsConfig {
                 .defineInRange("grinderCacheMiB", 2, 0, 16);
         SLASHBLADE_OBJ = builder.comment("Reuse OBJ face math scratch data. Live vertices, UV, light and render override events are preserved.")
                 .define("slashbladeObjSubmission", true);
+        SLASHBLADE_BATCHES = builder.comment("Reuse matching SlashBlade triangle batches after checking pose, live geometry, light and shader attributes. Requires slashbladeObjSubmission.")
+                .define("slashbladeBatches", true);
         SLASHBLADE_VISUAL_MODE = builder.worldRestart().comment(
                         "Client only. Restart Minecraft after changing this setting.",
                         "OFF loads and renders the normal models. TEXTURE and NAME_ONLY skip loading SlashBlade OBJ models.",
