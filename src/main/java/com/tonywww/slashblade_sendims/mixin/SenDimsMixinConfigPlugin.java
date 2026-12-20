@@ -25,6 +25,10 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
             return false;
         }
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        if (mixinClassName.endsWith(".SketchViewportMixin")
+                && classLoader.getResource("com/maxim/resolutionscaler/render/WorldRenderHook.class") == null) {
+            return false;
+        }
         if ((mixinClassName.endsWith(".RegionalTreeMixin") || mixinClassName.endsWith(".RegionalLookupMixin"))
                 && (classLoader.getResource("terrablender/worldgen/IExtendedParameterList.class") == null
                 || classLoader.getResource("org/embeddedt/modernfix/world/gen/FlatClimateTree.class") == null)) {

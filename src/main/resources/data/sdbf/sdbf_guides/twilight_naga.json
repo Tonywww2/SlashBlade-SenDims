@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "娜迦的挑战与解锁",
+    "en_us": "Naga Challenge & Unlock"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "需先击败九头蛇，娜迦的刷怪笼才会激活。",
+        "en_us": "Defeat the Hydra first so the Naga's spawner becomes active."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "advancement",
+            "id": "twilightforest:progress_hydra"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fight",
+      "text": {
+        "zh_cn": "娜迦蓄力时可以招架；蓄力结束后会斩出两道幻影刃，先闪避再趁机反击。",
+        "en_us": "You can parry during the Naga's wind-up; dodge both phantom blades afterward before countering."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "advancement",
+            "id": "twilightforest:progress_naga"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "击败娜迦后便可前往黑暗森林，出发前记得带上任意首领奖杯。",
+        "en_us": "With the Naga defeated, head to the Dark Forest—remember to bring a boss trophy."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

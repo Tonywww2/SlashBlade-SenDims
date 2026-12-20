@@ -1,0 +1,81 @@
+{
+  "title": {
+    "zh_cn": "开采月面陨铁",
+    "en_us": "Mining Lunar Meteorites"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "moon",
+      "text": {
+        "zh_cn": "备足氧气后前往月球，在地表寻找陨石坑。",
+        "en_us": "Bring plenty of oxygen to the Moon and find a surface crater."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:moon"
+      }
+    },
+    {
+      "id": "mine",
+      "text": {
+        "zh_cn": "踩上 [陨石矿石] 会着火，请站在坑边挖掘并拾取 [粗陨铁]。",
+        "en_us": "Standing on [Meteorite Ore] sets you on fire; mine from the crater rim and collect [Raw Meteorite]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "confluence:raw_meteorite"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:confluence:meteorite_ore"
+    },
+    {
+      "id": "smelt",
+      "text": {
+        "zh_cn": "将 [粗陨铁] 放入 [熔炉] 烧炼，取出 [陨铁锭]。",
+        "en_us": "Smelt the [Raw Meteorite] in a [Furnace] and collect the [Meteorite Ingot]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "confluence:meteorite_ingot"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:furnace"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "继续开采前记得留意氧气余量，并尽量沿着坑缘移动。",
+        "en_us": "Keep an eye on your remaining oxygen and stick to the crater rim as you mine more."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

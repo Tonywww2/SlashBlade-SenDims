@@ -1,0 +1,36 @@
+{
+  "title": {
+    "zh_cn": "开局采集与补种",
+    "en_us": "First Island Harvest"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "replant",
+      "text": {
+        "zh_cn": "拿到第一根 [竹子] 后，先把一根 [竹子] 种回 [泥土] 等合适方块上，确保竹林不会断种。",
+        "en_us": "After getting your first [Bamboo], replant one piece on [Dirt] or other suitable soil so your supply never runs out."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:bamboo_replanted"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "split",
+      "text": {
+        "zh_cn": "之后可以用 JEI 查看 [竹子] 的用途并制成竹材。等它重新长高后，保留最底节再收割即可持续再生。",
+        "en_us": "Check [Bamboo] uses in JEI to craft building material. On future harvests, leave the bottom stalk so it regrows."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

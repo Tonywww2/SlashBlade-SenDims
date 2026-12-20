@@ -1,0 +1,106 @@
+{
+  "title": {
+    "zh_cn": "识别首领与招架",
+    "en_us": "Spotting & Parrying Leaders"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "tell",
+      "text": {
+        "zh_cn": "留意怪群中属性更强、会施放特殊招式的首领，交战前先留出走位空间并确认行动力充足。",
+        "en_us": "Spot the stronger leader in a pack—it uses special attacks. Leave room to maneuver and make sure you have enough AP."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "red",
+      "text": {
+        "zh_cn": "盯紧首领身上的红色特效，这是可招架特殊攻击的起手信号；没有红光时先保持安全距离。",
+        "en_us": "Watch for the red flash signaling a parryable special attack. Keep your distance whenever no red cue is showing."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿好 [拔刀剑]，准备在首领出红光时用带招架判定的剑技反制。",
+        "en_us": "Hold a [SlashBlade] in your main hand and get ready to counter with a parryable move when the red cue appears."
+      },
+      "prompt": {
+        "zh_cn": "已了解可按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "parry",
+      "text": {
+        "zh_cn": "红光闪现时按住 [{bind:key.sneak}] 配后退或前进，点按 [{bind:key.use}] 使出上斩或迅冲斩，格挡首领的特殊攻击。",
+        "en_us": "At the red cue, hold [{bind:key.sneak}] with back or forward and tap [{bind:key.use}] for Upper Slash or Rapid Slash to parry."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:parry"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "window",
+      "text": {
+        "zh_cn": "成功招架后，自身会回血且首领进入硬直并承受更高伤害，趁机全力输出；高等级首领还可能额外掉落宝石。",
+        "en_us": "A successful parry heals you and staggers the leader for heavy bonus damage. Higher-tier leaders may also drop extra gems."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

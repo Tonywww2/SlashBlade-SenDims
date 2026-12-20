@@ -1,0 +1,98 @@
+{
+  "title": {
+    "zh_cn": "登云寻找巨人矿工",
+    "en_us": "Reaching the Giant Miner"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "beans",
+      "text": {
+        "zh_cn": "从巨魔或宝箱中获取 [魔豆]，种在云层下方的 [肥沃泥土] 上。",
+        "en_us": "Loot [Magic Beans] from trolls or chests and plant them on [Uberous Soil] beneath a cloud."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "twilightforest:magic_beans"
+              },
+              {
+                "type": "has_item",
+                "item": "twilightforest:giant_pickaxe"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:uberous_soil"
+    },
+    {
+      "id": "climb",
+      "text": {
+        "zh_cn": "沿着长出的豆茎登上云上楼阁，击败巨人矿工并拾取 [巨人镐]。",
+        "en_us": "Climb the beanstalk to the cloud cottage, defeat the Giant Miner, and collect his [Giant's Pickaxe]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "twilightforest:giant_pickaxe"
+              },
+              {
+                "type": "advancement",
+                "id": "twilightforest:giants"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "务必留好 [巨人镐]，下一步需要用它制作 [迷宫破坏者]。",
+        "en_us": "Hold onto the [Giant's Pickaxe]—you will need it next to craft the [Mazebreaker]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

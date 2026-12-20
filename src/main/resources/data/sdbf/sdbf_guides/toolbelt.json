@@ -1,0 +1,89 @@
+{
+  "title": {
+    "zh_cn": "腰带与工具调用",
+    "en_us": "Toolbelt Tool Access"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "belt",
+      "text": {
+        "zh_cn": "用 4 根 [线] 合成或备好 [Tetra 腰带]，同时准备一把 [锤子]。",
+        "en_us": "Craft or prepare a [Tetra Toolbelt] using 4 [String], and keep a [Hammer] ready."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "tetra:modular_toolbelt"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "store",
+      "text": {
+        "zh_cn": "佩戴 [Tetra 腰带] 后按 [{bind:tetra.toolbelt.binding.open}] 打开，将 [锤子] 装入工具位。",
+        "en_us": "Equip the [Tetra Toolbelt], press [{bind:tetra.toolbelt.binding.open}] to open it, and store your [Hammer] in a tool slot."
+      },
+      "prompt": {
+        "zh_cn": "完成后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "[右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "选一项需要 [锤子] 的工序，确认工具条件是否亮起；若未满足，请检查腰带槽位、工具等级与耐久。",
+        "en_us": "Pick an operation requiring a [Hammer] and verify the tool icon lights up. If not, check belt slot, tier, and durability."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    }
+  ]
+}

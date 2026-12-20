@@ -44,20 +44,46 @@ public final class GuideConditions {
 
     static final Condition FALSE = () -> false;
 
-    public static Condition parse(JsonElement element) {
-        if (element.isJsonArray()) return all(list(element.getAsJsonArray()));
+    record Goal(Condition condition, boolean advanceKey) {}
+
+    /**
+     * 逐步确认时把“→”从判定树里取出，只用于翻页。不能直接把它替换成
+     * true 或 false，否则 any 会被绕过，或 all 永远无法满足。纯翻页步骤无需检测。
+     */
+    static Goal goal(JsonElement element, boolean confirm) {
+        if (element == null || element.isJsonNull()) return new Goal(null, false);
+        if (element.isJsonArray()) return group(element.getAsJsonArray(), true, confirm);
         JsonObject o = element.getAsJsonObject();
         String type = GsonHelper.getAsString(o, "type");
+        if (type.equals("all") || type.equals("any")) {
+            return group(GsonHelper.getAsJsonArray(o, "of"), type.equals("all"), confirm);
+        }
+        boolean arrow = type.equals("key") && "key.keyboard.right".equals(GsonHelper.getAsString(o, "key", ""));
+        return new Goal(arrow && confirm ? null : leaf(o, type), arrow);
+    }
+
+    private static Goal group(JsonArray arr, boolean all, boolean confirm) {
+        List<Condition> parts = new ArrayList<>(arr.size());
+        boolean arrow = false;
+        for (JsonElement e : arr) {
+            Goal child = goal(e, confirm);
+            arrow |= child.advanceKey();
+            if (child.condition() != null) parts.add(child.condition());
+        }
+        if (parts.isEmpty() && arrow) return new Goal(null, true);
+        Condition[] of = parts.toArray(Condition[]::new);
+        return new Goal(() -> {
+            for (Condition c : of) if (c.test() != all) return !all;
+            return all;
+        }, arrow);
+    }
+
+    public static Condition parse(JsonElement element) {
+        return goal(element, false).condition();
+    }
+
+    private static Condition leaf(JsonObject o, String type) {
         switch (type) {
-            case "all":
-                return all(list(GsonHelper.getAsJsonArray(o, "of")));
-            case "any": {
-                Condition[] of = list(GsonHelper.getAsJsonArray(o, "of"));
-                return () -> {
-                    for (Condition c : of) if (c.test()) return true;
-                    return false;
-                };
-            }
             case "not": {
                 Condition of = parse(o.get("of"));
                 return () -> !of.test();
@@ -171,19 +197,6 @@ public final class GuideConditions {
     private static KeyMapping mapping(String name) {
         for (KeyMapping k : Minecraft.getInstance().options.keyMappings) if (k.getName().equals(name)) return k;
         return null;
-    }
-
-    private static Condition[] list(JsonArray arr) {
-        List<Condition> out = new ArrayList<>(arr.size());
-        for (JsonElement e : arr) out.add(parse(e));
-        return out.toArray(new Condition[0]);
-    }
-
-    private static Condition all(Condition[] of) {
-        return () -> {
-            for (Condition c : of) if (!c.test()) return false;
-            return true;
-        };
     }
 
     /** "*" 任意非空物品；"#ns:tag" 物品标签；其余按物品 id。 */

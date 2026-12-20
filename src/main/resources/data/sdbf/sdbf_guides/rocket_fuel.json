@@ -1,0 +1,119 @@
+{
+  "title": {
+    "zh_cn": "精炼一次发射的燃料",
+    "en_us": "Refining Fuel for One Launch"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "oil",
+      "text": {
+        "zh_cn": "一次发射需要 3 桶石油，先备好 [石油桶]（可分批倒入）。",
+        "en_us": "Prepare 3 [Oil Buckets] for a single launch (you can feed them in batches)."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "ad_astra:oil_bucket"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "打开已通电的 [燃油精炼机]。",
+        "en_us": "Open a powered [Fuel Refinery]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:refinery"
+      },
+      "anchor": "block:ad_astra:fuel_refinery"
+    },
+    {
+      "id": "in",
+      "text": {
+        "zh_cn": "在输入槽放入 [石油桶]；若用管道供油，请在侧面配置中开启自动抽入。",
+        "en_us": "Put an [Oil Bucket] in the input slot, or enable auto-pull on the input side if using pipes."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:refinery"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 1,
+                "item": "ad_astra:oil_bucket"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:refinery"
+      },
+      "anchor": "slot:1"
+    },
+    {
+      "id": "output",
+      "text": {
+        "zh_cn": "用空 [铁桶] 取出 [燃油桶]；若外部管道无法输入，请检查抽入面配置与电量。",
+        "en_us": "Collect a [Fuel Bucket] with an empty [Bucket]. If the tank stays empty, check auto-pull settings and power."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "ad_astra:fuel_bucket"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "将剩余石油一并精炼，给火箭加注完毕后记得核对燃料表。",
+        "en_us": "Refine the remaining oil, fuel your rocket, and double-check its fuel gauge."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

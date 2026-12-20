@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "克苏鲁之脑的召唤条件",
+    "en_us": "Summoning Brain of Cthulhu"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在祭坛合成 [血腥脊椎] 并拿在手上。",
+        "en_us": "Craft a [Bloody Spine] at an altar and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:bloody_spine"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "前往深境一层，寻找覆盖着 [猩红石] 与 [猩红草] 的猩红洞穴。",
+        "en_us": "In Deep Realm I, find a Crimson cave lined with [Crimstone] and [Crimson Grass]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_one"
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境一层的猩红洞穴且准备妥当后，按 [{bind:key.use}] 召唤。",
+        "en_us": "Once inside a Deep Realm I Crimson cave and ready, press [{bind:key.use}] to summon."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "每击碎第 3 颗 [猩红之心] 也会直接召唤克苏鲁之脑，探索时请留意计数。",
+        "en_us": "Breaking every third [Crimson Heart] also summons Brain of Cthulhu—keep track as you break them."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

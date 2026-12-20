@@ -1,0 +1,17 @@
+{
+  "textures": {"skin":"twilightforest:model/nagahead"},
+  "elements": [
+    {
+      "name": "naga",
+      "from": [0,0,0], "to": [16,16,16],
+      "faces": {
+        "up": {"uv":[4,0,8,8],"texture":"#skin"},
+        "down": {"uv":[8,8,12,0],"texture":"#skin"},
+        "south": {"uv":[4,8,8,16],"texture":"#skin"},
+        "north": {"uv":[12,8,16,16],"texture":"#skin"},
+        "west": {"uv":[0,8,4,16],"texture":"#skin"},
+        "east": {"uv":[8,8,12,16],"texture":"#skin"}
+      }
+    }
+  ]
+}

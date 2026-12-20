@@ -1,0 +1,76 @@
+{
+  "title": {
+    "zh_cn": "验证 ME 网络读写",
+    "en_us": "Testing ME Network Access"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "sample",
+      "text": {
+        "zh_cn": "在空 [木桶] 里放 1 根 [木棍]，贴上 [ME 存储总线]，用 [ME 玻璃线缆] 连起 [ME 终端] 和发电机。",
+        "en_us": "Put 1 [Stick] in an empty [Barrel], attach an [ME Storage Bus] to it, and link your [ME Terminal] and generator with [ME Glass Cable]."
+      },
+      "prompt": {
+        "zh_cn": "接好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:minecraft:barrel"
+    },
+    {
+      "id": "terminal",
+      "text": {
+        "zh_cn": "打开 [ME 终端]。若显示离线，请排查供电与频道；注意每个 ME 网络只能放一台 [水晶共振发电机]。",
+        "en_us": "Open the [ME Terminal]. If it is offline, check power and channels—use only one [Crystal Resonance Generator] per ME network."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:ae"
+      },
+      "anchor": "block:ae2:cable_bus"
+    },
+    {
+      "id": "read",
+      "text": {
+        "zh_cn": "在终端中搜索 [木棍]。若搜不到，请确认 [ME 存储总线] 已紧贴 [木桶]，且不要误用不传数据的 [石英纤维]。",
+        "en_us": "Search for the [Stick]. If it is missing, verify the [ME Storage Bus] faces the [Barrel]—[Quartz Fiber] carries power only, not data."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:ae"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:ae_sample"
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:ae"
+      }
+    },
+    {
+      "id": "return",
+      "text": {
+        "zh_cn": "从终端取出这根 [木棍] 再放回，打开原 [木桶] 核对数量。今后可加装 [ME 驱动器] 和存储元件扩容。",
+        "en_us": "Withdraw and return the [Stick], then verify it inside the original [Barrel]. Add an [ME Drive] and storage cells later to expand."
+      },
+      "prompt": {
+        "zh_cn": "完成后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

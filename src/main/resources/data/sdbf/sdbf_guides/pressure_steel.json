@@ -1,0 +1,109 @@
+{
+  "title": {
+    "zh_cn": "压力室加工压缩铁",
+    "en_us": "Making Compressed Iron"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "initial",
+      "text": {
+        "zh_cn": "首批 [压缩铁锭] 可用 [土星环合金锭] 爆炸合成，但会有损耗；备齐后即可搭建压力室。",
+        "en_us": "Get your first [Compressed Iron Ingot] via the [Saturn Ring Alloy Ingot] explosion recipe (with losses), then build a chamber."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "pneumaticcraft:ingot_iron_compressed"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "steel",
+      "text": {
+        "zh_cn": "手持 [钢锭]，通过输入端 [压力室接口] 送入密闭的压力室。",
+        "en_us": "Hold a [Steel Ingot] and feed it into a sealed chamber through the input [Pressure Chamber Interface]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "#forge:ingots/steel"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:pneumaticcraft:pressure_chamber_interface"
+    },
+    {
+      "id": "pressure",
+      "text": {
+        "zh_cn": "查看 [压力室气阀] 读数，配方至少需要 2.0 压力；若气压不升，检查室体是否漏气。",
+        "en_us": "Check the [Pressure Chamber Valve]: this recipe needs at least 2.0 pressure. Inspect the casing if pressure stalls."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:pneumaticcraft:pressure_chamber_valve"
+    },
+    {
+      "id": "output",
+      "text": {
+        "zh_cn": "从输出端 [压力室接口] 取出 [压缩铁锭]，核对产出数量。",
+        "en_us": "Collect the [Compressed Iron Ingot] from the output [Pressure Chamber Interface] and check the yield."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:more_iron"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "压力室后续同样以 [钢锭] 为原料，可随时重复批量加工。",
+        "en_us": "You can keep feeding [Steel Ingots] into the chamber for repeat batches."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

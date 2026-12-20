@@ -1,0 +1,129 @@
+{
+  "title": {
+    "zh_cn": "激活与因子继承",
+    "en_us": "Activation and inheritance"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "打开 [三女神像]；若想继承因子，先准备好两份 [马娘的意志]。",
+        "en_us": "Open the [Three Goddesses Statue]. Bring two [Umamusume Spirit] items if you want to inherit factors."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:goddess"
+      },
+      "anchor": "block:umapyoi:three_goddess|umapyoi:three_goddess_upper"
+    },
+    {
+      "id": "parents",
+      "text": {
+        "zh_cn": "查看两侧因子槽：需要继承时各放入一份 [马娘的意志] 并核对「体质」等因子。",
+        "en_us": "Check both parent slots: insert an [Umamusume Spirit] in each to compare factors like \"Constitution\"."
+      },
+      "prompt": {
+        "zh_cn": "暂不继承可直接按 [→] 跳过。",
+        "en_us": "Press [→] to skip inheritance."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:goddess"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "all",
+                "of": [
+                  {
+                    "type": "slot_item",
+                    "slot": 1,
+                    "item": "*"
+                  },
+                  {
+                    "type": "slot_item",
+                    "slot": 2,
+                    "item": "*"
+                  }
+                ]
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:goddess"
+      }
+    },
+    {
+      "id": "soul",
+      "text": {
+        "zh_cn": "把 [褪色马娘之魂] 放进顶部槽位，静待激活进度完成。",
+        "en_us": "Place a [Faded Umamusume Soul] in the top slot and wait for activation to finish."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:goddess"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "*"
+              },
+              {
+                "type": "slot_item",
+                "slot": 3,
+                "item": "umapyoi:uma_soul"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:0",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:goddess"
+      }
+    },
+    {
+      "id": "result",
+      "text": {
+        "zh_cn": "从结果格取出激活后的 [马娘之魂]，顺便查看继承到的因子。",
+        "en_us": "Take the activated [Umamusume Soul] from the output slot and inspect its inherited factors."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "umapyoi:uma_soul"
+      },
+      "anchor": "slot:3"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "保持未本格化状态，即可继续训练属性和学习技能。",
+        "en_us": "Keep it unfinalized so you can continue training stats and learning skills."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

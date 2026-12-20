@@ -1,0 +1,110 @@
+{
+  "title": {
+    "zh_cn": "铁砧精炼与锻造数",
+    "en_us": "Refining at an anvil"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "anvil",
+      "text": {
+        "zh_cn": "带上 [拔刀剑] 与 [耀魂]，先记下当前的锻造数，再打开 [铁砧]。",
+        "en_us": "Bring a [SlashBlade] and [Proudsoul], note the current refine count, and open an [Anvil]."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "minecraft:anvil"
+      },
+      "anchor": "block:minecraft:anvil|minecraft:chipped_anvil|minecraft:damaged_anvil"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "左侧放入目标刀，右侧放入对应等级的 [耀魂] 材料。",
+        "en_us": "Place the blade in the left slot and a matching tier of [Proudsoul] material on the right."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "minecraft:anvil"
+          },
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "*"
+              },
+              {
+                "type": "slot_item",
+                "slot": 1,
+                "item": "#slashblade:proudsouls"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "screen_open",
+        "screen": "minecraft:anvil"
+      }
+    },
+    {
+      "id": "preview",
+      "text": {
+        "zh_cn": "查看右侧产物的锻造数是否提升；若已达到当前材料的强化上限，请换用更高级的耀魂。",
+        "en_us": "Check if the output's refine count increased. If it hits this tier's cap, switch to a higher-grade proudsoul."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "minecraft:anvil"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:refine_preview"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:2",
+      "requires": {
+        "type": "screen_open",
+        "screen": "minecraft:anvil"
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "zh_cn": "确认经验消耗后再决定是否取出，取出后记得再核对一次锻造数——锻造数越高，伤害越强。",
+        "en_us": "Check the XP cost before taking the blade, then recheck its refine count afterward—higher refinement boosts damage."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

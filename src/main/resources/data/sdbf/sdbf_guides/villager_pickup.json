@@ -1,0 +1,37 @@
+{
+  "title": {
+    "zh_cn": "收纳村民",
+    "en_us": "Picking Up Villagers"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "collect",
+      "text": {
+        "zh_cn": "先空出一格背包，空手按住 [{bind:key.sneak}] 并对准村民按 [{bind:key.use}]，即可将村民收入背包。",
+        "en_us": "Free an inventory slot. Empty-handed, hold [{bind:key.sneak}] and press [{bind:key.use}] on a villager to pick them up."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "easy_villagers:villager"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "job",
+      "text": {
+        "zh_cn": "把未锁定职业的村民放入 [村民交易所]：配 [制箭台] 可换 [绿宝石]，配 [讲台] 可刷 [附魔书]。",
+        "en_us": "Place an unlocked villager in a [Trader]: use a [Fletching Table] for [Emerald] trades, or a [Lectern] for [Enchanted Book] rolls."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:easy_villagers:trader"
+    }
+  ]
+}

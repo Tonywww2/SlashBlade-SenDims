@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "skin": "minecraft:entity/chest/normal"
+  },
+  "elements": [
+    {
+      "name": "lid",
+      "from": [1,9,1],
+      "to": [15,14,15],
+      "faces": {
+        "up": {"uv":[7,3.5,10.5,0],"texture":"#skin"},
+        "south": {"uv":[14,4.75,10.5,3.5],"texture":"#skin"},
+        "east": {"uv":[10.5,4.75,7,3.5],"texture":"#skin"},
+        "north": {"uv":[7,4.75,3.5,3.5],"texture":"#skin"},
+        "west": {"uv":[3.5,4.75,0,3.5],"texture":"#skin"}
+      }
+    },
+    {
+      "name": "lock",
+      "from": [7,7,15],
+      "to": [9,11,16],
+      "faces": {
+        "up": {"uv":[0.75,0.25,1.25,0],"texture":"#skin"},
+        "south": {"uv":[1.5,1.25,1,0.25],"texture":"#skin"},
+        "east": {"uv":[1,1.25,0.75,0.25],"texture":"#skin"},
+        "north": {"uv":[0.75,1.25,0.25,0.25],"texture":"#skin"},
+        "west": {"uv":[0.25,1.25,0,0.25],"texture":"#skin"}
+      }
+    },
+    {
+      "name": "bottom",
+      "from": [1,0,1],
+      "to": [15,10,15],
+      "faces": {
+        "up": {"uv":[7,8.25,10.5,4.75],"texture":"#skin"},
+        "south": {"uv":[14,10.75,10.5,8.25],"texture":"#skin"},
+        "east": {"uv":[10.5,10.75,7,8.25],"texture":"#skin"},
+        "north": {"uv":[7,10.75,3.5,8.25],"texture":"#skin"},
+        "west": {"uv":[3.5,10.75,0,8.25],"texture":"#skin"}
+      }
+    }
+  ]
+}

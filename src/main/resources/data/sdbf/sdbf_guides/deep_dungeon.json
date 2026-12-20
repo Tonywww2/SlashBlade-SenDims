@@ -1,0 +1,70 @@
+{
+  "title": {
+    "zh_cn": "从门楼到地牢",
+    "en_us": "From Gatehouse to Dungeon"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入深境一层，整个维度一共只会生成三座地牢。",
+        "en_us": "Enter Deep Realm I—only three dungeons generate in the entire dimension."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_one"
+      }
+    },
+    {
+      "id": "map",
+      "text": {
+        "zh_cn": "在距原点约 1,000～2,000 格的洞穴地面寻找门楼，可借助结构 [地图] 定位。",
+        "en_us": "Search cave floors 1,000–2,000 blocks from the origin for a gatehouse; a structure [Map] helps."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "minecraft:filled_map"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "text": {
+        "zh_cn": "找到门楼后先停在竖井上方；若未击败骷髅王就闯入大厅，会直接引来地牢守卫。",
+        "en_us": "Stop above the shaft—entering the hall before defeating Skeletron summons a Dungeon Guardian."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "先在夜间找门楼前的老人解除诅咒，击败骷髅王后再沿竖井下行探索。",
+        "en_us": "Speak to the Old Man at night to lift the curse, and defeat Skeletron before descending the shaft."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

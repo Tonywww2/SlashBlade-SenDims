@@ -1,0 +1,51 @@
+{
+  "title": {
+    "zh_cn": "特殊行动",
+    "en_us": "Special Moves"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿起 [拔刀剑]，找一块空地练习特殊行动。",
+        "en_us": "Hold a [SlashBlade] in your main hand and find an open area to practice special moves."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "move",
+      "text": {
+        "zh_cn": "朝任意方向移动时按 [{bind:key.slashblade.special_move}] 闪避，在无敌瞬间避开伤害还能恢复行动力。",
+        "en_us": "Move in any direction and press [{bind:key.slashblade.special_move}] to dodge. Evading a hit during invulnerability restores AP."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "blink",
+      "text": {
+        "zh_cn": "向前移动、按住 [潜行] 并按 [{bind:key.slashblade.special_move}]：锁定目标时瞬移至其前上方，未锁定时向上跃起。",
+        "en_us": "Move forward, hold [Sneak], and press [{bind:key.slashblade.special_move}] to warp above a locked target, or leap upward if unlocked."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "哥布林军队的召唤条件",
+    "en_us": "Summoning the Goblin Army"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在深境一层击败侦察兵收集 [破布]，用 [织布机] 合成 [哥布林战旗] 并拿在手中。",
+        "en_us": "Collect [Tattered Cloth] from scouts in Deep Realm I, craft a [Goblin Battle Standard] at a [Loom], and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:goblin_battle_standard"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "前往深境二层，先选好便于迎战的防守位置。",
+        "en_us": "Head to Deep Realm II and pick a solid spot to defend."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_two"
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境二层并选好防守地点，准备好后按 [{bind:key.use}] 召唤。",
+        "en_us": "Confirm your defensive spot in Deep Realm II, then press [{bind:key.use}] when ready."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "破坏过 [暗影珠] 或 [猩红之心] 后，哥布林军队也可能自然来袭。",
+        "en_us": "Once you have broken a [Shadow Orb] or [Crimson Heart], the Goblin Army can also invade naturally."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

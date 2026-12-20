@@ -1,0 +1,83 @@
+{
+  "title": {
+    "zh_cn": "发射前的呼吸与耐火检查",
+    "en_us": "Preflight Breathing & Heat Check"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "helmet",
+      "text": {
+        "zh_cn": "在 [铁砧] 上为头盔附上「太空呼吸」并佩戴。",
+        "en_us": "Enchant a helmet with \"Space Breathing\" at an [Anvil] and wear it."
+      },
+      "prompt": {
+        "zh_cn": "若使用其他供氧装备，可按 [→] 跳过。",
+        "en_us": "If using other life support, press [→] to skip."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:space_helmet"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "can",
+      "text": {
+        "zh_cn": "用 [氧气装载机] 给 [氧气罐] 充满氧气，并随身放进背包。",
+        "en_us": "Fill an [Oxygen Can] at the [Oxygen Loader] and keep it in your inventory."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "ad_astra_giselle_addon:oxygen_can"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oxygen",
+      "text": {
+        "zh_cn": "乘坐 [一阶火箭] 升空前，务必确认罐内实际余量并为返程留氧，空罐无法供氧。",
+        "en_us": "Before launching a [Tier 1 Rocket], check the can's fill level and reserve oxygen for your return; empty cans provide none."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "日后乘 [三阶火箭] 前往金星时，还需准备「太空耐火」附魔或抗火效果。",
+        "en_us": "When flying a [Tier 3 Rocket] to Venus later, also bring the \"Space Fire Proof\" enchantment or Fire Resistance."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

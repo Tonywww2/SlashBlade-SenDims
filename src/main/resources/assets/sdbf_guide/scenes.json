@@ -1,0 +1,4476 @@
+[
+  {
+    "id": "bonsai",
+    "item": "bonsaitrees3:bonsaipot",
+    "title": "Automating a Bonsai Pot",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Start with a [Chest] that has free slots, and leave space above it.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Place the [Bonsai Pot] directly on top of the [Chest], then add soil and a matching sapling.",
+        "show": [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:oak_sapling"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Put an [Axe] into the pot's tool slot, and replace it once it breaks.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:stone_axe"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Place a [Hopper] inside the pot's output upgrade slot—no extra [Hopper] is needed between the pot and the [Chest].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:hopper"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "After a growth cycle, check the [Chest] for logs. If nothing arrives, check your [Axe] and available space.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "minecraft:oak_log"
+      }
+    ]
+  },
+  {
+    "id": "villagers",
+    "item": "easy_villagers:villager",
+    "title": "Moving Villagers and Picking Jobs",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "text": "With an empty hand, [Sneak] + [Right-Click] a villager to pick them up into your inventory.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "mob": "minecraft:villager",
+        "icon": ""
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Pair an unlocked villager with a [Fletching Table] to look for a [Stick]-to-[Emerald] trade.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:stick"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Use a [Lectern] for [Enchanted Book] offers instead. Always check the trades first, as one trade locks the job.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:enchanted_book"
+      }
+    ]
+  },
+  {
+    "id": "trader",
+    "item": "easy_villagers:trader",
+    "title": "Setting Up a Trader",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Trader], and prepare an employable villager along with a workstation.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Insert the villager into the [Trader] first, then add the workstation.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "easy_villagers:villager"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "With a [Lectern] installed, open the trade screen and review the [Enchanted Book] and price before trading.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "minecraft:lectern"
+      }
+    ]
+  },
+  {
+    "id": "breeder",
+    "item": "easy_villagers:breeder",
+    "title": "Running a Villager Breeder",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Breeder] and bring two adult villagers.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "easy_villagers:villager"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Insert both adults into the [Breeder], then open it and supply food such as [Bread].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:bread"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Keep the output slots clear so you can collect the baby villager once breeding finishes.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "easy_villagers:villager"
+      }
+    ]
+  },
+  {
+    "id": "tofu_press",
+    "item": "tofucraft:blocktofuishi",
+    "title": "Two-Stage Tofu Forging",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Start with [Kinu Tofu Block] or [Momen Tofu Block]—or jump to the second stage if you already have [Ishi Tofu Block].",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Open a [Tetra Workbench], place the tofu block in the center, and hammer it using a tier 2 or better [Tetra Hammer].",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "tofucraft:blocktofukinu"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "The first pass yields an [Ishi Tofu Block]. Verify the result before moving on.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "tofucraft:blocktofuishi"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Hammer the [Ishi Tofu Block] a second time to forge [Metal Tofu].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "tofucraft:tofumetal"
+      }
+    ]
+  },
+  {
+    "id": "deep_gate",
+    "item": "biomemakeover:cracked_bricks",
+    "title": "Entering Deep Realm I",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "In the Overworld, lay a solid 3×3 base of [Cracked Bricks], including the center.",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Place a single [Bricks] block on top of the center—10 blocks in total.",
+        "show": [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 45
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Sneak] + [Right-Click] the [Bricks] empty-handed to preview the pattern and spot missing blocks.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "icon": ""
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Stand up and [Right-Click] the [Bricks] with your [Deep Realm Certificate] to travel. Bring a [Stick] for the return trip.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "slashblade_sendims:deeprealm_certificate"
+      }
+    ]
+  },
+  {
+    "id": "platform",
+    "item": "industrial_platform:industrial_platform",
+    "title": "Previewing an Industrial Platform",
+    "size": 7,
+    "scale": 0.78,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Place the [Industrial Platform] at your target floor level; this scene shows a scaled-down cutaway.",
+        "show": [
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "While standing, [Right-Click] it with a [Fill Adjuster] or wrench to cycle styles and inspect the boundary.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "industrial_platform:fill_adjuster"
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "[Sneak] + [Right-Click] empty-handed to open the build menu and verify the dimensions and fill layers.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "icon": ""
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Clear nearby machines and [Chest]s first, then supply materials and click \"Build\"—or [Right-Click] with a valid stone.",
+        "show": [],
+        "click": "right",
+        "ticks": 130,
+        "icon": "minecraft:stone"
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "With no extra fill, the checkerboard generates as a single layer flush with the [Industrial Platform].",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            2,
+            1,
+            5
+          ],
+          [
+            4,
+            1,
+            1,
+            5,
+            1,
+            5
+          ],
+          [
+            3,
+            1,
+            1,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            4,
+            3,
+            1,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "replace": "minecraft:white_concrete"
+      },
+      {
+        "at": [
+          2,
+          3,
+          2
+        ],
+        "text": "Here is the space taken by two upper fill layers. Check clearance above and below before building, and light it up afterward.",
+        "show": [
+          [
+            1,
+            2,
+            1,
+            5,
+            3,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 45,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "logic_storage",
+    "item": "integratedterminals:part_terminal_storage",
+    "title": "Linking Storage to a Terminal",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          1
+        ],
+        "text": "Set down two containers and leave a [Stick] in the left [Chest] for testing.",
+        "show": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:stick"
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Attach an [Item Interface] to the [Chest], facing inward toward it.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "integratedtunnels:part_interface_item"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Mount a second [Item Interface] on the [Barrel]—a [Logic Cable] alone cannot read its contents.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "integratedtunnels:part_interface_item"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Connect both [Item Interface]s into one network using [Logic Cable].",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "integrateddynamics:cable"
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Install the [Storage Terminal] on a free cable face and search for the [Stick]. If a container is missing, check its interface.",
+        "show": [
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "integratedterminals:part_terminal_storage"
+      }
+    ]
+  },
+  {
+    "id": "ae_basics",
+    "item": "ae2:storage_bus",
+    "title": "Building a Minimal ME Network",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Place a [Crystal Resonance Generator] (limit one per ME network). Use an [Energy Acceptor] when you need external FE.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Place a [Barrel] one block away from the generator and drop a [Stick] inside.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:stick"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Attach an [ME Storage Bus] to the side of the [Barrel] facing the generator.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "ae2:storage_bus"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Link the bus and generator with [Fluix ME Glass Cable]. [Quartz Fiber] carries power only and cannot transmit data.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "turn": -35,
+        "icon": "ae2:fluix_glass_cable"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Mount an [ME Terminal] on a free face, open it, search for the [Stick], and pull it out to verify the link.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "ae2:terminal"
+      }
+    ]
+  },
+  {
+    "id": "copy_sa",
+    "item": "slashblade:proudsoul_sphere",
+    "title": "Copying SA on a Blade Stand",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Blade Stand] and set a [SlashBlade] with the desired active art onto it.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "mob": "stand",
+        "icon": "slashblade:bladestand_1"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Prepare an enchanted [Proudsoul Sphere] matching an enchantment on the blade at its vanilla max level.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "slashblade:proudsoul_sphere"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Left-Click] the [Blade Stand] with the [Proudsoul Sphere] and inspect the resulting SA.",
+        "show": [],
+        "click": "left",
+        "ticks": 100,
+        "icon": "slashblade:proudsoul_sphere"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Copying an SA requires a [Proudsoul Sphere]; a [Proudsoul Ingot] will not work.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "slashblade:proudsoul_sphere"
+      }
+    ]
+  },
+  {
+    "id": "copy_se",
+    "item": "slashblade:proudsoul_crystal",
+    "title": "Copying SE on a Blade Stand",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Blade Stand] and set a [SlashBlade] with the desired copyable effect onto it.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "mob": "stand",
+        "icon": "slashblade:bladestand_1"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Prepare an enchanted [Proudsoul Crystal] matching an enchantment on the blade at its vanilla max level.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "slashblade:proudsoul_crystal"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Left-Click] the [Blade Stand] with the [Proudsoul Crystal] and inspect the resulting SE.",
+        "show": [],
+        "click": "left",
+        "ticks": 100,
+        "icon": "slashblade:proudsoul_crystal"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Most SEs cannot be copied—verify that the effect is copyable before spending another [Proudsoul Crystal].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "slashblade:proudsoul_crystal"
+      }
+    ]
+  },
+  {
+    "id": "gem_dust",
+    "item": "apotheosis:gem_dust",
+    "title": "Crushing Gems for Gem Dust",
+    "size": 5,
+    "scale": 0.84,
+    "shots": [
+      {
+        "at": [
+          1,
+          0,
+          2
+        ],
+        "text": "Drop a spare Apotheosis [Gem] onto solid ground.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "drop": "apotheosis:gem"
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Drop an [Anvil] straight down onto the [Gem].",
+        "show": [
+          [
+            1,
+            3,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "fall": true,
+        "icon": "minecraft:anvil"
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Pick up the [Gem Dust]. Crushing consumes the original [Gem].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "apotheosis:gem_dust"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "For larger batches, use a [Salvaging Table] instead and check the output preview before salvaging.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "apotheosis:gem"
+      }
+    ]
+  },
+  {
+    "id": "spawner",
+    "item": "minecraft:spawner",
+    "title": "Collecting and Modifying Spawners",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Harvest a [Spawner] with a \"Silk Touch\" tool and place it in your prepared mob area.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:diamond_pickaxe"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Defeat your target mob with \"Capturing\" gear for a chance to drop its [Spawn Egg].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:zombie_spawn_egg"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Using a [Zombie Spawn Egg] as an example, [Right-Click] the [Spawner] and check the mob inside.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:zombie_spawn_egg"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Apply [Sugar] to lower the minimum spawn delay. Check the quest book's modifier entries for other materials and caps.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "minecraft:sugar"
+      }
+    ]
+  },
+  {
+    "id": "housing",
+    "item": "confluence:guide_spawn_egg",
+    "title": "Building a Home for Town NPCs",
+    "size": 7,
+    "scale": 0.76,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Start with a floor that leaves at least a 3×3 clear interior.",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            5,
+            1,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "text": "Build three walls first, leaving the front open while placing furniture.",
+        "show": [
+          [
+            1,
+            2,
+            1,
+            5,
+            4,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            1,
+            4,
+            5
+          ],
+          [
+            5,
+            2,
+            2,
+            5,
+            4,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Place a table or [Crafting Table] inside, along with a chair or [Bed].",
+        "show": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            2,
+            4,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          4
+        ],
+        "text": "Light the interior with a [Torch] or other light source, and keep standing space next to the furniture.",
+        "show": [
+          [
+            2,
+            2,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          2,
+          5
+        ],
+        "text": "Finish the [Door], front wall, and roof. Each incoming NPC needs their own vacant room and specific unlock condition.",
+        "show": [
+          [
+            2,
+            2,
+            5,
+            4,
+            4,
+            5
+          ],
+          [
+            1,
+            5,
+            1,
+            5,
+            5,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "silver_pedestal",
+    "item": "umapyoi:silver_uma_pedestal",
+    "title": "Silver Pedestal and Support Album",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Silver Umamusume Pedestal] and prepare [Carat] or compatible summon tickets.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "umapyoi:jewel"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] the pedestal with the cost to draw common or gold [Faded Umamusume Soul]s.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "umapyoi:jewel"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "To draw support cards instead, [Right-Click] it with a [Book] to convert it into a [Silver Support Album Pedestal].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "replace": "umapyoi:silver_support_album_pedestal",
+        "icon": "minecraft:book"
+      }
+    ]
+  },
+  {
+    "id": "goddess",
+    "item": "umapyoi:three_goddess",
+    "title": "Activating Souls and Inheritance",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Leave one block of headroom above, then place the [Three Goddesses Statue].",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "For factor inheritance, choose two [Umamusume Spirit]s and place them in the side slots first.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "umapyoi:uma_factor_item"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Review the side factors carefully, then place a [Faded Umamusume Soul] into the top slot.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "umapyoi:blank_uma_soul"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Wait for activation to finish, take out the [Umamusume Soul], and inspect its factors before training.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "umapyoi:uma_soul"
+      }
+    ]
+  },
+  {
+    "id": "extractinator",
+    "item": "confluence:extractinator",
+    "title": "Using the Extractinator",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Search underground chests in the Overworld or Deep Realm I to find an [Extractinator].",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Place the [Extractinator] and [Right-Click] it with [Silt Block] to process it.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "confluence:silt_block"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "[Slush Block], [Ocean Gravel], and [Desert Fossil] also work—swap inputs to collect random ores and loot.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "shimmer",
+    "item": "confluence:bottomless_shimmer_bucket",
+    "title": "Shimmer Transmutation",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Locate a Shimmer pool deep beneath the Overworld.",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            4,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Check the transmutation recipe in JEI, then drop your ingredient into the Shimmer from the edge.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "drop": "confluence:life_crystal"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Wait for it to transform and collect the result—some recipes require world hardmode.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "hellforge",
+    "item": "confluence:hellforge",
+    "title": "Smelting in a Hellforge",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Explore Nether towers to find a [Hellforge].",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            3,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Load [Raw Hellstone] into the [Hellforge] and watch it smelt.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "confluence:raw_hellstone"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Collect your [Hellstone Ingot]s. Later in hardmode, cobalt, palladium, mythril, and orichalcum smelt here too.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "confluence:hellstone_ingot"
+      }
+    ]
+  },
+  {
+    "id": "evil_altars",
+    "item": "confluence:demon_altar",
+    "title": "Corruption and Crimson Caves",
+    "size": 7,
+    "scale": 0.83,
+    "shots": [
+      {
+        "at": [
+          1,
+          2,
+          2
+        ],
+        "text": "In Corruption caves, look for [Ebonstone], [Demon Altar]s, and [Shadow Orb]s.",
+        "show": [
+          [
+            0,
+            1,
+            1,
+            2,
+            1,
+            5
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          5,
+          2,
+          2
+        ],
+        "text": "In Crimson caves, look for [Crimstone], [Crimson Altar]s, and [Crimson Heart]s.",
+        "show": [
+          [
+            4,
+            1,
+            1,
+            6,
+            1,
+            5
+          ],
+          [
+            5,
+            2,
+            2
+          ],
+          [
+            5,
+            2,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          2,
+          2
+        ],
+        "text": "Follow the JEI altar recipe and [Right-Click] ingredients onto the altar to craft summon items.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": ""
+      },
+      {
+        "at": [
+          5,
+          2,
+          4
+        ],
+        "text": "Every third [Shadow Orb] or [Crimson Heart] summons its boss, so prepare the arena first.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "turn": 35
+      },
+      {
+        "at": [
+          1,
+          2,
+          2
+        ],
+        "text": "Breaking an altar with ordinary tools hurts badly—wait until you obtain the [Pwnhammer].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "confluence:pwnhammer"
+      }
+    ]
+  },
+  {
+    "id": "wall",
+    "item": "confluence:guide_voodoo_doll",
+    "title": "Choosing a Hardmode Boss",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Head to the Nether first. The mountain form tears through terrain—keep builds and valuables at least 6 chunks clear.",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            4,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 135
+      },
+      {
+        "at": [
+          0,
+          1,
+          2
+        ],
+        "text": "Hold [Right-Click] with the [Guide Voodoo Doll] to switch forms, and check its tooltip before tossing it.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "confluence:guide_voodoo_doll"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Drop the chosen doll into Nether lava. Defeating either form unlocks world hardmode.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "drop": "confluence:guide_voodoo_doll"
+      },
+      {
+        "at": [
+          0,
+          1,
+          2
+        ],
+        "text": "Open the [Treasure Bag] afterward to claim your [Pwnhammer].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "confluence:pwnhammer"
+      }
+    ]
+  },
+  {
+    "id": "hardmode",
+    "item": "confluence:pwnhammer",
+    "title": "Hardmode Ores and Mech Bosses",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Return to Deep Realm I in hardmode and find a [Demon Altar] or [Crimson Altar]—keep at least one intact for crafting.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Smash the altar with your [Pwnhammer]. Hardmode ores unlock progressively across the whole server.",
+        "show": [],
+        "click": "left",
+        "ticks": 100,
+        "replace": "minecraft:air",
+        "icon": "confluence:pwnhammer"
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Gather [Soul of Night] in evil caves and [Soul of Light] in the Hallow.",
+        "show": [],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          4
+        ],
+        "text": "Craft the [Earthshaker Device] or [Dual Flash Lighthouse] at a [Mythril Anvil] or [Orichalcum Anvil], then use it at night in Deep Realm II.",
+        "show": [
+          [
+            2,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "confluence:earthshaker_device"
+      }
+    ]
+  },
+  {
+    "id": "ritual_warden",
+    "item": "kubejs:finale_sigil",
+    "title": "Twilight Blade Warden Ritual",
+    "size": 5,
+    "scale": 0.86,
+    "shots": [
+      {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "text": "Build only on the Final Castle's central summit platform—no second warden can spawn within 48 blocks.",
+        "show": [],
+        "click": "",
+        "ticks": 125
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Bottom 3×3 layer: form a cross with [Castle Brick] and fill all four corners with [Thick Castle Brick].",
+        "show": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Middle layer: place [Castle Brick] at the four corners and [Finale Rune Core] in the center, leaving the sides open.",
+        "show": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 40
+      },
+      {
+        "at": [
+          2,
+          3,
+          2
+        ],
+        "text": "Top layer: build a cross of [Castle Brick] and keep all four corners empty.",
+        "show": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Sneak] + [Right-Click] the middle core empty-handed to preview and fix any highlighted blocks.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "turn": -40,
+        "icon": ""
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Stand close and [Right-Click] the core with [Finale Sigil]. Keep the structure intact for 2 seconds; success consumes it.",
+        "show": [],
+        "click": "right",
+        "ticks": 125,
+        "success": true,
+        "icon": "kubejs:finale_sigil"
+      }
+    ]
+  },
+  {
+    "id": "ritual_platinum",
+    "item": "aether:ambrosium_block",
+    "title": "Platinum Dungeon Ritual",
+    "size": 5,
+    "scale": 0.86,
+    "shots": [
+      {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "text": "Pick an open spot far from your base so the generated dungeon has plenty of room.",
+        "show": [],
+        "click": "",
+        "ticks": 125
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Bottom 3×3 layer: form a cross with [Cold Aercloud] and fill all four corners with [Angelic Stone].",
+        "show": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Middle layer: place [Cold Aercloud] at the four corners and [Block of Ambrosium] in the center, leaving the sides open.",
+        "show": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 40
+      },
+      {
+        "at": [
+          2,
+          3,
+          2
+        ],
+        "text": "Top layer: build a cross of [Cold Aercloud] and keep all four corners empty.",
+        "show": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Sneak] + [Right-Click] the middle core empty-handed to preview and fix any highlighted blocks.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "turn": -40,
+        "icon": ""
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Stand close and [Right-Click] the core with [Golden Swet Gel]. Keep the structure intact for 2 seconds; success consumes it.",
+        "show": [],
+        "click": "right",
+        "ticks": 125,
+        "success": true,
+        "icon": "aether_redux:golden_swet_ball"
+      }
+    ]
+  },
+  {
+    "id": "ritual_samurai",
+    "item": "undergarden:utherium_crystal",
+    "title": "Samurai X Ritual",
+    "size": 5,
+    "scale": 0.86,
+    "shots": [
+      {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "text": "Clear a fighting arena first and wall off the bottom corners so [Virulent Mix] stays contained.",
+        "show": [],
+        "click": "",
+        "ticks": 125
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Bottom 3×3 layer: form a cross with [Soul Soil] and fill all four corners with [Virulent Mix].",
+        "show": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Middle layer: place [Soul Soil] at the four corners and [Block of Utherium] in the center, leaving the sides open.",
+        "show": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 40
+      },
+      {
+        "at": [
+          2,
+          3,
+          2
+        ],
+        "text": "Top layer: build a cross of [Soul Soil] and keep all four corners empty.",
+        "show": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Sneak] + [Right-Click] the middle core empty-handed to preview and fix any highlighted blocks.",
+        "show": [],
+        "click": "sneak right",
+        "ticks": 100,
+        "turn": -40,
+        "icon": ""
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Stand close and [Right-Click] the core with [Utherium Crystal]. Keep the structure intact for 2 seconds; success consumes it.",
+        "show": [],
+        "click": "right",
+        "ticks": 125,
+        "success": true,
+        "icon": "undergarden:utherium_crystal"
+      }
+    ]
+  },
+  {
+    "id": "haligtree",
+    "item": "kubejs:corrupted_crystalotus",
+    "title": "Offering a Corrupted Crystalotus",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Follow JEI to combine a [Crystalotus], crimson materials, and [Nether Wart] into a [Corrupted Crystalotus].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "midnight:crystalotus"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Locate a [Haligtree Altar] and ensure there is plenty of room to fight.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "When ready, [Right-Click] the [Haligtree Altar] with the [Corrupted Crystalotus] to begin the fight.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "kubejs:corrupted_crystalotus"
+      }
+    ]
+  },
+  {
+    "id": "twilight_pool",
+    "item": "minecraft:diamond",
+    "title": "Entering the Twilight Forest",
+    "size": 6,
+    "scale": 0.91,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Dig a 2×2 shallow pool and fill all four blocks with water sources.",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            5,
+            1,
+            5
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:water_bucket"
+      },
+      {
+        "at": [
+          2,
+          2,
+          1
+        ],
+        "text": "Surround the pool completely with flowers, including all four corners.",
+        "show": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            3
+          ],
+          [
+            4,
+            2,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Toss a [Diamond] into the pool and wait for the portal to form before jumping in.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "drop": "minecraft:diamond",
+        "success": true
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "You arrive inside the nearest Final Castle. Collect all four rune shards and claim the [Lamp of Cinders] before leaving.",
+        "show": [],
+        "click": "",
+        "ticks": 100
+      }
+    ]
+  },
+  {
+    "id": "castle_doors",
+    "item": "kubejs:castle_rune_shard_violet",
+    "title": "Castle Routes by Door Color",
+    "size": 7,
+    "scale": 0.78,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Use the main hall's ground floor as a reference—distances are compressed here, so focus on door colors and floors.",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            5,
+            1,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          [
+            6,
+            1,
+            1,
+            6,
+            4,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          5,
+          2,
+          3
+        ],
+        "text": "Ground floor, east wall: the [Yellow Castle Door] leads to a maze tower.",
+        "show": [
+          [
+            5,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "kubejs:castle_rune_shard_yellow"
+      },
+      {
+        "at": [
+          0,
+          4,
+          3
+        ],
+        "text": "Upper floor, west wall: the [Blue Castle Door] leads to the other maze tower.",
+        "show": [
+          [
+            0,
+            4,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "kubejs:castle_rune_shard_blue"
+      },
+      {
+        "at": [
+          3,
+          2,
+          3
+        ],
+        "text": "Ground floor center: the [Magenta Castle Door] descends through the dungeon to the forge.",
+        "show": [
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "kubejs:castle_rune_shard_pink"
+      },
+      {
+        "at": [
+          6,
+          5,
+          1
+        ],
+        "text": "Corner tower top: the [Violet Castle Door] reaches the roof. Watch for key guards and chests at each end.",
+        "show": [
+          [
+            6,
+            5,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "kubejs:castle_rune_shard_violet"
+      }
+    ]
+  },
+  {
+    "id": "cinders",
+    "item": "twilightforest:lamp_of_cinders",
+    "title": "Leaving the Castle with the Lamp",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Complete the summit ritual and defeat the Twilight Blade Warden to obtain the [Lamp of Cinders].",
+        "show": [
+          [
+            0,
+            1,
+            2,
+            4,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "twilightforest:lamp_of_cinders"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Right-Click] [Brown Thorns] with the [Lamp of Cinders] to burn a path through.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "replace": "twilightforest:burnt_thorns",
+        "icon": "twilightforest:lamp_of_cinders"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Clear the [Burnt Thorns] to pass. Carrying the lamp also protects you from the highland acid rain.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "hide": [
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "magic_beans",
+    "item": "twilightforest:magic_beans",
+    "title": "Growing a Giant Beanstalk",
+    "size": 5,
+    "scale": 0.72,
+    "shots": [
+      {
+        "at": [
+          2,
+          6,
+          2
+        ],
+        "text": "Obtain [Magic Beans] from trolls or cave chests. The white layer marks the cloud overhead—spot it first.",
+        "show": [
+          [
+            1,
+            6,
+            1,
+            3,
+            6,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Find [Uberous Soil] beneath the cloud, make sure the path straight up is clear, and [Right-Click] it with [Magic Beans].",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "twilightforest:magic_beans"
+      },
+      {
+        "at": [
+          2,
+          4,
+          2
+        ],
+        "text": "Climb the [Huge Stalk] up to the cloud cottage to find the Giant Miner.",
+        "show": [
+          [
+            2,
+            2,
+            2,
+            2,
+            5,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "aether_gate",
+    "item": "aether:cold_aercloud",
+    "title": "Building an Aether Portal",
+    "size": 6,
+    "scale": 0.81,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Lay a base of [Glowstone]—the entire portal frame is built from it.",
+        "show": [
+          [
+            1,
+            1,
+            2,
+            4,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          3,
+          2
+        ],
+        "text": "Build both pillars and cap the top; this 4×5 frame leaves a 2×3 interior opening.",
+        "show": [
+          [
+            1,
+            2,
+            2,
+            1,
+            4,
+            2
+          ],
+          [
+            4,
+            2,
+            2,
+            4,
+            4,
+            2
+          ],
+          [
+            1,
+            5,
+            2,
+            4,
+            5,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] inside the frame with a [Water Bucket].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:water_bucket"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Step through once the portal activates, and mark the far side.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "garden_gate",
+    "item": "undergarden:catalyst",
+    "title": "Building an Undergarden Portal",
+    "size": 6,
+    "scale": 0.81,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Start in the Overworld with a base of ordinary [Stone Bricks].",
+        "show": [
+          [
+            1,
+            1,
+            2,
+            4,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          3,
+          2
+        ],
+        "text": "Build both pillars and cap the top; this 4×5 frame leaves a 2×3 interior opening.",
+        "show": [
+          [
+            1,
+            2,
+            2,
+            1,
+            4,
+            2
+          ],
+          [
+            4,
+            2,
+            2,
+            4,
+            4,
+            2
+          ],
+          [
+            1,
+            5,
+            2,
+            4,
+            5,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] the top face of the bottom rail with the [Catalyst].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "undergarden:catalyst"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Step into the Undergarden once it lights; if nothing happens, check for blocks inside the frame.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "crack_bedrock",
+    "item": "kubejs:bedrock_breaker",
+    "title": "Breaking Bedrock to the Nether",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Go to the Moon or the Twilight Forest and pick one block of [Bedrock].",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            4,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] the [Bedrock] once with the [Bedrock Breaker] and watch for cracks.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "kubejs:bedrock_breaker"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Wait at least 8 ticks between clicks on the same block—pausing over 60 ticks resets progress.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "kubejs:bedrock_breaker"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "The third strike opens the passage to the Nether. Pack return supplies before jumping in.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "kubejs:bedrock_breaker"
+      }
+    ]
+  },
+  {
+    "id": "deep_two",
+    "item": "aether:sentry_stone",
+    "title": "Portal to Deep Realm II",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "In the Overworld, gather 9 [Sentry Stone]s, 1 [Sentry Base], and a [Variable Card].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "integrateddynamics:variable"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Lay a solid 3×3 platform of [Sentry Stone], including the center.",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Place the [Sentry Base] directly on top of the center block.",
+        "show": [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 35
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "[Sneak] + [Right-Click] empty-handed to preview; once confirmed, stand close and [Right-Click] the [Sentry Base] with the [Variable Card].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "integrateddynamics:variable"
+      }
+    ]
+  },
+  {
+    "id": "rift",
+    "item": "midnight:rift_placer",
+    "title": "Opening a Deep Realm III Rift",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "After obtaining a regular [Rift Placer], process it with the activation recipe in JEI.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "midnight:rift_placer"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Verify that it is activated, then [Right-Click] a block with it to open a rift.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "midnight:rift_placer"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Step through into Deep Realm III. Allow about 10 seconds of cooldown before reusing it.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "end_gate",
+    "item": "slashblade_sendims:blessing_petals",
+    "title": "Deep Realm I End Stronghold",
+    "size": 7,
+    "scale": 0.84,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          1
+        ],
+        "text": "Throw [Eye of Ender] in Deep Realm I to track down the stronghold portal room.",
+        "show": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            5,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            5,
+            1,
+            3
+          ],
+          [
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            5,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:ender_eye"
+      },
+      {
+        "at": [
+          3,
+          1,
+          1
+        ],
+        "text": "Equip [Blessing Petals] in a Curios slot first—simply carrying it in your inventory will not let you enter.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "slashblade_sendims:blessing_petals"
+      },
+      {
+        "at": [
+          3,
+          1,
+          1
+        ],
+        "text": "Insert [Eye of Ender] into the empty [End Portal Frame]s, then step in once the portal lights.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "success": true,
+        "icon": "minecraft:ender_eye"
+      }
+    ]
+  },
+  {
+    "id": "bee_gate",
+    "item": "slashblade_sendims:the_nectar_quest",
+    "title": "Entering the Bumblezone",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Equip [The Nectar Quest] in a Curios slot first, then find a [Bee Nest].",
+        "show": [
+          [
+            2,
+            1,
+            3,
+            2,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "slashblade_sendims:the_nectar_quest"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Stock up on supplies and throw an [Ender Pearl] at the [Bee Nest] to enter.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:ender_pearl"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Check your exit route first. Sanctum encounters are tough, so save them until your gear is ready.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "flower_nest",
+    "item": "minecraft:bee_nest",
+    "title": "Growing Trees with Bee Nests",
+    "size": 5,
+    "scale": 0.8,
+    "shots": [
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Plant an [Oak Sapling], [Birch Sapling], or [Cherry Sapling] next to a flower.",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            4,
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Leave plenty of headroom above and [Right-Click] it with [Bone Meal].",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:bone_meal"
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "The sapling grows into a full tree.",
+        "show": [
+          [
+            2,
+            3,
+            2,
+            2,
+            4,
+            2
+          ],
+          [
+            1,
+            5,
+            1,
+            3,
+            5,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 50,
+        "replace": "minecraft:oak_log"
+      },
+      {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "text": "A [Bee Nest] has a chance to generate on the trunk—if none appears, try growing another tree.",
+        "show": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "electric_steel",
+    "item": "ad_astra:coal_generator",
+    "title": "Generating Power for Steel",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Coal Generator] and load [Coal] or [Charcoal] into its fuel slot.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:charcoal"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Rechargeable items—such as a [Scanner]—go into the charging slot.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "scannable:scanner"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Connect the [Etrionic Blast Furnace] to power and verify that its energy bar is filling.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 30
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Place an [Iron Ingot] in one input slot and [Coal] or [Charcoal] in the other.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:iron_ingot"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Wait for smelting to finish, then collect your [Steel Ingot].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "thermal:steel_ingot"
+      }
+    ]
+  },
+  {
+    "id": "carbon_dust",
+    "item": "kubejs:high_carbon_iron_dust",
+    "title": "Crushing and Smelting Steel",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "At a [Tetra Workbench], crush [Iron Ingot] and [Charcoal] separately using a stone-tier or better [Tetra Hammer].",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:iron_ingot"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Combine 1 [Iron Dust] with 2 [Charcoal Dust] shapelessly to make [High Carbon Iron Dust].",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "nuclearcraft:charcoal_dust"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Place the [High Carbon Iron Dust] and fuel into a vanilla [Blast Furnace].",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "kubejs:high_carbon_iron_dust"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Collect the [Steel Ingot]—this route requires no electricity at all.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "thermal:steel_ingot"
+      }
+    ]
+  },
+  {
+    "id": "refine_fuel",
+    "item": "ad_astra:fuel_refinery",
+    "title": "Refining Rocket Fuel",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place the machine, connect power, and confirm its energy bar is charged.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Prepare 3 [Oil Bucket]s—enough fuel for one launch.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "ad_astra:oil_bucket"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "The [Block of Iron] marks an external tank—set that face to auto-pull inside the machine, as external pushing will not work.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 35
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Draw [Fuel Bucket]s from the output side with an empty [Bucket], then fuel your rocket.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "ad_astra:fuel_bucket"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Check your rocket's fuel gauge and plan your return trip before liftoff.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "load_oxygen",
+    "item": "ad_astra:oxygen_loader",
+    "title": "Filling Oxygen Cans",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place the machine, connect power, and confirm its energy bar is charged.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Feed [Water Bucket]s into the input slot so the machine converts water into oxygen.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:water_bucket"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "The [Block of Iron] marks an external tank—set that face to auto-pull inside the machine, as external pushing will not work.",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 35
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place an [Oxygen Can] in the oxygen output slot and wait until it is full.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "ad_astra_giselle_addon:oxygen_can"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Wear a \"Space Breathing\" helmet and double-check your oxygen—and bring fire resistance for Venus.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "meteorite",
+    "item": "confluence:meteorite_ingot",
+    "title": "Mining Lunar Meteorites",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          0,
+          2,
+          2
+        ],
+        "text": "Search the Moon's surface for craters, and check your oxygen reserves first.",
+        "show": [
+          [
+            0,
+            1,
+            0,
+            4,
+            2,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Don't step on [Meteorite Ore]—it sets you on fire. Mine it safely from the rim.",
+        "show": [],
+        "click": "left",
+        "ticks": 100,
+        "drop": "confluence:raw_meteorite",
+        "icon": ""
+      },
+      {
+        "at": [
+          4,
+          3,
+          2
+        ],
+        "text": "Smelt [Raw Meteorite] in a [Furnace] to produce [Meteorite Ingot]s.",
+        "show": [
+          [
+            4,
+            3,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "confluence:meteorite_ingot"
+      }
+    ]
+  },
+  {
+    "id": "wormhole",
+    "item": "wormhole:portal_stabilizer",
+    "title": "Wormhole Frame and Targets",
+    "size": 6,
+    "scale": 0.8,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a [Portal Stabilizer] along the bottom edge with a [Basic Target Cell] or [Advanced Target Cell] beside it.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          3,
+          2
+        ],
+        "text": "Enclose the sides and top with [Portal Frame]—corners are optional and the size is flexible.",
+        "show": [
+          [
+            1,
+            2,
+            2,
+            1,
+            4,
+            2
+          ],
+          [
+            4,
+            2,
+            2,
+            4,
+            4,
+            2
+          ],
+          [
+            2,
+            5,
+            2,
+            3,
+            5,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] the [Portal Stabilizer] empty-handed to activate the frame.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": ""
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "At your destination, [Right-Click] a [Target Device] to save the position, then return and check the coordinates.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "wormhole:target_device"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "[Right-Click] the [Portal Stabilizer] with the programmed [Target Device] to transfer the target.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "wormhole:target_device"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Verify the dimension and coordinates, then supply power to open the wormhole portal.",
+        "show": [
+          [
+            2,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "milky_way",
+    "item": "sgjourney:sandstone_cartouche",
+    "title": "Cartouche, DHD, and Dialing",
+    "size": 9,
+    "scale": 0.66,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "Find a buried [Milky Way Stargate] just below the Overworld surface and record the Abydos address from the nearby [Sandstone Cartouche] in order.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 125
+      },
+      {
+        "at": [
+          4,
+          1,
+          4
+        ],
+        "text": "Move the full [Milky Way Stargate] and [Milky Way DHD] to open ground—this shows relative layout; keep the gate clear.",
+        "show": [
+          [
+            4,
+            1,
+            4
+          ],
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            5,
+            1,
+            4
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            6,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            7,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            7,
+            4,
+            4
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            7,
+            5,
+            4
+          ],
+          [
+            2,
+            6,
+            4
+          ],
+          [
+            6,
+            6,
+            4
+          ],
+          [
+            3,
+            7,
+            4
+          ],
+          [
+            4,
+            7,
+            4
+          ],
+          [
+            5,
+            7,
+            4
+          ],
+          [
+            6,
+            1,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          7,
+          1,
+          3
+        ],
+        "text": "Supply power to both the stargate and the [Milky Way DHD], and check both energy levels.",
+        "show": [
+          [
+            7,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          6,
+          1,
+          1
+        ],
+        "text": "On the [Milky Way DHD], dial the address symbols in order, append symbol 0, and press the red center button.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": ""
+      },
+      {
+        "at": [
+          4,
+          1,
+          4
+        ],
+        "text": "Without a DHD, rotate the ring with redstone: signal 1–7 turns clockwise, and 8–14 turns counterclockwise.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "turn": 30,
+        "icon": "minecraft:redstone"
+      },
+      {
+        "at": [
+          4,
+          7,
+          4
+        ],
+        "text": "Line up each symbol, pulse signal 15, then drop to 0 to lock. Dial symbol 0 last—dropping power is not the same as dialing 0.",
+        "show": [],
+        "click": "",
+        "ticks": 145,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "aggregation",
+    "item": "dustandash:integrated_block",
+    "title": "Assembly Frames and Input Order",
+    "size": 7,
+    "scale": 0.82,
+    "shots": [
+      {
+        "at": [
+          3,
+          3,
+          3
+        ],
+        "text": "The [Integrated Block] matches recipes by exact intake order. Pause it with redstone first and sort materials using JEI.",
+        "show": [
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "icon": "minecraft:redstone"
+      },
+      {
+        "at": [
+          4,
+          3,
+          3
+        ],
+        "text": "Place [Tier 1 Assembly Frame] directly against all four cardinal sides of the center.",
+        "show": [
+          [
+            4,
+            3,
+            3
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            4
+          ],
+          [
+            3,
+            3,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          4,
+          3,
+          4
+        ],
+        "text": "Keep Tier 1 in place and fill all four diagonal corners with [Tier 2 Assembly Frame].",
+        "show": [
+          [
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          5,
+          3,
+          3
+        ],
+        "text": "Place [Tier 3 Assembly Frame] two blocks out along each cardinal axis—all tiers stay level, and lower tiers must be complete.",
+        "show": [
+          [
+            5,
+            3,
+            3
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            5
+          ],
+          [
+            3,
+            3,
+            1
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Place a [Beacon] two blocks below the center (leaving a 1-block gap) to gain one bonus output per craft.",
+        "show": [
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 60
+      },
+      {
+        "at": [
+          3,
+          3,
+          3
+        ],
+        "text": "Remove the redstone signal and toss items in recipe order—wait for each to absorb before dropping the next, then collect above.",
+        "show": [],
+        "click": "",
+        "ticks": 120,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "dust_fall",
+    "item": "dustandash:dust_source",
+    "title": "Catching Dust on Planks",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Place a rough-surfaced block such as [Planks] below to catch the dust.",
+        "show": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          4,
+          2
+        ],
+        "text": "Position the [Dust Source] directly above the [Planks] with open air between them.",
+        "show": [
+          [
+            2,
+            4,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "text": "Wait for [Dust] to settle on the surface. If none forms, check the landing block and clear any obstructions.",
+        "show": [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "compression",
+    "item": "pneumaticcraft:ingot_iron_compressed",
+    "title": "First Compressed Iron & Chamber",
+    "size": 5,
+    "scale": 0.87,
+    "shots": [
+      {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "text": "Start with the JEI explosion recipe using [Saturn Ring Alloy Ingot]—expect about a 20% loss rate.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "kubejs:saturn_ring_alloy_ingot"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Craft pressure chamber parts from your first batch, then lay the floor of a hollow 3×3×3 casing.",
+        "show": [
+          [
+            1,
+            1,
+            1,
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          1,
+          2,
+          2
+        ],
+        "text": "Mount [Pressure Chamber Interface]s in opposite face centers (one facing in, one out), and build the edges with [Pressure Chamber Wall] or [Pressure Chamber Glass].",
+        "show": [
+          [
+            1,
+            2,
+            1,
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 125
+      },
+      {
+        "at": [
+          2,
+          2,
+          1
+        ],
+        "text": "Place a [Pressure Chamber Valve] facing outward to supply air, seal the roof, and verify formation.",
+        "show": [
+          [
+            1,
+            3,
+            1,
+            3,
+            3,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100,
+        "turn": 50
+      },
+      {
+        "at": [
+          1,
+          2,
+          2
+        ],
+        "text": "Feed [Steel Ingot]s through the input interface at 2.0 bar pressure or higher.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "thermal:steel_ingot"
+      },
+      {
+        "at": [
+          3,
+          2,
+          2
+        ],
+        "text": "Collect [Compressed Iron Ingot]s from the output interface.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "pneumaticcraft:ingot_iron_compressed"
+      }
+    ]
+  },
+  {
+    "id": "plastic",
+    "item": "pneumaticcraft:plastic",
+    "title": "From LPG to Plastic Sheets",
+    "size": 5,
+    "scale": 1.0,
+    "shots": [
+      {
+        "at": [
+          1,
+          1,
+          2
+        ],
+        "text": "In a [Thermopneumatic Processing Plant], combine [Silicon Carbide Dust] and 1,000 mB LPG at 373 K+ for 500 mB liquid plastic.",
+        "show": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 125,
+        "icon": "pneumaticcraft:lpg_bucket"
+      },
+      {
+        "at": [
+          3,
+          1,
+          2
+        ],
+        "text": "Or use a [Fluid Mixer]: 50 mB biodiesel plus 50 mB LPG at 2.0 bar yields 200 mB liquid plastic and [Ash].",
+        "show": [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "click": "",
+        "ticks": 135
+      },
+      {
+        "at": [
+          2,
+          1,
+          4
+        ],
+        "text": "Attach a [Heat Frame] to a [Chest], place a [Bucket of Molten Plastic] inside, and leave room for output.",
+        "show": [
+          [
+            2,
+            1,
+            4
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "pneumaticcraft:heat_frame"
+      },
+      {
+        "at": [
+          2,
+          1,
+          4
+        ],
+        "text": "Cool it down to 273 K or below, then collect the solidified [Plastic Sheet].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "pneumaticcraft:plastic"
+      }
+    ]
+  },
+  {
+    "id": "astral_body",
+    "item": "deeprealm_4th:base_container",
+    "title": "Crafting Astral Fillers",
+    "size": 6,
+    "scale": 0.89,
+    "shots": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "The purple grid represents the 4×5 board of an [Astral Body]. Process your gems in your inventory first.",
+        "show": [
+          [
+            1,
+            1,
+            0,
+            4,
+            1,
+            4
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Pick up a [Gem Processing Agent] on your cursor and [Right-Click] a gem, then inspect its affixes on success.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "kubejs:astral_gem_agent_low"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Next, pick up [Paper] and [Right-Click] the processed gem to turn it into a filler.",
+        "show": [],
+        "click": "right",
+        "ticks": 100,
+        "icon": "minecraft:paper"
+      },
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "text": "Open the [Astral Body] and drop the filler into an empty cell—the lit square marks an example spot.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "replace": "minecraft:sea_lantern",
+        "success": true
+      }
+    ]
+  },
+  {
+    "id": "mahjong",
+    "item": "riichi_mahjong_forge:mahjong_altar",
+    "title": "Mahjong Altar Payouts",
+    "size": 7,
+    "scale": 0.83,
+    "shots": [
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Place a [Mahjong Altar] with open space above it.",
+        "show": [
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          3,
+          2,
+          3
+        ],
+        "text": "Set a [White Dragon] tile directly on top of the [Mahjong Altar].",
+        "show": [
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "click": "right",
+        "ticks": 100,
+        "icon": "riichi_mahjong_forge:tile_dragon_white"
+      },
+      {
+        "at": [
+          1,
+          1,
+          3
+        ],
+        "text": "Win a hand nearby using a [Mahjong Table] or [Yaku Generator].",
+        "show": [
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            5,
+            1,
+            3
+          ]
+        ],
+        "click": "",
+        "ticks": 100
+      },
+      {
+        "at": [
+          5,
+          1,
+          3
+        ],
+        "text": "A pair in a [Tier 1 Yaku Generator] scores 1 han and yields a [Red Dragon] tile.",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "icon": "riichi_mahjong_forge:tile_dragon_red"
+      },
+      {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "text": "Replace the [White Dragon] tile and try again—2 han or higher yields a [Mahjong Red Dragon Soul].",
+        "show": [],
+        "click": "",
+        "ticks": 100,
+        "success": true,
+        "icon": "riichi_mahjong_forge:mahjong_red_dragon_soul"
+      }
+    ]
+  }
+]

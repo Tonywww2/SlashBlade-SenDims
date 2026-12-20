@@ -28,5 +28,8 @@ public final class ClientPerformanceConfig {
     public static final ForgeConfigSpec.BooleanValue ID_CABLE_OVERLAY = SenDimsConfig.ID_CABLE_OVERLAY;
     public static final ForgeConfigSpec.BooleanValue YSM_PLAYER_SHADOWS = SenDimsConfig.YSM_PLAYER_SHADOWS;
 
+    public static final ForgeConfigSpec.IntValue FULL_SHADOW_RADIUS = SenDimsConfig.FULL_SHADOW_RADIUS;
+    public static final ForgeConfigSpec.BooleanValue XAERO_SHADOW_BUDGET = SenDimsConfig.XAERO_SHADOW_BUDGET;
+
     private ClientPerformanceConfig() {}
 }

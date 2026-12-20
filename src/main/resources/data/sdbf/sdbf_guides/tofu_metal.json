@@ -1,0 +1,81 @@
+{
+  "title": {
+    "zh_cn": "锻打钢豆腐",
+    "en_us": "Hammering Metal Tofu"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "tools",
+      "text": {
+        "zh_cn": "准备好 [石豆腐块]，以及一把 2 级及以上的 [锤子]。",
+        "en_us": "Bring an [Ishi Tofu Block] and a tier 2+ [Hammer]."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "tofucraft:blocktofuishi"
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "按 [右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "将 [石豆腐块] 放入中央槽位。",
+        "en_us": "Place the [Ishi Tofu Block] in the center slot."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "slot_item",
+            "slot": 0,
+            "item": "tofucraft:blocktofuishi"
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    },
+    {
+      "id": "hammer",
+      "text": {
+        "zh_cn": "执行锻打操作，取出 1～2 份 [钢豆腐]；若未显示该选项，请检查 [锤子] 等级。",
+        "en_us": "Hammer it and take 1–2 [Metal Tofu]. If the action is unavailable, check your [Hammer] tier."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "tofucraft:tofumetal"
+      },
+      "anchor": "tetra:item"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "这些 [钢豆腐] 可直接用于后续进阶合成。",
+        "en_us": "Keep your [Metal Tofu] ready for upcoming recipes."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

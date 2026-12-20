@@ -1,0 +1,104 @@
+{
+  "title": {
+    "zh_cn": "毁灭者的召唤条件",
+    "en_us": "Summoning The Destroyer"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在 [秘银砧] 或 [山铜砧] 合成 [地震锤] 并拿在手上。",
+        "en_us": "Craft an [Earthshaker Device] at a [Mythril Anvil] or [Orichalcum Anvil] and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:earthshaker_device"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "进入深境二层，找一片宽敞的空地。",
+        "en_us": "Enter Deep Realm II and find an open clearing."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_two"
+      }
+    },
+    {
+      "id": "time",
+      "text": {
+        "zh_cn": "召唤需在夜间进行，请等天黑后再行动。",
+        "en_us": "It can only be summoned at night—wait until dark."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:night"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境二层的空地且准备妥当后，按 [{bind:key.use}] 召唤。",
+        "en_us": "Once in a Deep Realm II clearing and ready, press [{bind:key.use}] to summon."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "击败毁灭者后，记得拾取掉落的 [神圣锭] 与 [力量之魂]。",
+        "en_us": "After defeating The Destroyer, collect the dropped [Hallowed Ingot] and [Soul of Might]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": {
+    "zh_cn": "使用银色召唤基座",
+    "en_us": "Silver pedestal draws"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "fee",
+      "text": {
+        "zh_cn": "备好 [萝卜宝石] 或抽取券，确认是 [银色马娘召唤基座]；对它用 [书] 会转为 [银色支援相册基座]。",
+        "en_us": "Bring [Carat] or summon tickets to a [Silver Umamusume Pedestal]. A [Book] converts it to a [Silver Support Album Pedestal]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once checked."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#umapyoi:uma_ticket"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:umapyoi:silver_uma_pedestal"
+    },
+    {
+      "id": "take",
+      "text": {
+        "zh_cn": "向基座投料并等待抽取完成，收下普通或金色的 [褪色马娘之魂]。",
+        "en_us": "Feed the pedestal, wait for the draw, and collect a common or gold [Faded Umamusume Soul]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "umapyoi:blank_uma_soul"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:umapyoi:silver_uma_pedestal"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "接下来就可以前往 [三女神像] 选择继承因子并激活它了。",
+        "en_us": "Next, head to the [Three Goddesses Statue] to pick legacies and activate it."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

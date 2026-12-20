@@ -1,0 +1,43 @@
+{
+  "title": {
+    "zh_cn": "进入末地",
+    "en_us": "Entering the End"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "equip",
+      "text": {
+        "zh_cn": "将 [祝福之花] 放入对应的饰品栏，确认已正确佩戴。",
+        "en_us": "Place [Blessing Petals] into a matching Curios slot and make sure it is equipped."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:petals"
+      }
+    },
+    {
+      "id": "travel",
+      "text": {
+        "zh_cn": "在深境一层掷出 [末影之眼] 定位要塞，补齐传送门框架后进入末地。",
+        "en_us": "In Deep Realm I, follow [Eye of Ender] throws to a stronghold, fill the portal, and enter."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:end_realm"
+      },
+      "anchor": "block:minecraft:end_portal_frame"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "已抵达末地，前往外岛探索前记得记好回程位置。",
+        "en_us": "You have reached the End. Mark your return point before visiting the outer islands."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

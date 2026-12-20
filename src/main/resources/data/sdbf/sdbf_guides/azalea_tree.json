@@ -1,0 +1,74 @@
+{
+  "title": {
+    "zh_cn": "种植杜鹃树",
+    "en_us": "Growing an Azalea Tree"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "moss",
+      "text": {
+        "zh_cn": "手持 [骨粉] 对脚下的 [苔藓块] 按 [{bind:key.use}] 催生植被，直到长出 [杜鹃花丛] 或 [盛开的杜鹃花丛]。",
+        "en_us": "Hold [Bone Meal] and press [{bind:key.use}] on a [Moss Block] until an [Azalea] or [Flowering Azalea] appears."
+      },
+      "prompt": {
+        "zh_cn": "若场上已有杜鹃花丛，也可直接按 [→] 继续。",
+        "en_us": "If an Azalea is already nearby, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#minecraft:saplings"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:moss_block"
+    },
+    {
+      "id": "grow",
+      "text": {
+        "zh_cn": "把 [杜鹃花丛] 种在 [泥土] 或 [苔藓块] 上，继续对它用 [骨粉] 催熟成 [杜鹃树]，再砍下原木作为首批木材。",
+        "en_us": "Place the [Azalea] on [Dirt] or [Moss Block], use [Bone Meal] on it to grow an [Azalea Tree], then chop the logs for your first wood."
+      },
+      "prompt": {
+        "zh_cn": "已获得原木可按 [→] 继续。",
+        "en_us": "Once you have logs, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#minecraft:logs"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:flowering_azalea"
+    },
+    {
+      "id": "wood",
+      "text": {
+        "zh_cn": "利用这些原木合成 [工作台] 和基础工具；等下采集岛上的 [竹子] 时，记得留一根补种。",
+        "en_us": "Craft a [Crafting Table] and basic tools from the logs. Remember to keep one [Bamboo] to replant when you harvest it next."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "textures": {
+    "symbol0": "sgjourney:symbol/milky_way/taurus@654627",
+    "symbol1": "sgjourney:symbol/milky_way/serpens_caput@654627",
+    "symbol2": "sgjourney:symbol/milky_way/capricorn@654627",
+    "symbol3": "sgjourney:symbol/milky_way/monoceros@654627",
+    "symbol4": "sgjourney:symbol/milky_way/sagittarius@654627",
+    "symbol5": "sgjourney:symbol/milky_way/orion@654627"
+  },
+  "elements": [
+    {
+      "from": [
+        5.75,
+        25.0,
+        16.01
+      ],
+      "to": [
+        10.25,
+        29.5,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol0"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        20.5,
+        16.01
+      ],
+      "to": [
+        10.25,
+        25.0,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol1"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        16.0,
+        16.01
+      ],
+      "to": [
+        10.25,
+        20.5,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol2"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        11.5,
+        16.01
+      ],
+      "to": [
+        10.25,
+        16.0,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol3"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        7.0,
+        16.01
+      ],
+      "to": [
+        10.25,
+        11.5,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol4"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        2.5,
+        16.01
+      ],
+      "to": [
+        10.25,
+        7.0,
+        16.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#symbol5"
+        }
+      }
+    }
+  ]
+}

@@ -29,7 +29,7 @@ public final class GuideNetwork {
     private GuideNetwork() {
     }
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "6";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(SenDims.MOD_ID, "guide"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -44,7 +44,8 @@ public final class GuideNetwork {
             CHANNEL.registerMessage(id++, Stop.class, Stop::encode, Stop::decode, Stop::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
             CHANNEL.registerMessage(id++, Triggers.class, Triggers::encode, Triggers::decode, Triggers::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
             CHANNEL.registerMessage(id++, Progress.class, Progress::encode, Progress::decode, Progress::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-            CHANNEL.registerMessage(id, Request.class, Request::encode, Request::decode, Request::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+            CHANNEL.registerMessage(id++, Request.class, Request::encode, Request::decode, Request::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+            com.tonywww.slashblade_sendims.tutorial.Tutorials.register(CHANNEL, id);
         });
     }
 
@@ -63,21 +64,26 @@ public final class GuideNetwork {
     // ---------------------------------------------------------------- 服务端 → 客户端
 
     /** 开始（或续上）一个教程：带完整定义，客户端不预存任何教程。 */
-    public record Start(ResourceLocation id, String json, int step, boolean manual, boolean replay) {
+    public record Start(ResourceLocation id, String json, int step, boolean manual, boolean replay, boolean review) {
+        public Start(ResourceLocation id, String json, int step, boolean manual, boolean replay) {
+            this(id, json, step, manual, replay, false);
+        }
+
         static void encode(Start p, FriendlyByteBuf buf) {
             buf.writeResourceLocation(p.id);
             buf.writeUtf(p.json, 262144);
             buf.writeVarInt(p.step);
             buf.writeBoolean(p.manual);
             buf.writeBoolean(p.replay);
+            buf.writeBoolean(p.review);
         }
 
         static Start decode(FriendlyByteBuf buf) {
-            return new Start(buf.readResourceLocation(), buf.readUtf(262144), buf.readVarInt(), buf.readBoolean(), buf.readBoolean());
+            return new Start(buf.readResourceLocation(), buf.readUtf(262144), buf.readVarInt(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
         }
 
         static void handle(Start p, Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> client(() -> com.tonywww.slashblade_sendims.client.guide.GuideRuntime.onStart(p.id, p.json, p.step, p.manual, p.replay)));
+            ctx.get().enqueueWork(() -> client(() -> com.tonywww.slashblade_sendims.client.guide.GuideRuntime.onStart(p.id, p.json, p.step, p.manual, p.replay, p.review)));
             ctx.get().setPacketHandled(true);
         }
     }

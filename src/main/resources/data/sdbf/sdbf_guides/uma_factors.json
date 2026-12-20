@@ -1,0 +1,64 @@
+{
+  "title": {
+    "zh_cn": "因子拆解与体质",
+    "en_us": "Factor breakdown & Constitution"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "带上要查看的 [马娘的意志]，打开 [因子拆解台]。",
+        "en_us": "Bring an [Umamusume Spirit] to inspect and open the [Factor Decomposition Table]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:factor"
+      },
+      "anchor": "block:umapyoi:factor_decompose_table"
+    },
+    {
+      "id": "red",
+      "text": {
+        "zh_cn": "查看红色因子「体质」的等级（最高 III），它会影响训练次数，高等级意志建议先留作传承。",
+        "en_us": "Check the red \"Constitution\" factor (up to III). It affects training capacity, so keep high-level spirits for inheritance."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:factor"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:factor"
+      }
+    },
+    {
+      "id": "preview",
+      "text": {
+        "zh_cn": "核对拆解对象与预期产出；打算拿去 [三女神像] 继承的意志切勿拆解，预览完可直接退出。",
+        "en_us": "Check the input and expected yield. Keep spirits meant for the [Three Goddesses Statue] intact—you can exit after previewing."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

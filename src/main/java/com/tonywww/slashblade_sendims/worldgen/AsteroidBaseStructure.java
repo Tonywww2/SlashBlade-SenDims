@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
@@ -36,7 +37,8 @@ public final class AsteroidBaseStructure extends Structure {
         var cp=c.chunkPos();AsteroidBeltField.Body body=g.field().major(Math.floorDiv(cp.getMiddleBlockX(),AsteroidBeltField.CELL),Math.floorDiv(cp.getMiddleBlockZ(),AsteroidBeltField.CELL));
         if(body.type==AsteroidBeltField.Type.GARDEN||Math.min(body.rx,body.rz)<35||Math.abs(body.x-cp.getMiddleBlockX())>80||Math.abs(body.z-cp.getMiddleBlockZ())>80)return Optional.empty();
         // Choose once per candidate, before retries, so failed layouts cannot reroll the rare condition.
-        var selectedPool=intactAt(c.seed(),cp)?intactPool.orElse(pool):pool;
+        boolean intact = intactAt(c.seed(),cp);
+        var selectedPool = intact ? intactPool.orElse(pool) : pool;
         for(int attempt=0;attempt<3;attempt++){
             var stub=JigsawPlacement.addPieces(c,selectedPool,Optional.empty(),1,new BlockPos(0,128,0),false,Optional.empty(),90);
             if(stub.isEmpty())continue;
@@ -85,11 +87,28 @@ public final class AsteroidBaseStructure extends Structure {
                 if(other==p)continue;var b=other.templateBox();var at=entry.getKey();
                 if(at.getX()>b.minX()&&at.getX()<b.maxX()&&at.getZ()>b.minZ()&&at.getZ()<b.maxZ()&&b.maxY()<at.getY()&&b.maxY()>entry.getValue())entry.setValue(b.maxY());
             }
+            assignWorkstations(pieces, !intact);
             BlockPos site=placed;
             return Optional.of(new GenerationStub(site,b->pieces.forEach(b::addPiece)));
         }
         return Optional.empty();
     }
+    // The same jigsaw wing can occur several times. Pick its owner once, after fitting
+    // the whole base, before the pieces are saved or generated in separate chunks.
+    private static void assignWorkstations(List<Piece> pieces, boolean ruined) {
+        Piece primary = null, secondary = null;
+        for (Piece piece : pieces) {
+            for (var marker : piece.markers()) {
+                if (marker.nbt() == null) continue;
+                String label = marker.nbt().getString("metadata");
+                if (label.startsWith("station/primary/") && primary == null) primary = piece;
+                if (label.startsWith("station/secondary/") && secondary == null) secondary = piece;
+            }
+        }
+        if (primary != null) primary.equipped = true;
+        if (secondary != null && (!ruined || primary == null)) secondary.equipped = true;
+    }
+
     private static boolean buriedSite(AsteroidBeltField.Body body,List<Piece> pieces){
         int total=0,solid=0;
         for(int i=0;i<pieces.size();i++){
@@ -121,6 +140,8 @@ public final class AsteroidBaseStructure extends Structure {
         private final Set<BlockPos> open=new HashSet<>();
         private final Map<BlockPos,Integer> piles=new HashMap<>();
         private int galleryLength;
+        // Each candidate template contains exactly one station marker.
+        private boolean equipped;
         public Piece(StructureTemplateManager manager,ResourceLocation id,BlockPos at,Rotation rotation){
             super(SaturnRingWorldGenRegistry.ASTEROID_BASE_PIECE.get(),0,manager,id,id.toString(),settings(rotation),at);
         }
@@ -128,6 +149,7 @@ public final class AsteroidBaseStructure extends Structure {
             super(SaturnRingWorldGenRegistry.ASTEROID_BASE_PIECE.get(),tag,c.structureTemplateManager(),id->settings(Rotation.valueOf(tag.getString("Rot"))));
             for(long p:tag.getLongArray("Open"))open.add(BlockPos.of(p));
             for(Tag raw:tag.getList("Piles",10)){var t=(CompoundTag)raw;piles.put(BlockPos.of(t.getLong("Pos")),t.getInt("Y"));}
+            equipped = tag.getBoolean("Equipped");
             galleryLength=tag.getInt("GalleryLength");extendBounds();
         }
         public List<StructureTemplate.StructureBlockInfo> ports(){return template.filterBlocks(templatePosition,placeSettings.copy().setBoundingBox(null),Blocks.JIGSAW);}
@@ -179,6 +201,7 @@ public final class AsteroidBaseStructure extends Structure {
             super.addAdditionalSaveData(c,tag);tag.putString("Rot",getRotation().name());tag.putLongArray("Open",open.stream().mapToLong(BlockPos::asLong).sorted().toArray());
             ListTag list=new ListTag();piles.forEach((p,y)->{CompoundTag t=new CompoundTag();t.putLong("Pos",p.asLong());t.putInt("Y",y);list.add(t);});tag.put("Piles",list);
             tag.putInt("GalleryLength",galleryLength);
+            if (equipped) tag.putBoolean("Equipped", true);
         }
         @Override public void postProcess(WorldGenLevel level,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
             super.postProcess(level,manager,generator,random,clip,chunk,pivot);
@@ -234,8 +257,27 @@ public final class AsteroidBaseStructure extends Structure {
             for(int y=8;y<=(ruined?9:11);y++)put(level,clip,7,y,-galleryLength+3,plate());
             put(level,clip,7,ruined?10:12,-galleryLength+3,Blocks.SEA_LANTERN.defaultBlockState());
         }
+        private BlockState workstation(String label) {
+            if (!equipped) return Blocks.AIR.defaultBlockState();
+            String[] parts = label.split("/", 4);
+            if (parts.length != 4) return Blocks.AIR.defaultBlockState();
+            Direction facing = Direction.byName(parts[3]);
+            if (facing == null || !facing.getAxis().isHorizontal()) return Blocks.AIR.defaultBlockState();
+            BlockState state = block(parts[2]);
+            Direction front = getRotation().rotate(facing);
+            if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
+                return state.setValue(BlockStateProperties.HORIZONTAL_FACING, front);
+            if (state.hasProperty(BlockStateProperties.FACING))
+                return state.setValue(BlockStateProperties.FACING, front);
+            return state;
+        }
+
         @Override protected void handleDataMarker(String label,BlockPos at,ServerLevelAccessor level,RandomSource random,BoundingBox clip){
             if(!clip.isInside(at))return;
+            if (label.startsWith("station/")) {
+                level.setBlock(at, workstation(label), 2);
+                return;
+            }
             if(label.equals("breach")){level.setBlock(at,Blocks.AIR.defaultBlockState(),2);return;}
             if(label.equals("anchor")){level.setBlock(at,Blocks.AIR.defaultBlockState(),2);return;}
             if(!label.equals("foot")&&!label.equals("access"))return;

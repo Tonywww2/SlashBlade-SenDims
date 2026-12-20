@@ -4,6 +4,10 @@ import com.brandon3055.brandonscore.client.BCClientEventHandler;
 import com.brandon3055.brandonscore.client.render.BlockEntityRendererTransparent;
 import com.tonywww.slashblade_sendims.client.performance.ClientPerformanceOptions;
 import com.tonywww.slashblade_sendims.mixin.minecraft.BlockEntityRenderDispatcherAccessor;
+import com.tonywww.slashblade_sendims.client.performance.TransparentPass;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,6 +25,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(value = BCClientEventHandler.class, remap = false)
 public abstract class BCTransparentPassMixin {
+    @Inject(method = "renderLevelStage", at = @At("HEAD"))
+    private void sdbf$beginTransparentPass(RenderLevelStageEvent event, CallbackInfo ci) {
+        TransparentPass.onlyGlobal = false;
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES && ClientPerformanceOptions.draconicTransparentPass) {
+            TransparentPass.begin();
+        }
+    }
+
+    @Inject(method = "renderLevelStage", at = @At("RETURN"))
+    private void sdbf$endTransparentPass(RenderLevelStageEvent event, CallbackInfo ci) {
+        TransparentPass.onlyGlobal = false;
+    }
+
     @Unique
     private static final AABB SDBF$NOT_TRANSPARENT = new AABB(0, 0, 0, 0, 0, 0);
 

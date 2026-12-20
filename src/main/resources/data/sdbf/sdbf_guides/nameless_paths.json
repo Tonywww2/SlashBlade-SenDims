@@ -1,0 +1,54 @@
+{
+  "title": {
+    "zh_cn": "无名分支与数据保留",
+    "en_us": "Nameless branches and data"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "plan",
+      "text": {
+        "zh_cn": "先查看 [无名] 的用途，从各章节的目标刀反推所需的前置刀和图纸。",
+        "en_us": "Inspect the uses of [Nameless] in JEI, tracing your target chapter blade back to its base blade and blueprint."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "warning",
+      "text": {
+        "zh_cn": "两把符合条件的封刀、印刀或妖刀也可合成 [无名]，但这条路线会清空原刀数据。",
+        "en_us": "Two eligible sealed, imprinted, or enchanted blades can also craft [Nameless], but this route wipes all original blade data."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "若刀上已有杀敌数、锻造数或珍贵技能，请先把要留下的刀收好，只拿可消耗的刀测试配方。",
+        "en_us": "Set aside blades with valuable kills, refinement, or skills first, and preview the recipe using expendable blades only."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

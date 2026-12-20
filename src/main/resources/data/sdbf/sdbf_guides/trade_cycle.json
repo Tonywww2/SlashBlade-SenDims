@@ -1,0 +1,73 @@
+{
+  "title": {
+    "zh_cn": "刷新村民交易",
+    "en_us": "Cycling Villager Trades"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "往 [村民交易所] 放入未交易过的村民与对应工作站，然后打开交易界面。",
+        "en_us": "Put an untraded villager and a workstation into a [Trader], then open its trading menu."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:trade"
+      },
+      "anchor": "block:easy_villagers:trader"
+    },
+    {
+      "id": "cycle",
+      "text": {
+        "zh_cn": "留意当前第一项报价，按 [{bind:key.easy_villagers.cycle_trades}] 刷新交易（已成交的村民无法刷新）。",
+        "en_us": "Note the first offer and press [{bind:key.easy_villagers.cycle_trades}] to reroll (traded villagers are locked)."
+      },
+      "prompt": {
+        "zh_cn": "确认无误后按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:trade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:offers_changed"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:trade"
+      }
+    },
+    {
+      "id": "inspect",
+      "text": {
+        "zh_cn": "核对商品与价格，刷出满意的交易后再成交；本次练习无需真正购买。",
+        "en_us": "Check the items and prices, and only trade once you want to lock the offers—no purchase needed here."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

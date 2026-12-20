@@ -1,0 +1,75 @@
+{
+  "title": {
+    "zh_cn": "一阶火箭的供氧准备",
+    "en_us": "Oxygen Prep for Tier 1 Rocket"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "首次登月前，先备好「太空呼吸」[附魔书] 与 [氧气罐]，再用 [铁砧] 为头盔附魔。",
+        "en_us": "Before your first lunar flight, prepare a \"Space Breathing\" [Enchanted Book] and an [Oxygen Can], then enchant your helmet at an [Anvil]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    },
+    {
+      "id": "book",
+      "text": {
+        "zh_cn": "合成「太空呼吸」[附魔书]：[工作台] 中间放 [书]，正上方放 [航天服]，其余 7 格放 [月石]（烧两遍 [苔藓复合圆石] 可得）。",
+        "en_us": "Craft \"Space Breathing\" [Enchanted Book] in a [Crafting Table]: [Book] center, [Space Suit] above, 7 [Moon Stone] around (smelt [Cobblestone With Moss] twice)."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:space_book_or_helmet"
+      }
+    },
+    {
+      "id": "can",
+      "text": {
+        "zh_cn": "合成 [氧气罐]：顶排中间放 1 根 [铁棒]，中排两侧与底排放 5 块 [铁板]。普通 [流体储罐] 无法供氧。",
+        "en_us": "Craft an [Oxygen Can]: 1 [Iron Rod] at top center and 5 [Iron Plates] along the sides and bottom. A [Gas Tank] cannot supply your helmet."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "#ad_astra_giselle_addon:oxygen_cans"
+      }
+    },
+    {
+      "id": "anvil",
+      "text": {
+        "zh_cn": "打开 [铁砧]，左侧放可附魔头盔、右侧放「太空呼吸」[附魔书]，消耗经验取出成品。",
+        "en_us": "Open an [Anvil], put an enchantable helmet on the left and the \"Space Breathing\" [Enchanted Book] on the right, then take the result."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:space_helmet_owned"
+      }
+    },
+    {
+      "id": "wear",
+      "text": {
+        "zh_cn": "将附有「太空呼吸」的头盔佩戴到头部装备栏。",
+        "en_us": "Equip the helmet enchanted with \"Space Breathing\" in your head slot."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:space_helmet"
+      }
+    },
+    {
+      "id": "fill",
+      "text": {
+        "zh_cn": "出发前记得用 [氧气装载机] 给 [氧气罐] 充满氧并放回背包，同时为返程留足氧气；空罐无法供氧。",
+        "en_us": "Before launch, fill your [Oxygen Can] at an [Oxygen Loader], keep it in your inventory, and save oxygen for the return; empty cans provide none."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 8
+      }
+    }
+  ]
+}

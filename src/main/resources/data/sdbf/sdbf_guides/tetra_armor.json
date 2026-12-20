@@ -1,0 +1,196 @@
+{
+  "title": {
+    "zh_cn": "改造模块化护甲",
+    "en_us": "Upgrading Modular Armor"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "[右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "将兼容护甲放入中央槽位，先记下当前的护甲值、韧性与完整度。",
+        "en_us": "Place a compatible armor piece in the center slot and note its current armor, toughness, and integrity."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:armor_input"
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    },
+    {
+      "id": "material",
+      "text": {
+        "zh_cn": "选择「底甲」等部件，查看兼容材料并补足所需数量，同时核对工具与完整度。",
+        "en_us": "Select a part such as \"Base Plate\", add enough compatible material, and check tool and integrity requirements."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "custom",
+                "name": "sdbf:armor_input"
+              }
+            ]
+          },
+          {
+            "type": "tetra_material_ready"
+          }
+        ]
+      },
+      "anchor": "tetra:material/0",
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:armor_input"
+          }
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "text": {
+        "zh_cn": "先对照预览再决定是否「改造」，改造会消耗材料。",
+        "en_us": "Compare the preview before crafting—upgrading consumes materials."
+      },
+      "prompt": {
+        "zh_cn": "若想保留原件，核对预览后按 [→] 继续。",
+        "en_us": "To keep the original, press [→] to continue after reviewing."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "tetra_craft_pending"
+                  },
+                  {
+                    "type": "all",
+                    "of": [
+                      {
+                        "type": "custom",
+                        "name": "sdbf:armor_input"
+                      },
+                      {
+                        "type": "tetra_material_ready"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tetra_crafted"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "tetra_crafted"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "tetra:craft",
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "tetra_craft_pending"
+              },
+              {
+                "type": "all",
+                "of": [
+                  {
+                    "type": "custom",
+                    "name": "sdbf:armor_input"
+                  },
+                  {
+                    "type": "tetra_material_ready"
+                  }
+                ]
+              },
+              {
+                "type": "tetra_crafted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify",
+      "text": {
+        "zh_cn": "取回护甲后核对新属性与材料特性；若生存压力较大，也可同步强化 [深境证章]。",
+        "en_us": "Retrieve the armor and check its new stats and traits. For extra survivability, also upgrade your [Deep Realm Certificate]."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

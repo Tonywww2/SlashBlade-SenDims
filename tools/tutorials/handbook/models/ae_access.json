@@ -1,0 +1,212 @@
+{
+  "textures": {
+    "barrelTop": "minecraft:block/barrel_top",
+    "barrelSide": "minecraft:block/barrel_side",
+    "generatorTop": "ae2:block/vibration_chamber_top_on",
+    "generatorFront": "ae2:block/vibration_chamber_front_on",
+    "generatorSide": "ae2:block/vibration_chamber_on",
+    "glass": "ae2:part/cable/glass/transparent",
+    "busSides": "ae2:part/storage_bus_sides",
+    "busBack": "ae2:part/storage_bus_back",
+    "busLight": "ae2:part/storage_bus_sides+ae2:part/monitor_sides_status_has_channel@d7bbec",
+    "monitor": "ae2:part/monitor_sides",
+    "screen": "ae2:part/monitor_front+ae2:part/terminal_bright@d7bbec+ae2:part/terminal_medium@895ca8+ae2:part/terminal_dark@1b2344"
+  },
+  "elements": [
+    {
+      "name": "barrel",
+      "from": [-32,0,0],
+      "to": [-16,16,16],
+      "faces": {
+        "up": {"texture":"#barrelTop","uv":[0,0,16,16]},
+        "south": {"texture":"#barrelSide","uv":[0,0,16,16]},
+        "east": {"texture":"#barrelSide","uv":[0,0,16,16]}
+      }
+    },
+    {
+      "name": "storage_bus_mount",
+      "from": [-16,3,3],
+      "to": [-15,13,13],
+      "faces": {
+        "up": {"texture":"#busSides","uv":[3,0,13,1],"rotation":90},
+        "south": {"texture":"#busSides","uv":[0,3,1,13]},
+        "east": {"texture":"#busBack","uv":[3,3,13,13]}
+      }
+    },
+    {
+      "name": "storage_bus_plate",
+      "from": [-15,2,2],
+      "to": [-14,14,14],
+      "faces": {
+        "up": {"texture":"#busSides","uv":[2,1,14,2],"rotation":90},
+        "south": {"texture":"#busSides","uv":[1,2,2,14]},
+        "east": {"texture":"#busBack","uv":[2,2,14,14]}
+      }
+    },
+    {
+      "name": "storage_bus_light",
+      "from": [-14,5,5],
+      "to": [-13,11,11],
+      "faces": {
+        "up": {"texture":"#busLight","uv":[5,2,11,3],"rotation":90},
+        "south": {"texture":"#busLight","uv":[2,5,3,11]}
+      }
+    },
+    {
+      "name": "storage_bus_back",
+      "from": [-13,5,5],
+      "to": [-12,11,11],
+      "faces": {
+        "up": {"texture":"#busSides","uv":[5,3,11,4],"rotation":90},
+        "south": {"texture":"#busSides","uv":[3,5,4,11]},
+        "east": {"texture":"#busBack","uv":[5,5,11,11]}
+      }
+    },
+    {
+      "name": "bus_link",
+      "from": [-12,6,6],
+      "to": [-10,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[4,6,6,10]},
+        "south": {"texture":"#glass","uv":[4,6,6,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [-10,6,6],
+      "to": [-6,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[6,6,10,10]},
+        "south": {"texture":"#glass","uv":[6,6,10,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [-6,6,6],
+      "to": [0,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[10,6,16,10]},
+        "south": {"texture":"#glass","uv":[10,6,16,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [0,6,6],
+      "to": [6,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[0,6,6,10]},
+        "south": {"texture":"#glass","uv":[0,6,6,10]}
+      }
+    },
+    {
+      "name": "junction",
+      "from": [6,6,6],
+      "to": [10,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[6,6,10,10]},
+        "south": {"texture":"#glass","uv":[6,6,10,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [10,6,6],
+      "to": [16,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[10,6,16,10]},
+        "south": {"texture":"#glass","uv":[10,6,16,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [16,6,6],
+      "to": [22,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[0,6,6,10]},
+        "south": {"texture":"#glass","uv":[0,6,6,10]}
+      }
+    },
+    {
+      "name": "glass_cable",
+      "from": [22,6,6],
+      "to": [26,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[6,6,10,10]},
+        "south": {"texture":"#glass","uv":[6,6,10,10]}
+      }
+    },
+    {
+      "name": "generator_link",
+      "from": [26,6,6],
+      "to": [32,10,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[10,6,16,10]},
+        "south": {"texture":"#glass","uv":[10,6,16,10]}
+      }
+    },
+    {
+      "name": "glass_cable_up",
+      "from": [6,10,6],
+      "to": [10,16,10],
+      "faces": {
+        "south": {"texture":"#glass","uv":[6,0,10,6]},
+        "east": {"texture":"#glass","uv":[6,0,10,6]}
+      }
+    },
+    {
+      "name": "glass_cable_down",
+      "from": [6,16,6],
+      "to": [10,22,10],
+      "faces": {
+        "south": {"texture":"#glass","uv":[6,10,10,16]},
+        "east": {"texture":"#glass","uv":[6,10,10,16]}
+      }
+    },
+    {
+      "name": "terminal_cable",
+      "from": [6,22,6],
+      "to": [10,26,10],
+      "faces": {
+        "up": {"texture":"#glass","uv":[6,6,10,10]},
+        "east": {"texture":"#glass","uv":[6,6,10,10]}
+      }
+    },
+    {
+      "name": "terminal_link",
+      "from": [6,22,10],
+      "to": [10,26,13],
+      "faces": {
+        "up": {"texture":"#glass","uv":[6,10,10,13]},
+        "east": {"texture":"#glass","uv":[3,6,6,10]}
+      }
+    },
+    {
+      "name": "monitor_back",
+      "from": [4,20,13],
+      "to": [12,28,14],
+      "faces": {
+        "up": {"texture":"#monitor","uv":[4,2,12,3],"rotation":180},
+        "east": {"texture":"#monitor","uv":[2,4,3,12]}
+      }
+    },
+    {
+      "name": "monitor_front",
+      "from": [2,18,14],
+      "to": [14,30,16],
+      "faces": {
+        "up": {"texture":"#monitor","uv":[2,0,14,2],"rotation":180},
+        "south": {"texture":"#screen","uv":[2,2,14,14]},
+        "east": {"texture":"#monitor","uv":[0,2,2,14]}
+      }
+    },
+    {
+      "name": "vibration_chamber",
+      "from": [32,0,0],
+      "to": [48,16,16],
+      "faces": {
+        "up": {"texture":"#generatorTop","uv":[0,0,16,16],"rotation":180},
+        "south": {"texture":"#generatorFront","uv":[0,0,16,16]},
+        "east": {"texture":"#generatorSide","uv":[0,0,16,16]}
+      }
+    }
+  ]
+}

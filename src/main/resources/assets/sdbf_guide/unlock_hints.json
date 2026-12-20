@@ -1,0 +1,642 @@
+{
+  "sdbf:quest_book": [
+    "进入世界，等待加载完成。",
+    "Enter a world and let it finish loading."
+  ],
+  "sdbf:azalea_tree": [
+    "完成「任务书缩放与导航」后解锁。",
+    "Complete “Quest Book Navigation”."
+  ],
+  "sdbf:island_harvest": [
+    "获得第一根竹子。",
+    "Obtain your first Bamboo."
+  ],
+  "sdbf:jei_basics": [
+    "完成「开局采集与补种」或从手册完整读完该指南。",
+    "Finish “First Island Harvest” in practice or read it to the end in the handbook."
+  ],
+  "bonsaitrees3:bonsaipot": [
+    "获得盆栽盆，或打开它的界面。",
+    "Obtain or open a Bonsai Pot."
+  ],
+  "sdbf:villager_pickup": [
+    "瞄准一名村民。",
+    "Aim at a Villager."
+  ],
+  "easy_villagers:villager": [
+    "随「收纳村民」一同解锁。",
+    "Unlocks with “Picking Up Villagers”."
+  ],
+  "sdbf:trade_cycle": [
+    "获得交易器。",
+    "Obtain a Trader."
+  ],
+  "easy_villagers:trader": [
+    "随「刷新村民交易」一同解锁。",
+    "Unlocks with “Cycling Villager Trades”."
+  ],
+  "sdbf:breeder": [
+    "获得繁殖器，或打开它的界面。",
+    "Obtain or open a Breeder."
+  ],
+  "easy_villagers:breeder": [
+    "随「使用繁殖所」一同解锁。",
+    "Unlocks with “Using a Breeder”."
+  ],
+  "sdbf:grilled_tofu": [
+    "获得苔藓毛豆石豆腐块。",
+    "Obtain Moss Stone Tofu."
+  ],
+  "sdbf:moss_tofu": [
+    "获得苔藓复合圆石。",
+    "Obtain Cobblestone With Moss."
+  ],
+  "sdbf:tofu_stone": [
+    "进入豆腐世界累计 1 分钟。",
+    "Spend 1 minute in the Tofu World."
+  ],
+  "sdbf:tofu_metal": [
+    "获得石豆腐或石豆腐块。",
+    "Obtain Stone Tofu or a Block of Stone Tofu."
+  ],
+  "tofucraft:blocktofuishi": [
+    "随「压制石豆腐块」或「锻打钢豆腐」一同解锁。",
+    "Unlocks with “Making Ishi Tofu Block” or “Hammering Metal Tofu”."
+  ],
+  "sdbf:town_guide": [
+    "瞄准向导。",
+    "Aim at the Guide."
+  ],
+  "sdbf:terra_intro": [
+    "完成「找到向导」后解锁。",
+    "Complete “Finding the Guide”."
+  ],
+  "sdbf:vacant_room": [
+    "完成「泰拉城镇入门」后解锁。",
+    "Complete “Terra Town Basics”."
+  ],
+  "confluence:guide_spawn_egg": [
+    "随「检查 NPC 住房」一同解锁。",
+    "Unlocks with “Checking NPC Housing”."
+  ],
+  "sdbf:town_merchant": [
+    "持有至少 50 银币等值的钱，或与商人交谈。",
+    "Hold at least 50 Silver Coins worth of money, or talk to the Merchant."
+  ],
+  "sdbf:town_nurse": [
+    "瞄准护士。",
+    "Aim at the Nurse."
+  ],
+  "sdbf:terra_coins": [
+    "持有至少 1 银币等值的钱。",
+    "Hold at least 1 Silver Coin worth of money."
+  ],
+  "sdbf:town_goblin": [
+    "瞄准哥布林工匠。",
+    "Aim at the Goblin Tinkerer."
+  ],
+  "sdbf:terra_fishing": [
+    "获得一把泰拉钓竿，例如木钓竿。",
+    "Obtain a Confluence fishing rod such as a Wood Fishing Pole."
+  ],
+  "sdbf:angler_daily": [
+    "瞄准渔夫。",
+    "Aim at the Angler."
+  ],
+  "tetra:basic_workbench": [
+    "背包中同时携带工作台和 Tetra 锤。",
+    "Carry both a Crafting Table and a Tetra Hammer."
+  ],
+  "sdbf:find_items": [
+    "进入世界累计 5 分钟后，打开箱子类容器。",
+    "After 5 minutes in the world, open a chest-like container."
+  ],
+  "sdbf:storage_barrel": [
+    "获得任意木桶或精妙木桶。",
+    "Obtain any Barrel or Sophisticated Barrel."
+  ],
+  "sdbf:storage_chest": [
+    "获得任意箱子或精妙箱子。",
+    "Obtain any Chest or Sophisticated Chest."
+  ],
+  "integratedterminals:part_terminal_storage": [
+    "获得或打开集成动力的存储终端。",
+    "Obtain or open an Integrated Terminals Storage Terminal."
+  ],
+  "ae2:storage_bus": [
+    "获得 ME 存储总线或水晶共振发电机。",
+    "Obtain an ME Storage Bus or a Crystal Resonance Generator."
+  ],
+  "sdbf:ae_access": [
+    "获得 ME 终端或 ME 合成终端，或打开 ME 存储界面。",
+    "Obtain an ME Terminal or ME Crafting Terminal, or open an ME storage screen."
+  ],
+  "industrial_platform:industrial_platform": [
+    "获得工业平台，或打开它的搭建界面。",
+    "Obtain an Industrial Platform or open its build menu."
+  ],
+  "apotheosis:gem_dust": [
+    "获得任意神化宝石。",
+    "Obtain any Apotheosis Gem."
+  ],
+  "minecraft:spawner": [
+    "瞄准刷怪笼。",
+    "Aim at a Monster Spawner."
+  ],
+  "sdbf:toolbelt": [
+    "获得 Tetra 腰带。",
+    "Obtain a Tetra Toolbelt."
+  ],
+  "sdbf:holosphere": [
+    "持有全息球时打开 Tetra 加工台。",
+    "Open a Tetra Workbench while holding a Holosphere."
+  ],
+  "sdbf:pneumatic_armor": [
+    "带上同部位的气动部件，将护甲放入 Tetra 加工台中央格。",
+    "Carry a matching pneumatic piece and place the armor in the center of a Tetra Workbench."
+  ],
+  "confluence:extractinator": [
+    "获得提炼机。",
+    "Obtain an Extractinator."
+  ],
+  "confluence:bottomless_shimmer_bucket": [
+    "瞄准微光，或获得无底微光桶。",
+    "Look at Shimmer or obtain a Bottomless Shimmer Bucket."
+  ],
+  "slashblade_sendims:tetra_blade": [
+    "背包中有可改造的拔刀剑。",
+    "Carry a SlashBlade compatible with Tetra modification."
+  ],
+  "sdbf:blade_stamina": [
+    "获得一把拔刀剑。",
+    "Obtain a SlashBlade."
+  ],
+  "sdbf:blade_moves": [
+    "手持拔刀剑。",
+    "Hold a SlashBlade."
+  ],
+  "sdbf:blade_combo_a": [
+    "完成「剑技练习入门」后解锁。",
+    "Complete “Blade Basics”."
+  ],
+  "sdbf:blade_combo_b": [
+    "完成「地面连击 A」后解锁。",
+    "Complete “Ground Combo A”."
+  ],
+  "sdbf:blade_combo_c": [
+    "完成「地面连击 B」后解锁。",
+    "Complete “Ground Combo B”."
+  ],
+  "sdbf:blade_leader": [
+    "瞄准首领类生物。",
+    "Aim at a Leader mob."
+  ],
+  "sdbf:certificate_basics": [
+    "获得深境证章。",
+    "Obtain a Deep Realm Certificate."
+  ],
+  "sdbf:blade_phantom": [
+    "完成「地面连击 C」后解锁。",
+    "Complete “Ground Combo C”."
+  ],
+  "sdbf:blade_summon": [
+    "手持一把带有「力量」附魔的拔刀剑。",
+    "Hold a SlashBlade with the Power enchantment."
+  ],
+  "sdbf:blade_arts": [
+    "持有一把印刀或妖刀。",
+    "Hold an Enchanted or Bewitched SlashBlade."
+  ],
+  "sdbf:blade_research": [
+    "获得无铭刀「木偶」，或打开研究台。",
+    "Obtain a Wooden SlashBlade or open a Research Table."
+  ],
+  "sdbf:blade_special": [
+    "完成「特殊行动」后解锁。",
+    "Complete “Special Moves”."
+  ],
+  "sdbf:blade_aerial": [
+    "完成「上斩、迅冲斩与空坠斩」后解锁。",
+    "Complete “Upper, Rapid, and Plunge Slashes”."
+  ],
+  "sdbf:nameless": [
+    "获得名刀「银纸竹光」。",
+    "Obtain Noted -Silver Bamboo Light-."
+  ],
+  "sdbf:nameless_paths": [
+    "完成「改造拔刀剑」累计 1 分钟后解锁。",
+    "Wait 1 minute after completing “Modifying a SlashBlade”."
+  ],
+  "sdbf:tetra_armor": [
+    "进入豆腐世界累计 2 分钟后，打开 Tetra 加工台或工作台。",
+    "After 2 minutes in the Tofu World, open a Tetra Workbench or Crafting Table."
+  ],
+  "sdbf:armor_math": [
+    "完成「改造模块化护甲」后解锁。",
+    "Complete “Modifying Modular Armor”."
+  ],
+  "sdbf:anvil_refine": [
+    "瞄准任意铁砧。",
+    "Aim at any Anvil."
+  ],
+  "slashblade:proudsoul_sphere": [
+    "随「核对 SA 复制条件」一同解锁。",
+    "Unlocks with “Copying SA”."
+  ],
+  "sdbf:copy_sa": [
+    "获得耀魂宝珠。",
+    "Obtain a Proud Soul Sphere."
+  ],
+  "slashblade:proudsoul_crystal": [
+    "随「核对 SE 复制条件」一同解锁。",
+    "Unlocks with “Copying SE”."
+  ],
+  "sdbf:copy_se": [
+    "获得耀魂结晶。",
+    "Obtain a Proud Soul Crystal."
+  ],
+  "sdbf:arts_manual": [
+    "获得剑技绝艺总纲。",
+    "Obtain the Principle of Sword Arts."
+  ],
+  "sdbf:uma_intro": [
+    "获得萝卜宝石。",
+    "Obtain Carats."
+  ],
+  "umapyoi:silver_uma_pedestal": [
+    "完成「马娘之魂的成长路线」后解锁。",
+    "Complete “Uma Soul Progression”."
+  ],
+  "sdbf:uma_summon": [
+    "完成「马娘之魂的成长路线」后解锁。",
+    "Complete “Uma Soul Progression”."
+  ],
+  "umapyoi:three_goddess": [
+    "获得三女神像，或打开三女神像界面。",
+    "Obtain or open the Three Goddesses Statue."
+  ],
+  "sdbf:uma_goddess": [
+    "获得三女神像，或打开三女神像界面。",
+    "Obtain or open the Three Goddesses Statue."
+  ],
+  "sdbf:uma_training": [
+    "获得或打开训练设施终端。",
+    "Obtain or open a Training Terminal."
+  ],
+  "sdbf:uma_finalize": [
+    "获得或打开育成登记台。",
+    "Obtain or open a Retire Register Lectern."
+  ],
+  "sdbf:uma_skill": [
+    "获得或打开技能学习台。",
+    "Obtain or open a Skill Learning Table."
+  ],
+  "sdbf:uma_books": [
+    "获得一本马娘技能书或训练书。",
+    "Obtain a Skill Book or Training Book."
+  ],
+  "sdbf:uma_factors": [
+    "获得或打开因子拆解台。",
+    "Obtain or open a Factor Decomposition Table."
+  ],
+  "sdbf:certificate_upgrade": [
+    "获得任意生命或伤害突破材料。",
+    "Obtain any health or damage breakthrough material."
+  ],
+  "sdbf:estus": [
+    "获得任意等级的原素瓶。",
+    "Obtain an Estus Flask of any tier."
+  ],
+  "sdbf:blade_soul": [
+    "手持一把击杀数至少 1,000 的拔刀剑。",
+    "Hold a SlashBlade with at least 1,000 kills."
+  ],
+  "sdbf:soul_extraction": [
+    "完成「解锁与装配刀魂」后，手持一把可以萃魂的拔刀剑。",
+    "After completing “Unlocking & Installing a Blade Soul”, hold a honeable SlashBlade with a Soul."
+  ],
+  "sdbf:deep_survey": [
+    "进入深境一层累计 30 秒。",
+    "Spend 30 seconds in Deep Realm I."
+  ],
+  "biomemakeover:cracked_bricks": [
+    "获得深境证章。",
+    "Obtain a Deep Realm Certificate."
+  ],
+  "minecraft:crying_obsidian": [
+    "到达豆腐世界。",
+    "Enter the Tofu World."
+  ],
+  "aether_redux:golden_swet_ball": [
+    "获得神能晶块。",
+    "Obtain a Block of Ambrosium."
+  ],
+  "tofucraft:tofustick": [
+    "获得豆腐魔杖。",
+    "Obtain a Tofu Stick."
+  ],
+  "sdbf:structure_quill": [
+    "获得任意结构羽毛笔。",
+    "Obtain any Structure Quill."
+  ],
+  "sdbf:skeletron": [
+    "瞄准老人。",
+    "Aim at the Old Man."
+  ],
+  "confluence:demon_altar": [
+    "瞄准任意邪恶方块（腐化或猩红方块、祭坛、暗影珠或猩红之心）。",
+    "Aim at any Corrupt or Crimson evil block."
+  ],
+  "sdbf:summon_eye": [
+    "获得可疑眼球。",
+    "Obtain a Suspicious Looking Eye."
+  ],
+  "sdbf:summon_worm": [
+    "获得蠕虫诱饵。",
+    "Obtain Worm Food."
+  ],
+  "sdbf:summon_brain": [
+    "获得血腥脊椎。",
+    "Obtain a Bloody Spine."
+  ],
+  "sdbf:summon_queen_bee": [
+    "获得憎恶之蜂。",
+    "Obtain an Abeemination."
+  ],
+  "sdbf:life_crystal": [
+    "瞄准生命水晶方块，或获得生命水晶。",
+    "Aim at a Life Crystal block or obtain a Life Crystal."
+  ],
+  "sdbf:deep_dungeon": [
+    "获得深境一层地牢地图、到达地牢区块，或完成「骷髅王与地牢入口」。",
+    "Obtain the Deep Realm I Dungeon map, enter the Dungeon chunk, or complete “Skeletron & the Dungeon Entrance”."
+  ],
+  "minecraft:diamond": [
+    "在主世界且背包中有钻石。",
+    "Carry a Diamond in the Overworld."
+  ],
+  "sdbf:twilight_naga": [
+    "获得九头蛇奖杯。",
+    "Obtain a Hydra Trophy."
+  ],
+  "sdbf:twilight_lich": [
+    "获得暮初恶魂奖杯。",
+    "Obtain an Ur-Ghast Trophy."
+  ],
+  "sdbf:twilight_knights": [
+    "获得娜迦奖杯。",
+    "Obtain a Naga Trophy."
+  ],
+  "sdbf:twilight_minoshroom": [
+    "击败暮色巫妖，解锁进入暮色沼泽的进度。",
+    "Defeat the Twilight Lich to unlock access to the Twilight Swamp."
+  ],
+  "sdbf:cloud_miner": [
+    "在暮色森林瞄准巨型豆茎、蓬松云或巨型圆石。",
+    "In the Twilight Forest, look at a giant beanstalk, Fluffy Cloud or Giant Cobblestone."
+  ],
+  "twilightforest:lamp_of_cinders": [
+    "获得余烬之灯。",
+    "Obtain a Lamp of Cinders."
+  ],
+  "kubejs:castle_rune_shard_violet": [
+    "进入暮色森林。",
+    "Enter the Twilight Forest."
+  ],
+  "sdbf:castle_keys": [
+    "看完「主厅四色路线示意」思索后解锁。",
+    "Finish watching “Main Hall Four-Color Routes”."
+  ],
+  "kubejs:finale_sigil": [
+    "获得终焉符印或终焉符文核心。",
+    "Obtain a Finale Sigil or Finale Rune Core."
+  ],
+  "twilightforest:magic_beans": [
+    "获得魔豆。",
+    "Obtain Magic Beans."
+  ],
+  "sdbf:mazebreaker": [
+    "获得巨人镐。",
+    "Obtain a Giant's Pickaxe."
+  ],
+  "sdbf:summon_deer": [
+    "获得鹿华。",
+    "Obtain a Deer Thing."
+  ],
+  "aether:cold_aercloud": [
+    "瞄准萤石，或背包中有萤石或萤石粉。",
+    "Aim at Glowstone, or carry Glowstone or Glowstone Dust."
+  ],
+  "aether:ambrosium_block": [
+    "获得神能晶块。",
+    "Obtain a Block of Ambrosium."
+  ],
+  "kubejs:bedrock_breaker": [
+    "获得基岩破坏者。",
+    "Obtain a Bedrock Breaker."
+  ],
+  "confluence:guide_voodoo_doll": [
+    "获得向导巫毒娃娃。",
+    "Obtain a Guide Voodoo Doll."
+  ],
+  "confluence:hellforge": [
+    "获得地狱熔炉。",
+    "Obtain a Hellforge."
+  ],
+  "aether:sentry_stone": [
+    "获得变量卡。",
+    "Obtain a Variable Card."
+  ],
+  "confluence:pwnhammer": [
+    "获得神锤。",
+    "Obtain a Pwnhammer."
+  ],
+  "sdbf:summon_destroyer": [
+    "获得地震锤。",
+    "Obtain an Earthshaker Device."
+  ],
+  "sdbf:summon_twins": [
+    "获得“灯塔”装置。",
+    "Obtain a Dual Flash Lighthouse."
+  ],
+  "sdbf:summon_goblin_army": [
+    "获得哥布林战旗。",
+    "Obtain a Goblin Battle Standard."
+  ],
+  "midnight:rift_placer": [
+    "获得裂隙放置器。",
+    "Obtain a Rift Placer."
+  ],
+  "sdbf:rift_placer": [
+    "获得激活状态的裂隙放置器。",
+    "Obtain an activated Rift Placer."
+  ],
+  "kubejs:corrupted_crystalotus": [
+    "获得腐化晶莲。",
+    "Obtain a Corrupted Crystalotus."
+  ],
+  "undergarden:catalyst": [
+    "获得深园催化石。",
+    "Obtain a Catalyst from the Undergarden."
+  ],
+  "undergarden:utherium_crystal": [
+    "获得御腐块。",
+    "Obtain a Block of Utherium."
+  ],
+  "sdbf:life_fruit": [
+    "获得生命果。",
+    "Obtain Life Fruit."
+  ],
+  "slashblade_sendims:blessing_petals": [
+    "获得祝福之花。",
+    "Obtain Blessing Petals."
+  ],
+  "sdbf:enter_end_realm": [
+    "获得祝福之花。",
+    "Obtain Blessing Petals."
+  ],
+  "slashblade_sendims:the_nectar_quest": [
+    "获得流金滴萃。",
+    "Obtain The Nectar Quest."
+  ],
+  "sdbf:enter_bumble": [
+    "获得流金滴萃。",
+    "Obtain The Nectar Quest."
+  ],
+  "sdbf:bee_sanctum": [
+    "获得蜜蜂精华。",
+    "Obtain Essence of the Bees."
+  ],
+  "sdbf:bee_compass": [
+    "获得蜂蜜指南针。",
+    "Obtain a Honey Compass."
+  ],
+  "minecraft:bee_nest": [
+    "背包中同时有花和树苗。",
+    "Carry both a Flower and a Sapling."
+  ],
+  "sdbf:rocket_oxygen": [
+    "获得一阶火箭。",
+    "Obtain a Tier 1 Rocket."
+  ],
+  "sdbf:coal_power": [
+    "获得或打开 Ad Astra 的燃煤发电机。",
+    "Obtain or open an Ad Astra Coal Generator."
+  ],
+  "ad_astra:coal_generator": [
+    "完成「燃煤发电与充电槽」后解锁。",
+    "Complete “Coal Generator & Charging Slot”."
+  ],
+  "sdbf:electric_steel": [
+    "获得或打开电力高炉。",
+    "Obtain or open an Etrionic Blast Furnace."
+  ],
+  "sdbf:oxygen_loader": [
+    "完成「一阶火箭的供氧准备」后解锁。",
+    "Complete “Tier 1 Rocket Oxygen Prep”."
+  ],
+  "ad_astra:oxygen_loader": [
+    "完成「一阶火箭的供氧准备」后解锁。",
+    "Complete “Tier 1 Rocket Oxygen Prep”."
+  ],
+  "sdbf:space_breathing": [
+    "完成「给氧气罐充氧」后解锁。",
+    "Complete “Filling an Oxygen Tank”."
+  ],
+  "kubejs:high_carbon_iron_dust": [
+    "随「加工台制粉炼钢」一同解锁。",
+    "Unlocks with “Steel from Crushed Ingredients”."
+  ],
+  "sdbf:powder_steel": [
+    "同时带上铁粉和木炭粉，或获得高碳铁粉。",
+    "Carry Iron Dust and Charcoal Dust together, or obtain High-Carbon Iron Dust."
+  ],
+  "confluence:meteorite_ingot": [
+    "瞄准陨石矿石。",
+    "Aim at Meteorite Ore."
+  ],
+  "sdbf:lunar_meteorite": [
+    "瞄准陨石矿石。",
+    "Aim at Meteorite Ore."
+  ],
+  "sdbf:scanner": [
+    "获得或打开扫描器。",
+    "Obtain or open a Scanner."
+  ],
+  "sgjourney:sandstone_cartouche": [
+    "瞄准或获得任意星门或王名圈。",
+    "Aim at or obtain any Stargate or Cartouche."
+  ],
+  "sdbf:abydos": [
+    "瞄准或获得任意星门。",
+    "Aim at or obtain any Stargate."
+  ],
+  "pneumaticcraft:ingot_iron_compressed": [
+    "获得压缩铁锭或土星环合金锭。",
+    "Obtain a Compressed Iron Ingot or Saturn Ring Alloy Ingot."
+  ],
+  "sdbf:pressure_steel": [
+    "获得或瞄准任意压力室方块。",
+    "Obtain or aim at any Pressure Chamber block."
+  ],
+  "sdbf:titan_routes": [
+    "完成「从王名圈到阿比多斯」后解锁。",
+    "Complete “From Cartouche to Abydos”."
+  ],
+  "deeprealm_4th:base_container": [
+    "获得星界躯体。",
+    "Obtain an Astral Body."
+  ],
+  "sdbf:astral_body": [
+    "获得星界躯体。",
+    "Obtain an Astral Body."
+  ],
+  "ad_astra:fuel_refinery": [
+    "随「精炼一次发射的燃料」一同解锁。",
+    "Unlocks with “Refining Fuel for One Launch”."
+  ],
+  "sdbf:rocket_fuel": [
+    "获得或打开燃油精炼机。",
+    "Obtain or open a Fuel Refinery."
+  ],
+  "wormhole:portal_stabilizer": [
+    "随「记录并写入传送坐标」一同解锁。",
+    "Unlocks with “Saving and Writing Portal Coords”."
+  ],
+  "sdbf:wormhole_coords": [
+    "获得虫洞传送门稳定器或任一型号的目标定位仪。",
+    "Obtain a Portal Stabilizer or a standard or advanced Target Definition Device."
+  ],
+  "pneumaticcraft:plastic": [
+    "获得液化石油气桶。",
+    "Obtain an LPG Bucket."
+  ],
+  "sdbf:lpg_plastic": [
+    "获得液化石油气桶。",
+    "Obtain an LPG Bucket."
+  ],
+  "dustandash:integrated_block": [
+    "获得聚合方块。",
+    "Obtain an Integrated Block."
+  ],
+  "dustandash:dust_source": [
+    "获得灰尘源。",
+    "Obtain a Dust Source."
+  ],
+  "sdbf:inscriber": [
+    "获得或打开压印器。",
+    "Obtain or open an Inscriber."
+  ],
+  "sdbf:portable_power": [
+    "获得能量电池。",
+    "Obtain an Energy Battery."
+  ],
+  "riichi_mahjong_forge:mahjong_altar": [
+    "获得或瞄准麻将祭坛。",
+    "Obtain or aim at a Mahjong Altar."
+  ],
+  "sdbf:jei_nearby": [
+    "完成「搜索附近容器」，或在指南手册中读完该指南。",
+    "Finish Searching Nearby Containers in practice or read it to the end in the handbook."
+  ]
+}

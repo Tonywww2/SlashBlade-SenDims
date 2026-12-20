@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "米诺菇的挑战与解锁",
+    "en_us": "Minoshroom Challenge & Unlock"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "深入沼泽地下迷宫击败米诺菇，并拾取掉落的 [牛头人沙拉酱肉]。",
+        "en_us": "Defeat the Minoshroom deep inside the swamp labyrinth and pick up its [Meef Stroganoff]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "twilightforest:meef_stroganoff"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fight",
+      "text": {
+        "zh_cn": "吃下 [牛头人沙拉酱肉]，并确认迷宫进度已经解锁。",
+        "en_us": "Eat the [Meef Stroganoff] and confirm the labyrinth advancement unlocks."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "advancement",
+            "id": "twilightforest:progress_labyrinth"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "解锁进度后就能适应火焰沼泽，下一位目标便是九头蛇。",
+        "en_us": "Once unlocked, you can safely enter the Fire Swamp—your next target is the Hydra."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

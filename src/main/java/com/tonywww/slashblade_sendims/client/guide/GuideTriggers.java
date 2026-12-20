@@ -55,7 +55,7 @@ public final class GuideTriggers {
 
     @SubscribeEvent
     public static void screenOpened(ScreenEvent.Init.Post event) {
-        if (TRIGGERS.isEmpty() || GuideRuntime.active()) return;
+        if (TRIGGERS.isEmpty() || GuideRuntime.active() || com.tonywww.slashblade_sendims.tutorial.AutoClient.isDebugPaused()) return;
         var player = Minecraft.getInstance().player;
         if (player == null) return;
         for (int i = 0; i < TRIGGERS.size(); i++) {

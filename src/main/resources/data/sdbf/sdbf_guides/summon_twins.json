@@ -1,0 +1,104 @@
+{
+  "title": {
+    "zh_cn": "双子魔眼的召唤条件",
+    "en_us": "Summoning the Twins"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在 [秘银砧] 或 [山铜砧] 合成 [“灯塔”装置] 并拿在手中。",
+        "en_us": "Craft a [Dual Flash Lighthouse] at a [Mythril Anvil] or [Orichalcum Anvil] and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:dual_flash_lighthouse"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "进入深境二层，找一片开阔地带方便走位。",
+        "en_us": "Head to Deep Realm II and find an open area to maneuver."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_two"
+      }
+    },
+    {
+      "id": "time",
+      "text": {
+        "zh_cn": "召唤必须在夜间进行，等天黑后再动手。",
+        "en_us": "The Twins can only be summoned at night, so wait until dark."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:night"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境二层且周围开阔，准备好后按 [{bind:key.use}] 召唤。",
+        "en_us": "Confirm you are in an open spot in Deep Realm II, then press [{bind:key.use}] when ready."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "激光眼与魔焰眼都必须击败，之后记得拾取 [神圣锭] 与 [视域之魂]。",
+        "en_us": "Defeat both eyes, then collect the [Hallowed Ingot] and [Soul of Sight] drops."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

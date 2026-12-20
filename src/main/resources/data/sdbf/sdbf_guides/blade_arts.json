@@ -1,0 +1,89 @@
+{
+  "title": {
+    "zh_cn": "SA 主动与 SE 被动",
+    "en_us": "Active SA and passive SE"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿起 [拔刀剑]，找一块空地练习。",
+        "en_us": "Hold a [SlashBlade] in your main hand and find an open area to practice."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "inspect",
+      "text": {
+        "zh_cn": "查看刀的属性说明：每把刀自带 1 个主动 SA，且可拥有多个被动 SE。释放前先确认行动力与触发条件。",
+        "en_us": "Inspect the blade's tooltip: it holds one active SA and can carry multiple passive SEs. Check AP and trigger conditions first."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "zh_cn": "多数 SA 只需长按 [{bind:key.use}]，等刀鞘亮起后松开即可释放；特殊 SA 按刀的说明操作。",
+        "en_us": "For most SAs, hold [{bind:key.use}] until the sheath glows, then release. Follow the blade tooltip for exceptions."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:art"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "se",
+      "text": {
+        "zh_cn": "SE 按各自条件自动触发。复制 SA 需用 [耀魂宝珠]，可复制的 SE 则用 [耀魂结晶]，详见复制引导。",
+        "en_us": "SEs trigger on their own. Copy SAs with a [Proudsoul Sphere] and eligible SEs with a [Proudsoul Crystal]—see the copy guides."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

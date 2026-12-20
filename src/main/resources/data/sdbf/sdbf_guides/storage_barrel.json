@@ -1,0 +1,138 @@
+{
+  "title": {
+    "zh_cn": "制作与升级精妙木桶",
+    "en_us": "Sophisticated Barrel Upgrades"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "materials",
+      "text": {
+        "zh_cn": "准备 1 个普通 [木桶] 和 1 个 [拉杆]。",
+        "en_us": "Bring a regular [Barrel] and a [Lever]."
+      },
+      "prompt": {
+        "zh_cn": "若已有升级好的容器，可直接核对材质并按 [→] 继续。",
+        "en_us": "If you already have an upgraded barrel, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "minecraft:barrel"
+              },
+              {
+                "type": "has_item",
+                "item": "minecraft:lever"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "text": {
+        "zh_cn": "把普通 [木桶] 和 [拉杆] 放进合成栏，位置不限。将合成的 [精妙木桶] 收入背包。",
+        "en_us": "Place a [Barrel] and a [Lever] anywhere in the crafting grid. Move the [Sophisticated Barrel] into your inventory."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:barrel"
+          },
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:copper_barrel"
+          },
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:iron_barrel"
+          },
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:gold_barrel"
+          },
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:diamond_barrel"
+          },
+          {
+            "type": "has_item",
+            "item": "sophisticatedstorage:netherite_barrel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "upgrade",
+      "text": {
+        "zh_cn": "在 JEI 中查看铜、铁、金或钻石阶的升级配方，核对当前起始材质后再升级。",
+        "en_us": "Check the copper, iron, gold, or diamond upgrade recipes in JEI and match your current tier before crafting."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "sophisticatedstorage:copper_barrel"
+              },
+              {
+                "type": "has_item",
+                "item": "sophisticatedstorage:iron_barrel"
+              },
+              {
+                "type": "has_item",
+                "item": "sophisticatedstorage:gold_barrel"
+              },
+              {
+                "type": "has_item",
+                "item": "sophisticatedstorage:diamond_barrel"
+              },
+              {
+                "type": "has_item",
+                "item": "sophisticatedstorage:netherite_barrel"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "放好容器并打开界面，查看扩容后的存储格子与升级槽位。",
+        "en_us": "Place and open the barrel to inspect its storage space and upgrade slots."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

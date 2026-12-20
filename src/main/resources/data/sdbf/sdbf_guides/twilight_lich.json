@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "巫妖的挑战与解锁",
+    "en_us": "Lich Challenge & Unlock"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "提前备好魔法伤害手段，例如反弹宝珠、幻影剑或各类 SA。",
+        "en_us": "Prepare magic damage options such as reflected orbs, phantom swords, or SAs."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fight",
+      "text": {
+        "zh_cn": "每破一层盾都有冷却间隔，持续打出魔法伤害可缩短间隔，逐层击破护盾。",
+        "en_us": "Breaking a shield triggers a cooldown—keep dealing magic damage to shorten it and strip each layer."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "advancement",
+            "id": "twilightforest:progress_lich"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "击败巫妖后会开放积雪森林；接下来的敌人更棘手，动身前先做好补给。",
+        "en_us": "Defeating the Lich unlocks the Snowy Forest—resupply first, as stronger foes await."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

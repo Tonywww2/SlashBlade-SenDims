@@ -1,0 +1,111 @@
+{
+  "title": {
+    "zh_cn": "加工宝石与装入躯体",
+    "en_us": "Processing & Slotting Astral Gems"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "agent",
+      "text": {
+        "zh_cn": "在背包中备好宝石，以及一份 [初阶宝石加工剂]、[中阶宝石加工剂] 或 [高阶宝石加工剂]。",
+        "en_us": "Keep a gem and a low-, mid-, or high-tier [Gem Processing Agent] in your inventory."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "kubejs:astral_gem_agent_low"
+              },
+              {
+                "type": "has_item",
+                "item": "kubejs:astral_gem_agent_mid"
+              },
+              {
+                "type": "has_item",
+                "item": "kubejs:astral_gem_agent_high"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "process",
+      "text": {
+        "zh_cn": "在背包中拿起加工剂，对宝石点击 [右键] 进行加工，并查看结果与词缀。",
+        "en_us": "Pick up the agent in your inventory and [Right-Click] the gem, then inspect its result and affixes."
+      },
+      "prompt": {
+        "zh_cn": "完成后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "paper",
+      "text": {
+        "zh_cn": "在背包中拿起 [纸]，[右键] 点击已加工的宝石即可制成 [宝石填充物]。",
+        "en_us": "Pick up [Paper] and [Right-Click] a processed gem to turn it into a [Gem Filler]."
+      },
+      "prompt": {
+        "zh_cn": "完成后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "body",
+      "text": {
+        "zh_cn": "打开 [星界躯体]，在 4×5 盘面中挑一处能容纳填充物的空位放入。",
+        "en_us": "Open the [Astral Body] and place the filler into a fitting spot on its 4×5 board."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:astral"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "升级容器时会自动迁移已有填充物，锻造前可先对比 [星界卢恩] 与 [星界框架] 的盘面布局。",
+        "en_us": "Upgrading transfers existing fillers automatically. Compare [Astral Rune] and [Astral Frame] layouts before forging."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

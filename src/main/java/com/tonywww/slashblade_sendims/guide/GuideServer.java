@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.guide;
 
+import com.tonywww.slashblade_sendims.tutorial.AutoServer;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -19,6 +20,7 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -44,44 +46,76 @@ public final class GuideServer {
     private static final String CLIENT_TRIGGER = "screen_open";
     private static final Map<UUID, Replay> REPLAYS = new HashMap<>();
 
-    private record Replay(ResourceLocation id, int step) {}
+    private record Replay(ResourceLocation id, int step, boolean review, int historyIndex) {}
 
     @SubscribeEvent
     public static void reload(AddReloadListenerEvent event) {
         event.addListener(GuideData.INSTANCE);
     }
 
-    /** 登录时（player 不为空）或 /reload 后（对所有人）：同步可触发列表，续上进行中的教程。 */
+    /** /reload 后对所有人重新同步；玩家首次登录/重连统一在 PlayerLoggedInEvent 中按顺序同步。 */
     @SubscribeEvent
     public static void datapackSync(OnDatapackSyncEvent event) {
-        if (event.getPlayer() != null) {
-            sync(event.getPlayer());
-        } else {
+        if (event.getPlayer() == null) {
             event.getPlayerList().getPlayers().forEach(GuideServer::sync);
         }
     }
 
     private static void sync(ServerPlayer player) {
         endReplay(player);
+        syncRunning(player);
+        sendTriggers(player);
+        AutoServer.syncHistory(player);
+    }
+
+    private static void syncKeepReplay(ServerPlayer player) {
+        Replay replay = REPLAYS.get(player.getUUID());
+        if (replay != null) {
+            GuideData.Entry entry = GuideData.get(replay.id());
+            if (entry == null) {
+                REPLAYS.remove(player.getUUID());
+                syncRunning(player);
+            } else {
+                int step = Math.max(0, Math.min(replay.step(), entry.steps() - 1));
+                GuideNetwork.send(player, new GuideNetwork.Start(replay.id(), entry.json(), step, false, true, replay.review()));
+            }
+        } else {
+            syncRunning(player);
+        }
+        sendTriggers(player);
+        AutoServer.syncHistory(player);
+    }
+
+    private static void syncRunning(ServerPlayer player) {
         ResourceLocation running = GuideProgress.running(player);
         if (running != null) {
             GuideData.Entry entry = GuideData.get(running);
             if (entry == null) {
                 GuideProgress.clear(player, running);
             } else {
-                int step = Math.min(GuideProgress.step(player, running), entry.steps() - 1);
-                GuideNetwork.send(player, new GuideNetwork.Start(running, entry.json(), step, false, false));
+                int step = Math.max(0, Math.min(GuideProgress.step(player, running), entry.steps() - 1));
+                GuideNetwork.send(player, AutoServer.resume(player, new GuideNetwork.Start(running, entry.json(), step, false, false, false)));
             }
         }
-        sendTriggers(player);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        // 先初始化并同步自动引导会话状态，再续上当前进行中的引导，避免重连时客户端/服务端状态错序。
+        AutoServer.onLogin(player);
+        sync(player);
+        if (AutoServer.isPaused(player) || GuideProgress.running(player) != null) return;
         for (GuideData.Entry entry : GuideData.all().values()) {
             if (isTrigger(entry, "first_join") && GuideProgress.status(player, entry.id()) == GuideProgress.NONE && start(player, entry.id(), false)) return;
         }
+    }
+
+    @SubscribeEvent
+    public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        AutoServer.onRespawn(player);
+        syncKeepReplay(player);
     }
 
     @SubscribeEvent
@@ -134,18 +168,22 @@ public final class GuideServer {
     private static boolean start(ServerPlayer player, ResourceLocation id, boolean force, boolean manual) {
         GuideData.Entry entry = GuideData.get(id);
         if (entry == null) return false;
+        if (!force && !manual && AutoServer.isPaused(player)) return false;
         ResourceLocation running = GuideProgress.running(player);
         if (!force) {
             if (running != null || REPLAYS.containsKey(player.getUUID())) return false;
             if (entry.once() && GuideProgress.finished(player, id)) return false;
         } else if (running != null && !running.equals(id)) {
+            AutoServer.recordHistory(player, running);
             GuideProgress.clear(player, running);
             GuideNetwork.send(player, new GuideNetwork.Stop(running));
         }
         if (force) endReplay(player);
+        AutoServer.started(player, id);
         GuideProgress.set(player, id, GuideProgress.RUNNING, 0);
-        GuideNetwork.send(player, new GuideNetwork.Start(id, entry.json(), 0, manual, false));
+        GuideNetwork.send(player, AutoServer.resume(player, new GuideNetwork.Start(id, entry.json(), 0, manual, false, false)));
         sendTriggers(player);
+        AutoServer.syncHistory(player);
         return true;
     }
 
@@ -162,12 +200,70 @@ public final class GuideServer {
         if (running == null) {
             if (!endReplay(player)) return false;
             sendTriggers(player);
+            AutoServer.syncHistory(player);
             return true;
         }
+        endReplay(player);
+        AutoServer.recordHistory(player, running);
         GuideProgress.clear(player, running);
         GuideNetwork.send(player, new GuideNetwork.Stop(running));
         sendTriggers(player);
+        AutoServer.syncHistory(player);
         return true;
+    }
+
+    /** A handbook session is always a free review, including the first reading. */
+    public static boolean openHandbook(ServerPlayer player, ResourceLocation id) {
+        GuideData.Entry target = GuideData.get(id);
+        if (target == null || !target.playerOpen() || !AutoServer.unlocked(player, id)) {
+            player.displayClientMessage(Component.translatable("sdbf_guide.locked"), true);
+            return false;
+        }
+        endReplay(player);
+        REPLAYS.put(player.getUUID(), new Replay(id, 0, true, -1));
+        GuideNetwork.send(player, new GuideNetwork.Start(id, target.json(), 0, true, true, true));
+        AutoServer.syncHistory(player);
+        return true;
+    }
+
+    /** 查看历史记录中的上一个引导（以回看模式打开，不覆盖当前进度）。 */
+    public static boolean openPrevious(ServerPlayer player) {
+        List<ResourceLocation> history = AutoServer.historyList(player);
+        Replay replay = REPLAYS.get(player.getUUID());
+        int targetIndex = findPreviousIndex(player, history, replay);
+        if (targetIndex < 0) {
+            String key = replay != null && replay.review() ? "sdbf_guide.prev.oldest" : "sdbf_guide.prev.none";
+            player.displayClientMessage(Component.translatable(key), true);
+            AutoServer.syncHistory(player);
+            return false;
+        }
+        ResourceLocation targetId = history.get(targetIndex);
+        GuideData.Entry target = GuideData.get(targetId);
+        if (target == null) return false;
+        REPLAYS.put(player.getUUID(), new Replay(targetId, 0, true, targetIndex));
+        GuideNetwork.send(player, new GuideNetwork.Start(targetId, target.json(), 0, false, true, true));
+        AutoServer.syncHistory(player);
+        return true;
+    }
+
+    public static boolean canOpenPrevious(ServerPlayer player) {
+        return findPreviousIndex(player, AutoServer.historyList(player), REPLAYS.get(player.getUUID())) >= 0;
+    }
+
+    private static int findPreviousIndex(ServerPlayer player, List<ResourceLocation> history, Replay replay) {
+        if (history.isEmpty()) return -1;
+        if (replay != null && replay.review()) {
+            for (int i = Math.min(replay.historyIndex() - 1, history.size() - 1); i >= 0; i--) {
+                if (GuideData.get(history.get(i)) != null) return i;
+            }
+            return -1;
+        }
+        ResourceLocation current = replay != null ? replay.id() : GuideProgress.running(player);
+        for (int i = history.size() - 1; i >= 0; i--) {
+            ResourceLocation candidate = history.get(i);
+            if (!candidate.equals(current) && GuideData.get(candidate) != null) return i;
+        }
+        return -1;
     }
 
     /** 清除记录，可以重看；id 为 null 时清除全部。 */
@@ -178,7 +274,13 @@ public final class GuideServer {
         if (running != null && (id == null || id.equals(running))) GuideNetwork.send(player, new GuideNetwork.Stop(running));
         if (id == null) GuideProgress.clearAll(player);
         else GuideProgress.clear(player, id);
+        AutoServer.reset(player, id);
         sendTriggers(player);
+    }
+
+    private static boolean clientTrigger(GuideData.Entry entry) {
+        // AutoContext handles all pack screens, including Tetra's shared workbench.
+        return isTrigger(entry, CLIENT_TRIGGER) && !AutoServer.inCatalog(entry.id());
     }
 
     static void sendTriggers(ServerPlayer player) {
@@ -186,7 +288,7 @@ public final class GuideServer {
         List<String> triggers = new ArrayList<>();
         ResourceLocation running = GuideProgress.running(player);
         for (GuideData.Entry entry : GuideData.all().values()) {
-            if (!isTrigger(entry, CLIENT_TRIGGER) || entry.id().equals(running)) continue;
+            if (!clientTrigger(entry) || entry.id().equals(running)) continue;
             if (entry.once() && GuideProgress.finished(player, entry.id())) continue;
             ids.add(entry.id());
             triggers.add(entry.trigger().toString());
@@ -202,20 +304,28 @@ public final class GuideServer {
             Replay replay = REPLAYS.get(player.getUUID());
             if (entry == null || replay == null || !id.equals(replay.id())) return;
             if (status == GuideNetwork.RUNNING && step >= 0 && step < entry.steps()) {
-                REPLAYS.put(player.getUUID(), new Replay(id, step));
+                REPLAYS.put(player.getUUID(), new Replay(id, step, replay.review(), replay.historyIndex()));
             } else if (status == GuideNetwork.DONE || status == GuideNetwork.SKIPPED) {
+                if (status == GuideNetwork.DONE && step == entry.steps() - 1)
+                    AutoServer.read(player, id);
                 REPLAYS.remove(player.getUUID());
+                // 若回看前还有正在进行的引导，退出回看后自动续回原进度。
+                syncRunning(player);
+                AutoServer.syncHistory(player);
                 sendTriggers(player);
             }
             return;
         }
         if (entry == null || !id.equals(GuideProgress.running(player))) return;
+        if (status == GuideNetwork.DONE && step != entry.steps() - 1) return;
         switch (status) {
             case GuideNetwork.RUNNING -> {
                 if (step >= 0 && step < entry.steps()) GuideProgress.set(player, id, GuideProgress.RUNNING, step);
             }
             case GuideNetwork.DONE, GuideNetwork.SKIPPED -> {
                 GuideProgress.set(player, id, status, Math.max(0, Math.min(step, entry.steps() - 1)));
+                AutoServer.recordHistory(player, id);
+                AutoServer.progress(player, id, status);
                 sendTriggers(player);
             }
             default -> {
@@ -225,7 +335,7 @@ public final class GuideServer {
 
     static void onRequest(ServerPlayer player, ResourceLocation id) {
         GuideData.Entry entry = GuideData.get(id);
-        if (entry != null && isTrigger(entry, CLIENT_TRIGGER)) start(player, id, false);
+        if (entry != null && clientTrigger(entry)) start(player, id, false);
     }
 
     // ---------------------------------------------------------------- 命令
@@ -239,6 +349,13 @@ public final class GuideServer {
                                 .suggests((c, b) -> SharedSuggestionProvider.suggestResource(GuideData.all().values().stream()
                                         .filter(GuideData.Entry::playerOpen).map(GuideData.Entry::id), b))
                                 .executes(GuideServer::cmdOpen)))
+                .then(Commands.literal("prev").requires(s -> s.getEntity() instanceof ServerPlayer)
+                        .executes(c -> openPrevious(c.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("pause").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .executes(c -> cmdPause(c, null))
+                                .then(Commands.literal("on").executes(c -> cmdPause(c, Boolean.TRUE)))
+                                .then(Commands.literal("off").executes(c -> cmdPause(c, Boolean.FALSE)))))
                 .then(Commands.literal("start").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("guide", ResourceLocationArgument.id())
@@ -272,8 +389,18 @@ public final class GuideServer {
             c.getSource().sendFailure(Component.translatable("sdbf_guide.command.not_open", id.toString()));
             return 0;
         }
-        ResourceLocation running = GuideProgress.running(player);
+        if (!AutoServer.unlocked(player, id)) {
+            c.getSource().sendFailure(Component.translatable("sdbf_guide.locked"));
+            player.displayClientMessage(Component.translatable("sdbf_guide.locked"), true);
+            return 0;
+        }
+        AutoServer.manual(player, id);
         Replay replay = REPLAYS.get(player.getUUID());
+        if (replay != null && replay.review() && !id.equals(replay.id())) {
+            REPLAYS.remove(player.getUUID());
+            replay = null;
+        }
+        ResourceLocation running = GuideProgress.running(player);
         ResourceLocation active = running != null ? running : replay == null ? null : replay.id();
         if (active != null && !id.equals(active)) {
             c.getSource().sendFailure(Component.translatable("sdbf_guide.command.busy"));
@@ -281,15 +408,35 @@ public final class GuideServer {
         }
         if (running != null) {
             int step = Math.max(0, Math.min(GuideProgress.step(player, id), entry.steps() - 1));
-            GuideNetwork.send(player, new GuideNetwork.Start(id, entry.json(), step, true, false));
+            GuideNetwork.send(player, AutoServer.resume(player, new GuideNetwork.Start(id, entry.json(), step, true, false, false)));
+            AutoServer.syncHistory(player);
         } else if (GuideProgress.finished(player, id)) {
             int step = replay == null ? 0 : replay.step();
-            REPLAYS.put(player.getUUID(), new Replay(id, step));
-            GuideNetwork.send(player, new GuideNetwork.Start(id, entry.json(), step, true, true));
+            REPLAYS.put(player.getUUID(), new Replay(id, step, false, -1));
+            GuideNetwork.send(player, AutoServer.resume(player, new GuideNetwork.Start(id, entry.json(), step, true, true, false)));
+            AutoServer.syncHistory(player);
         } else {
             return start(player, id, false, true) ? 1 : 0;
         }
         return 1;
+    }
+
+    private static int cmdPause(CommandContext<CommandSourceStack> c, Boolean value) throws CommandSyntaxException {
+        Collection<ServerPlayer> players = EntityArgument.getPlayers(c, "targets");
+        int pausedCount = 0;
+        for (ServerPlayer p : players) {
+            boolean next = value == null ? !AutoServer.isPaused(p) : value;
+            AutoServer.setPaused(p, next);
+            if (next) pausedCount++;
+        }
+        int total = players.size();
+        int finalPaused = pausedCount;
+        if (value == null) {
+            c.getSource().sendSuccess(() -> Component.translatable("sdbf_guide.command.pause_toggle", finalPaused, total - finalPaused), true);
+        } else {
+            c.getSource().sendSuccess(() -> Component.translatable(value ? "sdbf_guide.command.pause_on" : "sdbf_guide.command.pause_off", total), true);
+        }
+        return total;
     }
 
     private static int cmdStart(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

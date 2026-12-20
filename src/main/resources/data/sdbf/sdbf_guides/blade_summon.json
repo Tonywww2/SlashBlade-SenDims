@@ -1,0 +1,66 @@
+{
+  "title": {
+    "zh_cn": "幻影剑",
+    "en_us": "Summoned Swords"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿起带有「力量」附魔且具备耀魂值的 [拔刀剑]，准备练习幻影剑。",
+        "en_us": "Hold a [SlashBlade] with \"Power\" and proud souls in your main hand to practice Summoned Swords."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "sword",
+      "text": {
+        "zh_cn": "点按 [{bind:key.slashblade.summon_blade}] 发射单发幻影剑，长按则在自身周围召唤环形幻剑阵。",
+        "en_us": "Tap [{bind:key.slashblade.summon_blade}] for a single summoned sword, or hold it to summon a protective sword ring."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "rush",
+      "text": {
+        "zh_cn": "按住 [潜行] 前进并长按幻影剑键，松开射出急袭；改按后退并长按，则在锁定目标周围生成剑环。",
+        "en_us": "Move forward with [Sneak] and hold the sword key, then release for a barrage. Move back with [Sneak] instead to ring a locked target."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "rain",
+      "text": {
+        "zh_cn": "先按住 [潜行] 后退，再立刻前进并长按幻影剑键，五月雨会落在锁定目标上方（未锁定时在前方）。",
+        "en_us": "Step back with [Sneak], then move forward and hold the sword key to call sword rain above your locked target, or ahead if unlocked."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

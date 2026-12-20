@@ -1,0 +1,104 @@
+{
+  "title": {
+    "zh_cn": "用全息球筛选材料",
+    "en_us": "Holosphere Material Sorting"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "holo",
+      "text": {
+        "zh_cn": "使用 [全息球]，打开部件与材料浏览界面。",
+        "en_us": "Use the [Holosphere] to open the parts and materials browser."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:holo"
+      }
+    },
+    {
+      "id": "part",
+      "text": {
+        "zh_cn": "依次选择 ADDON → 胸甲 → 底甲，再点选「香草胸甲」或「重型胸甲」。",
+        "en_us": "Select ADDON → Chestplate → Base Plate, then pick the \"Vanilla\" or \"Heavy\" variant."
+      },
+      "prompt": {
+        "zh_cn": "选好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:holo"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:holo"
+      }
+    },
+    {
+      "id": "sort",
+      "text": {
+        "zh_cn": "在部件路径下方找到上下箭头旁的「无」，点开排序菜单并改为「盔甲」。",
+        "en_us": "Below the part path, click \"None\" next to the sort arrows and switch sorting to \"Armor\"."
+      },
+      "prompt": {
+        "zh_cn": "改好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:holo"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:holo"
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "zh_cn": "对比排在前面的材料，留意护甲值、完整度与特性；切到「刀条」也能用同样方法按属性排序。",
+        "en_us": "Compare top materials by armor, integrity, and traits. Switch to blade parts to sort their materials the exact same way."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:holo"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:holo"
+      }
+    }
+  ]
+}

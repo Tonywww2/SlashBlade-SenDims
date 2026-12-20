@@ -1,0 +1,89 @@
+{
+  "title": {
+    "zh_cn": "制作苔藓毛豆石豆腐块",
+    "en_us": "Crafting Moss Stone Tofu"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "seeds",
+      "text": {
+        "zh_cn": "先准备一份种子；若缺少种子，可对 [苔藓块] 使用 [骨粉]，再打掉长出的草丛获取。",
+        "en_us": "Grab some seeds. If you need more, use [Bone Meal] on a [Moss Block] and break the grass it grows."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#forge:seeds"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:moss_block"
+    },
+    {
+      "id": "ingredients",
+      "text": {
+        "zh_cn": "再备好 1 个 [苔藓块] 和 1 个 [苔藓复合圆石] 用于合成，别把它们全铺成地面。",
+        "en_us": "Keep 1 [Moss Block] and 1 [Cobblestone With Moss] on hand for crafting—don't place them all as floor."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "minecraft:moss_block"
+              },
+              {
+                "type": "has_item",
+                "item": "dustandash:cobblestone_with_moss"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "text": {
+        "zh_cn": "将三种材料各放 1 个进行无序合成，取出 [苔藓毛豆石豆腐块]。",
+        "en_us": "Combine one of each in a shapeless craft and take the [Moss Stone Tofu]."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "kubejs:moss_stone_tofu"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "接下来，将它放入 [熔炉] 烧制成 [烤豆腐块] 即可。",
+        "en_us": "Next, smelt it in a [Furnace] to make a [Grilled Tofu Block]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

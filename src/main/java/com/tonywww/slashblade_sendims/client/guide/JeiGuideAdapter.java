@@ -5,19 +5,33 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.tonywww.slashblade_sendims.SenDims;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.gui.IRecipeLayoutDrawable;
 import mezz.jei.api.runtime.IJeiKeyMapping;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.List;
 
-/** Uses JEI's public runtime for key mappings, with a small adapter for the current tab. */
+/** Uses JEI's public runtime for key mappings and adapts the recipe screen's internal controls. */
 @JeiPlugin
 public final class JeiGuideAdapter implements IModPlugin {
     private static IJeiRuntime runtime;
+
+    public static boolean typing() {
+        return runtime != null && runtime.getIngredientListOverlay().hasKeyboardFocus();
+    }
+
+    public static boolean listVisible() {
+        return runtime != null && runtime.getIngredientListOverlay().isListDisplayed();
+    }
     private static int lookupVersion = -1;
     private static String lookup = "";
     private static Field tabArea;
@@ -25,6 +39,12 @@ public final class JeiGuideAdapter implements IModPlugin {
     private static Field logic;
     private static boolean categoryUnavailable;
     private static boolean tabAreaUnavailable;
+    private static final String TRANSFER = "jei:transfer/";
+    private static String transferAnchor;
+    private static ResourceLocation transferRecipe;
+    private static Field layouts, rows, recipeLayout, transferButton, buttons, controller, widget;
+    private static Method insideViewport;
+    private static boolean transferUnavailable;
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -97,6 +117,9 @@ public final class JeiGuideAdapter implements IModPlugin {
 
     static boolean resolve(Screen screen, String anchor, GuideRect out) {
         if (runtime == null) return false;
+        if (anchor.startsWith(TRANSFER)) {
+            return screen == runtime.getRecipesGui() && !transferUnavailable && resolveTransfer(screen, anchor, out);
+        }
         if (anchor.equals("jei:ingredients") && !recipeScreen()) {
             var overlay = runtime.getIngredientListOverlay();
             if (!overlay.isListDisplayed()) return false;
@@ -129,6 +152,65 @@ public final class JeiGuideAdapter implements IModPlugin {
             SenDims.LOGGER.warn("[sdbf guide] JEI tab bounds unavailable", e);
             return false;
         }
+    }
+
+    private static boolean resolveTransfer(Screen screen, String anchor, GuideRect out) {
+        if (!anchor.equals(transferAnchor)) {
+            transferAnchor = anchor;
+            transferRecipe = ResourceLocation.tryParse(anchor.substring(TRANSFER.length()));
+        }
+        if (transferRecipe == null) return false;
+        try {
+            if (layouts == null) {
+                layouts = field(screen.getClass(), "layouts");
+                rows = field(layouts.getType(), "recipeLayoutsWithButtons");
+            }
+            Object page = layouts.get(screen);
+            for (Object row : (List<?>) rows.get(page)) {
+                // JEI also inserts error placeholders without any transfer control.
+                if (recipeLayout == null) {
+                    Class<?> type = row.getClass();
+                    if (!type.getSimpleName().equals("RecipeLayoutWithButtons")) continue;
+                    recipeLayout = field(type, "recipeLayout");
+                    transferButton = field(type, "transferButton");
+                    if (transferButton.getType().getSimpleName().equals("RecipeTransferButton")) {
+                        // JEI 15.20 wraps the widget directly in GuiIconToggleButton.
+                        widget = field(transferButton.getType().getSuperclass(), "button");
+                    } else {
+                        buttons = field(type, "buttons");
+                        insideViewport = page.getClass().getMethod("isInsideViewport", double.class, double.class);
+                    }
+                }
+                if (!recipeLayout.getDeclaringClass().isInstance(row)) continue;
+                var layout = (IRecipeLayoutDrawable<?>) recipeLayout.get(row);
+                if (!(layout.getRecipe() instanceof CraftingRecipe recipe) || !transferRecipe.equals(recipe.getId())
+                        || !RecipeTypes.CRAFTING.equals(layout.getRecipeCategory().getRecipeType())) continue;
+                AbstractWidget button = transferWidget(row);
+                if (button == null || !button.visible || button.getWidth() <= 0 || button.getHeight() <= 0) continue;
+                int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
+                if (insideViewport != null && !(boolean) insideViewport.invoke(page, x + w * .5, y + h * .5)) continue;
+                out.set(x, y, w, h);
+                return true;
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            transferUnavailable = true;
+            SenDims.LOGGER.warn("[sdbf guide] JEI recipe transfer bounds unavailable", e);
+        }
+        return false;
+    }
+
+    private static AbstractWidget transferWidget(Object row) throws ReflectiveOperationException {
+        Object transfer = transferButton.get(row);
+        if (buttons == null) return (AbstractWidget) widget.get(transfer);
+        // JEI 15.75 shares one list with bookmarks and plugin buttons. Match the actual controller.
+        for (Object icon : (List<?>) buttons.get(row)) {
+            if (controller == null) {
+                controller = field(icon.getClass(), "controller");
+                widget = field(icon.getClass(), "button");
+            }
+            if (controller.get(icon) == transfer) return (AbstractWidget) widget.get(icon);
+        }
+        return null;
     }
 
     private static IJeiKeyMapping mapping(String kind) {

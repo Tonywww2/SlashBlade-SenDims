@@ -1,0 +1,120 @@
+{
+  "title": {
+    "zh_cn": "燃煤发电与充电槽",
+    "en_us": "Coal Power and Charging"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "打开 Ad Astra 的 [燃煤发电机]。",
+        "en_us": "Open the Ad Astra [Coal Generator]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:generator"
+      },
+      "anchor": "block:ad_astra:coal_generator"
+    },
+    {
+      "id": "fuel",
+      "text": {
+        "zh_cn": "向燃料槽放入 [煤炭] 或 [木炭]。",
+        "en_us": "Add [Coal] or [Charcoal] to the fuel slot."
+      },
+      "prompt": {
+        "zh_cn": "若已在燃烧发电，可直接按 [→] 继续。",
+        "en_us": "If it is already burning, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:generator"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "slot_item",
+                    "slot": 1,
+                    "item": "minecraft:coal"
+                  },
+                  {
+                    "type": "slot_item",
+                    "slot": 1,
+                    "item": "minecraft:charcoal"
+                  }
+                ]
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:generator"
+      }
+    },
+    {
+      "id": "charge",
+      "text": {
+        "zh_cn": "将可充电物品（如 [扫描器]）放入充电槽。",
+        "en_us": "Place a rechargeable item such as a [Scanner] in the charging slot."
+      },
+      "prompt": {
+        "zh_cn": "若只需为相邻机器供电，可按 [→] 跳过。",
+        "en_us": "If powering adjacent machines, press [→] to skip."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:generator"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "*"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:0",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:generator"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "留意电量条是否上升；充好电后取回物品，或直接将电力输送给 [电力高炉]。",
+        "en_us": "Watch the energy bar rise, then collect your charged item or route power to an [Etrionic Blast Furnace]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

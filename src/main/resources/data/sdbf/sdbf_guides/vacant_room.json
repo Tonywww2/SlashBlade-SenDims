@@ -1,0 +1,56 @@
+{
+  "title": {
+    "zh_cn": "检查 NPC 住房",
+    "en_us": "Checking NPC Housing"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "walls",
+      "text": {
+        "zh_cn": "站在房间内检查地板、四壁、门与屋顶是否完整，并至少留出 3×3 的室内空间。",
+        "en_us": "Stand inside and check that the floor, walls, door, and roof are enclosed with at least a 3×3 interior."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:minecraft:oak_door"
+    },
+    {
+      "id": "furniture",
+      "text": {
+        "zh_cn": "确认室内放有椅子或 [床]、桌子或 [工作台]，并保证充足照明；别把可站立的地面塞满。",
+        "en_us": "Include a chair or [Bed], a table or [Crafting Table], and proper lighting—leave some walkable floor space too."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:minecraft:crafting_table"
+    },
+    {
+      "id": "new",
+      "text": {
+        "zh_cn": "确认房间目前空置且已达成目标 NPC 的入住条件；别忘了给下一位居民另留一间空房。",
+        "en_us": "Make sure the room is vacant and the target NPC's requirements are met. Keep an extra room ready for the next resident."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

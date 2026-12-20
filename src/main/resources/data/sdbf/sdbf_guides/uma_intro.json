@@ -1,0 +1,54 @@
+{
+  "title": {
+    "zh_cn": "马娘之魂的成长路线",
+    "en_us": "Umamusume Soul progression"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "start",
+      "text": {
+        "zh_cn": "在 [银色马娘召唤基座] 抽得 [褪色马娘之魂]，去 [三女神像] 激活为 [马娘之魂]，佩戴查看属性与行动力。",
+        "en_us": "Draw a [Faded Umamusume Soul] at a [Silver Umamusume Pedestal], activate it at the [Three Goddesses Statue], and equip to see stats and AP."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "plan",
+      "text": {
+        "zh_cn": "先规划继承因子，再安排训练和技能。属性接近 UD 后成长会放缓，先检查技能搭配再决定是否继续投入。",
+        "en_us": "Plan inherited factors before training and skills. Stat gains slow near UD, so review skill synergy before investing further."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "lock",
+      "text": {
+        "zh_cn": "一旦本格化，就无法继续成长或学习新技能。在训练与技能全部定妥前，请保持未本格化状态。",
+        "en_us": "Finalization locks stat growth and skill learning permanently. Keep the soul unfinalized until training and skills are complete."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package com.tonywww.slashblade_sendims.worldgen;
 
+import com.tonywww.slashblade_sendims.worldgen.relics.StationRotation;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.*;
@@ -194,7 +196,8 @@ public final class WorldTreeDungeonStructure extends Structure {
     private static int[] bSamples(int min,int max){return new int[]{min,(min+max)/2,max};}
     private record Port(int index,StructureTemplate.StructureBlockInfo info){}
     private static StructurePlaceSettings settings(Rotation rotation){
-        return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true).setKeepLiquids(false).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+        return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true).setKeepLiquids(false).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK)
+            .addProcessor(StationRotation.INSTANCE);
     }
 
     public static final class Piece extends TemplateStructurePiece {

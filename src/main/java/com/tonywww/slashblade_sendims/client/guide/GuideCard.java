@@ -1,116 +1,181 @@
 package com.tonywww.slashblade_sendims.client.guide;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.Util;
+import com.tonywww.slashblade_sendims.tutorial.AutoClient;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraftforge.fml.ModList;
 import org.joml.Matrix4f;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
-/**
- * 文本卡：Tetra 的提示面板做底，上面是标题（教程名 · 第几步）、正文和底部提示。
- * 文字优先用 ApricityUI 排版的离屏贴图；不可用或还没就绪时用原版字体，内容只在换步骤时重新折行。
- */
+import static com.tonywww.slashblade_sendims.client.guide.GuideOverlay.quad;
+
+/** 锚点连线末端的只读说明。文字和按键只在内容或布局变化时重新解析和换行。 */
 final class GuideCard {
-    private GuideCard() {
-    }
+    private GuideCard() {}
 
-    /** 和 Tetra 提示面板等宽，横向不拉伸。 */
-    static final int WIDTH = GuideSprites.PANEL_W;
-    static final int PAD_X = 8, PAD_TOP = 7, PAD_BOTTOM = 7;
-    static final int TEXT_W = WIDTH - PAD_X * 2;
-    private static final int LINE = 10;
-    /** ApricityUI 文字最多等这么久，超时先用原版字体顶上。 */
-    private static final long AUI_WAIT_MS = 300;
-
-    /** 颜色取自 Tetra 的 GuiColors：hover、normal、muted。 */
-    static final int TITLE = 0xFFFFCC, BODY = 0xFFFFFF, HINT = 0x7F7F7F;
-    private static final int PLAIN_BG = 0x000000, PLAIN_BORDER = 0xAEAEAE;
-
-    private static final AuiGuideCard AUI = new AuiGuideCard();
-    private static int version = -1;
-    private static long contentTime;
-    private static String title = "", body = "", hint = "";
-    private static List<FormattedCharSequence> titleLines = List.of(), bodyLines = List.of();
-    private static FormattedCharSequence hintLine = FormattedCharSequence.EMPTY;
-    private static float plainTextH;
-    /** 本帧文字用哪种：0 不画卡片，1 原版字体，2 ApricityUI。 */
-    private static int mode;
-    private static float textH;
-
-    /** 每帧在画任何东西之前调用。返回卡片总高度；0 表示这一帧先不画卡片。 */
-    static float prepare(GuiGraphics g) {
-        int v = GuideRuntime.version();
-        if (v != version) {
-            version = v;
-            contentTime = Util.getMillis();
-            GuideDefinition def = GuideRuntime.guide();
-            GuideDefinition.Step step = GuideRuntime.step();
-            String name = def.title.resolve();
-            title = (name.isEmpty() ? "" : name + "  ·  ") + (GuideRuntime.stepIndex() + 1) + "/" + def.steps.size();
-            body = step.text.resolve();
-            if (body.contains("{jei:") && net.minecraftforge.fml.ModList.get().isLoaded("jei")) {
-                body = JeiGuideAdapter.replaceKeyLabels(body);
-            }
-            hint = I18n.get("sdbf_guide.hint", GuideKeys.SKIP.getTranslatedKeyMessage().getString());
-            Font font = Minecraft.getInstance().font;
-            titleLines = font.split(Component.literal(title), TEXT_W);
-            bodyLines = font.split(Component.literal(body), TEXT_W);
-            hintLine = Component.literal(hint).getVisualOrderText();
-            plainTextH = titleLines.size() * LINE + 3 + bodyLines.size() * LINE + 4 + 8;
-        }
-        if (AuiGuideCard.available() && AUI.prepare(g, version, title, body, hint)) {
-            mode = 2;
-            textH = AUI.height();
-        } else if (AuiGuideCard.available() && Util.getMillis() - contentTime < AUI_WAIT_MS) {
-            mode = 0;
-            return 0f;
-        } else {
-            mode = 1;
-            textH = plainTextH;
-        }
-        return Math.max(GuideSprites.PANEL_TOP + GuideSprites.PANEL_BOTTOM + 4, PAD_TOP + textH + PAD_BOTTOM);
-    }
-
-    /** 没有 Tetra 时，在引导那一批纯色四边形里画一个简单面板。 */
-    static void drawPlainPanel(VertexConsumer vc, Matrix4f m, float x, float y, float h, float alpha) {
-        GuideOverlay.quad(vc, m, x, y, x + WIDTH, y + h, PLAIN_BG, 0.8f * alpha);
-        GuideOverlay.outline(vc, m, x + 1, y + 1, WIDTH - 2, h - 2, PLAIN_BORDER, alpha);
-    }
-
-    /** 面板画完以后调用：文字。 */
-    static void drawText(GuiGraphics g, float x, float y, float alpha) {
-        float tx = x + PAD_X, ty = y + PAD_TOP;
-        if (mode == 2) {
-            AUI.blit(g, tx, ty, alpha);
-            return;
-        }
-        if (mode != 1) return;
-        int a = Math.max(5, (int) (alpha * 255f)) << 24;
-        Font font = Minecraft.getInstance().font;
-        int ix = Math.round(tx);
-        int iy = Math.round(ty);
-        for (FormattedCharSequence line : titleLines) {
-            font.drawInBatch(line, ix, iy, a | TITLE, false, g.pose().last().pose(), g.bufferSource(), Font.DisplayMode.NORMAL, 0, 0xF000F0);
-            iy += LINE;
-        }
-        iy += 3;
-        for (FormattedCharSequence line : bodyLines) {
-            font.drawInBatch(line, ix, iy, a | BODY, false, g.pose().last().pose(), g.bufferSource(), Font.DisplayMode.NORMAL, 0, 0xF000F0);
-            iy += LINE;
-        }
-        iy += 4;
-        font.drawInBatch(hintLine, ix, iy, a | HINT, false, g.pose().last().pose(), g.bufferSource(), Font.DisplayMode.NORMAL, 0, 0xF000F0);
-        g.flush();
-    }
+    static final int SIGNAL = 0xF6DF44;
+    private static final int CHALK = 0xF7F9F7, SECONDARY = 0xCCD6D8;
+    private static final int PAD = 8, LINE = 11;
+    private static final Pattern EMPHASIS = Pattern.compile("\\[([^]]+)]");
+    private static final Minecraft MC = Minecraft.getInstance();
+    private static int version = -1, width, height, countX;
+    private static float scale;
+    private static boolean ready, hud, hasPrevious;
+    private static String language = "", count;
+    private static List<FormattedCharSequence> title, body, status, hint;
 
     static void dispose() {
-        AUI.dispose();
         version = -1;
+    }
+
+    /** 优先利用容器外的空白，小窗口等比缩小，避免遮挡物品栏、字幕和准星。 */
+    static float prepare(GuiGraphics g, Screen screen, boolean anchored) {
+        int desired = Mth.clamp(Math.round(g.guiWidth() * .30f), 150, 198);
+        if (screen == null) desired = Math.min(desired, g.guiWidth() / 2 - 22);
+        int space = desired;
+        if (screen instanceof AbstractContainerScreen<?> panel) {
+            int rightSpace = g.guiWidth() - panel.getGuiLeft() - panel.getXSize();
+            space = (anchored ? panel.getGuiLeft() : rightSpace) - 16;
+        }
+        int w = Math.min(desired, Math.max(140, space));
+        String lang = MC.getLanguageManager().getSelected();
+        boolean enabled = GuideRuntime.canAdvance();
+        boolean previous = AutoClient.hasPreviousGuide();
+        if (version != GuideRuntime.version() || w != width || ready != enabled || hasPrevious != previous
+                || !language.equals(lang) || hud != (screen == null)) {
+            version = GuideRuntime.version();
+            language = lang;
+            width = w;
+            hud = screen == null;
+            ready = enabled;
+            hasPrevious = previous;
+            layout();
+        }
+        int reserve = hud ? (anchored ? 56 : 96) : 12;
+        scale = Mth.clamp((g.guiHeight() - reserve) / (float)height, .1f, 1f);
+        if (space < w) scale = Math.min(scale, Math.max(.67f, space / (float)w));
+        return scale * height;
+    }
+
+    static float width() { return scale * width; }
+
+    private static void layout() {
+        Font font = MC.font;
+        var guide = GuideRuntime.guide();
+        var step = GuideRuntime.step();
+        boolean review = GuideRuntime.isReviewMode(), prior = GuideRuntime.isReviewingStep();
+        int available = width - 2 * PAD;
+        count = (GuideRuntime.stepIndex() + 1) + "/" + guide.steps.size();
+        countX = width - PAD - font.width(count);
+        String name = guide.title.resolve() + (review ? I18n.get("sdbf_guide.review_tag") : "");
+        title = font.split(Component.literal(name).withStyle(style -> style.withBold(true)), countX - PAD - 5);
+        body = font.split(emphasize(replaceLabels(AutoClient.opener(step.text.resolve()))), available);
+
+        // 逐步确认只在满足条件后提示 →，手册及回看则始终允许翻页。
+        String next = I18n.get(GuideRuntime.isLastStep() ? "sdbf_guide.prompt.finish" : "sdbf_guide.prompt.next");
+        String note;
+        if (review) note = next;
+        else if (prior) note = I18n.get("sdbf_guide.prompt.forward");
+        else if (guide.confirm) {
+            if (!ready) note = I18n.get("sdbf_guide.card.wait");
+            else if (step.done == null) note = next;
+            else note = I18n.get("sdbf_guide.card.ready") + " · " + next;
+        } else if (step.advanceKey) {
+            note = replaceLabels(step.prompt.resolve());
+            if (note.isBlank()) note = next;
+        } else note = I18n.get("sdbf_guide.card.auto");
+        status = font.split(Component.literal(note), available);
+
+        String skipKey = GuideKeys.SKIP.getTranslatedKeyMessage().getString();
+        String actions;
+        if (GuideRuntime.stepIndex() > 0) {
+            actions = I18n.get(review ? "sdbf_guide.hint.review_step_back" : "sdbf_guide.hint.step_back", skipKey);
+        } else if (hasPrevious) {
+            actions = I18n.get(review ? "sdbf_guide.hint.review_prev" : "sdbf_guide.hint.prev",
+                    GuideKeys.PREV.getTranslatedKeyMessage().getString(), skipKey);
+        } else {
+            actions = I18n.get(review ? "sdbf_guide.hint.review" : "sdbf_guide.hint", skipKey);
+        }
+        hint = font.split(Component.literal(actions), available);
+        height = PAD * 2 + LINE * (title.size() + body.size() + status.size() + hint.size()) + 14;
+    }
+
+    private static Component emphasize(String text) {
+        var result = Component.empty();
+        var matcher = EMPHASIS.matcher(text);
+        int start = 0;
+        while (matcher.find()) {
+            result.append(text.substring(start, matcher.start()));
+            result.append(Component.literal(matcher.group(1)).withStyle(style -> style.withColor(SIGNAL)));
+            start = matcher.end();
+        }
+        return result.append(text.substring(start));
+    }
+
+    static void draw(GuiGraphics g, float x, float y, float alpha) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1f);
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = g.bufferSource().getBuffer(RenderType.gui());
+        int a = Math.max(5, Math.round(alpha * 255)) << 24;
+        int track = PAD + LINE * title.size() + 1;
+        quad(vc, m, 2, 2, width + 2, height + 2, 0x10161C, .14f * alpha);
+        quad(vc, m, 0, 0, width, height, 0x181E20, .84f * alpha);
+        GuideOverlay.outline(vc, m, 0, 0, width, height, CHALK, .36f * alpha);
+        quad(vc, m, 0, 0, 2, height, SIGNAL, alpha);
+        int steps = GuideRuntime.guide().steps.size();
+        float segment = (width - 2 * PAD + 2f) / steps;
+        for (int i = 0; i < steps; i++) {
+            float x0 = PAD + i * segment;
+            quad(vc, m, x0, track, x0 + segment - Math.min(2, segment * .25f), track + 1,
+                    i <= GuideRuntime.stepIndex() ? SIGNAL : 0x636969, alpha);
+        }
+        g.flush();
+        MC.font.drawInBatch(count, countX, PAD, a | SIGNAL, false, m, g.bufferSource(),
+                Font.DisplayMode.NORMAL, 0, 0xF000F0);
+        lines(g, title, PAD, a | CHALK);
+        int ty = lines(g, body, track + 6, a | CHALK);
+        ty = lines(g, status, ty + 4, a | (ready ? SIGNAL : SECONDARY));
+        lines(g, hint, ty + 3, a | SECONDARY);
+        g.flush();
+        g.pose().popPose();
+    }
+
+    private static int lines(GuiGraphics g, List<FormattedCharSequence> lines, int y, int color) {
+        for (FormattedCharSequence line : lines) {
+            MC.font.drawInBatch(line, PAD, y, color, false, g.pose().last().pose(),
+                    g.bufferSource(), Font.DisplayMode.NORMAL, 0, 0xF000F0);
+            y += LINE;
+        }
+        return y;
+    }
+
+    private static String replaceLabels(String text) {
+        if (text == null || text.isEmpty()) return "";
+        if (text.contains("{bind:")) {
+            for (KeyMapping key : MC.options.keyMappings) {
+                String token = "{bind:" + key.getName() + "}";
+                if (!text.contains(token)) continue;
+                String label = key.isUnbound() ? I18n.get(key.getName()) : key.getTranslatedKeyMessage().getString();
+                text = text.replace(token, label);
+                if (!text.contains("{bind:")) break;
+            }
+            text = text.replaceAll("\\{bind:([^}]+)\\}", "$1");
+        }
+        if (text.contains("{jei:") && ModList.get().isLoaded("jei")) text = JeiGuideAdapter.replaceKeyLabels(text);
+        return text;
     }
 }

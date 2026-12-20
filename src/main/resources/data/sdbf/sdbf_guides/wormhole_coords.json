@@ -1,0 +1,108 @@
+{
+  "title": {
+    "zh_cn": "记录并写入传送坐标",
+    "en_us": "Saving and Writing Portal Coords"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "抵达目的地后手持 [目标定位仪]，点击 [右键] 打开坐标界面。",
+        "en_us": "At your destination, hold the [Target Definition Device] and [Right-Click] to open its coordinate screen."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:target_screen"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "save",
+      "text": {
+        "zh_cn": "保存当前位置后关闭界面，保持手持已记录坐标的 [目标定位仪]。",
+        "en_us": "Save your current location, close the screen, and hold the programmed [Target Definition Device]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:target_saved"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "write",
+      "text": {
+        "zh_cn": "回到传送门旁，先 [右键] 激活 [传送门稳定器]，再手持 [目标定位仪] 对其 [右键] 写入坐标。",
+        "en_us": "Back at the frame, [Right-Click] the [Portal Stabilizer] to activate it, then [Right-Click] it with the device to write coords."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:wormhole:portal_stabilizer"
+    },
+    {
+      "id": "confirm",
+      "text": {
+        "zh_cn": "核对传送门内的维度与坐标是否与刚保存的目标一致，确认无误后再通电。",
+        "en_us": "Verify that the portal's dimension and coordinates match your saved target before supplying power."
+      },
+      "prompt": {
+        "zh_cn": "核对后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "若传送门未能开启，请依次排查目标单元、门框连接与供电情况。",
+        "en_us": "If the portal stays closed, check the target cell, frame connections, and power supply."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

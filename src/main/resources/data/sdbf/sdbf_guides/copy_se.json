@@ -1,0 +1,79 @@
+{
+  "title": {
+    "zh_cn": "核对 SE 复制条件",
+    "en_us": "Copying SE"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "eligibility",
+      "text": {
+        "zh_cn": "先确认目标 SE 是否支持复制（多数 SE 不可复制），并准备好 [耀魂结晶]。",
+        "en_us": "First check whether the target SE can be copied—most cannot—and prepare a [Proudsoul Crystal]."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "catalyst",
+      "text": {
+        "zh_cn": "主手拿好带附魔的 [耀魂结晶]，且目标刀上必须拥有同一种附魔并达到原版最高等级。",
+        "en_us": "Hold an enchanted [Proudsoul Crystal]. The blade must share that same enchantment at its vanilla max level."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "slashblade:proudsoul_crystal"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stand",
+      "text": {
+        "zh_cn": "将目标刀摆上 [刀挂台]，再手持 [耀魂结晶] 按 [{bind:key.attack}] 敲击刀挂台。",
+        "en_us": "Place the blade on a [Blade Stand], then strike the stand with [{bind:key.attack}] while holding the [Proudsoul Crystal]."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "result",
+      "text": {
+        "zh_cn": "检查产物上是否出现了对应的 SE 名称；若未生效，先核对附魔是否匹配，再确认该 SE 能否复制。",
+        "en_us": "Verify the copied SE on the output. If nothing changed, recheck the matching enchantment and whether that SE is copyable."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

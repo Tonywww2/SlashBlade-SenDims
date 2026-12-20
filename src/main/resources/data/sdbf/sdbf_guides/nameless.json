@@ -1,0 +1,72 @@
+{
+  "title": {
+    "zh_cn": "折断银纸竹光",
+    "en_us": "Breaking Silver Bamboo Light"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "base",
+      "text": {
+        "zh_cn": "准备一把 [名刀「银纸竹光」]，先核对刀名并确认选的是可以损耗的刀。",
+        "en_us": "Prepare a [Noted -Silver Bamboo Light-], double-check its name, and pick one you can afford to break."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "slashblade:slashblade_silverbamboo"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break",
+      "text": {
+        "zh_cn": "正常使用这把刀直到它折断，务必保留断刀，不要在合成前修复。",
+        "en_us": "Use the blade until it breaks. Keep the broken blade as is and do not repair it before crafting."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:broken_bamboo"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe",
+      "text": {
+        "zh_cn": "在 JEI 中打开 [无名] 的配方，核对折断要求与成品后再决定是否消耗原刀。",
+        "en_us": "Open the [Nameless] recipe in JEI and confirm the broken-blade condition and output before spending the original."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

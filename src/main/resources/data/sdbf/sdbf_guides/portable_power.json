@@ -1,0 +1,71 @@
+{
+  "title": {
+    "zh_cn": "切换能量电池模式",
+    "en_us": "Switching Battery Mode"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "hold",
+      "text": {
+        "zh_cn": "将充过电的 [能量电池] 拿在主手，准星对准空气。",
+        "en_us": "Hold a charged [Energy Battery] in your main hand and aim into the air."
+      },
+      "done": {
+        "type": "holding",
+        "item": "integrateddynamics:energy_battery"
+      }
+    },
+    {
+      "id": "switch",
+      "text": {
+        "zh_cn": "按住 [潜行] 并按 [{bind:key.use}] 切换充能模式，同时留意物品提示变化。",
+        "en_us": "Hold [Sneak] and press [{bind:key.use}] to cycle modes, then check its tooltip."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:battery_change"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "切至随身供能模式后放回背包，确认手持工具或护甲的电量开始回复。",
+        "en_us": "Select portable charging mode, keep it in your inventory, and verify your held item or armor charges."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "需要固定储能时，只需将 [能量电池] 摆在世界中接入能源网络即可。",
+        "en_us": "When you need stationary storage, place the [Energy Battery] in the world and connect it to your power network."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

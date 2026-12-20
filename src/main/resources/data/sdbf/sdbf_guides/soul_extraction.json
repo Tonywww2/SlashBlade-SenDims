@@ -1,0 +1,209 @@
+{
+  "title": {
+    "zh_cn": "选择萃魂方式",
+    "en_us": "Choosing Soul Extraction"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "[右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "放入已装 [刀魂] 且当前可打磨的 [拔刀剑]。",
+        "en_us": "Place a honeable [SlashBlade] with a [Blade Soul] installed into the center slot."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "#slashbladetetra:replacement"
+              },
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "slashbladetetra:slashblade"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    },
+    {
+      "id": "options",
+      "text": {
+        "zh_cn": "查看打磨列表中的萃魂选项：普通萃魂会将部分耀魂值转化为 [破碎的耀魂]。",
+        "en_us": "Inspect the honing options: standard extraction converts part of the proud soul balance into [Tiny Proud Soul]."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "slot_item",
+                    "slot": 0,
+                    "item": "#slashbladetetra:replacement"
+                  },
+                  {
+                    "type": "slot_item",
+                    "slot": 0,
+                    "item": "slashbladetetra:slashblade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "#slashbladetetra:replacement"
+              },
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "slashbladetetra:slashblade"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cost",
+      "text": {
+        "zh_cn": "附魔碎片路线还会消耗杀敌数，而放入破限材料的路线会耗尽耀魂值，操作前请先核对余量。",
+        "en_us": "The enchanted route also spends kill count, while adding limit-break materials drains all proud souls—check your balance first."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "slot_item",
+                    "slot": 0,
+                    "item": "#slashbladetetra:replacement"
+                  },
+                  {
+                    "type": "slot_item",
+                    "slot": 0,
+                    "item": "slashbladetetra:slashblade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "#slashbladetetra:replacement"
+              },
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "slashbladetetra:slashblade"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "text": {
+        "zh_cn": "对照预览再决定是否加工；仅作练习时直接取回原刀即可，不会消耗资源。",
+        "en_us": "Review the preview before deciding—you can take your blade back without spending anything."
+      },
+      "prompt": {
+        "zh_cn": "查看完毕后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

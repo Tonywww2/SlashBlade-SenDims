@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "使用结构羽毛笔",
+    "en_us": "Using the Structure Quill"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "quill",
+      "text": {
+        "zh_cn": "先看提示确认目标结构，进入对应维度后再手持 [结构羽毛笔]。",
+        "en_us": "Check the tooltip for your target structure, enter its dimension, and hold the [Structure Quill]."
+      },
+      "done": {
+        "type": "holding",
+        "item": "slashblade_sendims:structure_quill"
+      }
+    },
+    {
+      "id": "search",
+      "text": {
+        "zh_cn": "对空按 [{bind:key.use}] 开始搜索，等待结果期间请把羽毛笔留在身上。",
+        "en_us": "Press [{bind:key.use}] in the air to search and keep the quill in hand until it finishes."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "map",
+      "text": {
+        "zh_cn": "搜索成功后，原槽位会替换成 [地图]，拿在手上即可查看目标标记。",
+        "en_us": "When found, a [Map] replaces the quill in that slot—hold it to view the target marker."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "minecraft:filled_map"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "若未搜到，先核对当前维度与结构名称，再移动一段距离重试。",
+        "en_us": "If nothing turns up, verify your dimension and target structure, move elsewhere, and try again."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

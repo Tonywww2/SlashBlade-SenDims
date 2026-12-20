@@ -1,0 +1,77 @@
+{
+  "title": {
+    "zh_cn": "解除普通森林与沼泽限制",
+    "en_us": "Unlocking Forests & Swamps"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "pick",
+      "text": {
+        "zh_cn": "先从云上楼阁的巨人矿工处取得 [巨人镐]。",
+        "en_us": "First obtain a [Giant's Pickaxe] from the Giant Miner at the cloud cottage."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "twilightforest:giant_pickaxe"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "text": {
+        "zh_cn": "将 [巨人镐] 搭配 [巨型黑曜石] 与 [巨魔岩石]，按 JEI 配方制作 [迷宫破坏者]。",
+        "en_us": "Combine the [Giant's Pickaxe] with [Giant Obsidian] and [Trollsteinn] per JEI to craft the [Mazebreaker]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "twilightforest:mazebreaker_pickaxe"
+              },
+              {
+                "type": "advancement",
+                "id": "twilightforest:mazebreaker"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "拿到 [迷宫破坏者] 后，普通森林的黑暗与沼泽的饥饿限制就会解除，接着去沼泽地下找迷宫即可。",
+        "en_us": "With the [Mazebreaker] crafted, forest darkness and swamp hunger lift—head underground in the swamp to find the labyrinth."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

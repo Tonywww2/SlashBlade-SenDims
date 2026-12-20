@@ -1,0 +1,102 @@
+{
+  "title": {
+    "zh_cn": "在两处寻找生命水晶",
+    "en_us": "Finding Life Crystals"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "realm",
+      "text": {
+        "zh_cn": "前往深境一层或暮色森林，重点留意地下洞穴的地面。",
+        "en_us": "Head to Deep Realm I or Twilight Forest and watch the underground cave floors."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:deep_one"
+              },
+              {
+                "type": "custom",
+                "name": "sdbf:twilight"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold",
+      "text": {
+        "zh_cn": "在洞穴地面寻找稀有的 [生命水晶]，采集后拿在手上。",
+        "en_us": "Look for rare [Life Crystal] deposits on cave floors, mine one, and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:life_crystal"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "尚未用满 15 颗时按 [{bind:key.use}] 使用，留意最大生命值的提升。",
+        "en_us": "While below the 15-crystal cap, press [{bind:key.use}] to consume it and watch your max health rise."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:health_up"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "每颗可永久增加 1 点最大生命，深境一层与暮色森林共用 15 颗上限。",
+        "en_us": "Each crystal permanently adds 1 max health, with both dimensions sharing the 15-crystal cap."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

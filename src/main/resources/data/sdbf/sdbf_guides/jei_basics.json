@@ -1,0 +1,55 @@
+{
+  "title": {
+    "zh_cn": "用 JEI 查看配方和用途",
+    "en_us": "Recipes & Uses in JEI"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "recipes",
+      "anchor": "jei:ingredients",
+      "text": {
+        "zh_cn": "打开背包，确认 JEI 物品列表已显示。将鼠标悬停在列表中的 [铁锭] 上，按 [{jei:recipes}] 查看配方。",
+        "en_us": "Open your inventory with the JEI item list visible. Hover over [Iron Ingot] in the list and press [{jei:recipes}] to view its recipes."
+      },
+      "done": {
+        "type": "jei_lookup",
+        "lookup": "recipes"
+      }
+    },
+    {
+      "id": "uses",
+      "anchor": "jei:ingredients",
+      "text": {
+        "zh_cn": "按 [Esc] 返回物品列表，再次悬停在 [铁锭] 上并按 [{jei:uses}]，查看它能用于哪些配方。",
+        "en_us": "Press [Esc] to return to the list, then hover over [Iron Ingot] again and press [{jei:uses}] to see what uses it."
+      },
+      "done": {
+        "type": "jei_lookup",
+        "lookup": "uses"
+      }
+    },
+    {
+      "id": "categories",
+      "anchor": "jei:categories",
+      "text": {
+        "zh_cn": "点击配方界面上方的其他类别标签来切换分类；如果只有一个标签，可返回列表再查一次 [铁锭] 的用途。",
+        "en_us": "Click another category tab above the recipe. If only one tab appears, go back and look up uses for [Iron Ingot]."
+      },
+      "done": {
+        "type": "jei_category_changed"
+      }
+    },
+    {
+      "id": "done",
+      "text": {
+        "zh_cn": "很好，之后在 JEI 中悬停任意物品，都可以用同样的方法查询配方与用途。",
+        "en_us": "All set. You can look up recipes and uses for any JEI ingredient the same way from now on."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 5
+      }
+    }
+  ]
+}

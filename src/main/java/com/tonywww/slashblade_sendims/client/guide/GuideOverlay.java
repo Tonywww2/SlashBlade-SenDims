@@ -21,8 +21,7 @@ import org.joml.Matrix4f;
 /**
  * 画引导：遮罩、锚点线框（Tetra 的选中括角 + 细框，任意宽高）、连线和文本卡。
  * 界面打开时在 ScreenEvent.Render.Post 画，否则在 RenderGuiEvent.Post 画。
- * 所有线框、连线、遮罩写进同一批 GUI 四边形，一次提交；文本卡是一张缓存好的贴图。
- * 深度放在 z=350：在物品之上、在悬停提示（z=400）之下。
+ * 所有线框、连线、遮罩写进同一批 GUI 四边形。说明与线框都只绘制，不参与鼠标命中。
  */
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID, value = Dist.CLIENT)
 public final class GuideOverlay {
@@ -36,7 +35,7 @@ public final class GuideOverlay {
     private static final int MIN_FRAME = 12;
     private static final long MORPH_MS = 200, CARD_FADE_MS = 150, LINE_MS = 180, BREATH_MS = 1200, RIPPLE_EVERY_MS = 2400, RIPPLE_MS = 700;
 
-    private static final int LEFT = 0, RIGHT = 1, ABOVE = 2, BELOW = 3, CORNER = 4;
+    private static final int LEFT = 0, RIGHT = 1, ABOVE = 2, BELOW = 3, DOCKED = 4;
 
     private static final GuideRect anchor = new GuideRect();
     private static final GuideRect shown = new GuideRect();
@@ -44,7 +43,6 @@ public final class GuideOverlay {
     private static boolean hasShown;
     private static long morphStart, stepStart, cardStart;
     private static int seenVersion = -1;
-    private static boolean cardVisible;
     /** 每个步骤第一次找到锚点时定下卡片在哪一侧，避免界面动画中途来回翻。 */
     private static int stepSide = -1, lastSide = -1;
 
@@ -53,12 +51,11 @@ public final class GuideOverlay {
         stepSide = -1;
         lastSide = -1;
         seenVersion = -1;
-        cardVisible = false;
+        GuideCard.dispose();
     }
 
     static void dispose() {
         reset();
-        GuideCard.dispose();
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -76,6 +73,7 @@ public final class GuideOverlay {
     }
 
     private static void draw(GuiGraphics g, Screen screen) {
+        if (com.tonywww.slashblade_sendims.tutorial.AutoClient.frozen()) return;
         GuideDefinition.Step step = GuideRuntime.step();
         if (step == null) return;
         long now = Util.getMillis();
@@ -83,7 +81,7 @@ public final class GuideOverlay {
         if (version != seenVersion) {
             seenVersion = version;
             stepStart = now;
-            cardVisible = false;
+            cardStart = now;
             stepSide = -1;
             if (hasShown) {
                 from.copy(shown);
@@ -91,15 +89,11 @@ public final class GuideOverlay {
             }
         }
 
-        // 1. 卡片先准备（ApricityUI 可能需要离屏重画，必须在写任何顶点之前）
-        float cardH = GuideCard.prepare(g);
-        if (cardH > 0f && !cardVisible) {
-            cardVisible = true;
-            cardStart = now;
-        }
+        // 1. 预留说明文字和键位提示的空间
+        boolean resolved = GuideAnchors.resolve(screen, step.anchor, anchor);
+        float cardH = GuideCard.prepare(g, screen, resolved);
 
         // 2. 锚点与线框动画
-        boolean resolved = GuideAnchors.resolve(screen, step.anchor, anchor);
         if (resolved) {
             // 内容范围 → 线框范围：按步骤留白外扩、保证最小尺寸、对齐到整像素，任意宽高都能圈住
             anchor.grow(step.pad).atLeast(MIN_FRAME);
@@ -121,28 +115,27 @@ public final class GuideOverlay {
         int sw = win.getGuiScaledWidth(), sh = win.getGuiScaledHeight();
 
         // 3. 卡片位置
-        float cw = GuideCard.WIDTH;
+        float cw = GuideCard.width();
         int side;
         float cx, cy;
-        float pl = 0, pt = 0, pr = 0;
+        float pl = 0, pr = 0;
         boolean panel = screen instanceof AbstractContainerScreen<?>;
         if (panel) {
             AbstractContainerScreen<?> acs = (AbstractContainerScreen<?>) screen;
             pl = acs.getGuiLeft();
-            pt = acs.getGuiTop();
             pr = pl + acs.getXSize();
         }
+        int bottom = resolved && screen == null ? sh - 48 : sh;
         if (!resolved) {
-            side = CORNER;
-            if (panel && pl - GAP - cw >= 4) {
-                cx = pl - GAP - cw;
-                cy = pt;
-            } else {
-                cx = 8;
-                cy = 8;
-            }
+            // 无线框时按完整屏幕居中，不受容器偏移或快捷栏预留高度影响。
+            side = DOCKED;
+            cx = sw - cw - 8;
+            cy = (sh - cardH) * .5f;
         } else {
-            if (stepSide < 0) stepSide = pickSide(step.side, anchor, panel, pl, pr, cw, cardH, sw, sh);
+            // HUD 投影和 JEI 目标可以跨过屏幕中心。原侧放不下时才重新选边。
+            if (stepSide < 0 || !fits(stepSide, anchor, cw, cardH, sw, bottom)) {
+                stepSide = pickSide(step.side, anchor, panel, pl, pr, cw, cardH, sw, bottom);
+            }
             side = stepSide;
             float ax = shown.cx(), ay = shown.cy();
             switch (side) {
@@ -155,26 +148,26 @@ public final class GuideOverlay {
                 case BELOW -> cy = shown.y + shown.h + GAP;
                 default -> cy = ay - cardH / 2f;
             }
-            cx = Mth.clamp(cx, 4, sw - cw - 4);
-            cy = Mth.clamp(cy, 4, Math.max(4, sh - cardH - 4));
         }
-        if (side != lastSide) {
+        cx = Mth.clamp(cx, 4, Math.max(4, sw - cw - 4));
+        cy = Mth.clamp(cy, 4, Math.max(4, bottom - cardH - 4));
+        if (screen != null && side != lastSide) {
             // 卡片换了位置（例如锚点刚出现）就重新淡入
             lastSide = side;
             cardStart = now;
         }
-        float cardA = cardVisible ? ease(Mth.clamp((now - cardStart) / (float) CARD_FADE_MS, 0f, 1f)) : 0f;
+        float cardA = ease(Mth.clamp((now - cardStart) / (float) CARD_FADE_MS, 0f, 1f));
         // 出现时朝锚点方向滑入 6 像素（按物理像素取整，避免贴图采样抖动）
         float slide = (1f - cardA) * 6f;
         float scale = (float) win.getGuiScale();
         if (side == LEFT) cx -= slide;
-        else if (side == RIGHT) cx += slide;
+        else if (side == RIGHT || side == DOCKED) cx += slide;
         else if (side == ABOVE) cy -= slide;
         else cy += slide;
         cx = Math.round(cx * scale) / scale;
         cy = Math.round(cy * scale) / scale;
 
-        // 4. 纯色四边形一批：遮罩、细框、连线（没有 Tetra 时还有括角和面板）
+        // 4. 纯色四边形一批：遮罩、细框、连线及回退括角
         g.pose().pushPose();
         g.pose().translate(0f, 0f, Z);
         Matrix4f m = g.pose().last().pose();
@@ -194,7 +187,8 @@ public final class GuideOverlay {
             }
             // 细框在线框位置，括角再向外 2 像素（与 Tetra 选中格的样子一致）
             int fx = Math.round(shown.x), fy = Math.round(shown.y), fw = Math.round(shown.w), fh = Math.round(shown.h);
-            outline(vc, m, fx, fy, fw, fh, WHITE, 0.25f * frameA);
+            outline(vc, m, fx - 1, fy - 1, fw + 2, fh + 2, 0x111619, 0.72f * frameA);
+            outline(vc, m, fx, fy, fw, fh, GuideCard.SIGNAL, 0.9f * frameA);
             if (!sprites) {
                 plainBrackets(vc, m, fx, fy, fw, fh, 2, frameA);
                 if (rippleA > 0.01f) plainBrackets(vc, m, fx, fy, fw, fh, 2 + Math.round(rippleGrow), rippleA);
@@ -204,27 +198,29 @@ public final class GuideOverlay {
                 connector(vc, m, shown, side, cx, cy, cw, cardH, lineT, 0.8f * cardA);
             }
         }
-        if (cardH > 0f && !sprites) GuideCard.drawPlainPanel(vc, m, cx, cy, cardH, cardA);
         RenderSystem.enableDepthTest();
         g.flush();
 
-        // 5. Tetra 贴图：括角、提示面板
-        if (sprites) {
-            if (resolved) {
-                int fx = Math.round(shown.x), fy = Math.round(shown.y), fw = Math.round(shown.w), fh = Math.round(shown.h);
-                GuideSprites.begin(GuideSprites.WORKBENCH, false);
-                GuideSprites.brackets(m, fx, fy, fw, fh, 2, frameA);
-                if (rippleA > 0.01f) GuideSprites.brackets(m, fx, fy, fw, fh, 2 + Math.round(rippleGrow), rippleA);
-                GuideSprites.end();
-            }
-            if (cardH > 0f && cardA > 0f) {
-                GuideSprites.begin(GuideSprites.TOASTS, false);
-                GuideSprites.panel(m, cx, cy, cardH, cardA);
-                GuideSprites.end();
-            }
+        // 5. Tetra 括角和原生指南卡片
+        if (sprites && resolved) {
+            int fx = Math.round(shown.x), fy = Math.round(shown.y), fw = Math.round(shown.w), fh = Math.round(shown.h);
+            GuideSprites.begin(GuideSprites.WORKBENCH, false);
+            GuideSprites.brackets(m, fx, fy, fw, fh, 2, frameA);
+            if (rippleA > 0.01f) GuideSprites.brackets(m, fx, fy, fw, fh, 2 + Math.round(rippleGrow), rippleA);
+            GuideSprites.end();
         }
-        if (cardH > 0f && cardA > 0f) GuideCard.drawText(g, cx, cy, cardA);
+        if (cardA > 0f) GuideCard.draw(g, cx, cy, cardA);
         g.pose().popPose();
+    }
+
+    private static boolean fits(int side, GuideRect a, float cw, float ch, int sw, int sh) {
+        return switch (side) {
+            case LEFT -> a.x - GAP - cw >= 4;
+            case RIGHT -> a.x + a.w + GAP + cw <= sw - 4;
+            case ABOVE -> a.y - GAP - ch >= 4;
+            case BELOW -> a.y + a.h + GAP + ch <= sh - 4;
+            default -> false;
+        };
     }
 
     private static int pickSide(String wanted, GuideRect a, boolean panel, float pl, float pr, float cw, float ch, int sw, int sh) {
@@ -242,7 +238,11 @@ public final class GuideOverlay {
         boolean preferRight = panel ? a.cx() > (pl + pr) * 0.5f + (pr - pl) * 0.15f : a.cx() < sw * 0.5f + 1;
         if (preferRight ? rightFits : leftFits) return preferRight ? RIGHT : LEFT;
         if (preferRight ? leftFits : rightFits) return preferRight ? LEFT : RIGHT;
-        return a.y + a.h + GAP + ch <= sh - 4 ? BELOW : ABOVE;
+        if (fits(LEFT, a, cw, ch, sw, sh)) return LEFT;
+        if (fits(RIGHT, a, cw, ch, sw, sh)) return RIGHT;
+        if (a.y + a.h + GAP + ch <= sh - 4) return BELOW;
+        if (a.y - GAP - ch >= 4) return ABOVE;
+        return a.cx() < sw * .5f ? RIGHT : LEFT;
     }
 
     // ---------------------------------------------------------------- 图形
@@ -288,7 +288,7 @@ public final class GuideOverlay {
      * t 控制线从锚点向卡片“画出来”的进度。
      */
     private static void connector(VertexConsumer vc, Matrix4f m, GuideRect r, int side, float cx, float cy, float cw, float ch, float t, float a) {
-        if (a <= 0.01f || side == CORNER) return;
+        if (a <= 0.01f || side == DOCKED) return;
         float ax, ay, bx, by;
         boolean horizontal = side == LEFT || side == RIGHT;
         // 起点让开括角（向外 2）；终点在卡片外 2 像素，端点菱形不压面板边框
@@ -329,8 +329,8 @@ public final class GuideOverlay {
             seg(vc, m, bx, mid, bx, by, left, a);
         }
         if (t >= 1f) {
-            diamond(vc, m, Math.round(bx), Math.round(by), 2, WHITE, a);
-            quad(vc, m, bx, by, bx + 1, by + 1, WHITE, a);
+            diamond(vc, m, Math.round(bx), Math.round(by), 2, GuideCard.SIGNAL, a);
+            quad(vc, m, bx, by, bx + 1, by + 1, GuideCard.SIGNAL, a);
         }
     }
 
@@ -341,7 +341,9 @@ public final class GuideOverlay {
         if (len < 0.5f) return budget;
         float k = Math.min(1f, budget / len);
         float ex = x0 + (x1 - x0) * k, ey = y0 + (y1 - y0) * k;
-        quad(vc, m, Math.min(x0, ex), Math.min(y0, ey), Math.max(x0, ex) + 1, Math.max(y0, ey) + 1, WHITE, a);
+        float x = Math.min(x0, ex), y = Math.min(y0, ey), right = Math.max(x0, ex) + 1, bottom = Math.max(y0, ey) + 1;
+        quad(vc, m, x, y + 1, right + 1, bottom + 1, 0x111619, .75f * a);
+        quad(vc, m, x, y, right, bottom, GuideCard.SIGNAL, a);
         return budget - len;
     }
 

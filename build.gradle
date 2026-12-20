@@ -222,8 +222,27 @@ repositories {
 
 }
 
+// Match the pack's installed APIs without packaging their classes in SenDims.
+def tutorialMods = file(findProperty('sdbfModsDir') ?: System.getenv('SDBF_MODS_DIR') ?:
+        (System.getenv('APPDATA') ? "${System.getenv('APPDATA')}/PrismLauncher/instances/SenDimsBanForges/minecraft/mods" : 'libs/tutorials'))
+def confluenceJar = fileTree(tutorialMods) { include 'ConfluenceOtherworld-forge-*.jar' }
+def extractTutorialApi = tasks.register('extractTutorialApi', Sync) {
+    from({ zipTree(confluenceJar.singleFile) }) {
+        include 'META-INF/jarjar/org.confluence.lib.confluence_magic_lib-*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('tutorial-api')
+}
+tasks.named('compileJava') { dependsOn extractTutorialApi }
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    compileOnly fileTree(tutorialMods) {
+        include 'ftb-library-forge-*.jar', 'appliedenergistics2-forge-*.jar', 'findme-*-forge.jar', 'emberbium-*.jar'
+    }
+    compileOnly confluenceJar
+    compileOnly files(extractTutorialApi.map { it.destinationDir }).asFileTree.matching { include '*.jar' }
 
     if (project.hasProperty('bumblezoneJar')) {
         compileOnly fg.deobf(files(project.property('bumblezoneJar')))

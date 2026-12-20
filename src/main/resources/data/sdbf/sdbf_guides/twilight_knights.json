@@ -1,0 +1,81 @@
+{
+  "title": {
+    "zh_cn": "幻影骑士的挑战与解锁",
+    "en_us": "Knight Phantoms Unlock"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在黑暗森林要塞找到 [奖杯基座]，并备好任意首领奖杯，例如 [娜迦奖杯]。",
+        "en_us": "Locate the [Trophy Pedestal] at the Dark Forest stronghold and bring a boss trophy, such as the [Naga Trophy]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "twilightforest:naga_trophy"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:trophy_pedestal"
+    },
+    {
+      "id": "fight",
+      "text": {
+        "zh_cn": "将奖杯放上 [奖杯基座] 即可进入要塞主体；每位幻影骑士都算独立首领，需逐一击败。",
+        "en_us": "Place the trophy on the [Trophy Pedestal] to enter the stronghold. Each phantom counts as a boss—defeat them all."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "advancement",
+            "id": "twilightforest:progress_knights"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "离开要塞前，先确认相关进度已经顺利解锁。",
+        "en_us": "Check that the advancement has unlocked before leaving the stronghold."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

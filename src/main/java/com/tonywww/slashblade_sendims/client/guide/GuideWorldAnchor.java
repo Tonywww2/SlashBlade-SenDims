@@ -46,6 +46,16 @@ public final class GuideWorldAnchor {
     private static int radius;
     private static BlockPos found;
     private static int searchTimer;
+    private static ResourceLocation lastDim;
+
+    static void reset() {
+        captured = false;
+        spec = null;
+        match = null;
+        found = null;
+        searchTimer = 0;
+        lastDim = null;
+    }
 
     private static boolean wanted() {
         GuideDefinition.Step s = GuideRuntime.step();
@@ -76,6 +86,13 @@ public final class GuideWorldAnchor {
             found = null;
             spec = null;
             return;
+        }
+        Level level = Minecraft.getInstance().level;
+        ResourceLocation dim = level == null ? null : level.dimension().location();
+        if (dim != null && !dim.equals(lastDim)) {
+            lastDim = dim;
+            found = null;
+            searchTimer = 0;
         }
         if (!s.anchor.equals(spec)) {
             spec = s.anchor;

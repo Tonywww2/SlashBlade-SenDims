@@ -4,6 +4,10 @@ import com.tonywww.slashblade_sendims.SenDims;
 import com.tonywww.slashblade_sendims.worldgen.relics.AisleClearance;
 import com.tonywww.slashblade_sendims.worldgen.relics.RelicPiece;
 import com.tonywww.slashblade_sendims.worldgen.relics.RelicStructure;
+import com.tonywww.slashblade_sendims.worldgen.relics.StationRotation;
+import com.tonywww.slashblade_sendims.worldgen.relics.MillClearance;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -72,7 +76,19 @@ public class SaturnRingWorldGenRegistry {
     public static final RegistryObject<StructurePieceType> RELIC_PIECE =
             STRUCTURE_PIECES.register("relic_piece", () -> RelicPiece::new);
 
+    private static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
+            DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, SenDims.MOD_ID);
+    public static final RegistryObject<StructureProcessorType<StationRotation>> STATION_ROTATION =
+            PROCESSORS.register("station_rotation", () -> () -> StationRotation.CODEC);
+
+    private static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS =
+            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, SenDims.MOD_ID);
+    public static final RegistryObject<PlacementModifierType<MillClearance>> MILL_CLEARANCE =
+            PLACEMENTS.register("mill_clearance", () -> () -> MillClearance.CODEC);
+
     public static void register(IEventBus eventBus) {
+        PLACEMENTS.register(eventBus);
+        PROCESSORS.register(eventBus);
         MinecraftForge.EVENT_BUS.addListener(AisleClearance::onLoad);
         STRUCTURE_TYPES.register(eventBus);
         STRUCTURE_PIECES.register(eventBus);

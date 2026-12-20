@@ -1,0 +1,84 @@
+{
+  "title": {
+    "zh_cn": "从生命水晶到生命果",
+    "en_us": "From Life Crystals to Life Fruit"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "boss",
+      "text": {
+        "zh_cn": "先用满 15 颗 [生命水晶]，并确认当前世界已击败毁灭者或双子魔眼。",
+        "en_us": "First use 15 [Life Crystals], and make sure the Destroyer or the Twins have been defeated."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "find",
+      "text": {
+        "zh_cn": "只在海洋层岸边的丛林草上寻找 [生命果]，采摘后拿在手中。",
+        "en_us": "Search only the jungle grass along the ocean-layer shore for a [Life Fruit], pick it, and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:life_fruit"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "按 [{bind:key.use}] 吃下一颗 [生命果]，并查看最大生命值是否提升。",
+        "en_us": "Press [{bind:key.use}] to eat a [Life Fruit] and check that your max health increases."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:health_up"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "每颗 [生命果] 可永久提升 0.5% 基础最大生命值，最多生效 20 颗。",
+        "en_us": "Each [Life Fruit] permanently adds 0.5% base max health, up to 20 fruits total."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

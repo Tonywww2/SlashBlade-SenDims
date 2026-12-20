@@ -1,0 +1,130 @@
+{
+  "title": {
+    "zh_cn": "压印器的输入与输出",
+    "en_us": "Inscriber Inputs and Outputs"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "为 [压印器] 单独供电或接入有电的 ME 网络，然后打开界面。",
+        "en_us": "Connect the [Inscriber] to power or a powered ME network, then open it."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:inscriber"
+      },
+      "anchor": "block:ae2:inscriber"
+    },
+    {
+      "id": "press",
+      "text": {
+        "zh_cn": "以逻辑电路为例，先放入 [逻辑压印模板]；也可按 JEI 配方换用其他模板。",
+        "en_us": "Insert an [Inscriber Logic Press] for this example, or follow another JEI recipe."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:inscriber"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:logic_press"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:inscriber"
+      }
+    },
+    {
+      "id": "gold",
+      "text": {
+        "zh_cn": "在中间格放入 [金锭]，观察右侧进度条是否推进。",
+        "en_us": "Place a [Gold Ingot] in the middle slot and watch the progress bar."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:inscriber"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:gold_input"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:inscriber"
+      }
+    },
+    {
+      "id": "take",
+      "text": {
+        "zh_cn": "取出压印好的 [逻辑电路板]。若进度停滞，请检查供电、模板与输出槽空位。",
+        "en_us": "Collect the [Printed Logic Circuit]. If processing stalls, check power, press placement, and output space."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "ae2:printed_logic_processor"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "压印模板不会消耗，可重复使用；后续处理器步骤请参照 JEI 配方继续压印。",
+        "en_us": "Presses are reusable and not consumed. Follow JEI for the remaining processor recipes."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

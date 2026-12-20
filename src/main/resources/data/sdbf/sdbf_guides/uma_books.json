@@ -1,0 +1,63 @@
+{
+  "title": {
+    "zh_cn": "区分技能书与训练书",
+    "en_us": "Skill vs. training books"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "inspect",
+      "text": {
+        "zh_cn": "先悬停查看书名与说明：[技能书] 用于习得技能，[训练书] 则用于提升属性。",
+        "en_us": "Hover over the book to check its name and tooltip: a [Skill Book] teaches a skill, while a [Training Book] raises a stat."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "umapyoi:skill_book"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "match",
+      "text": {
+        "zh_cn": "[技能书] 需配 [马娘之魂] 放进 [技能学习台] 并核对智力；[训练书] 按说明使用，别混作技能材料。",
+        "en_us": "Pair a [Skill Book] and [Umamusume Soul] at a [Skill Learning Table] (check intelligence). Use [Training Book] items separately."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "plan",
+      "text": {
+        "zh_cn": "确认尚未本格化，先完成属性培养与技能学习，最后再进行育成登记。",
+        "en_us": "Verify the soul isn't finalized yet—finish all stat training and skill learning before final registration."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": {
+    "zh_cn": "迎接商人",
+    "en_us": "Attracting the Merchant"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "wealth",
+      "text": {
+        "zh_cn": "将身上与 [存钱罐] 里的钱币合计，至少攒够 50 枚 [银币]（等值于 5,000 枚 [铜币]）。",
+        "en_us": "Combine carried coins and [Piggy Bank] savings to reach at least 50 [Silver Coins] (equal to 5,000 [Copper Coins])."
+      },
+      "prompt": {
+        "zh_cn": "备好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "block:confluence:piggy_bank"
+    },
+    {
+      "id": "house",
+      "text": {
+        "zh_cn": "确认城镇里还有合格空房，凑齐资金后耐心等待商人入住即可。",
+        "en_us": "Keep a valid vacant room ready in town; once you meet the coin threshold, wait for the merchant to move in."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "talk",
+      "text": {
+        "zh_cn": "找到商人后按 [右键] 交谈，查看他的商品与价格，无需实际购买。",
+        "en_us": "[Right-Click] the merchant to browse his stock and prices—no purchase needed."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 结束。",
+        "en_us": "Once checked, press [→] to finish."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:dialog"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    }
+  ]
+}

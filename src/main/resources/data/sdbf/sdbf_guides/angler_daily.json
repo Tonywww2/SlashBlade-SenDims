@@ -1,0 +1,108 @@
+{
+  "title": {
+    "zh_cn": "渔夫的每日委托",
+    "en_us": "Daily Angler Quests"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "wake",
+      "text": {
+        "zh_cn": "前往海岸找到睡着的渔夫，[右键] 交谈叫醒他；若已入住城镇直接去找他即可。",
+        "en_us": "Find the sleeping Angler on the shore and [Right-Click] to wake him—or visit him at home."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:angler"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "read",
+      "text": {
+        "zh_cn": "留意今天指定的任务鱼与垂钓水域，渔夫每天都会更换一次委托。",
+        "en_us": "Note today's requested quest fish and fishing biome—the Angler's request changes daily."
+      },
+      "prompt": {
+        "zh_cn": "记下后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "fish",
+      "text": {
+        "zh_cn": "带上鱼饵前往指定水域抛竿，钓到目标任务鱼后及时收线。",
+        "en_us": "Bring bait to the requested spot, cast your line, and reel in the quest fish."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:fishing"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "turn_in",
+      "text": {
+        "zh_cn": "带着钓到的任务鱼回到渔夫处交谈，选择「交付」完成委托。",
+        "en_us": "Return to the Angler with the requested fish and select the turn-in option."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:angler"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "收好本次委托奖励，隔天可以再来领取新委托。",
+        "en_us": "Collect your rewards and come back the next day for a new quest."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

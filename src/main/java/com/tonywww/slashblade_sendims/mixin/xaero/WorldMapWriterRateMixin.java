@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.mixin.xaero;
 
 import com.tonywww.slashblade_sendims.client.performance.ClientPerformanceOptions;
+import com.tonywww.slashblade_sendims.client.performance.ShadowFrame;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,6 +15,14 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Pseudo
 @Mixin(targets = "xaero.map.MapWriter", remap = false)
 public abstract class WorldMapWriterRateMixin {
+    // On a shadow update cap only the time budget (10 * 86960 ns at default speed).
+    // Leave the tile rate, full update mode and non-shadow frames to Xaero.
+    @ModifyConstant(method = "onRender(Lxaero/map/biome/BiomeColorCalculator;Lxaero/map/region/OverlayManager;)V",
+            constant = @Constant(longValue = 50L), remap = false, require = 0)
+    private long sdbf$shadowFrameBudget(long original) {
+        return ClientPerformanceOptions.xaeroShadowBudget && ShadowFrame.rendered ? 10L : original;
+    }
+
     @ModifyConstant(method = "onRender(Lxaero/map/biome/BiomeColorCalculator;Lxaero/map/region/OverlayManager;)V",
             constant = @Constant(intValue = 1500), remap = false)
     private int sdbf$tilesPerSecond(int original) {

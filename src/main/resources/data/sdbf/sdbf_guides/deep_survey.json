@@ -1,0 +1,61 @@
+{
+  "title": {
+    "zh_cn": "深境一层的分层探索",
+    "en_us": "Surveying Deep Realm I"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入深境一层，先在入口处记下返程坐标。",
+        "en_us": "Enter Deep Realm I and note your entrance coordinates for the trip back."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_one"
+      }
+    },
+    {
+      "id": "upper",
+      "text": {
+        "zh_cn": "上层以实心岩层与小型洞穴为主，先在安全位置设好返程点。",
+        "en_us": "The upper layer consists mainly of dense rock and small caves—set a safe return point first."
+      },
+      "prompt": {
+        "zh_cn": "记好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "middle",
+      "text": {
+        "zh_cn": "沿洞穴下行到中层，搜寻大型洞厅与遗迹；若缺黄金，可留意彩陶洞穴。",
+        "en_us": "Descend into the middle layer for large caverns and ruins; look for terracotta caves if you need gold."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "远征时分段记好坐标，深入底层前务必确认能顺利返回中层。",
+        "en_us": "Mark waypoints in stages as you explore, and confirm your path back to the middle layer before going deeper."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "永恒圣所的指南针",
+    "en_us": "Finding a Sanctum"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "essence",
+      "text": {
+        "zh_cn": "获取并使用 [蜜蜂精华]。",
+        "en_us": "Obtain and use [Essence of the Bees]."
+      },
+      "prompt": {
+        "zh_cn": "若此前已使用过，可直接按 [→] 继续。",
+        "en_us": "If you have already used it, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "the_bumblezone:essence_of_the_bees"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "realm",
+      "text": {
+        "zh_cn": "使用精华后进入黄蜂领域，在探索途中留意 [蜂蜜茧]。",
+        "en_us": "Enter the Bumblezone after using the essence and search for [Honey Cocoons]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:bumble"
+      }
+    },
+    {
+      "id": "compass",
+      "text": {
+        "zh_cn": "搜刮 [蜂蜜茧]，查看其中的 [蜂蜜指南针] 是否指向永恒圣所。",
+        "en_us": "Loot [Honey Cocoons] and check whether a [Honey Compass] points to a Sempiternal Sanctum."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "the_bumblezone:honey_compass"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:the_bumblezone:honey_cocoon"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "任意圣所精华都能合成各永恒圣所的 [结构羽毛笔]，且合成时不消耗精华。",
+        "en_us": "Any Sanctum essence can craft [Structure Quills] for all Sanctums without consuming the essence."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

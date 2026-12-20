@@ -1,0 +1,155 @@
+{
+  "title": {
+    "zh_cn": "填充与突破深境证章",
+    "en_us": "Upgrading Deep Realm Certificate"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "inventory",
+      "text": {
+        "zh_cn": "将一枚 [深境证章] 放在普通背包中，打开背包并悬停查看当前阶数、生命与伤害进度。",
+        "en_us": "Keep one [Deep Realm Certificate] in your main inventory, open it, and hover to check its rank, health, and damage progress."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "slashblade_sendims:deeprealm_certificate"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:inventory"
+          }
+        ]
+      }
+    },
+    {
+      "id": "life",
+      "text": {
+        "zh_cn": "拿起当阶生命材料（初阶可用 [钻石]），在背包里 [右键] 点击 [深境证章]；生命进度每阶上限 64。",
+        "en_us": "[Right-Click] the [Deep Realm Certificate] with health material ([Diamond] at tier 0) and check progress, capped at 64 per tier."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once checked."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:inventory"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:health_progress"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:inventory"
+      }
+    },
+    {
+      "id": "damage",
+      "text": {
+        "zh_cn": "冷却后用当阶伤害材料（初阶可用 [神能晶]），[右键] 点击证章；伤害进度独立计算，每阶上限 64。",
+        "en_us": "After cooldown, [Right-Click] it with damage material ([Ambrosium Shard] at tier 0). Damage tracks separately, up to 64 per tier."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once checked."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:inventory"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:damage_rate_progress"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:inventory"
+      }
+    },
+    {
+      "id": "rank",
+      "text": {
+        "zh_cn": "填满当阶上限后，查看下一阶突破材料，拿起其中一种 [右键] 点击证章并核对阶数变化。",
+        "en_us": "Once capped, check the next tier's breakthrough items, [Right-Click] the certificate with a matching one, and confirm the new rank."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once checked."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:inventory"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:rank"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:inventory"
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "重新佩戴它，对比最大生命与拔刀伤害加成；若强化未生效，请核对材料阶段与冷却时间。",
+        "en_us": "Re-equip it to compare max health and SlashBlade damage bonuses. If an upgrade didn't apply, check the material tier and cooldown."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

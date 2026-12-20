@@ -1,0 +1,129 @@
+{
+  "title": {
+    "zh_cn": "加工台制粉炼钢",
+    "en_us": "Steel from Crushed Ingredients"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "[右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] to open a [Tetra Workbench]."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "iron",
+      "text": {
+        "zh_cn": "用石级或更高等级的锤子粉碎 [铁锭]，取出 [铁粉]。",
+        "en_us": "Crush an [Iron Ingot] with a stone-tier or better hammer and take the [Iron Dust]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "thermal:iron_dust"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "charcoal",
+      "text": {
+        "zh_cn": "用同样的方法粉碎 [木炭]，备好 2 份 [木炭粉]。",
+        "en_us": "Crush [Charcoal] the same way and collect 2 [Charcoal Dust]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:two_dust"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mix",
+      "text": {
+        "zh_cn": "将 1 份 [铁粉] 与 2 份 [木炭粉] 无序合成 [高碳铁粉]。",
+        "en_us": "Shapelessly craft 1 [Iron Dust] and 2 [Charcoal Dust] into [High-Carbon Iron Dust]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:high_carbon_iron_dust"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "smelt",
+      "text": {
+        "zh_cn": "将 [高碳铁粉] 放入原版 [高炉] 烧炼，取出 [钢锭]。",
+        "en_us": "Smelt the [High-Carbon Iron Dust] in a vanilla [Blast Furnace] and collect the [Steel Ingot]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#forge:ingots/steel"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:blast_furnace"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "手头没有 [木炭粉] 时，也可以用 [电力高炉] 直接冶炼 [铁锭] 与 [煤炭]。",
+        "en_us": "Without [Charcoal Dust], you can also smelt [Iron Ingot] and [Coal] directly in an [Etrionic Blast Furnace]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

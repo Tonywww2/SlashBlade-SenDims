@@ -1,0 +1,126 @@
+{
+  "title": {
+    "zh_cn": "从王名圈到阿比多斯",
+    "en_us": "From Cartouche to Abydos"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "stone",
+      "text": {
+        "zh_cn": "在主世界地表下几格寻找被埋星门与 [砂岩王名圈]，地表星门旁没有地址碑。",
+        "en_us": "Look a few blocks underground in the Overworld for a buried Stargate and its [Sandstone Cartouche]; surface gates lack one."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "sgjourney:sandstone_cartouche"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:sgjourney:sandstone_cartouche"
+    },
+    {
+      "id": "copy",
+      "text": {
+        "zh_cn": "按顺序抄下 [砂岩王名圈] 上的符号，再将 [银河系星门] 与 [银河系 DHD] 移到空地并分别供电。",
+        "en_us": "Copy the [Sandstone Cartouche] symbols in order, move the [Milky Way Stargate] and [Milky Way DHD] into the open, and power both."
+      },
+      "prompt": {
+        "zh_cn": "完成后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "dhd",
+      "text": {
+        "zh_cn": "打开 [银河系 DHD] 准备拨号。",
+        "en_us": "Open the [Milky Way DHD] to dial."
+      },
+      "prompt": {
+        "zh_cn": "若没有 DHD，可按 [→] 改走手动拨号路线。",
+        "en_us": "Without a DHD, press [→] to continue on the manual route."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:dhd"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:sgjourney:milky_way_dhd"
+    },
+    {
+      "id": "address",
+      "text": {
+        "zh_cn": "依次输入记下的地址，末尾补上符号 0 再按中央红键；手动路线见下一步。",
+        "en_us": "Dial the recorded address, append symbol 0, then press the red center button (manual controls follow)."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "redstone",
+      "text": {
+        "zh_cn": "手动拨号用红石信号 1～7 顺转、8～14 逆转，对准后给 15 再归零锁定，最后别忘了符号 0。",
+        "en_us": "For manual dialing, redstone 1–7 spins clockwise and 8–14 reverses; pulse 15 then 0 to lock each symbol, ending with 0."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "go",
+      "text": {
+        "zh_cn": "等虫洞门面稳定后再步入，前往阿比多斯。",
+        "en_us": "Wait for the wormhole to stabilize, then step through to Abydos."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:abydos"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "已抵达阿比多斯，开始探索前记得记下返程地址。",
+        "en_us": "You have arrived on Abydos. Record your return address before exploring."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

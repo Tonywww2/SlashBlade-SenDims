@@ -18,13 +18,14 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraftforge.event.ForgeEventFactory;
 
-public final class RelicPiece extends TemplateStructurePiece {
+public final class RelicPiece extends FixedTemplatePiece {
     private static StructurePlaceSettings settings(Rotation r) {
         return new StructurePlaceSettings().setRotation(r).setIgnoreEntities(true).setKeepLiquids(false)
-            .setKnownShape(true).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+            .setKnownShape(true).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK)
+            .addProcessor(StationRotation.INSTANCE);
     }
     RelicPiece(StructureTemplateManager manager,ResourceLocation id,BlockPos origin,Rotation r) {
-        super(SaturnRingWorldGenRegistry.RELIC_PIECE.get(),0,manager,id,id.toString(),settings(r),origin);
+        super(SaturnRingWorldGenRegistry.RELIC_PIECE.get(),manager,id,settings(r),origin);
     }
     public RelicPiece(StructurePieceSerializationContext context, CompoundTag tag) {
         super(SaturnRingWorldGenRegistry.RELIC_PIECE.get(),tag,context.structureTemplateManager(),

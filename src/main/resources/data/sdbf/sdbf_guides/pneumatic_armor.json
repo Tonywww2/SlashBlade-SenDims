@@ -1,0 +1,196 @@
+{
+  "title": {
+    "zh_cn": "气动套装改造",
+    "en_us": "Pneumatic Armor Conversion"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "[右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "在中央槽位放入要改造的 Tetra 护甲，并备好同部位的气动套装部件。",
+        "en_us": "Place your Tetra armor in the center slot and have a pneumatic armor piece for the same body slot ready."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:armor_input"
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    },
+    {
+      "id": "material",
+      "text": {
+        "zh_cn": "选择对应部位的气动改造方案，放入匹配的气动部件，并核对所需工具条件。",
+        "en_us": "Select the pneumatic upgrade schematic for that slot, insert the matching pneumatic piece, and check tool requirements."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "custom",
+                "name": "sdbf:armor_input"
+              }
+            ]
+          },
+          {
+            "type": "tetra_material_ready"
+          }
+        ]
+      },
+      "anchor": "tetra:material/0",
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:armor_input"
+          }
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "text": {
+        "zh_cn": "先对照预览再决定是否「改造」，改造会消耗材料。",
+        "en_us": "Compare the preview before crafting—conversion consumes materials."
+      },
+      "prompt": {
+        "zh_cn": "若想保留原件，核对预览后按 [→] 继续。",
+        "en_us": "To keep the original, press [→] to continue after reviewing."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "screen_open",
+                "screen": "tetra:workbench"
+              },
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "tetra_craft_pending"
+                  },
+                  {
+                    "type": "all",
+                    "of": [
+                      {
+                        "type": "custom",
+                        "name": "sdbf:armor_input"
+                      },
+                      {
+                        "type": "tetra_material_ready"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tetra_crafted"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "tetra_crafted"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "tetra:craft",
+      "requires": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "tetra_craft_pending"
+              },
+              {
+                "type": "all",
+                "of": [
+                  {
+                    "type": "custom",
+                    "name": "sdbf:armor_input"
+                  },
+                  {
+                    "type": "tetra_material_ready"
+                  }
+                ]
+              },
+              {
+                "type": "tetra_crafted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify",
+      "text": {
+        "zh_cn": "改造完成后检查气动功能与可用升级，并按装备需求准备充压设施。",
+        "en_us": "After conversion, check the armor's pneumatic functions, available upgrades, and pressure requirements."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

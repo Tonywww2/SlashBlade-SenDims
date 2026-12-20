@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.tonywww.slashblade_sendims.tutorial.GuideCatalog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
@@ -25,34 +26,41 @@ public final class GuideDefinition {
     public final ResourceLocation id;
     public final Text title;
     public final List<Step> steps;
+    final boolean confirm;
 
-    private GuideDefinition(ResourceLocation id, Text title, List<Step> steps) {
+    private GuideDefinition(ResourceLocation id, Text title, List<Step> steps, boolean confirm) {
         this.id = id;
         this.title = title;
         this.steps = steps;
+        this.confirm = confirm;
     }
 
     public static final class Step {
         public final String id;
         public final String anchor;
         public final Text text;
+        /** 独立显示在正文末尾的非引导操作提示（如“按 [→] 继续。”），可为空。 */
+        public final Text prompt;
         /** 卡片放在哪一侧：auto、left、right、above、below */
         public final String side;
         public final boolean dim;
         /** 线框比内容向外留出的像素。 */
         public final int pad;
         public final GuideConditions.Condition done;
+        final boolean advanceKey;
         public final GuideConditions.Condition requires;
 
-        Step(String id, String anchor, Text text, String side, boolean dim, int pad,
-             GuideConditions.Condition done, GuideConditions.Condition requires) {
+        Step(String id, String anchor, Text text, Text prompt, String side, boolean dim, int pad,
+             GuideConditions.Goal goal, GuideConditions.Condition requires) {
             this.id = id;
             this.anchor = anchor;
             this.text = text;
+            this.prompt = prompt;
             this.side = side;
             this.dim = dim;
             this.pad = pad;
-            this.done = done;
+            this.done = goal.condition();
+            this.advanceKey = goal.advanceKey();
             this.requires = requires;
         }
     }
@@ -99,6 +107,7 @@ public final class GuideDefinition {
     }
 
     static GuideDefinition parse(ResourceLocation id, JsonObject json) {
+        boolean confirm = GuideCatalog.confirm(id);
         List<Step> steps = new ArrayList<>();
         JsonArray arr = GsonHelper.getAsJsonArray(json, "steps");
         for (int i = 0; i < arr.size(); i++) {
@@ -107,14 +116,16 @@ public final class GuideDefinition {
                     GsonHelper.getAsString(o, "id", "step" + i),
                     GsonHelper.getAsString(o, "anchor", ""),
                     Text.of(o.get("text")),
+                    Text.of(o.get("prompt")),
                     GsonHelper.getAsString(o, "side", "auto"),
                     GsonHelper.getAsBoolean(o, "dim", false),
                     Math.max(0, GsonHelper.getAsInt(o, "pad", 2)),
-                    condition(o, "done"),
+                    GuideConditions.goal(o.get("done"), confirm),
                     condition(o, "requires")));
         }
         if (steps.isEmpty()) throw new IllegalArgumentException("guide has no steps");
-        return new GuideDefinition(id, json.has("title") ? Text.of(json.get("title")) : Text.of(null), List.copyOf(steps));
+        return new GuideDefinition(id, json.has("title") ? Text.of(json.get("title")) : Text.of(null),
+                List.copyOf(steps), confirm);
     }
 
     private static GuideConditions.Condition condition(JsonObject o, String key) {

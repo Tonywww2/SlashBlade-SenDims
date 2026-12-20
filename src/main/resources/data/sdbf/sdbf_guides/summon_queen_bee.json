@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "蜂王的召唤条件",
+    "en_us": "Summoning Queen Bee"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在 [重型工作台] 合成 [憎恶之蜂] 并拿在手上。",
+        "en_us": "Craft an [Abeemination] at a [Heavy Work Bench] and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:abeemination"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "进入深境一层，寻找繁茂洞穴。",
+        "en_us": "Enter Deep Realm I and locate a lush cave."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_one"
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境一层的繁茂洞穴且准备妥当后，按 [{bind:key.use}] 召唤。",
+        "en_us": "Once inside a Deep Realm I lush cave and ready, press [{bind:key.use}] to summon."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "平时探索丛林蜂巢时，也有机会直接遇到蜂王。",
+        "en_us": "You can also encounter Queen Bee while exploring jungle hives."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "title": {
+    "zh_cn": "从 LPG 到塑料片",
+    "en_us": "From LPG to Plastic Sheets"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "machine",
+      "text": {
+        "zh_cn": "打开 [热气动加工机]，或改用 [流体混合器] 走生物柴油路线。",
+        "en_us": "Open the [Thermopneumatic Processing Plant], or use a [Fluid Mixer] for the biodiesel route."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:thermo_plant"
+              },
+              {
+                "type": "custom",
+                "name": "sdbf:mixer"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heat",
+      "text": {
+        "zh_cn": "热气动路线需投入 [碳化硅粉] 与 1,000 mB LPG，升温至 373 K 或以上，产出 500 mB 熔融塑料。",
+        "en_us": "The plant uses [Silicon Carbide Dust] and 1,000 mB LPG at 373 K or higher for 500 mB molten plastic."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "mix",
+      "text": {
+        "zh_cn": "[流体混合器] 路线消耗 50 mB LPG 与 50 mB 生物柴油（压力 2.0），产出 200 mB 熔融塑料与灰烬。",
+        "en_us": "The [Fluid Mixer] combines 50 mB LPG and 50 mB biodiesel at 2.0 pressure for 200 mB molten plastic and ash."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "cool",
+      "text": {
+        "zh_cn": "给 [箱子] 装上 [导热框架] 并放入 [熔融塑料桶]，冷却至 273 K 或以下取出 [塑料片]。",
+        "en_us": "Fit a [Chest] with a [Heat Frame], add a [Bucket of Molten Plastic], and cool to 273 K or below for a [Plastic Sheet]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "pneumaticcraft:plastic"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:minecraft:chest|minecraft:barrel"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "确认冷却产物为 [塑料片]，多余的熔融塑料可留作后续配方原料。",
+        "en_us": "Confirm you obtained a solid [Plastic Sheet]; extra molten plastic is useful for later recipes."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

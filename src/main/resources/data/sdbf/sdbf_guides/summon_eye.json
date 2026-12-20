@@ -1,0 +1,113 @@
+{
+  "title": {
+    "zh_cn": "克苏鲁之眼的召唤条件",
+    "en_us": "Summoning Eye of Cthulhu"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "在祭坛合成 [可疑眼球] 并拿在手上。",
+        "en_us": "Craft a [Suspicious Looking Eye] at an altar and hold it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "holding",
+            "item": "confluence:suspicious_looking_eye"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place",
+      "text": {
+        "zh_cn": "前往深境一层或主世界空岛。",
+        "en_us": "Travel to Deep Realm I or an Overworld sky island."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:deep_one"
+          },
+          {
+            "type": "custom",
+            "name": "sdbf:overworld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "text": {
+        "zh_cn": "召唤需在夜间进行，请等天黑后再行动。",
+        "en_us": "It can only be summoned at night—wait until dark."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:night"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "确认身处深境一层或主世界空岛且准备就绪后，按 [{bind:key.use}] 召唤。",
+        "en_us": "Once in Deep Realm I or on an Overworld sky island and ready, press [{bind:key.use}] to summon."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "主世界空岛在夜间也可能自然刷出克苏鲁之眼，召唤前先确认场上没有首领。",
+        "en_us": "Eye of Cthulhu can also spawn naturally on sky islands at night—check that none is active first."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

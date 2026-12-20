@@ -36,6 +36,8 @@ abstract class DeepRealmStructureSetsMixin {
         Set<ResourceLocation> replaced = new HashSet<>();
         for (var entry : sites.structures()) replaced.add(entry.structure().unwrapKey().orElseThrow().location());
         replaced.add(ResourceLocation.parse("minecraft:jungle_pyramid"));
+        // This overworld jigsaw starts at absolute Y=-10, below Deep One.
+        replaced.add(ResourceLocation.parse("darkerdepths:catacombs"));
         replaced.add(ResourceLocation.parse("cavernous:overgrown_temple"));
         replaced.add(ResourceLocation.parse("confluence:jungle_shrine"));
         return sets.filterElements(set -> set == sites || set.structures().stream().noneMatch(entry ->

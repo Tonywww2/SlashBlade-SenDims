@@ -1,0 +1,111 @@
+{
+  "title": {
+    "zh_cn": "使用训练设施",
+    "en_us": "Training a soul"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "带上未本格化、尚有耐久的 [马娘之魂] 和 [支援卡]，打开 [训练设施终端]。",
+        "en_us": "Bring an unfinalized [Umamusume Soul] with durability left and a [Support Card], then open the [Training Terminal]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:train"
+      },
+      "anchor": "block:umapyoi:training_facility"
+    },
+    {
+      "id": "soul",
+      "text": {
+        "zh_cn": "先记下剩余耐久和想拉升的属性，再放入 [马娘之魂]；若支援位已有卡，训练会自动开始。",
+        "en_us": "Note its durability and target stats before inserting the [Umamusume Soul]—training begins automatically if support slots already hold cards."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:train"
+          },
+          {
+            "type": "slot_item",
+            "slot": 0,
+            "item": "umapyoi:uma_soul"
+          }
+        ]
+      },
+      "anchor": "slot:0",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:train"
+      }
+    },
+    {
+      "id": "card",
+      "text": {
+        "zh_cn": "放入 [支援卡] 开始训练，留意每次训练消耗的耐久；若想保留次数可先退出。",
+        "en_us": "Insert a [Support Card] to start training, keeping an eye on durability cost; leave before adding it to save uses."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:train"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "any",
+                "of": [
+                  {
+                    "type": "slot_item",
+                    "slot": 1,
+                    "item": "*"
+                  },
+                  {
+                    "type": "slot_item",
+                    "slot": 2,
+                    "item": "*"
+                  }
+                ]
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:train"
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "完成一轮后对比属性与耐久变化；耐久归零就无法再训练，别忘了把 [马娘之魂] 取回。",
+        "en_us": "After one cycle, compare stats and durability—no more training is possible at zero. Remember to reclaim your [Umamusume Soul]."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

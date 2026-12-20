@@ -1,0 +1,100 @@
+{
+  "title": {
+    "zh_cn": "压制石豆腐块",
+    "en_us": "Making Ishi Tofu Block"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "tools",
+      "text": {
+        "zh_cn": "在豆腐世界收集 [嫩豆腐块] 或 [豆腐块]，并准备一把 2 级及以上的 [锤子]。",
+        "en_us": "Gather a [Kinu Tofu Block] or [Momen Tofu Block] in the Tofu World, along with a tier 2+ [Hammer]."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "tofucraft:blocktofukinu"
+          },
+          {
+            "type": "has_item",
+            "item": "tofucraft:blocktofumomen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "按 [右键] 打开 [Tetra 加工台]。",
+        "en_us": "[Right-Click] a [Tetra Workbench] to open it."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      },
+      "anchor": "block:tetra:basic_workbench|tetra:forged_workbench"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "将 [嫩豆腐块] 或 [豆腐块] 放入中央槽位。",
+        "en_us": "Place a [Kinu Tofu Block] or [Momen Tofu Block] in the center slot."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "tetra:workbench"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "tofucraft:blocktofukinu"
+              },
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "tofucraft:blocktofumomen"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "tetra:item",
+      "requires": {
+        "type": "screen_open",
+        "screen": "tetra:workbench"
+      }
+    },
+    {
+      "id": "hammer",
+      "text": {
+        "zh_cn": "执行锻打操作并取出 [石豆腐块]；如果没有该选项，请检查 [锤子] 等级是否达标。",
+        "en_us": "Run the hammering action and collect the [Ishi Tofu Block]. If unavailable, check your [Hammer] tier."
+      },
+      "done": {
+        "type": "has_item",
+        "item": "tofucraft:blocktofuishi"
+      },
+      "anchor": "tetra:item"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "将 [石豆腐块] 再次放入锻打，即可进一步制得 [钢豆腐]。",
+        "en_us": "Hammer the [Ishi Tofu Block] once more to produce [Metal Tofu]."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

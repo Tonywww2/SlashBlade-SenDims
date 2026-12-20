@@ -1,0 +1,60 @@
+{
+  "title": {
+    "zh_cn": "护士入住与治疗",
+    "en_us": "Nurse Housing & Healing"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "需先让商人入住，且自身最大生命超过 20 点（看生命上限，而非当前血量）。",
+        "en_us": "The merchant must already be in town, and your max health must exceed 20—check your cap, not current health."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:nurse_health"
+      }
+    },
+    {
+      "id": "room",
+      "text": {
+        "zh_cn": "为护士留出一间合格空房；如果她已经入住，直接前往她的住所即可。",
+        "en_us": "Keep a vacant room ready for the nurse, or head straight to her home if she has already moved in."
+      },
+      "prompt": {
+        "zh_cn": "准备好后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "inspect",
+      "text": {
+        "zh_cn": "对护士按 [右键] 查看治疗报价，核对所需钱币，受伤时再按需决定是否付费。",
+        "en_us": "[Right-Click] the nurse to check her healing fee; only pay when you actually need healing."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 结束。",
+        "en_us": "Once checked, press [→] to finish."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:dialog"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    }
+  ]
+}

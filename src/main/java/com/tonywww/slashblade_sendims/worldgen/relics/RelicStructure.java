@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.block.Mirror;
 import java.util.*;
+import twilightforest.util.LegacyLandmarkPlacements;
 
 /** The anchor is the local deck centre. All variants in one pool share that point. */
 public final class RelicStructure extends Structure {
@@ -62,7 +63,9 @@ public final class RelicStructure extends Structure {
         BlockPos.CODEC.optionalFieldOf("bounds",BlockPos.ZERO).forGetter(s -> s.bounds),
         Part.CODEC.listOf().optionalFieldOf("wings",List.of()).forGetter(s -> s.wings),
         BlockPos.CODEC.listOf().optionalFieldOf("ties",List.of()).forGetter(s -> s.ties),
-        Buffer.CODEC.listOf().optionalFieldOf("buffers",List.of()).forGetter(s -> s.buffers)
+        Buffer.CODEC.listOf().optionalFieldOf("buffers",List.of()).forGetter(s -> s.buffers),
+        Codec.intRange(0,16).optionalFieldOf("landmark_clearance",0).forGetter(s -> s.landmarkClearance),
+        Codec.intRange(1,64).optionalFieldOf("bottom_clearance",1).forGetter(s -> s.bottomClearance)
     ).apply(i, RelicStructure::new));
     private final String site;
     private final List<ResourceLocation> ids;
@@ -71,9 +74,10 @@ public final class RelicStructure extends Structure {
     private final List<Part> wings;
     private final List<BlockPos> ties;
     private final List<Buffer> buffers;
+    private final int landmarkClearance, bottomClearance;
 
     RelicStructure(StructureSettings settings, String site, List<ResourceLocation> ids, BlockPos deck,
-          BlockPos bounds,List<Part> wings,List<BlockPos> ties,List<Buffer> buffers) {
+          BlockPos bounds,List<Part> wings,List<BlockPos> ties,List<Buffer> buffers, int landmarkClearance, int bottomClearance) {
         super(settings);
         this.site=site;
         this.ids=List.copyOf(ids);
@@ -82,6 +86,8 @@ public final class RelicStructure extends Structure {
         this.wings=List.copyOf(wings);
         this.ties=List.copyOf(ties);
         this.buffers=List.copyOf(buffers);
+        this.landmarkClearance=landmarkClearance;
+        this.bottomClearance=bottomClearance;
         if (ids.isEmpty() || !Set.of("deep_mine","deep_cave","deep_temple","deep_apron","deep_acid","deep_roof","deep_shore",
             "under","cloud","ring","belt","tree","surface","end","nether","hive").contains(site))
             throw new IllegalArgumentException("Invalid site " + site);
@@ -91,6 +97,15 @@ public final class RelicStructure extends Structure {
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         if (site.startsWith("deep_") && !isDeepOne(c)) return Optional.empty();
+        // Twilight's forced landmarks share this centre grid, independent of the chosen boss.
+        // Check chunk coordinates directly, including across region boundaries.
+        if (landmarkClearance > 0) {
+            var at = c.chunkPos();
+            for (int dx = -landmarkClearance; dx <= landmarkClearance; dx++)
+                for (int dz = -landmarkClearance; dz <= landmarkClearance; dz++)
+                    if (LegacyLandmarkPlacements.chunkHasLandmarkCenter(at.x + dx, at.z + dz))
+                        return Optional.empty();
+        }
         for(var buffer:buffers)if(buffer.reserved(c))return Optional.empty();
         var rand=c.random();
         var id=ids.get(rand.nextInt(ids.size()));
@@ -102,16 +117,18 @@ public final class RelicStructure extends Structure {
         Rotation r=Rotation.values()[rand.nextInt(4)];
         int h=size.getY()-deck.getY();
         var ground=new Siting(c,x,z,size.getX()/2,size.getZ()/2,h,deck.getY());
+        // Measure clearance from the template floor, including any pods below the deck.
+        int minDeck = Math.max(0, c.heightAccessor().getMinBuildHeight() + deck.getY() + bottomClearance);
         int y=ground.pick(site,r,ties);
         // Rotate the same building to put its tall bay and active entrances on a clearer side.
-        if(y<0 && !ties.isEmpty() && !site.equals("belt")) {
+        if(y<minDeck && !ties.isEmpty() && !site.equals("belt")) {
             int attempts=site.equals("deep_mine")?2:4;
-            for(int turn=1;turn<attempts && y<0;turn++){
+            for(int turn=1;turn<attempts && y<minDeck;turn++){
                 r=r.getRotated(Rotation.CLOCKWISE_90);
                 y=ground.pick(site,r,ties);
             }
         }
-        if (y<0 || y-deck.getY()<=c.heightAccessor().getMinBuildHeight()
+        if (y<minDeck
             || y+h>=c.heightAccessor().getMaxBuildHeight()) return Optional.empty();
         var pos=new BlockPos(x,y,z);
         var origin=pos.subtract(StructureTemplate.transform(deck,Mirror.NONE,r,BlockPos.ZERO));

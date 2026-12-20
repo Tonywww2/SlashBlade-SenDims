@@ -1,0 +1,146 @@
+{
+  "title": {
+    "zh_cn": "上斩、迅冲斩与空坠斩",
+    "en_us": "Directional blade moves"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿起 [拔刀剑]，找一块空地练习。",
+        "en_us": "Hold a [SlashBlade] in your main hand and find an open area to practice."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "upper",
+      "text": {
+        "zh_cn": "在地面按住 [{bind:key.sneak}] + [{bind:key.back}]，点按 [{bind:key.use}] 使出上斩，长按不放即可顺势跃起。",
+        "en_us": "On the ground, hold [{bind:key.sneak}] + [{bind:key.back}] and tap [{bind:key.use}] for Upper Slash; hold to rise with it."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:upper"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "rapid",
+      "text": {
+        "zh_cn": "在地面按住 [{bind:key.sneak}] + [{bind:key.forward}]，点按 [{bind:key.use}] 发动迅冲斩，记得提前预留行动力。",
+        "en_us": "On the ground, hold [{bind:key.sneak}] + [{bind:key.forward}] and tap [{bind:key.use}] for Rapid Slash; keep AP ready."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:rapid"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "fall",
+      "text": {
+        "zh_cn": "在空中按住 [{bind:key.sneak}] + [{bind:key.back}] 并点按 [{bind:key.use}]，即可施展空坠斩。",
+        "en_us": "In midair, hold [{bind:key.sneak}] + [{bind:key.back}] and tap [{bind:key.use}] to perform Aerial Cleave."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:fall"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "提示：上斩与迅冲斩都能用来招架敌人的红光攻击。",
+        "en_us": "Tip: Both Upper Slash and Rapid Slash can parry red-flash attacks."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

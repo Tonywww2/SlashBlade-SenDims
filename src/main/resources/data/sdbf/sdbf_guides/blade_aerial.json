@@ -1,0 +1,112 @@
+{
+  "title": {
+    "zh_cn": "空中连段 A 与 B",
+    "en_us": "Aerial combos A and B"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "blade",
+      "text": {
+        "zh_cn": "主手拿起 [拔刀剑]，找一块空地练习。",
+        "en_us": "Hold a [SlashBlade] in your main hand and find an open area to practice."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "a",
+      "text": {
+        "zh_cn": "按 [{bind:key.jump}] 起跳，在空中连续点按 [{bind:key.use}] 三次，最后一下会打出两段快斩。",
+        "en_us": "Jump with [{bind:key.jump}] and tap [{bind:key.use}] three times in midair; the third strike hits twice."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:air_a"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "b",
+      "text": {
+        "zh_cn": "再次起跳，前两下快按，略作停顿再接攻击即可转入空中 B；用上斩起跳能争取更多高度。",
+        "en_us": "Jump again, tap twice, pause briefly, then attack to branch into aerial B. Rising with Upper Slash gives extra height."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:blade"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:air_b"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:blade"
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "空中 B 的两段动作各包含两下斩击；若过早落地，先提高起跳高度再微调停顿节奏。",
+        "en_us": "Aerial B delivers two pairs of hits. If you land before the branch, gain more height first and adjust the pause."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

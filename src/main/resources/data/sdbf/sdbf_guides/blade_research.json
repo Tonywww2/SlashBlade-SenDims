@@ -1,0 +1,80 @@
+{
+  "title": {
+    "zh_cn": "从木偶开始研究",
+    "en_us": "First blade research"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "text": {
+        "zh_cn": "准备好 [无铭刀「木偶」]、[木炭] 和 [研究台]。木偶是研究起点，无法直接进行模块改造。",
+        "en_us": "Prepare [Anonymity -Wood-], [Charcoal], and a [Research Table]. This starter wooden blade cannot be modified directly."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "table",
+      "text": {
+        "zh_cn": "先在 JEI 查清目标图纸所需的刀、纸和墨，再打开 [研究台]。",
+        "en_us": "Check JEI for the blade, paper, and ink required by your target blueprint, then open the [Research Table]."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:research"
+      },
+      "anchor": "block:last_smith:research_table"
+    },
+    {
+      "id": "review",
+      "text": {
+        "zh_cn": "放入对应材料并查看输出图纸，确认原刀与耗材的消耗规则后再取出。",
+        "en_us": "Insert the required materials and inspect the output blueprint. Verify what gets consumed before taking it."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:research"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "slot:3",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:research"
+      }
+    },
+    {
+      "id": "next",
+      "text": {
+        "zh_cn": "按获得的图纸继续合成，后续武器分支可在任务书与 JEI 中查阅。",
+        "en_us": "Use the blueprint to craft the next blade. Check the quest book and JEI to explore later branches."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

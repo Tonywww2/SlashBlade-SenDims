@@ -1,0 +1,61 @@
+{
+  "title": {
+    "zh_cn": "前往土卫六的两条路线",
+    "en_us": "Two Routes to Titan"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "gate",
+      "text": {
+        "zh_cn": "走星门路线需从地球被埋的星门出发，逐个挑战各世界的怪潮传送门。",
+        "en_us": "For the Stargate route, start from Earth's buried gate and clear each world's wave portals."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "chart",
+      "text": {
+        "zh_cn": "沿途收集 [星图碎片]；土卫六碎片也能由其他碎片合成，具体配方见 JEI。",
+        "en_us": "Collect [Star Chart Fragments] along the way; JEI also shows how to craft Titan ones from other fragments."
+      },
+      "prompt": {
+        "zh_cn": "看完后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "rocket",
+      "text": {
+        "zh_cn": "走工业路线则可直接乘坐 [六阶火箭]。任选一条路线抵达土卫六。",
+        "en_us": "For the industrial route, fly a [Tier 6 Rocket] instead. Reach Titan via either route."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:titan"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "已抵达土卫六，这里无需呼吸设备也能生存，但返程装备仍要备好。",
+        "en_us": "You have reached Titan. You can breathe here unaided, but keep your gear ready for the trip back."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

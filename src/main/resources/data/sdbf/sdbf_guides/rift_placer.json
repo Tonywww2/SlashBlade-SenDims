@@ -1,0 +1,67 @@
+{
+  "title": {
+    "zh_cn": "激活并使用裂隙放置器",
+    "en_us": "Activating the Rift Placer"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "参照 JEI 配方激活 [裂隙放置器] 并拿在主手，未激活的版本无法通过此步。",
+        "en_us": "Activate a [Rift Placer] using its JEI recipe and hold it in your main hand; an inactive one will not count."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:active_rift"
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "对准方块按 [{bind:key.use}] 开启裂隙。冷却约 10 秒，请勿连续点击。",
+        "en_us": "Aim at a block and press [{bind:key.use}] to open a rift. Allow about a 10-second cooldown and avoid spamming."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.use"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "enter",
+      "text": {
+        "zh_cn": "穿过开启的裂隙，进入深境三层。",
+        "en_us": "Step through the rift to enter Deep Realm III."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:midnight"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "已抵达深境三层，探索前记得标记好回程位置。",
+        "en_us": "You have reached Deep Realm III. Mark your return point before exploring."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

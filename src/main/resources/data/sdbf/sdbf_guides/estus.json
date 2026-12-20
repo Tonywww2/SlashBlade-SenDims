@@ -1,0 +1,73 @@
+{
+  "title": {
+    "zh_cn": "使用与升级原素瓶",
+    "en_us": "Using and upgrading Estus Flask"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "hold",
+      "text": {
+        "zh_cn": "主手拿起 [原素瓶]。+0 级可由 [花园火石] 烧制获得，基础治疗量为 10 点。",
+        "en_us": "Hold an [Estus Flask] in your main hand. Smelt a [Garden Lighter] for a +0 flask, which heals up to 10 health."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:flask"
+      }
+    },
+    {
+      "id": "drink",
+      "text": {
+        "zh_cn": "生命值不满时按 [{bind:key.use}] 饮用；+0 级冷却 21 秒，且各级原素瓶共享冷却。",
+        "en_us": "Press [{bind:key.use}] when injured to drink. A +0 flask has a 21-second cooldown, shared across all tiers."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:flask"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:flask_used"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "hud:crosshair",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:flask"
+      }
+    },
+    {
+      "id": "upgrade",
+      "text": {
+        "zh_cn": "在 JEI 中查看下一阶配方：高阶原素瓶会提高基础治疗、附加已损生命比例回复，并缩短冷却。",
+        "en_us": "Check the next tier in JEI: higher flasks boost base healing, add missing-health scaling, and shorten cooldown."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

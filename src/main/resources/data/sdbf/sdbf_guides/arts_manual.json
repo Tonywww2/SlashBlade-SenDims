@@ -1,0 +1,109 @@
+{
+  "title": {
+    "zh_cn": "用绝艺总纲复制 SA",
+    "en_us": "Copying SA via sword manual"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "manual",
+      "text": {
+        "zh_cn": "先查看 [剑技绝艺总纲] 已吸收的 SA 名单，再将它与 [耀魂宝珠] 合成带名单的特殊宝珠。",
+        "en_us": "Check the SAs recorded in [Principle of Sword Arts], then combine it with a [Proudsoul Sphere] to carry that list."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "has_item",
+                "item": "slashblade_sendims:principle_of_sword_arts"
+              },
+              {
+                "type": "has_item",
+                "item": "slashblade:proudsoul_sphere"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station",
+      "text": {
+        "zh_cn": "合成好这份特殊宝珠后，打开 [切石机]。",
+        "en_us": "Once that special sphere is crafted, open a [Stonecutter]."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "minecraft:stonecutter"
+      },
+      "anchor": "block:minecraft:stonecutter"
+    },
+    {
+      "id": "input",
+      "text": {
+        "zh_cn": "把带名单的 [耀魂宝珠] 放进左侧输入格，普通宝珠不会列出已吸收的 SA。",
+        "en_us": "Place the list-bearing [Proudsoul Sphere] in the left slot—a plain sphere carries no recorded SAs."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "minecraft:stonecutter"
+          },
+          {
+            "type": "slot_item",
+            "slot": 0,
+            "item": "slashblade:proudsoul_sphere"
+          }
+        ]
+      },
+      "anchor": "slot:0",
+      "requires": {
+        "type": "screen_open",
+        "screen": "minecraft:stonecutter"
+      }
+    },
+    {
+      "id": "preview",
+      "text": {
+        "zh_cn": "点选一种已吸收的 SA，悬停输出格确认名称无误后再取出；若无选项，回头检查总纲记录。",
+        "en_us": "Pick a recorded SA and hover the output to verify its name before taking it. If empty, recheck the manual's list."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "minecraft:stonecutter"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "screen_open",
+        "screen": "minecraft:stonecutter"
+      }
+    }
+  ]
+}

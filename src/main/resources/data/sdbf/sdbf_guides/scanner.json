@@ -1,0 +1,163 @@
+{
+  "title": {
+    "zh_cn": "扫描器的充电与使用",
+    "en_us": "Powering and Using a Scanner"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "power",
+      "text": {
+        "zh_cn": "将 [扫描器] 放入 [燃煤发电机] 的充电槽充电。",
+        "en_us": "Place the [Scanner] in a [Coal Generator] charging slot."
+      },
+      "prompt": {
+        "zh_cn": "若已有电量，可直接按 [→] 继续。",
+        "en_us": "If already charged, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:generator"
+              },
+              {
+                "type": "slot_item",
+                "slot": 0,
+                "item": "scannable:scanner"
+              }
+            ]
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:ad_astra:coal_generator"
+    },
+    {
+      "id": "hold",
+      "text": {
+        "zh_cn": "取出充好电的 [扫描器] 并拿在主手。",
+        "en_us": "Take the charged [Scanner] and hold it in your main hand."
+      },
+      "done": {
+        "type": "holding",
+        "item": "scannable:scanner"
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "准星对空，按住 [潜行] 并按 [{bind:key.use}] 打开 [扫描器] 模块界面。",
+        "en_us": "Aim into the air, hold [Sneak], and press [{bind:key.use}] to open the [Scanner] module slots."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:scanner"
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "module",
+      "text": {
+        "zh_cn": "装入矿石、生物、流体或箱子等目标模块；范围模块仅扩大扫描距离。",
+        "en_us": "Insert a target module for ores, mobs, fluids, or chests; range modules only extend reach."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:scanner"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:scan_module"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:scanner"
+      }
+    },
+    {
+      "id": "close",
+      "text": {
+        "zh_cn": "关闭模块界面，保持手持 [扫描器]。",
+        "en_us": "Close the module screen while holding the [Scanner]."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "not",
+            "of": {
+              "type": "custom",
+              "name": "sdbf:scanner"
+            }
+          },
+          {
+            "type": "holding",
+            "item": "scannable:scanner"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "text": {
+        "zh_cn": "松开 [潜行]，按住 [{bind:key.use}] 直至扫描完成。",
+        "en_us": "Release [Sneak] and hold [{bind:key.use}] until the scan completes."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:scanner_used"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "hud:crosshair"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "目标会被短暂高亮并穿透方块显示。若无任何标记，请检查模块、电量与扫描范围。",
+        "en_us": "Detected targets briefly highlight through blocks. If nothing appears, check your modules, power, and range."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

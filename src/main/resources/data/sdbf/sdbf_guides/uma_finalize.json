@@ -1,0 +1,66 @@
+{
+  "title": {
+    "zh_cn": "本格化前的最后检查",
+    "en_us": "Checks before finalizing"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "warning",
+      "text": {
+        "zh_cn": "本格化不可逆，完成后 [马娘之魂] 便无法再涨属性或学技能。本引导不会要求你实际执行本格化。",
+        "en_us": "Finalization is permanent: the [Umamusume Soul] can no longer gain stats or learn skills. This guide never requires you to finalize."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "checklist",
+      "text": {
+        "zh_cn": "逐项核对剩余训练次数、属性、技能与因子；还有想学的技能，务必先去 [技能学习台] 学完。",
+        "en_us": "Check remaining training uses, stats, skills, and factors. Visit the [Skill Learning Table] first if any skills are still missing."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "preview",
+      "text": {
+        "zh_cn": "仅打开 [育成登记台] 熟悉界面即可，不需要放入任何物品。",
+        "en_us": "Simply open the [Retire Register Lectern] to inspect the menu—no need to insert anything."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:register"
+      },
+      "anchor": "block:umapyoi:register_lectern"
+    },
+    {
+      "id": "leave",
+      "text": {
+        "zh_cn": "若还想继续培养，直接关闭界面即可，确认完全定型后再自行登记。",
+        "en_us": "Close the menu to keep training, and only finalize once you're truly ready."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 仅结束本引导。",
+        "en_us": "Press [→] simply to finish this guide."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

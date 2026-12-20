@@ -1,0 +1,69 @@
+{
+  "title": {
+    "zh_cn": "护甲、韧性与选招",
+    "en_us": "Choosing attacks against armor"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "armor",
+      "text": {
+        "zh_cn": "常规护甲的抵扣量为「护甲 ×（1 + 0.02 × 韧性）」，例如 10 护甲配 5 韧性可抵扣 11 点伤害。",
+        "en_us": "Armor subtracts armor × (1 + 0.02 × toughness). For example, 10 armor with 5 toughness blocks 11 damage."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "example",
+      "text": {
+        "zh_cn": "仅看这层抵扣，单次 20 点伤害还剩 9 点；但若拆成两次 10 点，每次只会剩下 0.5 点。",
+        "en_us": "Before other modifiers, that armor leaves 9 damage from a single 20-point hit, but only 0.5 each from two 10-point hits."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "protection",
+      "text": {
+        "zh_cn": "保护附魔按有效点数计算，每点减伤 1%（上限 50%）；20 点即减 20%，特殊保护还须匹配伤害类型。",
+        "en_us": "Each valid protection point cuts damage by 1% (up to 50%), so 20 points grant 20%; specialized types depend on damage type."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "choose",
+      "text": {
+        "zh_cn": "面对低甲目标适合打多段连斩，高甲则优先用连击 C 等重击；魔抗较低时，也可试试幻影剑或魔法 SA。",
+        "en_us": "Use flurries against low armor and heavy hits like combo C against high armor; try summoned swords or magic SAs vs. low magic resist."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": {
+    "zh_cn": "骷髅王与地牢入口",
+    "en_us": "Skeletron & the Gatehouse"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "where",
+      "text": {
+        "zh_cn": "进入深境一层并找到地牢门楼，此时先别下竖井。",
+        "en_us": "Enter Deep Realm I and locate the dungeon gatehouse, but do not drop down the shaft yet."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:deep_one"
+      }
+    },
+    {
+      "id": "when",
+      "text": {
+        "zh_cn": "在门楼外清出宽敞的战斗场地，耐心等到夜间。",
+        "en_us": "Clear a spacious battle arena outside and wait for nightfall."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:night"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "text": {
+        "zh_cn": "首次挑战需与门楼前的老人对话，备战妥当后选择「诅咒」即可开战。",
+        "en_us": "For your first fight, talk to the Old Man outside and select \"Curse\" when ready."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "若想再战骷髅王，可从地牢骷髅类敌怪身上刷取 [服装商巫毒娃娃]。",
+        "en_us": "For a rematch, obtain a [Clothier Voodoo Doll] from skeletons inside the dungeon."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

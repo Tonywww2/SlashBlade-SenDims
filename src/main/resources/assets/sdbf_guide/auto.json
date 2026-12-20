@@ -1,0 +1,3579 @@
+[
+  {
+    "index": 0,
+    "target": "sdbf:quest_book",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "任务书缩放与导航",
+      "用 [任务书] 或背包「任务」按钮打开章节地图，按住 [Ctrl] 滚轮缩放，点开任务可看前后置。"
+    ],
+    "en": [
+      "Quest Book Navigation",
+      "Open a chapter map via the [Quest Book] or \"Quests\" button, hold [Ctrl] + scroll to zoom, and click quests for links."
+    ],
+    "group": 0,
+    "order": 0,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 1,
+    "target": "sdbf:azalea_tree",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "种植杜鹃树",
+      "对 [苔藓块] 用 [骨粉] 催生 [杜鹃花丛]，再对其用 [骨粉] 长成 [杜鹃树] 获取首批原木。"
+    ],
+    "en": [
+      "Growing an Azalea Tree",
+      "Use [Bone Meal] on a [Moss Block] to get an [Azalea], then bone meal it into a tree for your first logs."
+    ],
+    "group": 0,
+    "order": 1,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 2,
+    "target": "sdbf:island_harvest",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "minecraft:bamboo"
+    ],
+    "zh": [
+      "开局采集与补种",
+      "拿到第一根 [竹子] 后先补种一根回 [泥土] 防断种，再查看用途制成竹材。"
+    ],
+    "en": [
+      "First Island Harvest",
+      "Replant your first [Bamboo] on [Dirt] so it never runs out, then craft building material."
+    ],
+    "group": 0,
+    "order": 2,
+    "steps": 2,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 3,
+    "target": "sdbf:jei_basics",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "用 JEI 查看配方和用途",
+      "打开背包确认 JEI 列表可见，悬停 [铁锭] 按 [R] 查看配方，按 [U] 查看用途。"
+    ],
+    "en": [
+      "Recipes & Uses in JEI",
+      "Open your inventory with JEI visible. Hover over [Iron Ingot] and press [R] for recipes or [U] for uses."
+    ],
+    "group": 0,
+    "order": 3,
+    "steps": 4,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 4,
+    "target": "bonsaitrees3:bonsaipot",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "bonsaitrees3:bonsaipot"
+    ],
+    "zh": [
+      "让盆栽自动伐木",
+      "先放好一个留有空位的 [箱子]，上方记得空出一格。"
+    ],
+    "en": [
+      "Automating a Bonsai Pot",
+      "Start with a [Chest] that has free slots, and leave space above it."
+    ],
+    "group": 0,
+    "order": 4,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 5,
+    "target": "sdbf:villager_pickup",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      6
+    ],
+    "items": [],
+    "zh": [
+      "收纳村民",
+      "先空出一格背包，空手按住 [潜行] 并对准村民按 [右键]，即可将村民收入背包。"
+    ],
+    "en": [
+      "Picking Up Villagers",
+      "Free an inventory slot, then empty-handed hold [Sneak] and [Right-Click] a villager to pick them up."
+    ],
+    "group": 0,
+    "order": 5,
+    "steps": 2,
+    "manual": true,
+    "confirm": true
+  },
+  {
+    "index": 6,
+    "target": "easy_villagers:villager",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "收纳村民与选择职业",
+      "空手按住 [潜行] 并 [右键] 村民，就能把他收进背包随身携带。"
+    ],
+    "en": [
+      "Moving Villagers and Picking Jobs",
+      "With an empty hand, [Sneak] + [Right-Click] a villager to pick them up into your inventory."
+    ],
+    "group": 0,
+    "order": 6,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 7,
+    "target": "sdbf:trade_cycle",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      8
+    ],
+    "items": [
+      "easy_villagers:trader"
+    ],
+    "zh": [
+      "刷新村民交易",
+      "往 [村民交易所] 放入未交易过的村民和工作站，打开交易界面即可刷新报价。"
+    ],
+    "en": [
+      "Cycling Villager Trades",
+      "Put an untraded villager and a workstation in a [Trader], then open its menu to cycle offers."
+    ],
+    "group": 0,
+    "order": 7,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 8,
+    "target": "easy_villagers:trader",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "配置村民交易所",
+      "先放好 [村民交易所]，并准备一名可就业的村民和对应的工作站。"
+    ],
+    "en": [
+      "Setting Up a Trader",
+      "Place a [Trader], and prepare an employable villager along with a workstation."
+    ],
+    "group": 0,
+    "order": 8,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 9,
+    "target": "sdbf:breeder",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      10
+    ],
+    "items": [
+      "easy_villagers:breeder"
+    ],
+    "zh": [
+      "使用繁殖所",
+      "往 [繁殖所] 放入两名成年村民，打开界面投喂 [面包] 等食物即可繁殖幼年村民。"
+    ],
+    "en": [
+      "Using a Breeder",
+      "Place two adult villagers in a [Breeder], open its menu, and add food like [Bread] to breed babies."
+    ],
+    "group": 0,
+    "order": 9,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 10,
+    "target": "easy_villagers:breeder",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "使用村民繁殖所",
+      "放下 [繁殖所]，先准备好两名成年村民。"
+    ],
+    "en": [
+      "Running a Villager Breeder",
+      "Place a [Breeder] and bring two adult villagers."
+    ],
+    "group": 0,
+    "order": 10,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 11,
+    "target": "sdbf:grilled_tofu",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "kubejs:moss_stone_tofu"
+    ],
+    "zh": [
+      "烧制烤豆腐块",
+      "用种子、[苔藓块] 与 [苔藓复合圆石] 合成 [苔藓毛豆石豆腐块]，烧出 9 块 [烤豆腐块] 铺传送底座。"
+    ],
+    "en": [
+      "Grilling Tofu Blocks",
+      "Craft [Moss Stone Tofu] from seeds, [Moss Block], and [Cobblestone With Moss], then smelt 9 [Grilled Tofu Block] for the portal."
+    ],
+    "group": 0,
+    "order": 11,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 12,
+    "target": "sdbf:moss_tofu",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "dustandash:cobblestone_with_moss"
+    ],
+    "zh": [
+      "制作苔藓毛豆石豆腐块",
+      "缺种子时可对 [苔藓块] 用 [骨粉] 打草获取；集齐种子、苔藓块和 [苔藓复合圆石] 各 1 个即可合成。"
+    ],
+    "en": [
+      "Crafting Moss Stone Tofu",
+      "Use [Bone Meal] on a [Moss Block] and break the grass for seeds; combine seeds, a moss block, and [Cobblestone With Moss]."
+    ],
+    "group": 0,
+    "order": 12,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 13,
+    "target": "sdbf:tofu_stone",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      15
+    ],
+    "items": [],
+    "zh": [
+      "压制石豆腐块",
+      "收集 [嫩豆腐块] 或 [豆腐块]，用 2 级及以上 [锤子] 在 [Tetra 加工台] 锻打压制。"
+    ],
+    "en": [
+      "Making Ishi Tofu Block",
+      "Bring a [Kinu Tofu Block] or [Momen Tofu Block] and a tier 2+ [Hammer] to hammer at a [Tetra Workbench]."
+    ],
+    "group": 0,
+    "order": 13,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 14,
+    "target": "sdbf:tofu_metal",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      15
+    ],
+    "items": [
+      "tofucraft:tofuishi",
+      "tofucraft:blocktofuishi"
+    ],
+    "zh": [
+      "锻打钢豆腐",
+      "带 [石豆腐块] 和 2 级及以上 [锤子]，在 [Tetra 加工台] 锻打可得 1～2 份 [钢豆腐]。"
+    ],
+    "en": [
+      "Hammering Metal Tofu",
+      "Bring an [Ishi Tofu Block] and a tier 2+ [Hammer] to a [Tetra Workbench] to forge 1–2 [Metal Tofu]."
+    ],
+    "group": 0,
+    "order": 14,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 15,
+    "target": "tofucraft:blocktofuishi",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "豆腐的两段锻打",
+      "先准备 [嫩豆腐块] 或 [豆腐块]；如果手头已有 [石豆腐块]，直接做第二段锻打即可。"
+    ],
+    "en": [
+      "Two-Stage Tofu Forging",
+      "Start with [Kinu Tofu Block] or [Momen Tofu Block]—or jump to the second stage if you already have [Ishi Tofu Block]."
+    ],
+    "group": 0,
+    "order": 15,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 16,
+    "target": "sdbf:town_guide",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "找到向导",
+      "在主世界出生点附近找到向导，靠近按 [右键] 交谈；搭好合格空房即可安置 NPC。"
+    ],
+    "en": [
+      "Finding the Guide",
+      "Look near your Overworld spawn and [Right-Click] the Guide to talk. Build a valid vacant room to house NPCs."
+    ],
+    "group": 0,
+    "order": 16,
+    "steps": 2,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 17,
+    "target": "sdbf:terra_intro",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "泰拉城镇入门",
+      "泰拉城镇是可选支线。先找到向导，再搭好合格空房，就能吸引满足条件的 NPC 陆续入住。"
+    ],
+    "en": [
+      "Getting Started With Towns",
+      "Building a town is optional. Find the Guide and build suitable vacant rooms so eligible NPCs can move in."
+    ],
+    "group": 0,
+    "order": 17,
+    "steps": 2,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 18,
+    "target": "sdbf:vacant_room",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      19
+    ],
+    "items": [],
+    "zh": [
+      "检查 NPC 住房",
+      "检查地板、四壁、门与屋顶，留足 3×3 空间，并配好椅子或 [床]、桌子或 [工作台] 与照明。"
+    ],
+    "en": [
+      "Checking NPC Housing",
+      "Check the floor, walls, door, and roof for at least a 3×3 interior with a chair or [Bed], table or [Crafting Table], and light."
+    ],
+    "group": 0,
+    "order": 18,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 19,
+    "target": "confluence:guide_spawn_egg",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "为城镇 NPC 搭建空房",
+      "先铺好地板，留出至少 3×3 的室内活动空间。"
+    ],
+    "en": [
+      "Building a Home for Town NPCs",
+      "Start with a floor that leaves at least a 3×3 clear interior."
+    ],
+    "group": 0,
+    "order": 19,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 20,
+    "target": "sdbf:town_merchant",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "迎接商人",
+      "身上与 [存钱罐] 合计备齐 50 枚 [银币]（即 5,000 枚 [铜币]），再留好空房即可迎接商人。"
+    ],
+    "en": [
+      "Attracting the Merchant",
+      "Hold at least 50 [Silver Coins] (5,000 [Copper Coins]) across inventory and [Piggy Bank], with a vacant room ready."
+    ],
+    "group": 0,
+    "order": 20,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 21,
+    "target": "sdbf:town_nurse",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "护士入住与治疗",
+      "需商人已入住、自身最大生命超过 20 点（看上限而非当前血量），并留出空房等待护士入住。"
+    ],
+    "en": [
+      "Nurse Housing & Healing",
+      "Requires the merchant in town, over 20 max health (cap, not current), and a vacant room for the nurse."
+    ],
+    "group": 0,
+    "order": 21,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 22,
+    "target": "sdbf:terra_coins",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "钱币换算与用途",
+      "[铜币]、[银币]、[金币] 与 [铂金币] 每 100 枚进一阶，建议先留足购物与治疗开销再重铸。"
+    ],
+    "en": [
+      "Coin Tiers & Budgeting",
+      "[Copper Coin], [Silver Coin], [Gold Coin], and [Platinum Coin] convert 100:1. Budget for shops and healing before reforging."
+    ],
+    "group": 0,
+    "order": 22,
+    "steps": 2,
+    "manual": true,
+    "confirm": true
+  },
+  {
+    "index": 23,
+    "target": "sdbf:town_goblin",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "找到哥布林工匠",
+      "击败哥布林军队后，在主世界备好城镇空房等哥布林工匠入住；带上钱币和装备找他即可「重铸」词缀。"
+    ],
+    "en": [
+      "Finding the Goblin Tinkerer",
+      "After defeating the Goblin Army, prepare a vacant Overworld house for the Goblin Tinkerer, then bring coins and gear to \"Reforge\"."
+    ],
+    "group": 0,
+    "order": 23,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 24,
+    "target": "sdbf:terra_fishing",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@pole"
+    ],
+    "zh": [
+      "鱼饵、渔力与宝匣",
+      "手持 [木钓竿] 等泰拉钓竿并在背包备好鱼饵，渔力越高越易钓出宝匣；对水面按 [右键] 抛竿与收线。"
+    ],
+    "en": [
+      "Bait, Fishing Power & Crates",
+      "Hold a [Wood Fishing Pole] or better with bait carried—higher fishing power boosts crate odds. [Right-Click] water to cast and reel."
+    ],
+    "group": 0,
+    "order": 24,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 25,
+    "target": "sdbf:angler_daily",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "渔夫的每日委托",
+      "去海岸按 [右键] 叫醒睡着的渔夫（或直接拜访已入住的渔夫），接取每日更换的任务鱼委托并交付领奖。"
+    ],
+    "en": [
+      "Daily Angler Quests",
+      "Wake the sleeping Angler on the shore with [Right-Click] (or visit him at home) to catch and turn in his daily quest fish."
+    ],
+    "group": 0,
+    "order": 25,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 26,
+    "target": "tetra:basic_workbench",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "把工作台改造成 Tetra 加工台",
+      "放好普通 [工作台]，手持 [Tetra 锤] [右键] 它即可改造成 [Tetra 加工台]。"
+    ],
+    "en": [
+      "Creating a Tetra Workbench",
+      "Place a [Crafting Table] and [Right-Click] it with a [Tetra Hammer] to convert it into a [Tetra Workbench]."
+    ],
+    "group": 1,
+    "order": 26,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 27,
+    "target": "sdbf:find_items",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "搜索附近容器",
+      "把同种物品分放在附近 [箱子] 和背包，打开背包悬停样品按搜索键，即可高亮对应容器。"
+    ],
+    "en": [
+      "Searching Nearby Containers",
+      "Split an item between a nearby [Chest] and your inventory, then hover over it and press the search key to highlight it."
+    ],
+    "group": 1,
+    "order": 27,
+    "steps": 3,
+    "manual": true,
+    "confirm": true
+  },
+  {
+    "index": 28,
+    "target": "sdbf:storage_barrel",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@barrel"
+    ],
+    "zh": [
+      "制作与升级精妙木桶",
+      "普通 [木桶] 和 [拉杆] 可无序合成 [精妙木桶]。升级前先在 JEI 核对起始材质。"
+    ],
+    "en": [
+      "Sophisticated Barrel Upgrades",
+      "Combine a [Barrel] and a [Lever] in any arrangement to craft a [Sophisticated Barrel]. Check JEI for tier upgrade recipes."
+    ],
+    "group": 1,
+    "order": 28,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 29,
+    "target": "sdbf:storage_chest",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@chest"
+    ],
+    "zh": [
+      "制作与升级精妙箱子",
+      "普通 [箱子] 和 [拉杆] 可无序合成 [精妙箱子]。升级前先在 JEI 核对起始材质。"
+    ],
+    "en": [
+      "Sophisticated Chest Upgrades",
+      "Combine a [Chest] and a [Lever] in any arrangement to craft a [Sophisticated Chest]. Check JEI for tier upgrade recipes."
+    ],
+    "group": 1,
+    "order": 29,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 30,
+    "target": "integratedterminals:part_terminal_storage",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "integratedterminals:part_terminal_storage"
+    ],
+    "zh": [
+      "把箱子接入存储终端",
+      "先准备两个容器，并在左侧 [箱子] 里放一根 [木棍]，方便稍后验收。"
+    ],
+    "en": [
+      "Linking Storage to a Terminal",
+      "Set down two containers and leave a [Stick] in the left [Chest] for testing."
+    ],
+    "group": 1,
+    "order": 30,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 31,
+    "target": "ae2:storage_bus",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ae2:storage_bus",
+      "ae2:crystal_resonance_generator"
+    ],
+    "zh": [
+      "搭建最小 ME 仓储网络",
+      "先放下 [水晶共振发电机]（同一 ME 网络仅能放一台）；需要更多供电时，用 [能源接收器] 接入 FE。"
+    ],
+    "en": [
+      "Building a Minimal ME Network",
+      "Place a [Crystal Resonance Generator] (limit one per ME network). Use an [Energy Acceptor] when you need external FE."
+    ],
+    "group": 1,
+    "order": 31,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 32,
+    "target": "sdbf:ae_access",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ae2:terminal",
+      "ae2:crafting_terminal"
+    ],
+    "zh": [
+      "验证 ME 网络读写",
+      "空 [木桶] 放 [木棍] 贴 [ME 存储总线]，用 [ME 玻璃线缆] 连 [ME 终端] 与发电机测试。"
+    ],
+    "en": [
+      "Testing ME Network Access",
+      "Leave 1 [Stick] in an empty [Barrel] with an [ME Storage Bus], and link your [ME Terminal] and generator with [ME Glass Cable]."
+    ],
+    "group": 1,
+    "order": 32,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 33,
+    "target": "industrial_platform:industrial_platform",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "industrial_platform:industrial_platform"
+    ],
+    "zh": [
+      "预览与展开工业平台",
+      "先把 [工业平台] 放在目标地面高度，此处用缩小局部示意展开范围。"
+    ],
+    "en": [
+      "Previewing an Industrial Platform",
+      "Place the [Industrial Platform] at your target floor level; this scene shows a scaled-down cutaway."
+    ],
+    "group": 1,
+    "order": 33,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 34,
+    "target": "apotheosis:gem_dust",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "apotheosis:gem"
+    ],
+    "zh": [
+      "用铁砧砸取宝石粉",
+      "挑一颗用不上的神化 [宝石]，先把它丢在坚固地面上。"
+    ],
+    "en": [
+      "Crushing Gems for Gem Dust",
+      "Drop a spare Apotheosis [Gem] onto solid ground."
+    ],
+    "group": 1,
+    "order": 34,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 35,
+    "target": "minecraft:spawner",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "采集与改造刷怪笼",
+      "用附有「精准采集」的工具挖取 [刷怪笼]，再搬回准备好的刷怪区放下。"
+    ],
+    "en": [
+      "Collecting and Modifying Spawners",
+      "Harvest a [Spawner] with a \"Silk Touch\" tool and place it in your prepared mob area."
+    ],
+    "group": 1,
+    "order": 35,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 36,
+    "target": "sdbf:toolbelt",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "tetra:modular_toolbelt"
+    ],
+    "zh": [
+      "腰带与工具调用",
+      "用 4 根 [线] 做好 [Tetra 腰带] 并佩戴，把 [锤子] 装入工具位后即可在 [Tetra 加工台] 直接调用。"
+    ],
+    "en": [
+      "Toolbelt Tool Access",
+      "Craft and equip a [Tetra Toolbelt] with 4 [String], slot your [Hammer], and use it directly at a [Tetra Workbench]."
+    ],
+    "group": 1,
+    "order": 36,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 37,
+    "target": "sdbf:holosphere",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "用全息球筛选材料",
+      "使用 [全息球] 打开部件与材料界面，选中目标部件后切换排序方式，即可按护甲、完整度或特性筛选材料。"
+    ],
+    "en": [
+      "Holosphere Material Sorting",
+      "Use the [Holosphere] to browse parts, then switch the sort order to compare materials by armor, integrity, or traits."
+    ],
+    "group": 1,
+    "order": 37,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 38,
+    "target": "sdbf:pneumatic_armor",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "气动套装改造",
+      "打开 [Tetra 加工台] 放入 Tetra 护甲并备好同部位气动部件，选好方案后先看预览，再决定是否「改造」。"
+    ],
+    "en": [
+      "Pneumatic Armor Conversion",
+      "Open a [Tetra Workbench] with your Tetra armor and a matching pneumatic piece, choose the schematic, and check the preview first."
+    ],
+    "group": 1,
+    "order": 38,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 39,
+    "target": "confluence:extractinator",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:extractinator"
+    ],
+    "zh": [
+      "向提炼机投料",
+      "搜寻主世界地下或深境一层的宝箱，就能找到 [提炼机]。"
+    ],
+    "en": [
+      "Using the Extractinator",
+      "Search underground chests in the Overworld or Deep Realm I to find an [Extractinator]."
+    ],
+    "group": 1,
+    "order": 39,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 40,
+    "target": "confluence:bottomless_shimmer_bucket",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:bottomless_shimmer_bucket"
+    ],
+    "zh": [
+      "向微光湖投掷物品",
+      "先在主世界地下深处找到一片微光湖。"
+    ],
+    "en": [
+      "Shimmer Transmutation",
+      "Locate a Shimmer pool deep beneath the Overworld."
+    ],
+    "group": 1,
+    "order": 40,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 41,
+    "target": "slashblade_sendims:tetra_blade",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "改造拔刀剑",
+      "对准 [Tetra 加工台] 按 [右键] 打开，放入 [拔刀剑] 即可按部位重铸强化。"
+    ],
+    "en": [
+      "Reforging a SlashBlade",
+      "[Right-Click] a [Tetra Workbench] and place a compatible [SlashBlade] inside to reforge its parts."
+    ],
+    "group": 2,
+    "order": 41,
+    "steps": 7,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 42,
+    "target": "sdbf:blade_stamina",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "行动力与恢复",
+      "佩戴 [马娘之魂] 即可查看行动力条。上斩、迅冲斩与 SA 消耗行动力，命中或闪避可恢复。"
+    ],
+    "en": [
+      "Action Points & Recovery",
+      "Equip an [Umamusume Soul] to use action points—Upper Slash, Rapid Slash, and SAs spend AP, while hits and dodges restore it."
+    ],
+    "group": 2,
+    "order": 42,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 43,
+    "target": "sdbf:blade_moves",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "剑技练习入门",
+      "拿 [拔刀剑] 落地松开 [潜行]，连按 [右键] 打连击 A；第 2、3 击后稍停可分别转 C、B。"
+    ],
+    "en": [
+      "Blade Practice Basics",
+      "Hold a [SlashBlade] on the ground without [Sneak] and tap [Right-Click] for combo A; pause after hit 2 for C, or hit 3 for B."
+    ],
+    "group": 2,
+    "order": 43,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 44,
+    "target": "sdbf:blade_combo_a",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "地面连击 A",
+      "手持 [拔刀剑] 在地面连续短按四次 [右键]，中间不要停顿；强化状态下可再接第 5 下打出三段追击。"
+    ],
+    "en": [
+      "Ground Combo A",
+      "With a [SlashBlade] on the ground, tap [Right-Click] four times without pausing; when empowered, a fifth tap adds three strikes."
+    ],
+    "group": 2,
+    "order": 44,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 45,
+    "target": "sdbf:blade_combo_b",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "地面连击 B",
+      "手持 [拔刀剑] 落地连按三次 [右键]，在第 3 下纵斩后略作停顿再按，即可转入多段连斩与收尾斩击。"
+    ],
+    "en": [
+      "Ground combo B",
+      "Tap [Right-Click] three times on the ground with a [SlashBlade], pause briefly, then tap to enter a flurry and finishing cuts."
+    ],
+    "group": 2,
+    "order": 45,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 46,
+    "target": "sdbf:blade_combo_c",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "地面连击 C",
+      "手持 [拔刀剑] 落地连按两次 [右键]，略作停顿后再按一次，即可打出两段高伤斩击。"
+    ],
+    "en": [
+      "Ground combo C",
+      "With a [SlashBlade] on the ground, tap [Right-Click] twice, pause briefly, then tap again for two heavy cuts."
+    ],
+    "group": 2,
+    "order": 46,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 47,
+    "target": "sdbf:blade_leader",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "识别首领与招架",
+      "瞄准首领留意其红光特殊攻击，用上斩或迅冲斩招架使其硬直并回血。"
+    ],
+    "en": [
+      "Spotting & Parrying Leaders",
+      "Watch for a leader's red cue and counter with Upper or Rapid Slash to stagger and heal."
+    ],
+    "group": 2,
+    "order": 47,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 48,
+    "target": "sdbf:certificate_basics",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:deeprealm_certificate"
+    ],
+    "zh": [
+      "深境证章的两种用途",
+      "[深境证章] 既能开启主世界的深境一层入口，也能装进饰品栏逐步强化生命与伤害。"
+    ],
+    "en": [
+      "Deep Realm Certificate Basics",
+      "Your [Deep Realm Certificate] opens the Deep Realm Layer 1 gate and also works as an upgradeable accessory."
+    ],
+    "group": 2,
+    "order": 48,
+    "steps": 3,
+    "manual": true,
+    "confirm": true
+  },
+  {
+    "index": 49,
+    "target": "sdbf:blade_phantom",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "特殊行动",
+      "练习方向闪避恢复行动力，以及潜行前进的瞬移与跃起。"
+    ],
+    "en": [
+      "Special Moves",
+      "Practice directional dodges to restore AP, plus forward sneak warp and leap."
+    ],
+    "group": 2,
+    "order": 49,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 50,
+    "target": "sdbf:blade_summon",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "幻影剑",
+      "使用带「力量」附魔与耀魂值的 [拔刀剑]，练习单发、剑阵、急袭、剑环与五月雨。"
+    ],
+    "en": [
+      "Summoned Swords",
+      "With a Power-enchanted [SlashBlade] and proud souls, practice single shots, rings, barrage, and sword rain."
+    ],
+    "group": 2,
+    "order": 50,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 51,
+    "target": "sdbf:blade_arts",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "SA 主动与 SE 被动",
+      "每把 [拔刀剑] 带 1 个主动 SA 与多个被动 SE；多数 SA 长按 [右键] 至刀鞘亮起松开即可释放。"
+    ],
+    "en": [
+      "Active SA and passive SE",
+      "Each [SlashBlade] has one active SA and optional passive SEs; most SAs fire by holding [Right-Click] until the sheath glows."
+    ],
+    "group": 2,
+    "order": 51,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 52,
+    "target": "sdbf:blade_research",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade:slashblade_wood"
+    ],
+    "zh": [
+      "从木偶开始研究",
+      "备好 [无铭刀「木偶」]、[木炭] 和 [研究台]；木偶是研究起点，无法直接改造，先查 JEI 核对图纸材料。"
+    ],
+    "en": [
+      "First blade research",
+      "Bring [Anonymity -Wood-], [Charcoal], and a [Research Table]. This starter blade cannot be modified directly—check JEI first."
+    ],
+    "group": 2,
+    "order": 52,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 53,
+    "target": "sdbf:blade_special",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "上斩、迅冲斩与空坠斩",
+      "持 [拔刀剑] 按住 [潜行] 配后退或前进按 [右键] 出上斩或迅冲斩（均可招架），空中后退为空坠斩。"
+    ],
+    "en": [
+      "Directional blade moves",
+      "Hold [Sneak] + back or forward and tap [Right-Click] with a [SlashBlade] for Upper/Rapid Slash (both parry), or Aerial Cleave midair."
+    ],
+    "group": 2,
+    "order": 53,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 54,
+    "target": "sdbf:blade_aerial",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "空中连段 A 与 B",
+      "手持 [拔刀剑] 按 [空格] 起跳，空中连按三次 [右键] 为空中 A，前两击后稍停再按转空中 B。"
+    ],
+    "en": [
+      "Aerial combos A and B",
+      "Jump with [Space] holding a [SlashBlade]: tap [Right-Click] three times for aerial A, or pause after hit 2 for aerial B."
+    ],
+    "group": 2,
+    "order": 54,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 55,
+    "target": "sdbf:nameless",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade:slashblade_silverbamboo"
+    ],
+    "zh": [
+      "折断银纸竹光",
+      "挑一把可损耗的 [名刀「银纸竹光」] 用到折断，切勿提前修复，保留断刀查看 [无名] 配方。"
+    ],
+    "en": [
+      "Breaking Silver Bamboo Light",
+      "Wear out a [Noted -Silver Bamboo Light-] you can spare without repairing it, then check the [Nameless] recipe in JEI."
+    ],
+    "group": 2,
+    "order": 55,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 56,
+    "target": "sdbf:nameless_paths",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "无名分支与数据保留",
+      "在 JEI 查看 [无名] 用途反推目标路线；两刀合 [无名] 会清空数据，请先把珍贵刀收好。"
+    ],
+    "en": [
+      "Nameless branches and data",
+      "Trace target blades from [Nameless] uses in JEI. Crafting it from two blades clears blade data, so store keepers first."
+    ],
+    "group": 2,
+    "order": 56,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 57,
+    "target": "sdbf:tetra_armor",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "改造模块化护甲",
+      "按 [右键] 打开 [Tetra 加工台] 并放入兼容护甲，选好部件与材料后先看预览，再决定是否「改造」。"
+    ],
+    "en": [
+      "Upgrading Modular Armor",
+      "[Right-Click] a [Tetra Workbench], insert compatible armor, pick a part and material, and check the preview before crafting."
+    ],
+    "group": 2,
+    "order": 57,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 58,
+    "target": "sdbf:armor_math",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "护甲、韧性与选招",
+      "常规护甲抵扣量为护甲 ×（1 + 0.02 × 韧性）；低甲适合多段连斩，高甲优先用连击 C 等重击。"
+    ],
+    "en": [
+      "Choosing attacks against armor",
+      "Armor blocks armor × (1 + 0.02 × toughness). Use flurries on light armor, and heavy hits like combo C on heavy armor."
+    ],
+    "group": 2,
+    "order": 58,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 59,
+    "target": "sdbf:anvil_refine",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "铁砧精炼与锻造数",
+      "带上 [拔刀剑] 与 [耀魂] 打开 [铁砧] 精炼，先记下锻造数；达上限时需换更高级耀魂。"
+    ],
+    "en": [
+      "Refining at an anvil",
+      "Open an [Anvil] with a [SlashBlade] and [Proudsoul] to raise its refine count; switch to higher-tier souls at the cap."
+    ],
+    "group": 2,
+    "order": 59,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 60,
+    "target": "slashblade:proudsoul_sphere",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "在刀挂台复制 SA",
+      "先放好 [刀挂台]，把带有目标主动剑技的 [拔刀剑] 摆上去。"
+    ],
+    "en": [
+      "Copying SA on a Blade Stand",
+      "Place a [Blade Stand] and set a [SlashBlade] with the desired active art onto it."
+    ],
+    "group": 2,
+    "order": 60,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 61,
+    "target": "sdbf:copy_sa",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      60
+    ],
+    "items": [
+      "slashblade:proudsoul_sphere"
+    ],
+    "zh": [
+      "核对 SA 复制条件",
+      "用与目标刀带同种原版满级附魔的 [耀魂宝珠]（非 [耀魂铁锭]），[左键] 敲 [刀挂台] 复制 SA。"
+    ],
+    "en": [
+      "Copying SA",
+      "Use a [Proudsoul Sphere] (not [Proudsoul Ingot]) matching a max vanilla enchant on the blade, then [Left-Click] its [Blade Stand]."
+    ],
+    "group": 2,
+    "order": 61,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 62,
+    "target": "slashblade:proudsoul_crystal",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "在刀挂台复制 SE",
+      "先放好 [刀挂台]，把带有目标可复制的被动效果的 [拔刀剑] 摆上去。"
+    ],
+    "en": [
+      "Copying SE on a Blade Stand",
+      "Place a [Blade Stand] and set a [SlashBlade] with the desired copyable effect onto it."
+    ],
+    "group": 2,
+    "order": 62,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 63,
+    "target": "sdbf:copy_se",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      62
+    ],
+    "items": [
+      "slashblade:proudsoul_crystal"
+    ],
+    "zh": [
+      "核对 SE 复制条件",
+      "多数 SE 不可复制；确认可复制后，用与目标刀带同种原版满级附魔的 [耀魂结晶] [左键] 敲 [刀挂台]。"
+    ],
+    "en": [
+      "Copying SE",
+      "Most SEs cannot be copied. For eligible ones, match a max vanilla enchant on a [Proudsoul Crystal] and [Left-Click] the [Blade Stand]."
+    ],
+    "group": 2,
+    "order": 63,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 64,
+    "target": "sdbf:arts_manual",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:principle_of_sword_arts"
+    ],
+    "zh": [
+      "用绝艺总纲复制 SA",
+      "将 [剑技绝艺总纲] 与 [耀魂宝珠] 合成带名单的特殊宝珠，再放入 [切石机] 挑选已吸收的 SA。"
+    ],
+    "en": [
+      "Copying SA via sword manual",
+      "Combine [Principle of Sword Arts] with a [Proudsoul Sphere], then place the result in a [Stonecutter] to pick a learned SA."
+    ],
+    "group": 2,
+    "order": 64,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 65,
+    "target": "sdbf:uma_intro",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:jewel"
+    ],
+    "zh": [
+      "马娘之魂的成长路线",
+      "在 [银色马娘召唤基座] 抽 [褪色马娘之魂]，去 [三女神像] 激活佩戴，并保持未本格化以便训练学技能。"
+    ],
+    "en": [
+      "Umamusume Soul progression",
+      "Draw a [Faded Umamusume Soul] at a [Silver Umamusume Pedestal], activate at [Three Goddesses Statue], and train before finalizing."
+    ],
+    "group": 2,
+    "order": 65,
+    "steps": 3,
+    "manual": true,
+    "confirm": true
+  },
+  {
+    "index": 66,
+    "target": "umapyoi:silver_uma_pedestal",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "银色基座与支援相册",
+      "放下 [银色马娘召唤基座]，准备好 [萝卜宝石] 或适用的抽取券。"
+    ],
+    "en": [
+      "Silver Pedestal and Support Album",
+      "Place a [Silver Umamusume Pedestal] and prepare [Carat] or compatible summon tickets."
+    ],
+    "group": 2,
+    "order": 66,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 67,
+    "target": "sdbf:uma_summon",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "使用银色召唤基座",
+      "备好 [萝卜宝石] 或抽取券投给 [银色马娘召唤基座]；对它用 [书] 会转为 [银色支援相册基座]。"
+    ],
+    "en": [
+      "Silver pedestal draws",
+      "Bring [Carat] or tickets to a [Silver Umamusume Pedestal]—using a [Book] converts it to a [Silver Support Album Pedestal]."
+    ],
+    "group": 2,
+    "order": 67,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 68,
+    "target": "umapyoi:three_goddess",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:three_goddess"
+    ],
+    "zh": [
+      "激活马娘之魂与继承",
+      "确保上方留出一格空位，再放下 [三女神像]。"
+    ],
+    "en": [
+      "Activating Souls and Inheritance",
+      "Leave one block of headroom above, then place the [Three Goddesses Statue]."
+    ],
+    "group": 2,
+    "order": 68,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 69,
+    "target": "sdbf:uma_goddess",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:three_goddess"
+    ],
+    "zh": [
+      "激活与因子继承",
+      "打开 [三女神像]，顶部放入 [褪色马娘之魂] 激活；需要继承因子时，先备好两份 [马娘的意志]。"
+    ],
+    "en": [
+      "Activation and inheritance",
+      "Open the [Three Goddesses Statue] to activate a [Faded Umamusume Soul]; bring two [Umamusume Spirit] items to inherit factors."
+    ],
+    "group": 2,
+    "order": 69,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 70,
+    "target": "sdbf:uma_training",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:training_facility"
+    ],
+    "zh": [
+      "使用训练设施",
+      "带上未本格化且尚有耐久的 [马娘之魂] 与 [支援卡]，打开 [训练设施终端] 即可开始训练。"
+    ],
+    "en": [
+      "Training a soul",
+      "Bring an unfinalized [Umamusume Soul] with durability left and a [Support Card] to the [Training Terminal] to train."
+    ],
+    "group": 2,
+    "order": 70,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 71,
+    "target": "sdbf:uma_finalize",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:register_lectern"
+    ],
+    "zh": [
+      "本格化前的最后检查",
+      "本格化不可逆，完成后 [马娘之魂] 无法再涨属性或学技能。本引导从不要求实际执行本格化。"
+    ],
+    "en": [
+      "Checks before finalizing",
+      "Finalization permanently locks an [Umamusume Soul]'s stats and skills. This guide never requires you to finalize."
+    ],
+    "group": 2,
+    "order": 71,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 72,
+    "target": "sdbf:uma_skill",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:skill_learning_table"
+    ],
+    "zh": [
+      "学习马娘技能",
+      "带上未本格化的 [马娘之魂] 与 [技能书] 打开 [技能学习台]，先核对技能与智力门槛再取出。"
+    ],
+    "en": [
+      "Learning a skill",
+      "Bring an unfinalized [Umamusume Soul] and [Skill Book] to the [Skill Learning Table] and verify the intelligence check."
+    ],
+    "group": 2,
+    "order": 72,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 73,
+    "target": "sdbf:uma_books",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@umabook"
+    ],
+    "zh": [
+      "区分技能书与训练书",
+      "悬停查看书名与说明：[技能书] 配合 [技能学习台] 学技能，[训练书] 用于提升属性，切勿混用。"
+    ],
+    "en": [
+      "Skill vs. training books",
+      "Check the tooltip: a [Skill Book] teaches a skill at the [Skill Learning Table], while a [Training Book] raises a stat."
+    ],
+    "group": 2,
+    "order": 73,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 74,
+    "target": "sdbf:uma_factors",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "umapyoi:factor_decompose_table"
+    ],
+    "zh": [
+      "因子拆解与体质",
+      "带上 [马娘的意志] 打开 [因子拆解台]，查看红色因子「体质」（最高 III）；要留作继承的意志切勿拆解。"
+    ],
+    "en": [
+      "Factor breakdown & Constitution",
+      "Inspect an [Umamusume Spirit] at the [Factor Decomposition Table] for \"Constitution\" (up to III); keep inheritance picks intact."
+    ],
+    "group": 2,
+    "order": 74,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 75,
+    "target": "sdbf:certificate_upgrade",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@drc_mat"
+    ],
+    "zh": [
+      "填充与突破深境证章",
+      "将 [深境证章] 放在普通背包中，拿起当阶生命、伤害或突破材料 [右键] 点击它，即可逐步填充并升阶。"
+    ],
+    "en": [
+      "Upgrading Deep Realm Certificate",
+      "Keep a [Deep Realm Certificate] in your main inventory and [Right-Click] it with tier health, damage, or breakthrough items."
+    ],
+    "group": 2,
+    "order": 75,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 76,
+    "target": "sdbf:estus",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@estus"
+    ],
+    "zh": [
+      "使用与升级原素瓶",
+      "拿 [原素瓶] 受伤按 [右键] 饮用；+0 级由 [花园火石] 烧制，基础回 10 点生命，各级共享冷却。"
+    ],
+    "en": [
+      "Using and upgrading Estus Flask",
+      "Hold an [Estus Flask] (+0 smelted from [Garden Lighter]) and [Right-Click] to heal; all flask tiers share a cooldown."
+    ],
+    "group": 2,
+    "order": 76,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 77,
+    "target": "sdbf:blade_soul",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "解锁与装配刀魂",
+      "妖刀杀敌数达 1,000 后解锁刀魂槽，可在 [Tetra 加工台] 装配 [刀魂]；需保留原技能请留好原刀。"
+    ],
+    "en": [
+      "Unlock & Install Blade Soul",
+      "An enchanted blade unlocks its soul slot at 1,000 kills for installing a [Blade Soul]; keep any blade whose skills you need."
+    ],
+    "group": 2,
+    "order": 77,
+    "steps": 6,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 78,
+    "target": "sdbf:soul_extraction",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "选择萃魂方式",
+      "在 [Tetra 加工台] 放入已装 [刀魂] 且可打磨的 [拔刀剑]，先核对不同萃魂路线的耀魂值与杀敌数消耗再决定。"
+    ],
+    "en": [
+      "Choosing Soul Extraction",
+      "Place a honeable [SlashBlade] with a [Blade Soul] in a [Tetra Workbench] and check each extraction route's soul and kill cost first."
+    ],
+    "group": 2,
+    "order": 78,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 79,
+    "target": "sdbf:deep_survey",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "深境一层的分层探索",
+      "进入深境一层后先记下入口坐标，上层设好返程点再下探中层洞厅与彩陶洞穴，深入底层前务必分段标记。"
+    ],
+    "en": [
+      "Surveying Deep Realm I",
+      "Enter Deep Realm I and note entrance coords; set an upper return point, explore mid-layer caverns, and mark waypoints as you go."
+    ],
+    "group": 3,
+    "order": 79,
+    "steps": 4,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 80,
+    "target": "biomemakeover:cracked_bricks",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:deeprealm_certificate"
+    ],
+    "zh": [
+      "前往深境一层",
+      "在主世界铺满 3×3 的 [裂纹砖块]，注意正中央也要铺上。"
+    ],
+    "en": [
+      "Entering Deep Realm I",
+      "In the Overworld, lay a solid 3×3 base of [Cracked Bricks], including the center."
+    ],
+    "group": 3,
+    "order": 80,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 81,
+    "target": "minecraft:crying_obsidian",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "使用返回仪式",
+      "抵达目标维度后，找到 3×3 的 [黑曜石] 平台，正中央上方放着一块 [哭泣的黑曜石]。"
+    ],
+    "en": [
+      "Using a Return Ritual",
+      "At your destination, find the 3×3 [Obsidian] platform with [Crying Obsidian] sitting above the center."
+    ],
+    "group": 3,
+    "order": 81,
+    "steps": 2,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 82,
+    "target": "aether_redux:golden_swet_ball",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "aether:ambrosium_block"
+    ],
+    "zh": [
+      "搭建结构召唤仪式",
+      "先按配方摆出十字底座与四角辅料，再按住 [潜行] 并 [右键] 核心预览缺失的方块。"
+    ],
+    "en": [
+      "Building a Summoning Ritual",
+      "Build the cross base and fill all four corners, then [Sneak] + [Right-Click] the core to preview missing blocks."
+    ],
+    "group": 3,
+    "order": 82,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 83,
+    "target": "tofucraft:tofustick",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "tofucraft:tofustick"
+    ],
+    "zh": [
+      "搭建传送门仪式",
+      "在主世界铺出 3×3 的 [烤豆腐块]（共 9 块），再把 [苔藓块] 放在正中央上方。"
+    ],
+    "en": [
+      "Building a Portal Ritual",
+      "Lay a solid 3×3 floor of [Grilled Tofu Block] in the Overworld, then place a [Moss Block] above the center."
+    ],
+    "group": 3,
+    "order": 83,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 84,
+    "target": "sdbf:structure_quill",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:structure_quill"
+    ],
+    "zh": [
+      "使用结构羽毛笔",
+      "看说明确认目标结构并进入对应维度，手持 [结构羽毛笔] 对空按 [右键] 搜索，成功后会替换为标记 [地图]。"
+    ],
+    "en": [
+      "Using the Structure Quill",
+      "Enter your target structure's dimension, hold the [Structure Quill], and [Right-Click] air to turn it into a marked [Map]."
+    ],
+    "group": 3,
+    "order": 84,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 85,
+    "target": "sdbf:skeletron",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "骷髅王与地牢入口",
+      "在深境一层找到地牢门楼后先别下竖井，清出场地等到夜间，找门楼前老人选择「诅咒」击败骷髅王。"
+    ],
+    "en": [
+      "Skeletron & the Gatehouse",
+      "Find a dungeon gatehouse in Deep Realm I and stay above the shaft; clear an arena, wait for night, and pick \"Curse\" with the Old Man."
+    ],
+    "group": 3,
+    "order": 85,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 86,
+    "target": "confluence:demon_altar",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "识别腐化与猩红洞穴",
+      "腐化洞穴下层分布着 [黑檀石]、[恶魔祭坛] 与 [暗影珠]。"
+    ],
+    "en": [
+      "Corruption and Crimson Caves",
+      "In Corruption caves, look for [Ebonstone], [Demon Altar]s, and [Shadow Orb]s."
+    ],
+    "group": 3,
+    "order": 86,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 87,
+    "target": "sdbf:summon_eye",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:suspicious_looking_eye"
+    ],
+    "zh": [
+      "克苏鲁之眼的召唤条件",
+      "在祭坛合成 [可疑眼球]，于夜间前往深境一层或主世界空岛，准备妥当后按 [右键] 即可召唤克苏鲁之眼。"
+    ],
+    "en": [
+      "Summoning Eye of Cthulhu",
+      "Craft a [Suspicious Looking Eye] at an altar, wait for night in Deep Realm I or an Overworld sky island, and [Right-Click] to summon."
+    ],
+    "group": 3,
+    "order": 87,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 88,
+    "target": "sdbf:summon_worm",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:worm_food"
+    ],
+    "zh": [
+      "世界吞噬怪的召唤条件",
+      "在祭坛合成 [蠕虫诱饵]，前往深境一层的腐化洞穴按 [右键] 召唤；每击碎 3 颗 [暗影珠] 也会直接召出。"
+    ],
+    "en": [
+      "Summoning Eater of Worlds",
+      "Craft [Worm Food] at an altar and [Right-Click] in a Deep Realm I Corruption cave—or break every third [Shadow Orb]."
+    ],
+    "group": 3,
+    "order": 88,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 89,
+    "target": "sdbf:summon_brain",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:bloody_spine"
+    ],
+    "zh": [
+      "克苏鲁之脑的召唤条件",
+      "在祭坛合成 [血腥脊椎]，前往深境一层的猩红洞穴按 [右键] 召唤；每击碎 3 颗 [猩红之心] 也会直接召出。"
+    ],
+    "en": [
+      "Summoning Brain of Cthulhu",
+      "Craft a [Bloody Spine] at an altar and [Right-Click] in a Deep Realm I Crimson cave—or break every third [Crimson Heart]."
+    ],
+    "group": 3,
+    "order": 89,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 90,
+    "target": "sdbf:summon_queen_bee",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:abeemination"
+    ],
+    "zh": [
+      "蜂王的召唤条件",
+      "在 [重型工作台] 合成 [憎恶之蜂]，前往深境一层的繁茂洞穴按 [右键] 召唤，或在丛林蜂巢直接遭遇。"
+    ],
+    "en": [
+      "Summoning Queen Bee",
+      "Craft an [Abeemination] at a [Heavy Work Bench] and [Right-Click] in a Deep Realm I lush cave, or find Queen Bee in jungle hives."
+    ],
+    "group": 3,
+    "order": 90,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 91,
+    "target": "sdbf:life_crystal",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:life_crystal"
+    ],
+    "zh": [
+      "在两处寻找生命水晶",
+      "在深境一层或暮色森林的地下洞穴地面寻找 [生命水晶]，采集后按 [右键] 使用，两处共用 15 颗上限。"
+    ],
+    "en": [
+      "Finding Life Crystals",
+      "Find [Life Crystal] deposits on cave floors in Deep Realm I or Twilight Forest and [Right-Click] to use—both share a 15-crystal cap."
+    ],
+    "group": 3,
+    "order": 91,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 92,
+    "target": "sdbf:deep_dungeon",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@dungeon"
+    ],
+    "zh": [
+      "从门楼到地牢",
+      "深境一层仅有三座地牢，距原点约 1,000～2,000 格；找到门楼后务必先在夜间击败骷髅王，再下竖井探索。"
+    ],
+    "en": [
+      "From Gatehouse to Dungeon",
+      "Only three dungeons generate in Deep Realm I, 1,000–2,000 blocks out; defeat Skeletron at the gatehouse before descending the shaft."
+    ],
+    "group": 3,
+    "order": 92,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 93,
+    "target": "minecraft:diamond",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "暮色花池与城堡落点",
+      "挖出一个 2×2 的浅水池，四格都灌满静止水源。"
+    ],
+    "en": [
+      "Entering the Twilight Forest",
+      "Dig a 2×2 shallow pool and fill all four blocks with water sources."
+    ],
+    "group": 3,
+    "order": 93,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 94,
+    "target": "sdbf:twilight_naga",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:hydra_trophy"
+    ],
+    "zh": [
+      "娜迦的挑战与解锁",
+      "进入暮色森林后需先击败九头蛇才会激活娜迦；战斗时可招架蓄力、躲开幻影刃再反击，击败后开放黑暗森林。"
+    ],
+    "en": [
+      "Naga Challenge & Unlock",
+      "In Twilight Forest, defeat the Hydra first to activate the Naga; parry its wind-up and dodge phantom blades to unlock the Dark Forest."
+    ],
+    "group": 3,
+    "order": 94,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 95,
+    "target": "sdbf:twilight_lich",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:ur_ghast_trophy"
+    ],
+    "zh": [
+      "巫妖的挑战与解锁",
+      "挑战暮色森林巫妖前备好反弹宝珠、幻影剑或 SA 等魔法伤害，持续输出缩短破盾冷却，击败后开放积雪森林。"
+    ],
+    "en": [
+      "Lich Challenge & Unlock",
+      "Bring magic damage (reflected orbs, phantom swords, or SAs) against the Lich to shorten shield cooldowns and unlock the Snowy Forest."
+    ],
+    "group": 3,
+    "order": 95,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 96,
+    "target": "sdbf:twilight_knights",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:naga_trophy"
+    ],
+    "zh": [
+      "幻影骑士的挑战与解锁",
+      "带上 [娜迦奖杯] 等任意首领奖杯前往黑暗森林要塞，放上 [奖杯基座] 即可入内逐一击败幻影骑士并解锁进度。"
+    ],
+    "en": [
+      "Knight Phantoms Unlock",
+      "Place any boss trophy like a [Naga Trophy] on the Dark Forest stronghold's [Trophy Pedestal] to enter and defeat all Knight Phantoms."
+    ],
+    "group": 3,
+    "order": 96,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 97,
+    "target": "sdbf:twilight_minoshroom",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "米诺菇的挑战与解锁",
+      "深入暮色森林沼泽地下迷宫击败米诺菇，吃下掉落的 [牛头人沙拉酱肉] 解锁进度，即可前往火焰沼泽挑战九头蛇。"
+    ],
+    "en": [
+      "Minoshroom Challenge & Unlock",
+      "Defeat the Minoshroom in the swamp labyrinth and eat its [Meef Stroganoff] to unlock the Fire Swamp and face the Hydra next."
+    ],
+    "group": 3,
+    "order": 97,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 98,
+    "target": "sdbf:cloud_miner",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "登云寻找巨人矿工",
+      "在暮色森林获取 [魔豆] 并种在云下 [肥沃泥土] 上，顺豆茎登云击败巨人矿工，务必留好 [巨人镐]。"
+    ],
+    "en": [
+      "Reaching the Giant Miner",
+      "Plant [Magic Beans] on [Uberous Soil] beneath a cloud, climb to defeat the Giant Miner, and keep the [Giant's Pickaxe]."
+    ],
+    "group": 3,
+    "order": 98,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 99,
+    "target": "twilightforest:lamp_of_cinders",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:lamp_of_cinders"
+    ],
+    "zh": [
+      "用余烬之灯离开城堡",
+      "在终焉城堡顶端举行仪式并击败暮刃守卫，就能拾取 [余烬之灯]。"
+    ],
+    "en": [
+      "Leaving the Castle with the Lamp",
+      "Complete the summit ritual and defeat the Twilight Blade Warden to obtain the [Lamp of Cinders]."
+    ],
+    "group": 3,
+    "order": 99,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 100,
+    "target": "kubejs:castle_rune_shard_violet",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "主厅四色路线示意",
+      "以主厅一层为参照；模型压缩了实际距离，重点记下门的颜色与所在楼层。"
+    ],
+    "en": [
+      "Castle Routes by Door Color",
+      "Use the main hall's ground floor as a reference—distances are compressed here, so focus on door colors and floors."
+    ],
+    "group": 3,
+    "order": 100,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 101,
+    "target": "sdbf:castle_keys",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "找齐四色符文碎片",
+      "在终焉城堡穿过四色城堡门集齐四色符文碎片，合成 [终焉符文核心] 与 [终焉符印] 后前往屋顶中央平台。"
+    ],
+    "en": [
+      "Four Castle Rune Shards",
+      "Pass all four colored castle doors for the four rune shards, craft the [Finale Rune Core] and [Finale Sigil], then head to the roof."
+    ],
+    "group": 3,
+    "order": 101,
+    "steps": 8,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 102,
+    "target": "kubejs:finale_sigil",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "kubejs:finale_sigil",
+      "kubejs:finale_rune_core"
+    ],
+    "zh": [
+      "暮刃守卫的三层仪式",
+      "只能在终焉城堡顶端的中央平台搭建；48 格内已有守卫时无法重复召唤。"
+    ],
+    "en": [
+      "Twilight Blade Warden Ritual",
+      "Build only on the Final Castle's central summit platform—no second warden can spawn within 48 blocks."
+    ],
+    "group": 3,
+    "order": 102,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 103,
+    "target": "twilightforest:magic_beans",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:magic_beans"
+    ],
+    "zh": [
+      "从肥沃泥土登云",
+      "击败巨魔或翻找洞穴宝箱可获得 [魔豆]；上方白色层示意云岛，先找准云的位置。"
+    ],
+    "en": [
+      "Growing a Giant Beanstalk",
+      "Obtain [Magic Beans] from trolls or cave chests. The white layer marks the cloud overhead—spot it first."
+    ],
+    "group": 3,
+    "order": 103,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 104,
+    "target": "sdbf:mazebreaker",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "twilightforest:giant_pickaxe"
+    ],
+    "zh": [
+      "解除普通森林与沼泽限制",
+      "将 [巨人镐] 搭配 [巨型黑曜石] 与 [巨魔岩石] 制作 [迷宫破坏者]，拿到后即可解除普通森林与沼泽限制。"
+    ],
+    "en": [
+      "Unlocking Forests & Swamps",
+      "Craft the [Mazebreaker] with a [Giant's Pickaxe], [Giant Obsidian], and [Trollsteinn] to lift forest darkness and swamp hunger."
+    ],
+    "group": 3,
+    "order": 104,
+    "steps": 3,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 105,
+    "target": "sdbf:summon_deer",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:deer_thing"
+    ],
+    "zh": [
+      "鹿华的召唤条件",
+      "在积雪森林收集 [小雪怪皮毛]，配邪恶材料于深境一层祭坛合成 [鹿华]，回到暮色森林的积雪森林按 [右键] 召唤。"
+    ],
+    "en": [
+      "Summoning with Deer Thing",
+      "Gather [Flinx Fur] in the Snowy Forest, craft a [Deer Thing] at a Deep Realm I altar, and [Right-Click] it back in the Snowy Forest."
+    ],
+    "group": 3,
+    "order": 105,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 106,
+    "target": "aether:cold_aercloud",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "minecraft:glowstone",
+      "minecraft:glowstone_dust"
+    ],
+    "zh": [
+      "萤石门通往天境",
+      "用 [萤石] 铺出底边，整圈门框都使用 [萤石]。"
+    ],
+    "en": [
+      "Building an Aether Portal",
+      "Lay a base of [Glowstone]—the entire portal frame is built from it."
+    ],
+    "group": 3,
+    "order": 106,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 107,
+    "target": "aether:ambrosium_block",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "aether:ambrosium_block"
+    ],
+    "zh": [
+      "白金地牢的三层仪式",
+      "挑选一处远离基地的开阔空地，给即将生成的白金地牢留出足够空间。"
+    ],
+    "en": [
+      "Platinum Dungeon Ritual",
+      "Pick an open spot far from your base so the generated dungeon has plenty of room."
+    ],
+    "group": 3,
+    "order": 107,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 108,
+    "target": "kubejs:bedrock_breaker",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "kubejs:bedrock_breaker"
+    ],
+    "zh": [
+      "基岩破坏者与下界",
+      "前往月球或暮色森林，在基岩层中选定一块 [基岩]。"
+    ],
+    "en": [
+      "Breaking Bedrock to the Nether",
+      "Go to the Moon or the Twilight Forest and pick one block of [Bedrock]."
+    ],
+    "group": 3,
+    "order": 108,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 109,
+    "target": "confluence:guide_voodoo_doll",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:guide_voodoo_doll"
+    ],
+    "zh": [
+      "选择血肉墙或血肉山",
+      "先前往下界；血肉山会大范围破坏地形，半径 6 个区块内别留重要建筑或物资。"
+    ],
+    "en": [
+      "Choosing a Hardmode Boss",
+      "Head to the Nether first. The mountain form tears through terrain—keep builds and valuables at least 6 chunks clear."
+    ],
+    "group": 3,
+    "order": 109,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 110,
+    "target": "confluence:hellforge",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:hellforge"
+    ],
+    "zh": [
+      "在地狱熔炉冶炼",
+      "前往下界的高塔，寻找并带回一座 [地狱熔炉]。"
+    ],
+    "en": [
+      "Smelting in a Hellforge",
+      "Explore Nether towers to find a [Hellforge]."
+    ],
+    "group": 3,
+    "order": 110,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 111,
+    "target": "aether:sentry_stone",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "integrateddynamics:variable"
+    ],
+    "zh": [
+      "岗哨平台前往深境二层",
+      "先在主世界备齐 9 块 [岗哨石]、1 块 [岗哨基石] 和一张 [变量卡]。"
+    ],
+    "en": [
+      "Portal to Deep Realm II",
+      "In the Overworld, gather 9 [Sentry Stone]s, 1 [Sentry Base], and a [Variable Card]."
+    ],
+    "group": 3,
+    "order": 111,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 112,
+    "target": "confluence:pwnhammer",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:pwnhammer"
+    ],
+    "zh": [
+      "解锁矿物与机械首领",
+      "进入困难模式后回到深境一层，找到 [恶魔祭坛] 或 [猩红祭坛]，记得留下一座备用。"
+    ],
+    "en": [
+      "Hardmode Ores and Mech Bosses",
+      "Return to Deep Realm I in hardmode and find a [Demon Altar] or [Crimson Altar]—keep at least one intact for crafting."
+    ],
+    "group": 3,
+    "order": 112,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 113,
+    "target": "sdbf:summon_destroyer",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:earthshaker_device"
+    ],
+    "zh": [
+      "毁灭者的召唤条件",
+      "在 [秘银砧] 或 [山铜砧] 合成 [地震锤]，于夜间前往深境二层的宽敞空地按 [右键] 即可召唤毁灭者。"
+    ],
+    "en": [
+      "Summoning The Destroyer",
+      "Craft an [Earthshaker Device] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in a Deep Realm II clearing at night."
+    ],
+    "group": 3,
+    "order": 113,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 114,
+    "target": "sdbf:summon_twins",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:dual_flash_lighthouse"
+    ],
+    "zh": [
+      "双子魔眼的召唤条件",
+      "在 [秘银砧] 或 [山铜砧] 合成 [“灯塔”装置]，于夜间前往深境二层开阔地带按 [右键] 即可召唤双子魔眼。"
+    ],
+    "en": [
+      "Summoning the Twins",
+      "Craft a [Dual Flash Lighthouse] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in an open Deep Realm II area at night."
+    ],
+    "group": 3,
+    "order": 114,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 115,
+    "target": "sdbf:summon_goblin_army",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:goblin_battle_standard"
+    ],
+    "zh": [
+      "哥布林军队的召唤条件",
+      "在深境一层刷侦察兵取 [破布]，用 [织布机] 合成 [哥布林战旗]，前往深境二层选好防守点按 [右键] 召唤。"
+    ],
+    "en": [
+      "Summoning the Goblin Army",
+      "Get [Tattered Cloth] from Deep Realm I scouts, craft a [Goblin Battle Standard] at a [Loom], and [Right-Click] in Deep Realm II."
+    ],
+    "group": 3,
+    "order": 115,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 116,
+    "target": "midnight:rift_placer",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "midnight:rift_placer"
+    ],
+    "zh": [
+      "开启深境三层裂隙",
+      "拿到普通 [裂隙放置器] 后，先按 JEI 中的激活配方对它进行加工。"
+    ],
+    "en": [
+      "Opening a Deep Realm III Rift",
+      "After obtaining a regular [Rift Placer], process it with the activation recipe in JEI."
+    ],
+    "group": 3,
+    "order": 116,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 117,
+    "target": "sdbf:rift_placer",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "@active"
+    ],
+    "zh": [
+      "激活并使用裂隙放置器",
+      "按 JEI 激活 [裂隙放置器] 并拿在主手，对准方块按 [右键] 开启裂隙，穿过即可进入深境三层。"
+    ],
+    "en": [
+      "Activating the Rift Placer",
+      "Activate a [Rift Placer] per JEI, hold it in your main hand, and [Right-Click] a block to open a rift to Deep Realm III."
+    ],
+    "group": 3,
+    "order": 117,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 118,
+    "target": "kubejs:corrupted_crystalotus",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "kubejs:corrupted_crystalotus"
+    ],
+    "zh": [
+      "腐化晶莲与圣树祈愿石",
+      "按 JEI 配方，用 [晶核莲]、绯红材料和 [下界疣] 合成 [腐化晶莲]。"
+    ],
+    "en": [
+      "Offering a Corrupted Crystalotus",
+      "Follow JEI to combine a [Crystalotus], crimson materials, and [Nether Wart] into a [Corrupted Crystalotus]."
+    ],
+    "group": 3,
+    "order": 118,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 119,
+    "target": "undergarden:catalyst",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "undergarden:catalyst"
+    ],
+    "zh": [
+      "石砖与深园催化石",
+      "在主世界用普通 [石砖] 铺好门框底边。"
+    ],
+    "en": [
+      "Building an Undergarden Portal",
+      "Start in the Overworld with a base of ordinary [Stone Bricks]."
+    ],
+    "group": 3,
+    "order": 119,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 120,
+    "target": "undergarden:utherium_crystal",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "undergarden:utherium_block"
+    ],
+    "zh": [
+      "武士 X 的三层仪式",
+      "先清出一片战斗场地，并提前围好底层四角，防止 [致毒混合物] 四处流散。"
+    ],
+    "en": [
+      "Samurai X Ritual",
+      "Clear a fighting arena first and wall off the bottom corners so [Virulent Mix] stays contained."
+    ],
+    "group": 3,
+    "order": 120,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 121,
+    "target": "sdbf:life_fruit",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "confluence:life_fruit"
+    ],
+    "zh": [
+      "从生命水晶到生命果",
+      "用满 15 颗 [生命水晶] 且击败毁灭者或双子魔眼后，去海洋层岸边丛林草采摘 [生命果] 食用（上限 20 颗）。"
+    ],
+    "en": [
+      "From Life Crystals to Life Fruit",
+      "After using 15 [Life Crystals] and defeating the Destroyer or Twins, pick [Life Fruit] on ocean-shore jungle grass (up to 20)."
+    ],
+    "group": 3,
+    "order": 121,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 122,
+    "target": "slashblade_sendims:blessing_petals",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:blessing_petals"
+    ],
+    "zh": [
+      "深境一层的末地要塞",
+      "在深境一层掷出 [末影之眼] 追踪要塞，找到末地传送门房间。"
+    ],
+    "en": [
+      "Deep Realm I End Stronghold",
+      "Throw [Eye of Ender] in Deep Realm I to track down the stronghold portal room."
+    ],
+    "group": 3,
+    "order": 122,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 123,
+    "target": "sdbf:enter_end_realm",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:blessing_petals"
+    ],
+    "zh": [
+      "进入末地",
+      "先将 [祝福之花] 佩戴进对应饰品栏，再在深境一层掷出 [末影之眼] 定位要塞并补齐传送门进入末地。"
+    ],
+    "en": [
+      "Entering the End",
+      "Equip [Blessing Petals] in a Curios slot, then follow [Eye of Ender] throws in Deep Realm I to locate a stronghold and enter the End."
+    ],
+    "group": 3,
+    "order": 123,
+    "steps": 3,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 124,
+    "target": "slashblade_sendims:the_nectar_quest",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:the_nectar_quest"
+    ],
+    "zh": [
+      "从蜂巢进入黄蜂领域",
+      "先在饰品栏戴好 [流金滴萃]，再去寻找自然生成的 [蜂巢]。"
+    ],
+    "en": [
+      "Entering the Bumblezone",
+      "Equip [The Nectar Quest] in a Curios slot first, then find a [Bee Nest]."
+    ],
+    "group": 3,
+    "order": 124,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 125,
+    "target": "sdbf:enter_bumble",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "slashblade_sendims:the_nectar_quest"
+    ],
+    "zh": [
+      "进入黄蜂领域",
+      "先将 [流金滴萃] 佩戴进对应饰品栏并备足补给，再用 [末影珍珠] 砸中 [蜂巢] 即可进入黄蜂领域。"
+    ],
+    "en": [
+      "Entering the Bumblezone",
+      "Equip [The Nectar Quest] in a Curios slot, stock up on supplies, and throw an [Ender Pearl] at a [Bee Nest] to enter."
+    ],
+    "group": 3,
+    "order": 125,
+    "steps": 3,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 126,
+    "target": "sdbf:bee_sanctum",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "the_bumblezone:essence_of_the_bees"
+    ],
+    "zh": [
+      "永恒圣所的指南针",
+      "获取并使用 [蜜蜂精华] 后进入黄蜂领域，搜刮 [蜂蜜茧] 寻找指向永恒圣所的 [蜂蜜指南针]。"
+    ],
+    "en": [
+      "Finding a Sanctum",
+      "Obtain and use [Essence of the Bees], then loot [Honey Cocoons] in the Bumblezone for a [Honey Compass] pointing to a Sanctum."
+    ],
+    "group": 3,
+    "order": 126,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 127,
+    "target": "sdbf:bee_compass",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "the_bumblezone:honey_compass"
+    ],
+    "zh": [
+      "从巢室迷宫到王座尖柱",
+      "进入黄蜂领域后先循 [蜂蜜指南针] 前往巢室迷宫，在迷宫容器中找指向王座尖柱的新指南针，或直接用 [结构羽毛笔]。"
+    ],
+    "en": [
+      "From Cell Maze to Throne Pillar",
+      "In the Bumblezone, follow a [Honey Compass] to the Cell Maze and loot a Throne Pillar compass—or craft its [Structure Quill]."
+    ],
+    "group": 3,
+    "order": 127,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 128,
+    "target": "minecraft:bee_nest",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "在花旁催熟树苗",
+      "在鲜花两格内种下 [橡树树苗]、[白桦树苗] 或 [樱花树苗]。"
+    ],
+    "en": [
+      "Growing Trees with Bee Nests",
+      "Plant an [Oak Sapling], [Birch Sapling], or [Cherry Sapling] next to a flower."
+    ],
+    "group": 3,
+    "order": 128,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 129,
+    "target": "sdbf:rocket_oxygen",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ad_astra:tier_1_rocket"
+    ],
+    "zh": [
+      "一阶火箭的供氧准备",
+      "首次登月前先合成「太空呼吸」[附魔书] 与 [氧气罐]，在 [铁砧] 给头盔附魔佩戴，并用 [氧气装载机] 充满氧。"
+    ],
+    "en": [
+      "Oxygen Prep for Tier 1 Rocket",
+      "Before your first Moon flight, craft a \"Space Breathing\" [Enchanted Book] and an [Oxygen Can], enchant your helmet, and fill the can."
+    ],
+    "group": 4,
+    "order": 129,
+    "steps": 6,
+    "manual": false,
+    "confirm": true
+  },
+  {
+    "index": 130,
+    "target": "sdbf:coal_power",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ad_astra:coal_generator"
+    ],
+    "zh": [
+      "燃煤发电与充电槽",
+      "把 Ad Astra 的 [燃煤发电机] 放到机器旁，按 [右键] 打开，并备好 [煤炭] 或 [木炭]。"
+    ],
+    "en": [
+      "Coal Power and Charging",
+      "Place an Ad Astra [Coal Generator] beside a machine, [Right-Click] to open it, and keep [Coal] or [Charcoal] ready."
+    ],
+    "group": 4,
+    "order": 130,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 131,
+    "target": "ad_astra:coal_generator",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "燃煤发电与电力高炉",
+      "放下 [燃煤发电机]，把 [煤炭] 或 [木炭] 放入燃料槽开始发电。"
+    ],
+    "en": [
+      "Generating Power for Steel",
+      "Place a [Coal Generator] and load [Coal] or [Charcoal] into its fuel slot."
+    ],
+    "group": 4,
+    "order": 131,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 132,
+    "target": "sdbf:electric_steel",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ad_astra:etrionic_blast_furnace"
+    ],
+    "zh": [
+      "电力高炉炼钢",
+      "给 [电力高炉] 接通电源后打开界面，分别放入 [铁锭] 与 [煤炭] 或 [木炭]，即可直接冶炼 [钢锭]。"
+    ],
+    "en": [
+      "Electric Steelmaking",
+      "Power and open the [Etrionic Blast Furnace], then feed [Iron Ingot] with [Coal] or [Charcoal] to smelt [Steel Ingots]."
+    ],
+    "group": 4,
+    "order": 132,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 133,
+    "target": "sdbf:oxygen_loader",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "给氧气罐充氧",
+      "给 [氧气装载机] 通电并在左侧放入 [水桶]（或开侧面自动抽水），再将 [氧气罐] 放入右侧输出槽充满。"
+    ],
+    "en": [
+      "Filling Oxygen Cans",
+      "Power an [Oxygen Loader], supply water via [Water Bucket] or side auto-pull, and fill your [Oxygen Can] in the output slot."
+    ],
+    "group": 4,
+    "order": 133,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 134,
+    "target": "ad_astra:oxygen_loader",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "装填氧气罐",
+      "先放下 [氧气装载机] 并接通电源，确认能量条已有电量后再加水产氧。"
+    ],
+    "en": [
+      "Filling Oxygen Cans",
+      "Place the [Oxygen Loader], connect power, and check its energy bar before adding water."
+    ],
+    "group": 4,
+    "order": 134,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 135,
+    "target": "sdbf:space_breathing",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "发射前的呼吸与耐火检查",
+      "升空前用 [铁砧] 为头盔附「太空呼吸」并带充满的 [氧气罐]（留足返程氧）；去金星还需「太空耐火」或抗火。"
+    ],
+    "en": [
+      "Preflight Breathing & Heat Check",
+      "Before launch, wear a \"Space Breathing\" helmet with a full [Oxygen Can] (save return air); bring \"Space Fire Proof\" for Venus."
+    ],
+    "group": 4,
+    "order": 135,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 136,
+    "target": "kubejs:high_carbon_iron_dust",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "锤碎、混合与烧制",
+      "在 [Tetra 加工台] 用石级或更高的 [Tetra 锤]，分别将 [铁锭] 和 [木炭] 锤碎。"
+    ],
+    "en": [
+      "Crushing and Smelting Steel",
+      "At a [Tetra Workbench], crush [Iron Ingot] and [Charcoal] separately using a stone-tier or better [Tetra Hammer]."
+    ],
+    "group": 4,
+    "order": 136,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 137,
+    "target": "sdbf:powder_steel",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      136
+    ],
+    "items": [
+      "kubejs:high_carbon_iron_dust"
+    ],
+    "zh": [
+      "加工台制粉炼钢",
+      "在 [Tetra 加工台] 将 [铁锭] 与 [木炭] 锤成粉，按 1:2 合成 [高碳铁粉]，再入 [高炉] 烧炼 [钢锭]。"
+    ],
+    "en": [
+      "Steel from Crushed Ingredients",
+      "Crush [Iron Ingot] and [Charcoal] at a [Tetra Workbench], combine 1:2 into [High-Carbon Iron Dust], and smelt in a [Blast Furnace]."
+    ],
+    "group": 4,
+    "order": 137,
+    "steps": 6,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 138,
+    "target": "confluence:meteorite_ingot",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "在月面开采陨石矿",
+      "在月球地表寻找陨石坑，探索前先确认随身氧气充足。"
+    ],
+    "en": [
+      "Mining Lunar Meteorites",
+      "Search the Moon's surface for craters, and check your oxygen reserves first."
+    ],
+    "group": 4,
+    "order": 138,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 139,
+    "target": "sdbf:lunar_meteorite",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "开采月面陨铁",
+      "备足氧气登月寻找地表陨石坑，站在坑边开采 [陨石矿石] 以免着火，将 [粗陨铁] 进 [熔炉] 烧炼成 [陨铁锭]。"
+    ],
+    "en": [
+      "Mining Lunar Meteorites",
+      "Bring oxygen to the Moon, mine [Meteorite Ore] from the crater rim to avoid burning, and smelt [Raw Meteorite] in a [Furnace]."
+    ],
+    "group": 4,
+    "order": 139,
+    "steps": 4,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 140,
+    "target": "sdbf:scanner",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "scannable:scanner"
+    ],
+    "zh": [
+      "扫描器的充电与使用",
+      "先用 [燃煤发电机] 给 [扫描器] 充电，对空 [潜行] + [右键] 装入模块，松开后长按 [右键] 即可扫描。"
+    ],
+    "en": [
+      "Powering and Using a Scanner",
+      "Charge your [Scanner] in a [Coal Generator], [Sneak] + [Right-Click] air to slot modules, then hold [Right-Click] to scan."
+    ],
+    "group": 4,
+    "order": 140,
+    "steps": 7,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 141,
+    "target": "sgjourney:sandstone_cartouche",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "王名圈、DHD 与手动拨号",
+      "在主世界地表下方几格寻找掩埋的 [银河系星门]，按顺序抄下附近 [砂岩王名圈] 上刻的阿比多斯地址。"
+    ],
+    "en": [
+      "Cartouche, DHD, and Dialing",
+      "Find a buried [Milky Way Stargate] just below the Overworld surface and record the Abydos address from the nearby [Sandstone Cartouche] in order."
+    ],
+    "group": 4,
+    "order": 141,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 142,
+    "target": "sdbf:abydos",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "从王名圈到阿比多斯",
+      "在主世界地表下找被埋星门与 [砂岩王名圈]（地表星门没有），抄下符号供电拨号，末尾补 0 前往阿比多斯。"
+    ],
+    "en": [
+      "From Cartouche to Abydos",
+      "Find a buried Overworld Stargate and its [Sandstone Cartouche] (surface gates lack one), power the gate, and dial the symbols + 0."
+    ],
+    "group": 4,
+    "order": 142,
+    "steps": 7,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 143,
+    "target": "pneumaticcraft:ingot_iron_compressed",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "pneumaticcraft:ingot_iron_compressed",
+      "kubejs:saturn_ring_alloy_ingot"
+    ],
+    "zh": [
+      "从首批压缩铁到压力室",
+      "首批需通过 JEI 中 [土星环合金锭] 的爆炸合成获取，会有 20% 的损耗率。"
+    ],
+    "en": [
+      "First Compressed Iron & Chamber",
+      "Start with the JEI explosion recipe using [Saturn Ring Alloy Ingot]—expect about a 20% loss rate."
+    ],
+    "group": 4,
+    "order": 143,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 144,
+    "target": "sdbf:pressure_steel",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "pneumaticcraft:pressure_chamber_wall",
+      "pneumaticcraft:pressure_chamber_glass",
+      "pneumaticcraft:pressure_chamber_valve",
+      "pneumaticcraft:pressure_chamber_interface"
+    ],
+    "zh": [
+      "压力室加工压缩铁",
+      "首批 [压缩铁锭] 可用 [土星环合金锭] 爆炸合成（有损耗）；搭好压力室后，在 2.0 以上压力放入 [钢锭] 加工。"
+    ],
+    "en": [
+      "Making Compressed Iron",
+      "Craft starter [Compressed Iron Ingot] via the [Saturn Ring Alloy Ingot] explosion recipe, then press [Steel Ingots] at 2.0+ pressure."
+    ],
+    "group": 4,
+    "order": 144,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 145,
+    "target": "sdbf:titan_routes",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "前往土卫六的两条路线",
+      "星门路线从地球被埋星门出发，清各世界怪潮传送门集 [星图碎片]；工业路线则可直接乘 [六阶火箭] 抵达土卫六。"
+    ],
+    "en": [
+      "Two Routes to Titan",
+      "Take the Stargate route from Earth's buried gate to clear wave portals for [Star Chart Fragments], or fly a [Tier 6 Rocket] to Titan."
+    ],
+    "group": 4,
+    "order": 145,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 146,
+    "target": "deeprealm_4th:base_container",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "deeprealm_4th:base_container"
+    ],
+    "zh": [
+      "把宝石制成填充物",
+      "紫色格子示意 [星界躯体] 的 4×5 盘面；装填前先在背包里加工宝石。"
+    ],
+    "en": [
+      "Crafting Astral Fillers",
+      "The purple grid represents the 4×5 board of an [Astral Body]. Process your gems in your inventory first."
+    ],
+    "group": 4,
+    "order": 146,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 147,
+    "target": "sdbf:astral_body",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "deeprealm_4th:base_container"
+    ],
+    "zh": [
+      "加工宝石与装入躯体",
+      "在背包用宝石加工剂 [右键] 加工宝石，再拿 [纸] 点 [右键] 制成 [宝石填充物]，装入 [星界躯体]。"
+    ],
+    "en": [
+      "Processing & Slotting Astral Gems",
+      "[Right-Click] a gem with a [Gem Processing Agent], then with [Paper] to make a [Gem Filler] and slot it into your [Astral Body]."
+    ],
+    "group": 4,
+    "order": 147,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 148,
+    "target": "ad_astra:fuel_refinery",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "燃油精炼",
+      "先放下 [燃油精炼机] 并接通电源，确认能量条已有电量后再导入石油。"
+    ],
+    "en": [
+      "Refining Rocket Fuel",
+      "Place the [Fuel Refinery], connect power, and check its energy bar before adding oil."
+    ],
+    "group": 4,
+    "order": 148,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 149,
+    "target": "sdbf:rocket_fuel",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      148
+    ],
+    "items": [
+      "ad_astra:fuel_refinery"
+    ],
+    "zh": [
+      "精炼一次发射的燃料",
+      "一次发射需备好 3 个 [石油桶]，通电打开 [燃油精炼机] 分批精炼，再用空 [铁桶] 取出 [燃油桶]。"
+    ],
+    "en": [
+      "Refining Fuel for One Launch",
+      "Prepare 3 [Oil Buckets] per launch, refine them in batches inside a powered [Fuel Refinery], and collect [Fuel Buckets]."
+    ],
+    "group": 4,
+    "order": 149,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 150,
+    "target": "wormhole:portal_stabilizer",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "虫洞门框与目标坐标",
+      "在门框底边放下 [传送门稳定器]，旁边紧接 [基础目标单元] 或 [高级目标单元]。"
+    ],
+    "en": [
+      "Wormhole Frame and Targets",
+      "Place a [Portal Stabilizer] along the bottom edge with a [Basic Target Cell] or [Advanced Target Cell] beside it."
+    ],
+    "group": 4,
+    "order": 150,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 151,
+    "target": "sdbf:wormhole_coords",
+    "ponder": false,
+    "attached": false,
+    "related": [
+      150
+    ],
+    "items": [
+      "wormhole:portal_stabilizer",
+      "wormhole:target_device",
+      "wormhole:advanced_target_device"
+    ],
+    "zh": [
+      "记录并写入传送坐标",
+      "在目的地持 [目标定位仪] 按 [右键] 保存坐标，回到传送门先激活 [传送门稳定器]，再按 [右键] 写入并核对。"
+    ],
+    "en": [
+      "Saving and Writing Portal Coords",
+      "Save coords with the [Target Definition Device] at your destination, then activate and [Right-Click] the [Portal Stabilizer]."
+    ],
+    "group": 4,
+    "order": 151,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 152,
+    "target": "pneumaticcraft:plastic",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "pneumaticcraft:lpg_bucket"
+    ],
+    "zh": [
+      "从液化石油气到塑料片",
+      "在 [热气动加工机] 加入 [碳化硅粉] 与 1,000 mB 液化石油气，温度不低于 373 K 即可产出 500 mB 液态塑料。"
+    ],
+    "en": [
+      "From LPG to Plastic Sheets",
+      "In a [Thermopneumatic Processing Plant], combine [Silicon Carbide Dust] and 1,000 mB LPG at 373 K+ for 500 mB liquid plastic."
+    ],
+    "group": 4,
+    "order": 152,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 153,
+    "target": "sdbf:lpg_plastic",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "pneumaticcraft:lpg_bucket"
+    ],
+    "zh": [
+      "从 LPG 到塑料片",
+      "用 [热气动加工机] 或 [流体混合器] 制取熔融塑料，再经 [导热框架] 冷却至 273 K 以下产出 [塑料片]。"
+    ],
+    "en": [
+      "From LPG to Plastic Sheets",
+      "Make molten plastic in a [Thermopneumatic Processing Plant] or [Fluid Mixer], then cool it with a [Heat Frame] for [Plastic Sheet]."
+    ],
+    "group": 4,
+    "order": 153,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 154,
+    "target": "dustandash:integrated_block",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "dustandash:integrated_block"
+    ],
+    "zh": [
+      "聚合框架与投料顺序",
+      "[聚合方块] 会严格按吸入顺序匹配配方；可先供红石信号暂停吸入，对照 JEI 排好材料。"
+    ],
+    "en": [
+      "Assembly Frames and Input Order",
+      "The [Integrated Block] matches recipes by exact intake order. Pause it with redstone first and sort materials using JEI."
+    ],
+    "group": 4,
+    "order": 154,
+    "steps": 6,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 155,
+    "target": "dustandash:dust_source",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "dustandash:dust_source"
+    ],
+    "zh": [
+      "让灰尘落在木板上",
+      "先铺一层 [木板] 等表面粗糙的方块作为落点。"
+    ],
+    "en": [
+      "Catching Dust on Planks",
+      "Place a rough-surfaced block such as [Planks] below to catch the dust."
+    ],
+    "group": 4,
+    "order": 155,
+    "steps": 3,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 156,
+    "target": "sdbf:inscriber",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "ae2:inscriber"
+    ],
+    "zh": [
+      "压印器的输入与输出",
+      "为 [压印器] 供电或接入有电的 ME 网络，放入可重复使用的压印模板与原料（如 [金锭]），即可压印电路板。"
+    ],
+    "en": [
+      "Inscriber Inputs and Outputs",
+      "Power an [Inscriber] or connect it to an ME network, insert a reusable press and material like [Gold Ingot], and collect the circuit."
+    ],
+    "group": 4,
+    "order": 156,
+    "steps": 5,
+    "manual": false,
+    "confirm": false
+  },
+  {
+    "index": 157,
+    "target": "sdbf:portable_power",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [
+      "integrateddynamics:energy_battery"
+    ],
+    "zh": [
+      "切换能量电池模式",
+      "手持充好电的 [能量电池] 对空按 [潜行] + [右键] 切换模式，切到随身供能后放背包即可给装备充电。"
+    ],
+    "en": [
+      "Switching Battery Mode",
+      "Aim air with a charged [Energy Battery] and press [Sneak] + [Right-Click] to toggle portable mode and charge your gear."
+    ],
+    "group": 4,
+    "order": 157,
+    "steps": 4,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 158,
+    "target": "riichi_mahjong_forge:mahjong_altar",
+    "ponder": true,
+    "attached": false,
+    "related": [],
+    "items": [
+      "riichi_mahjong_forge:mahjong_altar"
+    ],
+    "zh": [
+      "麻将祭坛的番数与产物",
+      "先放下 [麻将祭坛]，并确保顶部留有空位。"
+    ],
+    "en": [
+      "Mahjong Altar Payouts",
+      "Place a [Mahjong Altar] with open space above it."
+    ],
+    "group": 4,
+    "order": 158,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 159,
+    "target": "sdbf:jei_nearby",
+    "ponder": false,
+    "attached": false,
+    "related": [],
+    "items": [],
+    "zh": [
+      "用 JEI 从附近容器取料",
+      "用背包里的 [木棍] 和附近箱子里的 [圆石]，在工作台用 JEI 转移配方，合成 [拉杆]。"
+    ],
+    "en": [
+      "Using Nearby Storage with JEI",
+      "Transfer a [Lever] recipe with JEI using a [Stick] from your inventory and [Cobblestone] from a nearby chest."
+    ],
+    "group": 1,
+    "order": 159,
+    "steps": 5,
+    "manual": true,
+    "confirm": false
+  }
+]

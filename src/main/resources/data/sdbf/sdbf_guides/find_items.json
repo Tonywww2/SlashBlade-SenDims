@@ -1,0 +1,47 @@
+{
+  "title": {
+    "zh_cn": "搜索附近容器",
+    "en_us": "Searching Nearby Containers"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "inventory",
+      "text": {
+        "zh_cn": "先将同一种物品分别放进附近的 [箱子] 和背包，再打开背包界面。",
+        "en_us": "Split any item between a nearby [Chest] and your inventory, then open your inventory."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:inventory"
+      }
+    },
+    {
+      "id": "search",
+      "text": {
+        "zh_cn": "将鼠标悬停在背包中的样品上，按 [{bind:key.findme.search}] 搜索；若未出现标记，请靠近存有同种物品的 [箱子] 重试。",
+        "en_us": "Hover over the sample and press [{bind:key.findme.search}] to search. If no marker shows up, move closer to the matching [Chest] and retry."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:found"
+      }
+    },
+    {
+      "id": "check",
+      "text": {
+        "zh_cn": "关闭背包查看容器高亮标记；若未显示，请靠近 [箱子] 确认两边物品一致后重试。",
+        "en_us": "Close your inventory and spot the highlight. If nothing shows, move closer to the [Chest], verify both stacks match, and retry."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "hud:crosshair"
+    }
+  ]
+}

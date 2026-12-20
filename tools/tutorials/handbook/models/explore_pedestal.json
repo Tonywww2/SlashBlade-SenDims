@@ -1,0 +1,82 @@
+{
+  "textures": {"end":"twilightforest:block/pedestal/top","front":"twilightforest:block/pedestal/naga_latent","right":"twilightforest:block/pedestal/ur-ghast_latent","back":"twilightforest:block/pedestal/lich_latent","left":"twilightforest:block/pedestal/hydra_latent"},
+  "elements": [
+    {
+      "name": "base",
+      "from": [1,0,1], "to": [15,3,15],
+      "faces": {
+        "up": {"uv":[1,1,15,15],"texture":"#end"},
+        "south": {"uv":[1,13,15,16],"texture":"#front"},
+        "east": {"uv":[1,13,15,16],"texture":"#right"},
+        "north": {"uv":[1,13,15,16],"texture":"#back"},
+        "west": {"uv":[1,13,15,16],"texture":"#left"}
+      }
+    },
+    {
+      "name": "shaft",
+      "from": [2,3,2], "to": [14,13,14],
+      "faces": {
+        "up": {"uv":[2,2,14,14],"texture":"#end"},
+        "south": {"uv":[2,3,14,13],"texture":"#front"},
+        "east": {"uv":[2,3,14,13],"texture":"#right"},
+        "north": {"uv":[2,3,14,13],"texture":"#back"},
+        "west": {"uv":[2,3,14,13],"texture":"#left"}
+      }
+    },
+    {
+      "name": "cap",
+      "from": [1,13,1], "to": [15,16,15],
+      "faces": {
+        "up": {"uv":[1,1,15,15],"texture":"#end"},
+        "south": {"uv":[1,0,15,3],"texture":"#front"},
+        "east": {"uv":[1,0,15,3],"texture":"#right"},
+        "north": {"uv":[1,0,15,3],"texture":"#back"},
+        "west": {"uv":[1,0,15,3],"texture":"#left"}
+      }
+    },
+    {
+      "name": "nw",
+      "from": [1,12,1], "to": [4,13,4],
+      "faces": {
+        "up": {"uv":[1,1,4,4],"texture":"#end"},
+        "south": {"uv":[1,3,4,4],"texture":"#front"},
+        "east": {"uv":[12,3,15,4],"texture":"#right"},
+        "north": {"uv":[12,3,15,4],"texture":"#back"},
+        "west": {"uv":[1,3,4,4],"texture":"#left"}
+      }
+    },
+    {
+      "name": "ne",
+      "from": [12,12,1], "to": [15,13,4],
+      "faces": {
+        "up": {"uv":[12,1,15,4],"texture":"#end"},
+        "south": {"uv":[12,3,15,4],"texture":"#front"},
+        "east": {"uv":[12,3,15,4],"texture":"#right"},
+        "north": {"uv":[1,3,4,4],"texture":"#back"},
+        "west": {"uv":[1,3,4,4],"texture":"#left"}
+      }
+    },
+    {
+      "name": "sw",
+      "from": [1,12,12], "to": [4,13,15],
+      "faces": {
+        "up": {"uv":[1,12,4,15],"texture":"#end"},
+        "south": {"uv":[1,3,4,4],"texture":"#front"},
+        "east": {"uv":[1,3,4,4],"texture":"#right"},
+        "north": {"uv":[12,3,15,4],"texture":"#back"},
+        "west": {"uv":[12,3,15,4],"texture":"#left"}
+      }
+    },
+    {
+      "name": "se",
+      "from": [12,12,12], "to": [15,13,15],
+      "faces": {
+        "up": {"uv":[12,12,15,15],"texture":"#end"},
+        "south": {"uv":[12,3,15,4],"texture":"#front"},
+        "east": {"uv":[1,3,4,4],"texture":"#right"},
+        "north": {"uv":[1,3,4,4],"texture":"#back"},
+        "west": {"uv":[12,3,15,4],"texture":"#left"}
+      }
+    }
+  ]
+}

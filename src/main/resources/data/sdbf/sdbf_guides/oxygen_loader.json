@@ -1,0 +1,134 @@
+{
+  "title": {
+    "zh_cn": "给氧气罐充氧",
+    "en_us": "Filling Oxygen Cans"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "为 [氧气装载机] 接通电源并打开界面。",
+        "en_us": "Power the [Oxygen Loader] and open its interface."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:loader"
+      },
+      "anchor": "block:ad_astra:oxygen_loader"
+    },
+    {
+      "id": "water",
+      "text": {
+        "zh_cn": "在左侧放入 [水桶]，或在侧面配置中开启自动抽入，从相邻储罐抽水。",
+        "en_us": "Insert a [Water Bucket] on the left, or configure the tank side to auto-pull water."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:loader"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 1,
+                "item": "minecraft:water_bucket"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:1",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:loader"
+      }
+    },
+    {
+      "id": "can",
+      "text": {
+        "zh_cn": "将 [氧气罐] 放入右侧氧气输出槽，等待充满。",
+        "en_us": "Place an [Oxygen Can] in the oxygen output slot and let it fill."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:loader"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 3,
+                "item": "ad_astra_giselle_addon:oxygen_can"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:3",
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:loader"
+      }
+    },
+    {
+      "id": "take",
+      "text": {
+        "zh_cn": "确认 [氧气罐] 已有氧气读数后，将其取回背包。",
+        "en_us": "Check the oxygen reading to confirm it is filled, then take the [Oxygen Can] back."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "ad_astra_giselle_addon:oxygen_can"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "外部管道无法强行推入流体，若机器缺水，请检查侧面自动抽入配置。",
+        "en_us": "External pipes cannot push fluids in; if water runs dry, check the loader's auto-pull settings."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

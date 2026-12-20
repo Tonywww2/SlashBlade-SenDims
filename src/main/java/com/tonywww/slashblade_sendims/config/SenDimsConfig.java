@@ -56,6 +56,8 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.BooleanValue ID_CABLE_LIGHT;
     public static final ForgeConfigSpec.BooleanValue ID_CABLE_OVERLAY;
     public static final ForgeConfigSpec.BooleanValue YSM_PLAYER_SHADOWS;
+    public static final ForgeConfigSpec.IntValue FULL_SHADOW_RADIUS;
+    public static final ForgeConfigSpec.BooleanValue XAERO_SHADOW_BUDGET;
     public static final ForgeConfigSpec.BooleanValue TF_CASTLE_PORTAL;
     public static final ForgeConfigSpec.ConfigValue<String> TF_PEDESTAL_ADVANCEMENT;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> TF_BOSS_SPAWNER_GATES;
@@ -113,6 +115,10 @@ public final class SenDimsConfig {
                 .define("integratedDynamicsCableOverlay", true);
         YSM_PLAYER_SHADOWS = builder.comment("Render players in the shader shadow pass while Yes Steve Model is installed. False skips them there; without YSM or a shader pack nothing changes.")
                 .define("ysmPlayerShadows", false);
+        FULL_SHADOW_RADIUS = builder.comment("Keep full shadows within this many blocks. Selected distant models cast lower-detail shadows. Zero keeps full detail everywhere.")
+                .defineInRange("fullShadowRadius", 16, 0, 256);
+        XAERO_SHADOW_BUDGET = builder.comment("Limit the world map write budget on shadow update frames. Large map changes can take longer to appear.")
+                .define("xaeroShadowBudget", true);
         builder.pop();
         builder.push("hud");
         QUEST_BACKGROUND = builder.comment("Batch UIQuest background slices; preserve the original stepped gradient and text/item ordering.")

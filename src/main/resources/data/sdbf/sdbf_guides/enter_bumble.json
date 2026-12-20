@@ -1,0 +1,43 @@
+{
+  "title": {
+    "zh_cn": "进入黄蜂领域",
+    "en_us": "Entering the Bumblezone"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "equip",
+      "text": {
+        "zh_cn": "将 [流金滴萃] 放入对应的饰品栏，确认已正确佩戴。",
+        "en_us": "Place [The Nectar Quest] into a matching Curios slot and make sure it is equipped."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:nectar"
+      }
+    },
+    {
+      "id": "travel",
+      "text": {
+        "zh_cn": "先备足补给，再用 [末影珍珠] 砸中 [蜂巢] 即可进入。",
+        "en_us": "Stock up on supplies first, then throw an [Ender Pearl] at a [Bee Nest] to enter."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:bumble"
+      },
+      "anchor": "block:minecraft:bee_nest|minecraft:beehive"
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "已抵达黄蜂领域，挑战永恒圣所前请做好充分的战斗准备。",
+        "en_us": "You have entered the Bumblezone. Prepare well for tougher fights inside Sempiternal Sanctums."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

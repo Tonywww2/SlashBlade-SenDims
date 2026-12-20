@@ -1,0 +1,130 @@
+{
+  "title": {
+    "zh_cn": "电力高炉炼钢",
+    "en_us": "Electric Steelmaking"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "为 [电力高炉] 接通电源，打开界面查看电量是否充足。",
+        "en_us": "Supply power to the [Etrionic Blast Furnace] and open it to check its energy level."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:electric_furnace"
+      },
+      "anchor": "block:ad_astra:etrionic_blast_furnace"
+    },
+    {
+      "id": "iron",
+      "text": {
+        "zh_cn": "在输入区放入 [铁锭]，同时为碳料留出一个空位。",
+        "en_us": "Place an [Iron Ingot] in the input area, leaving another slot open for carbon."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:electric_furnace"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:iron_input"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:electric_furnace"
+      }
+    },
+    {
+      "id": "carbon",
+      "text": {
+        "zh_cn": "在另一输入格放入 [煤炭] 或 [木炭]，观察进度条是否开始推进。",
+        "en_us": "Put [Coal] or [Charcoal] into the other input slot and watch the progress bar."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:electric_furnace"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "custom",
+                "name": "sdbf:carbon_input"
+              },
+              {
+                "type": "key",
+                "key": "key.keyboard.right"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "type": "custom",
+        "name": "sdbf:electric_furnace"
+      }
+    },
+    {
+      "id": "collect",
+      "text": {
+        "zh_cn": "将炼好的 [钢锭] 取回背包。若没有进度，请检查供电与两种原料是否齐全。",
+        "en_us": "Take the finished [Steel Ingot] into your inventory. If stalled, check power and both inputs."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "#forge:ingots/steel"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "[钢锭] 广泛用于机器与装备；若暂时缺乏稳定供电，可改走加工台制粉路线。",
+        "en_us": "[Steel Ingots] are used in machines and gear. Without steady power, use the workbench dust route instead."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

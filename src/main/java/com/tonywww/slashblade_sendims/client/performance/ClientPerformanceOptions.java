@@ -25,6 +25,8 @@ public final class ClientPerformanceOptions {
     public static volatile boolean integratedDynamicsCableLight = true;
     public static volatile boolean integratedDynamicsCableOverlay = true;
     public static volatile boolean ysmPlayerShadows = false;
+    public static volatile int fullShadowRadius = 16;
+    public static volatile boolean xaeroShadowBudget = true;
     public static volatile int grinderCacheBytes = 2 * 1024 * 1024;
     public static volatile int campfireSmokeDistance = 64;
     public static volatile int spawnerClientTickDistance = 64;
@@ -46,6 +48,8 @@ public final class ClientPerformanceOptions {
         integratedDynamicsCableLight = ClientPerformanceConfig.ID_CABLE_LIGHT.get();
         integratedDynamicsCableOverlay = ClientPerformanceConfig.ID_CABLE_OVERLAY.get();
         ysmPlayerShadows = ClientPerformanceConfig.YSM_PLAYER_SHADOWS.get();
+        fullShadowRadius = ClientPerformanceConfig.FULL_SHADOW_RADIUS.get();
+        xaeroShadowBudget = ClientPerformanceConfig.XAERO_SHADOW_BUDGET.get();
         grinderCacheBytes = ClientPerformanceConfig.GRINDER_CACHE_MIB.get() * 1024 * 1024;
         campfireSmokeDistance = ClientPerformanceConfig.CAMPFIRE_SMOKE_DISTANCE.get();
         spawnerClientTickDistance = ClientPerformanceConfig.SPAWNER_CLIENT_TICK_DISTANCE.get();

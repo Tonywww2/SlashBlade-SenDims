@@ -1,0 +1,73 @@
+{
+  "title": {
+    "zh_cn": "使用繁殖所",
+    "en_us": "Using a Breeder"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "先往 [繁殖所] 放入两名成年村民，再打开它的界面。",
+        "en_us": "Place two adult villagers into a [Breeder], then open its menu."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "easy_villagers:breeder"
+      },
+      "anchor": "block:easy_villagers:breeder"
+    },
+    {
+      "id": "food",
+      "text": {
+        "zh_cn": "放入 [面包] 等食物，确认已被接收，同时为幼年村民留出输出格空间。",
+        "en_us": "Add food such as [Bread], confirm it is accepted, and leave an output slot free for the baby."
+      },
+      "prompt": {
+        "zh_cn": "确认后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "easy_villagers:breeder"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "requires": {
+        "type": "screen_open",
+        "screen": "easy_villagers:breeder"
+      }
+    },
+    {
+      "id": "baby",
+      "text": {
+        "zh_cn": "等待繁殖完成后，从输出格取出幼年村民。",
+        "en_us": "Wait for breeding to finish and take the baby villager from the output."
+      },
+      "prompt": {
+        "zh_cn": "如果只想了解流程，可直接按 [→] 结束。",
+        "en_us": "Press [→] to finish early."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "easy_villagers:villager"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    }
+  ]
+}

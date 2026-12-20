@@ -1,21 +1,20 @@
 package com.tonywww.slashblade_sendims.worldgen;
 
+import com.tonywww.slashblade_sendims.worldgen.relics.StationRotation;
+import com.tonywww.slashblade_sendims.worldgen.relics.FixedTemplatePiece;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
@@ -33,7 +32,7 @@ public final class WorldTreeSmallStructure extends Structure {
     private final BlockPos anchor;
     public WorldTreeSmallStructure(StructureSettings settings,String kind,List<ResourceLocation> templates,BlockPos anchor){
         super(settings);this.kind=kind;this.templates=List.copyOf(templates);this.anchor=anchor;
-        if(templates.isEmpty()||!Set.of("root","shrine","shore","depth","canopy","bridge").contains(kind))
+        if(templates.isEmpty()||!Set.of("root","shrine","shore","depth","canopy").contains(kind))
             throw new IllegalArgumentException("Invalid world-tree small structure definition");
     }
     public String kind(){return kind;}
@@ -55,38 +54,14 @@ public final class WorldTreeSmallStructure extends Structure {
             BlockPos origin=site.subtract(transformed);
             var box=template.getBoundingBox(settings(rotation),origin);
             if(box.minY()<WorldTreeField.MIN_Y+1||box.maxY()>WorldTreeField.MAX_Y)continue;
-            if(!clearCore(f,site,rotation))continue;
+            if(!kind.equals("canopy") && !clearCore(f,site,rotation))continue;
             return Optional.of(new GenerationStub(site,b->b.addPiece(new Piece(c.structureTemplateManager(),id,origin,rotation))));
         }
         return Optional.empty();
     }
     private BlockPos site(WorldTreeField f,int x,int z,Rotation r){
+        if (kind.equals("canopy")) return lookout(f, x, z);
         var col=f.column(x,z);int floor=col.floor;
-        if(kind.equals("canopy")){
-            int y=branchTop(col);if(y<170||y>280)return null;
-            // Four corner piles reach real wood within 12 blocks, not leaves.
-            for(int dx:new int[]{-3,3})for(int dz:new int[]{-3,3}){
-                var p=offset(x,0,z,dx,dz,r);int h=branchTop(f.column(p.getX(),p.getZ()));
-                if(h<y-11||h>y+3)return null;
-            }
-            return new BlockPos(x,y+4,z);
-        }
-        if(kind.equals("bridge")){
-            // Try lower coherent branches as well as the highest one. Dense canopy sites are rejected.
-            List<WorldTreeField.Column> feet=new ArrayList<>();
-            for(int dx:new int[]{-16,-11,11,16})for(int dz:new int[]{-3,3}){
-                var p=offset(x,0,z,dx,dz,r);feet.add(f.column(p.getX(),p.getZ()));
-            }
-            int previous=-1;
-            for(int ceiling=250;ceiling>=180;ceiling-=4){
-                int highest=-1,lowest=320;
-                for(var foot:feet){int h=branchBelow(foot,ceiling);highest=Math.max(highest,h);lowest=Math.min(lowest,h);}
-                if(lowest<170||highest-lowest>10||highest==previous)continue;
-                previous=highest;var at=new BlockPos(x,highest+4,z);
-                if(bridgeClearance(f,at,r))return at;
-            }
-            return null;
-        }
         if(kind.equals("depth")){
             if(col.zone!=WorldTreeField.Zone.DEPTHS||floor>f.seaLevel-26)return null;
             int high=floor,low=floor;
@@ -120,70 +95,84 @@ public final class WorldTreeSmallStructure extends Structure {
         return root?new BlockPos(x,high+1,z):null;
     }
     private boolean clearCore(WorldTreeField f,BlockPos site,Rotation r){
-        int range=kind.equals("bridge")?14:4;
-        for(int dx=-range;dx<=range;dx+=kind.equals("bridge")?7:4)for(int dz=-4;dz<=4;dz+=4){
+        for(int dx=-4;dx<=4;dx+=4)for(int dz=-4;dz<=4;dz+=4){
             var p=offset(site.getX(),site.getY(),site.getZ(),dx,dz,r);var col=f.column(p.getX(),p.getZ());
             for(int y=site.getY()+1;y<=site.getY()+7;y+=2)if(col.woodAt(y))return false;
         }
         return true;
     }
-    private static int branchTop(WorldTreeField.Column col){
-        for(int y=284;y>=170;y--)if(col.woodAt(y))return y;
-        return -1;
-    }
-    private static int branchBelow(WorldTreeField.Column col,int ceiling){
-        for(int y=ceiling;y>=170;y--)if(col.woodAt(y))return y;
-        return -1;
-    }
-    private static boolean bridgeClearance(WorldTreeField f,BlockPos site,Rotation r){
-        int leaves=0,samples=0;
-        for(int dx=-16;dx<=16;dx+=2)for(int dz=-3;dz<=3;dz+=3){
-            var p=offset(site.getX(),0,site.getZ(),dx,dz,r);var col=f.column(p.getX(),p.getZ());
-            for(int y=site.getY()-1;y<=site.getY()+8;y++){
-                if(col.woodAt(y))return false;
-                if(col.leavesAt(y))leaves++;samples++;
+    private static final int LOOKOUT_PILE = 32;
+    // The square lookout has four feet at (+/-3, +/-3), three blocks below its first deck.
+    // Reject unsupported crowns first, then sample the full 13 x 13 roof projection.
+    private static BlockPos lookout(WorldTreeField f, int x, int z) {
+        int lowestWood = WorldTreeField.MAX_Y, deck = 0;
+        for (int dx = -3; dx <= 3; dx += 6) for (int dz = -3; dz <= 3; dz += 6) {
+            var column = f.column(x + dx, z + dz);
+            int y = column.highestOccupiedY();
+            while (y >= 170 && !column.woodAt(y)) y--;
+            if (y < 170) return null;
+            lowestWood = Math.min(lowestWood, y);
+            deck = Math.max(deck, y + 4);
+        }
+        int limit = Math.min(WorldTreeField.MAX_Y - 12, lowestWood + 3 + LOOKOUT_PILE);
+        if (deck > limit) return null;
+        for (int dx = -6; dx <= 6; dx++) for (int dz = -6; dz <= 6; dz++) {
+            var column = f.column(x + dx, z + dz);
+            for (int y = column.highestOccupiedY(); y >= deck - 3; y--) {
+                if (column.woodAt(y)) deck = Math.max(deck, y + 4);
+                else if (column.leavesAt(y)) deck = Math.max(deck, y + 2);
+                else continue;
+                if (deck > limit) return null;
+                break;
             }
         }
-        return leaves*100<=samples*12;
+        // At least two views from the upper gallery must remain open beyond the eaves.
+        int views = 0;
+        for (var side : Direction.Plane.HORIZONTAL) {
+            boolean clear = true;
+            for (int d = 7; d <= 23; d += 2) {
+                var column = f.column(x + side.getStepX()*d, z + side.getStepZ()*d);
+                if (column.woodAt(deck + 7) || column.leavesAt(deck + 7)) {
+                    clear = false;
+                    break;
+                }
+            }
+            if (clear && ++views == 2) return new BlockPos(x, deck, z);
+        }
+        return null;
     }
     private static BlockPos offset(int x,int y,int z,int dx,int dz,Rotation r){
         return new BlockPos(x,y,z).offset(StructureTemplate.transform(new BlockPos(dx,0,dz),Mirror.NONE,r,BlockPos.ZERO));
     }
     private static StructurePlaceSettings settings(Rotation r){
         return new StructurePlaceSettings().setRotation(r).setIgnoreEntities(true).setKeepLiquids(false)
-            .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+            .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK)
+            .addProcessor(StationRotation.INSTANCE);
     }
-    public static final class Piece extends TemplateStructurePiece {
+    public static final class Piece extends FixedTemplatePiece {
         public Piece(StructureTemplateManager manager,ResourceLocation id,BlockPos origin,Rotation r){
-            super(SaturnRingWorldGenRegistry.WORLD_TREE_SMALL_PIECE.get(),0,manager,id,id.toString(),settings(r),origin);
+            super(SaturnRingWorldGenRegistry.WORLD_TREE_SMALL_PIECE.get(),manager,id,settings(r),origin);
             extendFeetBounds();
         }
         public Piece(StructurePieceSerializationContext c,CompoundTag tag){
             super(SaturnRingWorldGenRegistry.WORLD_TREE_SMALL_PIECE.get(),tag,c.structureTemplateManager(),
                 id->settings(Rotation.valueOf(tag.getString("Rot"))));extendFeetBounds();
         }
+        private int pileLimit() {
+            return templateName.startsWith("sdbf:world_tree/canopy_lookout/") ? LOOKOUT_PILE : 16;
+        }
         private void extendFeetBounds(){
-            var b=boundingBox;boundingBox=new BoundingBox(b.minX(),Math.max(WorldTreeField.MIN_Y+1,b.minY()-16),b.minZ(),b.maxX(),b.maxY(),b.maxZ());
+            var b=boundingBox;boundingBox=new BoundingBox(b.minX(),Math.max(WorldTreeField.MIN_Y+1,b.minY()-pileLimit()),b.minZ(),b.maxX(),b.maxY(),b.maxZ());
         }
         @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
             super.addAdditionalSaveData(c,tag);tag.putString("Rot",getRotation().name());
-        }
-        @Override public void postProcess(WorldGenLevel level,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
-            super.postProcess(level,manager,generator,random,clip,chunk,pivot);extendFeetBounds();
-            if(templateName.contains("broken_vine_bridge")){
-                // Trim only foliage in the walking/head space. Keep tree wood and the broken deck gap.
-                for(int x=1;x<=33;x++)for(int z=1;z<=7;z++)for(int y=3;y<=10;y++){
-                    var at=templatePosition.offset(StructureTemplate.transform(new BlockPos(x,y,z),Mirror.NONE,getRotation(),BlockPos.ZERO));
-                    if(clip.isInside(at)&&level.getBlockState(at).is(BlockTags.LEAVES))level.setBlock(at,Blocks.AIR.defaultBlockState(),2);
-                }
-            }
         }
         @Override protected void handleDataMarker(String marker,BlockPos p,ServerLevelAccessor level,RandomSource random,BoundingBox clip){
             if(!marker.equals("foot")||!clip.isInside(p))return;
             BlockState timber=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new ResourceLocation("integrateddynamics:menril_log")).defaultBlockState();
             if(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(p.above()).getBlock()).toString().equals("quark:iron_plate"))
                 timber=level.getBlockState(p.above());
-            for(int depth=0;depth<=16&&p.getY()-depth>level.getMinBuildHeight();depth++){
+            for(int depth=0,limit=pileLimit();depth<=limit&&p.getY()-depth>level.getMinBuildHeight();depth++){
                 var at=p.below(depth);if(!clip.isInside(at))continue;
                 var old=level.getBlockState(at);
                 if(depth>0&&!old.isAir()&&!old.canBeReplaced()&&!old.is(BlockTags.LEAVES)&&old.getFluidState().isEmpty())break;

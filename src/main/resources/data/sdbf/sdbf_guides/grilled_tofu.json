@@ -1,0 +1,91 @@
+{
+  "title": {
+    "zh_cn": "烧制烤豆腐块",
+    "en_us": "Grilling Tofu Blocks"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "stock",
+      "text": {
+        "zh_cn": "每份 [苔藓毛豆石豆腐块] 需种子、[苔藓块] 与 [苔藓复合圆石] 各 1 个，传送底座共需 9 份。",
+        "en_us": "Each [Moss Stone Tofu] takes 1 seed, [Moss Block], and [Cobblestone With Moss]—9 in total for the portal base."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:moss_stone_tofu"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open",
+      "text": {
+        "zh_cn": "准备好燃料后，打开 [熔炉] 界面。",
+        "en_us": "With fuel ready, open a [Furnace]."
+      },
+      "done": {
+        "type": "screen_open",
+        "screen": "minecraft:furnace"
+      },
+      "anchor": "block:minecraft:furnace"
+    },
+    {
+      "id": "cook",
+      "text": {
+        "zh_cn": "上格放入 [苔藓毛豆石豆腐块]，下格放入燃料，等待右侧烧出 [烤豆腐块]。",
+        "en_us": "Place [Moss Stone Tofu] in the top slot and fuel below, then wait for [Grilled Tofu Block] on the right."
+      },
+      "done": {
+        "type": "all",
+        "of": [
+          {
+            "type": "screen_open",
+            "screen": "minecraft:furnace"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "slot_item",
+                "slot": 2,
+                "item": "tofucraft:blocktofugrilled"
+              },
+              {
+                "type": "has_item",
+                "item": "tofucraft:blocktofugrilled"
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "slot:0",
+      "requires": {
+        "type": "screen_open",
+        "screen": "minecraft:furnace"
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "取出 [烤豆腐块]。用它铺满 3×3 底座，再在正中央上方放一块 [苔藓块]。",
+        "en_us": "Take the [Grilled Tofu Block]. Build a solid 3×3 base with it, then place a [Moss Block] on top of the center."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}

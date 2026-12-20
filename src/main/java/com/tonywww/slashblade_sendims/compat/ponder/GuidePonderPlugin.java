@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.compat.ponder;
 
+import com.tonywww.slashblade_sendims.tutorial.Storyboards;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.registration.PonderPlugin;
@@ -12,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.registries.ForgeRegistries;
 
 final class GuidePonderPlugin implements PonderPlugin {
@@ -23,6 +25,7 @@ final class GuidePonderPlugin implements PonderPlugin {
 
     static void register() {
         PonderIndex.addPlugin(new GuidePonderPlugin());
+        MinecraftForge.EVENT_BUS.addListener(Storyboards::rendered);
     }
 
     @Override
@@ -32,6 +35,7 @@ final class GuidePonderPlugin implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        Storyboards.registerScenes(helper);
         add(helper, GOLDEN_SWET_BALL, "summoning_ritual", GuidePonderPlugin::summoning);
         add(helper, TOFU_WAND, "portal_ritual", GuidePonderPlugin::portal);
         add(helper, id("minecraft:crying_obsidian"), "return_ritual", GuidePonderPlugin::returning);

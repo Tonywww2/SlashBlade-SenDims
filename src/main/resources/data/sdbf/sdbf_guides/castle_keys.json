@@ -1,0 +1,170 @@
+{
+  "title": {
+    "zh_cn": "找齐四色符文碎片",
+    "en_us": "Four Castle Rune Shards"
+  },
+  "player_open": true,
+  "steps": [
+    {
+      "id": "arrive",
+      "text": {
+        "zh_cn": "进入暮色森林。",
+        "en_us": "Enter Twilight Forest."
+      },
+      "done": {
+        "type": "custom",
+        "name": "sdbf:twilight"
+      }
+    },
+    {
+      "id": "yellow",
+      "text": {
+        "zh_cn": "从主厅一层东墙的 [黄色城堡门] 前往迷宫塔，在守卫旁的钥匙箱中取 [黄色符文碎片]。",
+        "en_us": "Pass the ground-floor east [Yellow Castle Door] to the maze tower and loot the [Yellow Rune Shard] by the guard."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:castle_rune_shard_yellow"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:yellow_castle_door"
+    },
+    {
+      "id": "blue",
+      "text": {
+        "zh_cn": "从主厅二层西墙的 [蓝色城堡门] 前往迷宫塔，在守卫旁的钥匙箱中取 [蓝色符文碎片]。",
+        "en_us": "Pass the second-floor west [Blue Castle Door] to the maze tower and loot the [Blue Rune Shard] by the guard."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:castle_rune_shard_blue"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:blue_castle_door"
+    },
+    {
+      "id": "pink",
+      "text": {
+        "zh_cn": "从一层中央的 [品红色城堡门] 穿过地牢前往锻造间，在守卫旁的钥匙箱中取 [品红色符文碎片]。",
+        "en_us": "Pass the central [Magenta Castle Door] through the dungeon to the forge and loot the [Magenta Rune Shard] by the guard."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:castle_rune_shard_pink"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:pink_castle_door"
+    },
+    {
+      "id": "violet",
+      "text": {
+        "zh_cn": "从角楼顶部的 [紫色城堡门] 前往主厅屋顶，在守卫旁的钥匙箱中取 [紫色符文碎片]。",
+        "en_us": "Pass the [Violet Castle Door] atop a corner tower to the roof and loot the [Violet Rune Shard] by the guard."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Press [→] once confirmed."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:castle_rune_shard_violet"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      },
+      "anchor": "block:twilightforest:violet_castle_door"
+    },
+    {
+      "id": "swap",
+      "text": {
+        "zh_cn": "城堡怪物也会掉落 [城堡残响] 与随机符文碎片；用两枚任意碎片配目标色城堡符文砖，可兑换对应颜色的碎片。",
+        "en_us": "Castle mobs also drop [Castle Echo] and random shards. Combine any two shards with a matching rune brick to swap colors."
+      },
+      "prompt": {
+        "zh_cn": "了解后按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "core",
+      "text": {
+        "zh_cn": "集齐四色符文碎片各一枚，搭配 [紫色城堡符文砖] 合成 [终焉符文核心]。",
+        "en_us": "Combine one rune shard of each color with a [Violet Castle Rune Brick] to craft the [Finale Rune Core]."
+      },
+      "prompt": {
+        "zh_cn": "已核对可按 [→] 继续。",
+        "en_us": "Once checked, press [→] to continue."
+      },
+      "done": {
+        "type": "any",
+        "of": [
+          {
+            "type": "has_item",
+            "item": "kubejs:finale_rune_core"
+          },
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "zh_cn": "用 8 个 [城堡残响] 搭配 [耀魂碎片] 制作 [终焉符印]，然后前往屋顶中央平台查看守卫仪式。",
+        "en_us": "Craft the [Finale Sigil] from 8 [Castle Echo] and a [Proud Soul], then head to the roof's central platform for the ritual."
+      },
+      "done": {
+        "type": "timer",
+        "seconds": 6
+      }
+    }
+  ]
+}
