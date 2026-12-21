@@ -2,8 +2,8 @@
 # 表由同目录 extract_blades.py 在整合包上生成。
 """Generate assets/slashblade_sendims/blade_vfx/blades.json from the instance blade table.
 
-Rule (author, 2026-12-09): early blades keep the original effects = blades first seen in 0.1 recipes,
-plus 1.x (or recipe-less) blades whose definition has no default enchantment.
+All registered NamedBlades get a style, including early and unenchanted blades.
+New IDs without a deliberate choice are reported before writing the output.
 
 Usage: python3 gen_blades.py <blade_vfx_table.tsv> <out blades.json> [blade_shapes.tsv]
 The optional shapes file (from measure_shapes.py) adds each blade's trail shape: edge (where the cutting edge
@@ -12,12 +12,53 @@ starts along the blade, from the hilt end) and trail (how much of the edge the t
 import json, sys
 rows = [l.rstrip('\n').split('\t') for l in open(sys.argv[1], encoding='utf-8')]
 
-def excluded(r):
-    st, n = r[3], int(r[5])
-    return st == '1' or (st in ('2', '-') and n == 0)
-
 # style, primary, secondary (None = style default / blade summon colour)
 S = {
+ # Early recipes and loot. Pair the warm edge with the material/flower colour.
+ 'pseudoedge_break_dawn:kumasakura': ('sakura', 'FFD1DA', 'C74465'),
+ 'slashblade:tofu_diamond_plus': ('frost', 'F0FFF6', '42CEC8'),
+ # Last Smith
+ 'last_smith:bamboo_top': ('wind', 'DDEF9E', '808C3F'),
+ 'last_smith:eievui': ('life', 'FFE1A6', 'A26039'),
+ 'last_smith:kusabimaru': ('steel', 'E1E7EB', '834431'),
+ 'last_smith:nagasada': ('sakura', 'FFABCB', '81284D'),
+ 'last_smith:slashblade': ('steel', 'C5D6EF', '445278'),
+ 'last_smith:sweapon': ('steel', 'E6D0AA', '695048'),
+ # Rodai materials and moonlit Yasha
+ 'sjap_adder:rodai_cold': ('frost', 'BDFAFF', '4F93C0'),
+ 'sjap_adder:rodai_fire': ('flame', 'FFB77C', 'DA3618'),
+ 'sjap_adder:rodai_glaze': ('prism', '69DCFF', '464ACA'),
+ 'sjap_adder:rodai_green': ('life', 'A6F6AE', '14694F'),
+ 'sjap_adder:rodai_metal_wood': ('jade', 'D5F5BE', '547455'),
+ 'sjap_adder:rodai_steel': ('steel', 'B6DBEF', '323943'),
+ 'sjap_adder:sliver_yasha': ('moon', 'E1EDF8', '777AB6'),
+ 'sjap_adder:sliver_yasha_true': ('moon', 'EEE2FF', '6241AD'),
+ 'slashblade:rodai_wooden': ('wind', 'ECD198', '886140'),
+ 'slashblade:rodai_stone': ('steel', 'C4C7BA', '575F65'),
+ 'slashblade:rodai_iron': ('steel', 'E0F2FC', '6B8199'),
+ 'slashblade:rodai_diamond': ('frost', '93FFEF', '1699BA'),
+ 'slashblade:rodai_netherite': ('shadow', 'E8C4CB', '422B3E'),
+ # Agito, from rust to the unsealed blade
+ 'slashblade:agito_rust': ('steel', 'D9A47E', '684336'),
+ 'slashblade:agito': ('steel', 'FFCC91', '8A3728'),
+ 'slashblade:orotiagito_rust': ('shadow', 'DC9E77', '502A27'),
+ 'slashblade:orotiagito_sealed': ('shadow', 'EEB6AA', '571936'),
+ 'slashblade:orotiagito': ('cursed', 'FF7158', '55101B'),
+ 'slashblade:sabigatana': ('steel', 'D6AB88', '7F4F33'),
+ 'slashblade:diamond_sword': ('prism', '9BFFF5', '1AA3C6'),
+ 'slashblade:doutanuki': ('steel', 'DFEAF2', '384763'),
+ 'slashblade:muramasa': ('blood', 'FF6278', '640D32'),
+ 'slashblade:nameless_faded': ('shadow', 'B7C6D2', '495265'),
+ 'slashblade:robin': ('moon', 'E2BEFF', '804DC3'),
+ 'slashblade:ruby': ('blood', 'FF4869', '820C36'),
+ 'slashblade:witch_broom': ('void', 'CC99FF', '613480'),
+ 'slashblade:yasha': ('shadow', 'D6ABED', '412453'),
+ 'slashblade:yasha_true': ('cursed', 'FF67A5', '430D42'),
+ 'slashblade:yiran': ('sakura', 'FFD4EA', 'CD649A'),
+ 'slashblade_addon:frost_wolf': ('frost', 'DCF8FF', '639BF0'),
+ 'slashblade_addon:katana': ('steel', 'C9E8F2', '4F6886'),
+ 'slashblade_addon:tachi': ('steel', 'F9E5B5', '996027'),
+ 'slashblade_addon:toyako': ('wind', 'F6DDA5', '9E6A3D'),
  # 1.x
  'blades_derby:uma_black': ('shadow', None, None), 'blades_derby:uma_hishi': ('steel', '6FB8FF', None),
  'blades_derby:uma_odachi_halo': ('holy', None, None), 'blades_derby:uma_odachi_haru': ('sakura', None, None),
@@ -103,6 +144,32 @@ S = {
 }
 YAKU = {'ryuuiisou': ('jade', '3FCF7A', '0E4A2A'), 'daisangen': ('jade', None, 'B8222A')}
 
+# Confluence follows its own loot and crafting progression. Keep its original
+# effect tiers and palettes even when a blade is also referenced by later recipes.
+CONFLUENCE = {
+    'slashblade_sendims:cf_bee_keeper': ('life', 1),
+    'slashblade_sendims:cf_blade_of_grass': ('life', 1),
+    'slashblade_sendims:cf_blood_butcherer': ('blood', 1),
+    'slashblade_sendims:cf_breaker_blade': ('steel', 1),
+    'slashblade_sendims:cf_excalibur': ('holy', 2),
+    'slashblade_sendims:cf_lights_bane': ('shadow', 1),
+    'slashblade_sendims:cf_muramasa': ('water', 1),
+    'slashblade_sendims:cf_nights_edge': ('shadow', 1),
+    'slashblade_sendims:cf_phaseblade': ('tech', 1),
+    'slashblade_sendims:cf_phasesaber': ('prism', 2),
+    'slashblade_sendims:cf_starfury': ('holy', 1),
+    'slashblade_sendims:cf_terra_blade': ('jade', 2),
+    'slashblade_sendims:cf_true_excalibur': ('holy', 2),
+    'slashblade_sendims:cf_true_nights_edge': ('cursed', 2),
+    'slashblade_sendims:cf_volcano': ('flame', 1),
+}
+
+# Broken definitions use the original blade's translation key in SlashBlade.
+ALIASES = {
+    'slashblade:sabigatana_broken': 'slashblade:sabigatana',
+    'slashblade:yamato_broken': 'slashblade:yamato',
+}
+
 def col(v):
     try:
         c = int(v) & 0xFFFFFF
@@ -122,7 +189,16 @@ if len(sys.argv) > 3:
 out, missing = {}, []
 for r in rows:
     bid = r[0]
-    if excluded(r):
+    if bid in ALIASES:
+        continue
+    if bid in CONFLUENCE:
+        style_id, stage = CONFLUENCE[bid]
+        e = {'style': style_id, 'stage': stage}
+        if bid == 'slashblade_sendims:cf_starfury':
+            e.update(primary='#F2C14E', secondary='#F266A6')
+        if bid in shapes:
+            e['edge'], e['trail'] = shapes[bid]
+        out[bid] = e
         continue
     if bid.startswith('slashblade_sendims:yakuman_'):
         style = YAKU.get(bid.split('yakuman_')[1], ('jade', None, None))
@@ -145,6 +221,9 @@ for r in rows:
     out[bid] = e
 if missing:
     print('MISSING', missing); sys.exit(1)
+for bid, canonical in ALIASES.items():
+    if any(r[0] == bid for r in rows):
+        out[bid] = out[canonical].copy()
 json.dump({'_comment': 'Blade VFX styles. Blades not listed keep SlashBlade\'s original slash and hit effects.',
            'blades': dict(sorted(out.items()))}, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 from collections import Counter

@@ -34,9 +34,10 @@ assets/pseudoedge_break_dawn/model/pseudo/named/pseudosword/sword/sword.obj	328.
 assets/pseudoedge_break_dawn/model/pseudo/named/pseudosword/vitex/vitex.obj	335.8	0.25	fix	9.5	0.038	0.78	pseudoedge_break_dawn:vitex
 assets/pseudoedge_break_dawn/model/pseudo/named/pseudosword/xblades/xblades.obj	334.8	0.25	auto	9.5	0.038	0.78	pseudoedge_break_dawn:xblades
 assets/redtassel/model/katana/redtassel_blade.obj	395.9	0.22	fix	14.8	0.048	0.82	redtassel:redtassel_slashblade
+assets/sdbf/model/confluence_blades/cf_starfury.obj	295.6	0.25	default	55.4	0.25	1.0	slashblade_sendims:cf_starfury
 assets/sdbf/model/damnation/damnation.obj	363.2	0.3	fix	31.8	0.125	1.0	slashblade_sendims:greatsword_of_damnation_final
 assets/sdbf/model/damnation/greatsword.obj	342.2	0.25	fix	18.8	0.073	0.92	slashblade:greatsword_of_damnation_full
-assets/sdbf/model/nameless/nameless_faded.obj	328.0	0.25	auto	11.1	0.045	0.81	slashblade:nameless_faded
+assets/sdbf/model/nameless/nameless_faded.obj	331.9	0.281	auto	36.2	0.152	1.0	slashblade:nameless_faded
 assets/sdbf/model/nameless/nameless_judgement.obj	340.3	0.28	fix	21.0	0.086	0.97	slashblade:nameless_judgement
 assets/sdbf/model/nameless/nameless_king.obj	335.9	0.25	auto	15.0	0.06	0.87	slashblade:nameless_king
 assets/sdbf/model/nameless/nameless_lone.obj	332.1	0.281	auto	12.3	0.051	0.83	slashblade:nameless_lone

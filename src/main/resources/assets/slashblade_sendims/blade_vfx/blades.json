@@ -89,12 +89,28 @@
    "edge": 0.25,
    "trail": 0.78
   },
+  "last_smith:bamboo_top": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#DDEF9E",
+   "secondary": "#808C3F",
+   "edge": 0.25,
+   "trail": 0.78
+  },
   "last_smith:bunshi": {
    "style": "sakura",
    "stage": 4,
    "primary": "#FFB7C5",
    "edge": 0.25,
    "trail": 0.76
+  },
+  "last_smith:eievui": {
+   "style": "life",
+   "stage": 2,
+   "primary": "#FFE1A6",
+   "secondary": "#A26039",
+   "edge": 0.219,
+   "trail": 0.78
   },
   "last_smith:evil_kataware": {
    "style": "cursed",
@@ -160,12 +176,28 @@
    "edge": 0.25,
    "trail": 0.81
   },
+  "last_smith:kusabimaru": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#E1E7EB",
+   "secondary": "#834431",
+   "edge": 0.25,
+   "trail": 0.78
+  },
   "last_smith:muramasa_kagura": {
    "style": "cursed",
    "stage": 3,
    "primary": "#C070FF",
    "edge": 0.234,
    "trail": 0.77
+  },
+  "last_smith:nagasada": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFABCB",
+   "secondary": "#81284D",
+   "edge": 0.25,
+   "trail": 0.78
   },
   "last_smith:nameless_odachi": {
    "style": "steel",
@@ -221,6 +253,22 @@
    "primary": "#E8EEF5",
    "edge": 0.25,
    "trail": 0.78
+  },
+  "last_smith:slashblade": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#C5D6EF",
+   "secondary": "#445278",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "last_smith:sweapon": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#E6D0AA",
+   "secondary": "#695048",
+   "edge": 0.391,
+   "trail": 0.91
   },
   "last_smith:uma_cafe": {
    "style": "shadow",
@@ -327,6 +375,14 @@
    "primary": "#FF0000",
    "edge": 0.25,
    "trail": 0.78
+  },
+  "pseudoedge_break_dawn:kumasakura": {
+   "style": "sakura",
+   "stage": 1,
+   "primary": "#FFD1DA",
+   "secondary": "#C74465",
+   "edge": 0.281,
+   "trail": 0.84
   },
   "pseudoedge_break_dawn:latent": {
    "style": "moon",
@@ -567,6 +623,70 @@
    "edge": 0.344,
    "trail": 0.74
   },
+  "sjap_adder:rodai_cold": {
+   "style": "frost",
+   "stage": 2,
+   "primary": "#BDFAFF",
+   "secondary": "#4F93C0",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rodai_fire": {
+   "style": "flame",
+   "stage": 2,
+   "primary": "#FFB77C",
+   "secondary": "#DA3618",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rodai_glaze": {
+   "style": "prism",
+   "stage": 2,
+   "primary": "#69DCFF",
+   "secondary": "#464ACA",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rodai_green": {
+   "style": "life",
+   "stage": 2,
+   "primary": "#A6F6AE",
+   "secondary": "#14694F",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rodai_metal_wood": {
+   "style": "jade",
+   "stage": 2,
+   "primary": "#D5F5BE",
+   "secondary": "#547455",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:rodai_steel": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#B6DBEF",
+   "secondary": "#323943",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "sjap_adder:sliver_yasha": {
+   "style": "moon",
+   "stage": 2,
+   "primary": "#E1EDF8",
+   "secondary": "#777AB6",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "sjap_adder:sliver_yasha_true": {
+   "style": "moon",
+   "stage": 2,
+   "primary": "#EEE2FF",
+   "secondary": "#6241AD",
+   "edge": 0.234,
+   "trail": 0.77
+  },
   "sjap_adder:toyoko": {
    "style": "sakura",
    "stage": 3,
@@ -578,6 +698,22 @@
    "style": "holy",
    "stage": 2,
    "primary": "#FFFFFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:agito": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#FFCC91",
+   "secondary": "#8A3728",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:agito_rust": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#D9A47E",
+   "secondary": "#684336",
    "edge": 0.25,
    "trail": 0.78
   },
@@ -602,6 +738,14 @@
    "edge": 0.188,
    "trail": 0.73
   },
+  "slashblade:diamond_sword": {
+   "style": "prism",
+   "stage": 2,
+   "primary": "#9BFFF5",
+   "secondary": "#1AA3C6",
+   "edge": 0.25,
+   "trail": 1.0
+  },
   "slashblade:dissociator": {
    "style": "tech",
    "stage": 3,
@@ -615,6 +759,14 @@
    "primary": "#6AE5E5",
    "edge": 0.281,
    "trail": 0.79
+  },
+  "slashblade:doutanuki": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#DFEAF2",
+   "secondary": "#384763",
+   "edge": 0.25,
+   "trail": 0.78
   },
   "slashblade:egg_lan": {
    "style": "fox",
@@ -715,6 +867,22 @@
    "edge": 0.281,
    "trail": 0.79
   },
+  "slashblade:muramasa": {
+   "style": "blood",
+   "stage": 2,
+   "primary": "#FF6278",
+   "secondary": "#640D32",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:nameless_faded": {
+   "style": "shadow",
+   "stage": 2,
+   "primary": "#B7C6D2",
+   "secondary": "#495265",
+   "edge": 0.281,
+   "trail": 1.0
+  },
   "slashblade:nameless_judgement": {
    "style": "holy",
    "stage": 4,
@@ -743,6 +911,30 @@
    "edge": 0.2,
    "trail": 0.86
   },
+  "slashblade:orotiagito": {
+   "style": "cursed",
+   "stage": 2,
+   "primary": "#FF7158",
+   "secondary": "#55101B",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:orotiagito_rust": {
+   "style": "shadow",
+   "stage": 2,
+   "primary": "#DC9E77",
+   "secondary": "#502A27",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:orotiagito_sealed": {
+   "style": "shadow",
+   "stage": 2,
+   "primary": "#EEB6AA",
+   "secondary": "#571936",
+   "edge": 0.25,
+   "trail": 0.78
+  },
   "slashblade:red_blade_black_soul": {
    "style": "cursed",
    "stage": 4,
@@ -764,10 +956,66 @@
    "edge": 0.281,
    "trail": 0.79
   },
+  "slashblade:robin": {
+   "style": "moon",
+   "stage": 2,
+   "primary": "#E2BEFF",
+   "secondary": "#804DC3",
+   "edge": 0.078,
+   "trail": 0.77
+  },
+  "slashblade:rodai_diamond": {
+   "style": "frost",
+   "stage": 2,
+   "primary": "#93FFEF",
+   "secondary": "#1699BA",
+   "edge": 0.25,
+   "trail": 0.78
+  },
   "slashblade:rodai_golden": {
    "style": "holy",
    "stage": 5,
    "primary": "#FFD84A",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:rodai_iron": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#E0F2FC",
+   "secondary": "#6B8199",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:rodai_netherite": {
+   "style": "shadow",
+   "stage": 2,
+   "primary": "#E8C4CB",
+   "secondary": "#422B3E",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:rodai_stone": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#C4C7BA",
+   "secondary": "#575F65",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:rodai_wooden": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#ECD198",
+   "secondary": "#886140",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:ruby": {
+   "style": "blood",
+   "stage": 2,
+   "primary": "#FF4869",
+   "secondary": "#820C36",
    "edge": 0.25,
    "trail": 0.78
   },
@@ -777,6 +1025,22 @@
    "primary": "#DC7CE5",
    "edge": 0.3,
    "trail": 0.92
+  },
+  "slashblade:sabigatana": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#D6AB88",
+   "secondary": "#7F4F33",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:sabigatana_broken": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#D6AB88",
+   "secondary": "#7F4F33",
+   "edge": 0.25,
+   "trail": 0.78
   },
   "slashblade:sange": {
    "style": "sakura",
@@ -820,6 +1084,14 @@
    "edge": 0.25,
    "trail": 0.78
   },
+  "slashblade:tofu_diamond_plus": {
+   "style": "frost",
+   "stage": 1,
+   "primary": "#F0FFF6",
+   "secondary": "#42CEC8",
+   "edge": 0.25,
+   "trail": 0.78
+  },
   "slashblade:wakizashi": {
    "style": "steel",
    "stage": 4,
@@ -834,12 +1106,51 @@
    "edge": 0.3,
    "trail": 0.83
   },
+  "slashblade:witch_broom": {
+   "style": "void",
+   "stage": 2,
+   "primary": "#CC99FF",
+   "secondary": "#613480",
+   "edge": 0.141,
+   "trail": 0.74
+  },
   "slashblade:yamato": {
    "style": "void",
    "stage": 3,
    "primary": "#6E8BFF",
    "edge": 0.25,
    "trail": 0.78
+  },
+  "slashblade:yamato_broken": {
+   "style": "void",
+   "stage": 3,
+   "primary": "#6E8BFF",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade:yasha": {
+   "style": "shadow",
+   "stage": 2,
+   "primary": "#D6ABED",
+   "secondary": "#412453",
+   "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade:yasha_true": {
+   "style": "cursed",
+   "stage": 2,
+   "primary": "#FF67A5",
+   "secondary": "#430D42",
+   "edge": 0.234,
+   "trail": 0.77
+  },
+  "slashblade:yiran": {
+   "style": "sakura",
+   "stage": 2,
+   "primary": "#FFD4EA",
+   "secondary": "#CD649A",
+   "edge": 0.25,
+   "trail": 1.0
   },
   "slashblade:yuzukitukumo": {
    "style": "moon",
@@ -878,6 +1189,14 @@
    "stage": 2,
    "primary": "#7CFF6B",
    "edge": 0.2,
+   "trail": 0.81
+  },
+  "slashblade_addon:frost_wolf": {
+   "style": "frost",
+   "stage": 2,
+   "primary": "#DCF8FF",
+   "secondary": "#639BF0",
+   "edge": 0.422,
    "trail": 0.81
   },
   "slashblade_addon:frosty_cherry": {
@@ -923,6 +1242,14 @@
    "style": "water",
    "stage": 4,
    "edge": 0.234,
+   "trail": 0.78
+  },
+  "slashblade_addon:katana": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#C9E8F2",
+   "secondary": "#4F6886",
+   "edge": 0.25,
    "trail": 0.78
   },
   "slashblade_addon:kirisaya": {
@@ -982,12 +1309,54 @@
    "edge": 0.25,
    "trail": 0.78
   },
+  "slashblade_addon:tachi": {
+   "style": "steel",
+   "stage": 2,
+   "primary": "#F9E5B5",
+   "secondary": "#996027",
+   "edge": 0.25,
+   "trail": 0.78
+  },
+  "slashblade_addon:tboen": {
+   "style": "moon",
+   "stage": 2,
+   "primary": "#9FE7FF",
+   "edge": 0.422,
+   "trail": 1.0
+  },
   "slashblade_addon:terra_blade": {
    "style": "life",
    "stage": 3,
    "primary": "#35C611",
    "edge": 0.34,
    "trail": 1.0
+  },
+  "slashblade_addon:toyako": {
+   "style": "wind",
+   "stage": 2,
+   "primary": "#F6DDA5",
+   "secondary": "#9E6A3D",
+   "edge": 0.25,
+   "trail": 0.8
+  },
+  "slashblade_addon:wanderer": {
+   "style": "wind",
+   "stage": 2,
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "slashblade_addon:wanderer_hf": {
+   "style": "tech",
+   "stage": 2,
+   "primary": "#5CFFD8",
+   "edge": 0.25,
+   "trail": 0.84
+  },
+  "slashblade_addon:yukari": {
+   "style": "moon",
+   "stage": 2,
+   "edge": 0.219,
+   "trail": 0.78
   },
   "slashblade_sendims:caliburn": {
    "style": "holy",
@@ -1035,6 +1404,14 @@
   "slashblade_sendims:cf_phasesaber": {
    "style": "prism",
    "stage": 2
+  },
+  "slashblade_sendims:cf_starfury": {
+   "style": "holy",
+   "stage": 1,
+   "primary": "#F2C14E",
+   "secondary": "#F266A6",
+   "edge": 0.25,
+   "trail": 1.0
   },
   "slashblade_sendims:cf_terra_blade": {
    "style": "jade",

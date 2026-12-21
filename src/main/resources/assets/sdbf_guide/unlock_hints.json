@@ -638,5 +638,9 @@
   "sdbf:jei_nearby": [
     "完成「搜索附近容器」，或在指南手册中读完该指南。",
     "Finish Searching Nearby Containers in practice or read it to the end in the handbook."
+  ],
+  "kubejs:map_teleport_powder": [
+    "获得任意结构羽毛笔，随「使用结构羽毛笔」一同解锁。",
+    "Obtain any Structure Quill to unlock this alongside Using the Structure Quill."
   ]
 }

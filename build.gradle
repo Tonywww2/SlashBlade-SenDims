@@ -460,3 +460,5 @@ tasks.withType(JavaCompile).configureEach {
 tasks.withType(net.minecraftforge.gradle.userdev.tasks.RenameJarInPlace).configureEach {
     useArgsFile()
 }
+
+apply from: 'pack-mixins.gradle'

@@ -103,7 +103,7 @@ public abstract class MixinRefineHandler {
                                     }
                                     slashBlade_SenDims$addRefineProudSoul(state, materialCost * 75L);
 
-                                    result.setDamageValue(result.getDamageValue() - Math.max(result.getDamageValue(), materialCost * Math.max(1, level / 2)));
+                                    result.setDamageValue(Math.max(0, result.getDamageValue() - materialCost * Math.max(1, level / 2)));
                                     result.getOrCreateTag().put("bladeState", state.serializeNBT());
                                 }
 
@@ -119,4 +119,3 @@ public abstract class MixinRefineHandler {
         ci.cancel();
     }
 }
-

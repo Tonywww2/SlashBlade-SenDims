@@ -343,5 +343,12 @@
   "sdbf_guide.card.back": "上一步",
   "sdbf_guide.card.next": "下一步",
   "sdbf_guide.card.finish": "完成",
-  "sdbf_guide.card.close": "退出指南"
+  "sdbf_guide.card.close": "退出指南",
+  "sdbf_guide.ponder.map_teleport.header": "地图传送仪式",
+  "sdbf_guide.ponder.map_teleport.text_1": "目标超过 3000 格时，需要用仪式传送。先用 9 块 [石砖] 铺满 3×3 的底座。",
+  "sdbf_guide.ponder.map_teleport.text_2": "在正中央的石砖上再放 1 块 [雕纹石砖]，下方的石砖要保留。",
+  "sdbf_guide.ponder.map_teleport.text_3": "进入地图所标记的维度，主手拿 [结构羽毛笔] 生成的 [地图]。普通地图没有传送目标。",
+  "sdbf_guide.ponder.map_teleport.text_4": "副手拿 [地图传送粉]。用末影珍珠、耀魂碎片、荧石粉和红石粉各 1 份无序合成。",
+  "sdbf_guide.ponder.map_teleport.text_5": "站直并 [右键] 顶部的 [雕纹石砖] 启动仪式。潜行右键只会预览。",
+  "sdbf_guide.ponder.map_teleport.text_6": "蓄能约 2 秒，保持双手物品不变，留在核心 6 格内。成功后消耗 1 份粉，地图和祭坛都能再用。"
 }

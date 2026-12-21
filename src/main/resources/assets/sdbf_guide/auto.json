@@ -1861,21 +1861,23 @@
     "target": "sdbf:structure_quill",
     "ponder": false,
     "attached": false,
-    "related": [],
+    "related": [
+      160
+    ],
     "items": [
       "slashblade_sendims:structure_quill"
     ],
     "zh": [
       "使用结构羽毛笔",
-      "看说明确认目标结构并进入对应维度，手持 [结构羽毛笔] 对空按 [右键] 搜索，成功后会替换为标记 [地图]。"
+      "用 [结构羽毛笔] 定位结构，查看地图上的水平距离，选择直接传送、使用 [末影珍珠] 或搭建地图传送仪式。"
     ],
     "en": [
       "Using the Structure Quill",
-      "Enter your target structure's dimension, hold the [Structure Quill], and [Right-Click] air to turn it into a marked [Map]."
+      "Locate a structure with a [Structure Quill]. Check the map distance to choose direct travel, an [Ender Pearl] or a map teleportation ritual."
     ],
     "group": 3,
     "order": 84,
-    "steps": 4,
+    "steps": 7,
     "manual": false,
     "confirm": false
   },
@@ -3573,6 +3575,27 @@
     "group": 1,
     "order": 159,
     "steps": 5,
+    "manual": true,
+    "confirm": false
+  },
+  {
+    "index": 160,
+    "target": "kubejs:map_teleport_powder",
+    "ponder": true,
+    "attached": true,
+    "related": [],
+    "items": [],
+    "zh": [
+      "地图传送仪式",
+      "铺设 3×3 的 [石砖] 底座，用 [地图] 和 [地图传送粉] 激活中央的 [雕纹石砖]，前往远处的结构。"
+    ],
+    "en": [
+      "Map Teleportation Ritual",
+      "Build a 3×3 [Stone Bricks] base and activate the [Chiseled Stone Bricks] on top with a [Map] and [Map Teleport Powder]."
+    ],
+    "group": 3,
+    "order": 160,
+    "steps": 6,
     "manual": true,
     "confirm": false
   }

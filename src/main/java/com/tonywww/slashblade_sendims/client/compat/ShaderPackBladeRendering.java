@@ -39,6 +39,15 @@ public final class ShaderPackBladeRendering {
         return new PlainVertexConsumer(consumer);
     }
 
+    public static volatile boolean sdbfDisableHandBatching;
+    public static volatile boolean sdbfDisableWorldBatching;
+    public static volatile boolean sdbfDisablePackedVertices;
+    public static volatile boolean sdbfDisableShadowPacking;
+
+    public static VertexConsumer unwrap(VertexConsumer sink) {
+        return sink instanceof PlainVertexConsumer wrapped ? wrapped.delegate : sink;
+    }
+
     private static boolean shaderPackInUse() {
         if (!initialized) {
             initialized = true;

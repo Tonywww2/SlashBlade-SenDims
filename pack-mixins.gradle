@@ -1,0 +1,43 @@
+// These mixins use the exact SRG signatures shipped in the Forge 47.4.28 distribution.
+// No patched mod jars, generated classes or launcher transformers are needed at runtime.
+def prismHome = providers.gradleProperty('sdbfPrismDir').getOrElse(System.getenv('APPDATA') + '/PrismLauncher')
+def instance = file(providers.gradleProperty('sdbfPackDir').getOrElse(prismHome + '/instances/SenDimsBanForges/minecraft'))
+def libsRoot = file(prismHome + '/libraries')
+def modules = fileTree(new File(instance,'mods')) {
+    include '*.jar'
+    exclude 'slashblade_sendims-*.jar', 'hotai-*.jar'
+}
+def forgeGame = files(new File(libsRoot,'net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-client.jar'),
+        new File(libsRoot,'net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar'),
+        new File(libsRoot,'net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-universal.jar'))
+def nested = tasks.register('extractPackLibraries', Sync) {
+    from({ modules.matching { include 'thermal_foundation-*.jar','ConfluenceOtherworld-*.jar','cofh_core-*.jar','alltheleaks-*.jar' }.collect { zipTree(it) } })
+    include 'META-INF/jarjar/*thermal_core*.jar', 'META-INF/jarjar/*confluence_magic_lib*.jar',
+            'META-INF/jarjar/*cofh*.jar','META-INF/jarjar/*Port*.jar', 'META-INF/jarjar/mixinsquared-forge-*.jar'
+    into layout.buildDirectory.dir('pack-libraries')
+}
+// AllTheLeaks ships the MixinSquared API inside its nested Forge adapter.
+def squared = tasks.register('extractPackMixinApi', Sync) {
+    dependsOn nested
+    from({ fileTree(layout.buildDirectory.dir('pack-libraries')) {
+        include '**/mixinsquared-forge-*.jar'
+    }.collect { zipTree(it) } })
+    include 'META-INF/jars/MixinSquared-*.jar'
+    into layout.buildDirectory.dir('pack-mixin-api')
+}
+def packClasses = tasks.register('compilePackMixins', JavaCompile) {
+    dependsOn squared, tasks.named('compileJava')
+    source 'src/pack/java'
+    classpath = forgeGame + fileTree(layout.buildDirectory.dir('pack-mixin-api')) { include '**/*.jar' } +
+             fileTree(layout.buildDirectory.dir('pack-libraries')) { include '**/*.jar' } +
+            modules + files(tasks.named('compileJava').flatMap { it.destinationDirectory }) + sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('classes/java/pack')
+    options.compilerArgs += ['-proc:none']
+    options.encoding = 'UTF-8'
+    options.release = 17
+    doFirst {
+        if (!instance.isDirectory() || !forgeGame.files.every { it.isFile() })
+            throw new GradleException('Provide the pack and Prism libraries using -PsdbfPackDir and -PsdbfPrismDir')
+    }
+}
+tasks.named('jar') { from(packClasses) }

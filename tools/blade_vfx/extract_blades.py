@@ -1,8 +1,10 @@
-# 用法：python extract_blades.py（在设备上，整合包实例挂在 ~/mnt/minecraft）
+# 用法：python extract_blades.py <minecraft> [blade_vfx_table.tsv]
 # 读全部模组 JAR 与 kubejs/data 的具名刀定义、zh_cn 名称和 kubejs 配方脚本，输出整合包 docs/archive/blade_vfx_table.tsv：
 # ID、名称、来源、首次出现阶段、所在脚本、默认附魔数、附魔、SA、SE、召唤剑颜色、模型、贴图、基础攻击。
 import json, os, re, zipfile, glob, sys
-MC = os.path.expanduser('~/mnt/minecraft')
+from pathlib import Path
+MC = Path(sys.argv[1] if len(sys.argv) > 1 else '~/mnt/minecraft').expanduser().resolve().as_posix()
+OUTPUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(MC) / 'docs/archive/blade_vfx_table.tsv'
 blades = {}   # id -> dict(src, json)
 lang = {}
 def load_lang(text):
@@ -11,29 +13,25 @@ def load_lang(text):
         lang.update({k: v for k, v in d.items() if isinstance(v, str)})
     except Exception as e:
         pass
-for jar in glob.glob(MC + '/mods/*.jar'):
+for jar in sorted(glob.glob(MC + '/mods/*.jar')):
     try:
         z = zipfile.ZipFile(jar)
-    except Exception:
-        continue
+    except zipfile.BadZipFile as error:
+        raise ValueError(f'Invalid mod JAR: {jar}') from error
     for n in z.namelist():
         m = re.match(r'data/([^/]+)/slashblade/named_blades/(.+)\.json$', n)
         if m:
-            try:
-                blades.setdefault(m.group(1) + ':' + m.group(2), {})['jar'] = json.loads(z.read(n).decode('utf-8', 'ignore'))
-            except Exception:
-                pass
+            blades.setdefault(m.group(1) + ':' + m.group(2), {})['jar'] = json.loads(z.read(n).decode('utf-8-sig'))
         if re.match(r'assets/[^/]+/lang/zh_cn\.json$', n):
             load_lang(z.read(n).decode('utf-8', 'ignore'))
+    z.close()
 for f in glob.glob(MC + '/kubejs/assets/*/lang/zh_cn.json'):
     load_lang(open(f, encoding='utf-8').read())
-for f in glob.glob(MC + '/kubejs/data/*/slashblade/named_blades/*.json'):
-    ns = f.split('/kubejs/data/')[1].split('/')[0]
-    bid = ns + ':' + os.path.basename(f)[:-5]
-    try:
-        blades.setdefault(bid, {})['kjs'] = json.load(open(f, encoding='utf-8'))
-    except Exception as e:
-        print('ERR', f, e, file=sys.stderr)
+data = Path(MC) / 'kubejs/data'
+for f in data.glob('*/slashblade/named_blades/**/*.json'):
+    rel = f.relative_to(data)
+    bid = rel.parts[0] + ':' + Path(*rel.parts[3:]).with_suffix('').as_posix()
+    blades.setdefault(bid, {})['kjs'] = json.loads(f.read_text(encoding='utf-8-sig'))
 # stage from recipe scripts
 order = []
 rdir = MC + '/kubejs/server_scripts/recipes/'
@@ -57,13 +55,12 @@ for bid in sorted(blades):
     props = d.get('properties', {})
     render = d.get('render', {})
     ench = [e.get('id', '') + '*' + str(e.get('lvl', '')) for e in d.get('enchantments', [])]
-    ns, path = bid.split(':')
-    name = lang.get('item.%s.%s' % (ns, path), '')
+    name = lang.get('item.' + d.get('name', bid).replace(':', '.'), '')
     st = stage_of.get(bid)
     out.append('\t'.join([bid, name, 'kjs' if 'kjs' in blades[bid] else 'jar', str(st[0]) if st else '-', st[1] if st else '-',
         str(len(ench)), ','.join(ench), props.get('slash_art', ''), ','.join(props.get('special_effects', [])),
         str(render.get('summon_sword_color', render.get('color', ''))), render.get('model', ''), render.get('texture', ''),
         str(props.get('attack_base', ''))]))
-os.makedirs(MC + '/docs/archive', exist_ok=True)
-open(MC + '/docs/archive/blade_vfx_table.tsv', 'w', encoding='utf-8').write('\n'.join(out))
+OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+OUTPUT.write_bytes(('\n'.join(out) + '\n').encode('utf-8'))
 print(len(out))

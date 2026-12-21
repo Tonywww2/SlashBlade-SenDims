@@ -343,5 +343,12 @@
   "sdbf_guide.card.back": "Back",
   "sdbf_guide.card.next": "Next",
   "sdbf_guide.card.finish": "Finish",
-  "sdbf_guide.card.close": "Exit guide"
+  "sdbf_guide.card.close": "Exit guide",
+  "sdbf_guide.ponder.map_teleport.header": "Map Teleportation Ritual",
+  "sdbf_guide.ponder.map_teleport.text_1": "Beyond 3,000 blocks, travel by ritual. Lay nine [Stone Bricks] in a solid 3×3 square.",
+  "sdbf_guide.ponder.map_teleport.text_2": "Place one [Chiseled Stone Bricks] block on top of the middle brick. Keep the brick underneath.",
+  "sdbf_guide.ponder.map_teleport.text_3": "In the target dimension, hold the [Map] made by the [Structure Quill] in your main hand. Ordinary maps have no destination.",
+  "sdbf_guide.ponder.map_teleport.text_4": "Hold [Map Teleport Powder] in your offhand. Craft it in any order with an Ender Pearl, a Proud Soul, Glowstone Dust and Redstone Dust.",
+  "sdbf_guide.ponder.map_teleport.text_5": "Stand upright and [Right-Click] the [Chiseled Stone Bricks] to start. Sneak-clicking only shows a preview.",
+  "sdbf_guide.ponder.map_teleport.text_6": "Stay within 6 blocks and keep both items in hand for about 2 seconds. A successful trip uses one powder. Reuse the map and altar."
 }

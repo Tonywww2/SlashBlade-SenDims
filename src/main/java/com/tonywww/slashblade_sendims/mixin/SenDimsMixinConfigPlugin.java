@@ -25,7 +25,7 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
             return false;
         }
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        if (mixinClassName.endsWith(".SketchViewportMixin")
+        if ((mixinClassName.endsWith(".SketchViewportMixin") || mixinClassName.endsWith(".OpalLightStageMixin"))
                 && classLoader.getResource("com/maxim/resolutionscaler/render/WorldRenderHook.class") == null) {
             return false;
         }
@@ -53,6 +53,7 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
             // Resharped moved the shared render methods to LayerSlashBlade in 1.9.67.
             return false;
         }
+        if (!com.tonywww.slashblade_sendims.compat.port.PackMixinHooks.enabled(mixinClassName, classLoader)) return false;
         String targetResource = targetClassName.replace('.', '/') + ".class";
         return classLoader.getResource(targetResource) != null;
     }
@@ -68,10 +69,12 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        com.tonywww.slashblade_sendims.compat.port.PackMixinHooks.before(mixinClassName, targetClass);
         com.tonywww.slashblade_sendims.compat.InteractionStackBounds.prepare(targetClassName, targetClass, mixinClassName);
     }
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        com.tonywww.slashblade_sendims.compat.port.PackMixinHooks.after(mixinClassName, targetClass);
     }
 }

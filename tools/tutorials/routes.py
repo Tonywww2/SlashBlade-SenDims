@@ -401,3 +401,27 @@ def add_routes(start, put, box, shot, finish):
     shot(gen,"[一级役种发电机] 搭配一组对子可计 1 番，祭坛会产出 [红中]。","A pair in a [Tier 1 Yaku Generator] scores 1 han and yields a [Red Dragon] tile.",icon=mah+"tile_dragon_red")
     shot(altar,"补回 [白板] 再试一次：达到 2 番或更高时，就能产出 [红中之魂]。","Replace the [White Dragon] tile and try again—2 han or higher yields a [Mahjong Red Dragon Soul].",icon=mah+"mahjong_red_dragon_soul",success=True)
     finish()
+
+    start("map_teleport","kubejs:map_teleport_powder","地图传送仪式","Map Teleportation Ritual")
+    base = (1,1,1,3,1,3)
+    box(base,"stone_bricks")
+    put(u,"chiseled_stone_bricks")
+    shot(c,"目标超过 3000 格时，需要用仪式传送。先用 9 块 [石砖] 铺满 3×3 的底座。",
+         "Beyond 3,000 blocks, travel by ritual. Lay nine [Stone Bricks] in a solid 3×3 square.",
+         base,icon="stone_bricks",ticks=110)
+    shot(u,"在正中央的石砖上再放 1 块 [雕纹石砖]，下方的石砖要保留。",
+         "Place one [Chiseled Stone Bricks] block on top of the middle brick. Keep the brick underneath.",
+         u,icon="chiseled_stone_bricks",click="right",turn=45)
+    shot(u,"进入地图所标记的维度，主手拿 [结构羽毛笔] 生成的 [地图]。普通地图没有传送目标。",
+         "In the target dimension, hold the [Map] made by the [Structure Quill] in your main hand. Ordinary maps have no destination.",
+         icon="filled_map",ticks=115)
+    shot(u,"副手拿 [地图传送粉]。用末影珍珠、耀魂碎片、荧石粉和红石粉各 1 份无序合成。",
+         "Hold [Map Teleport Powder] in your offhand. Craft it in any order with an Ender Pearl, a Proud Soul, Glowstone Dust and Redstone Dust.",
+         icon="kubejs:map_teleport_powder",ticks=135)
+    shot(u,"站直并 [右键] 顶部的 [雕纹石砖] 启动仪式。潜行右键只会预览。",
+         "Stand upright and [Right-Click] the [Chiseled Stone Bricks] to start. Sneak-clicking only shows a preview.",
+         icon="filled_map",click="right",turn=-45,ticks=105)
+    shot(u,"蓄能约 2 秒，保持双手物品不变，留在核心 6 格内。成功后消耗 1 份粉，地图和祭坛都能再用。",
+         "Stay within 6 blocks and keep both items in hand for about 2 seconds. A successful trip uses one powder. Reuse the map and altar.",
+         success=True,ticks=135)
+    finish()

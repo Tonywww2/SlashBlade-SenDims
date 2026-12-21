@@ -19,8 +19,8 @@
     {
       "id": "search",
       "text": {
-        "zh_cn": "对空按 [{bind:key.use}] 开始搜索，等待结果期间请把羽毛笔留在身上。",
-        "en_us": "Press [{bind:key.use}] in the air to search and keep the quill in hand until it finishes."
+        "zh_cn": "对空按 [{bind:key.use}] 搜索，等待时把羽毛笔留在身上。若未找到，核对维度和目标结构，换个位置重试。",
+        "en_us": "Press [{bind:key.use}] in the air to search. Keep the quill with you. If the search fails, check the dimension and target, then move and retry."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -44,12 +44,12 @@
     {
       "id": "map",
       "text": {
-        "zh_cn": "搜索成功后，原槽位会替换成 [地图]，拿在手上即可查看目标标记。",
-        "en_us": "When found, a [Map] replaces the quill in that slot—hold it to view the target marker."
+        "zh_cn": "搜索成功后，原槽位会换成 [地图]。查看它的物品提示，确认目标和水平距离。青色高亮的是当前传送方式。",
+        "en_us": "The quill turns into a [Map] in the same slot. Its tooltip shows the target and horizontal distance. The current travel option is highlighted in aqua."
       },
       "prompt": {
-        "zh_cn": "已核对可按 [→] 继续。",
-        "en_us": "Once checked, press [→] to continue."
+        "zh_cn": "主手拿起这张地图，或按 [→] 查看三档传送。",
+        "en_us": "Hold this map in your main hand or press [→] to review the three ranges."
       },
       "done": {
         "type": "any",
@@ -66,14 +66,63 @@
       }
     },
     {
-      "id": "finish",
+      "id": "direct",
       "text": {
-        "zh_cn": "若未搜到，先核对当前维度与结构名称，再移动一段距离重试。",
-        "en_us": "If nothing turns up, verify your dimension and target structure, move elsewhere, and try again."
+        "zh_cn": "[200 格以内]（含 200 格），在目标所在维度，主手拿着这张 [地图]，对空按 [{bind:key.use}] 就能直接传送。",
+        "en_us": "[Up to 200 blocks], hold the quill [Map] in your main hand in the target dimension. Press [{bind:key.use}] in the air to teleport for free."
+      },
+      "prompt": {
+        "zh_cn": "只需阅读，无须实际传送。按 [→] 继续。",
+        "en_us": "You can read on without teleporting. Press [→] to continue."
       },
       "done": {
-        "type": "timer",
-        "seconds": 6
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "pearl",
+      "text": {
+        "zh_cn": "[超过 200 格，至多 3000 格]，主手仍拿 [地图]，副手拿 [末影珍珠]，对空按 [{bind:key.use}]。生存模式下成功传送会消耗 1 颗。",
+        "en_us": "[Over 200 and up to 3,000 blocks], keep the [Map] in your main hand and an [Ender Pearl] in your offhand. Press [{bind:key.use}] in the air. A successful trip uses one pearl in Survival."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 继续。",
+        "en_us": "Press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "ritual",
+      "text": {
+        "zh_cn": "[超过 3000 格]，需要地图传送仪式。用 9 块 [石砖] 铺满 3×3，正中上方放 1 块 [雕纹石砖]。主手拿 [地图]，副手拿 [地图传送粉]，对雕纹石砖按 [{bind:key.use}]。",
+        "en_us": "[Beyond 3,000 blocks], build a 3×3 [Stone Bricks] base and place [Chiseled Stone Bricks] on top of the center. Hold the [Map] in your main hand and [Map Teleport Powder] in your offhand. Press [{bind:key.use}] on the top block."
+      },
+      "prompt": {
+        "zh_cn": "按 [{bind:sdbf_tutorials.auto.open}] 查看「地图传送仪式」思索，或按 [→] 继续。",
+        "en_us": "Press [{bind:sdbf_tutorials.auto.open}] to ponder the ritual or [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      }
+    },
+    {
+      "id": "arrival",
+      "text": {
+        "zh_cn": "三档传送都只能在目标维度内使用。到达时通常保持出发高度，脚下可能悬空。出发前请准备好防摔手段。",
+        "en_us": "All three methods require the target dimension. You usually arrive at your starting height, which can leave you in midair. Prepare for a fall before traveling."
+      },
+      "prompt": {
+        "zh_cn": "按 [→] 结束。",
+        "en_us": "Press [→] to finish."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
       }
     }
   ]

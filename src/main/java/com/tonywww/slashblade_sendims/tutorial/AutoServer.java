@@ -345,9 +345,17 @@ public final class AutoServer {
         status(p, s);
         if (eligible(p, s)) {
             unlock(p, ALL[QUEST_BOOK], true);
-            // Apply newly introduced completion edges for returning players, without repeating unlocked guides.
-            if (onLogin) for (int prerequisite : AFTER_DONE.keySet()) {
-                if (completed(p, prerequisite)) triggerFollowUps(p, prerequisite);
+            if (onLogin) {
+                // A guide already unlocked in an older save may have gained a new Ponder scene.
+                for (Entry entry : ALL) {
+                    if (entry.related().length == 0 || !unlocked(p, entry.index())) continue;
+                    for (int related : entry.related()) {
+                        if (!unlocked(p, related)) unlock(p, ALL[related], true);
+                    }
+                }
+                for (int prerequisite : AFTER_DONE.keySet()) {
+                    if (completed(p, prerequisite)) triggerFollowUps(p, prerequisite);
+                }
             }
             if (!unlocked(p, TWILIGHT_MINOSHROOM) && advancementDone(p, ADV_MAZE)) {
                 unlock(p, ALL[TWILIGHT_MINOSHROOM], true);

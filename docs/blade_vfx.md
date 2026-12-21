@@ -6,10 +6,11 @@
 
 刀表 `assets/slashblade_sendims/blade_vfx/blades.json`，两端都直接从 JAR 类路径读（`BladeVfxTable`），按刀的翻译键 `item.<命名空间>.<路径>` 查。由整合包 `docs/archive/blade_vfx_table.tsv`（刀定义、默认附魔、召唤剑颜色、配方首次出现的阶段）生成，生成脚本的规则：
 
-- 初期刀不在表里、保持原效果：0.1 配方里首次出现的刀，以及 1.x（或没有配方）且没有默认附魔的刀（作者 2026-12-09）。
-- 表里 185 把（其中汇流系列 14 把是 2026-12-09 P9c 手工加入的，不在整合包的 tsv 里；星怒属于 0.1 初期刀，不加），每把一个风格与可选的主色、副色（缺省时用召唤剑颜色，黑、白、默认蓝除外），`stage` 为首次出现的大阶段（`9`→5，无配方→2），SA 的繁简按它分档：1–2 前期、3 中期、4–5 后期。
-- 刀光厚度：`edge`／`trail` 两个字段（见下「刀轨迹」），`python3 tools/blade_vfx/measure_shapes.py <minecraft> <blade_vfx_table.tsv> tools/blade_vfx/blade_shapes.tsv` 量出，`gen_blades.py` 的第三个参数传入这个文件时写进刀表。汇流系列 14 把不在 tsv 里，没有这两个字段，游戏里现量。
-- Tetra 拔刀剑（`SlashBladeModularItem`）和电刀（`ItemFEModularBlade`，能量刀 `ItemFEBlade` 的子类）都是 `ItemSlashBlade`。SlashBladeTetra 用名刀锻造时把原刀整个 `bladeState`（翻译键、模型、SA、颜色）写进 Tetra 刀，查表按 `bladeState` 的翻译键，所以继承了名刀定义的 Tetra 刀自动用原刀的风格、配色、繁简档和轨迹形状；没有继承名刀的 Tetra 刀（翻译键 `item.slashbladetetra.slashblade`）与初期刀一样保持原效果。2026-12-09 核对存档：继承「天顶·裂空」的 Tetra 刀翻译键为 `item.slashblade_sendims.zenith_final`。
+- 2026-12-21 起，整合包现有的 233 项 NamedBlade 定义全部配置新特效，包括一阶段、无默认附魔和仅通过战利品获得的刀。折断版锈刀和阎魔刀使用原刀翻译键，与原刀共用风格和轨迹参数。
+- 由 `python tools/blade_vfx/extract_blades.py <minecraft>` 更新整合包 `docs/archive/blade_vfx_table.tsv`，再运行 `python tools/blade_vfx/gen_blades.py <blade_vfx_table.tsv> src/main/resources/assets/slashblade_sendims/blade_vfx/blades.json tools/blade_vfx/blade_shapes.tsv`。新增刀须指定风格，遇到未配置的 ID 时生成器会列出遗漏并停止写入。
+- `stage` 通常取首次出现的配方阶段。非阶段配方记作 5，无配方默认 2。汇流系列沿用独立的进度档位，星怒取 1。SA 复杂度分为前期（1–2）、中期（3）和后期（4–5）。每把刀可指定主色与副色，一般缺省主色取召唤剑颜色，排除黑、白和默认蓝。原有汇流刀保留风格默认色。
+- `edge` 和 `trail` 控制刀轨迹的起点和覆盖比例。用 `python tools/blade_vfx/measure_shapes.py <minecraft> <blade_vfx_table.tsv> <临时测量结果.tsv>` 量取模型，将新刀的结果合入 `tools/blade_vfx/blade_shapes.tsv`。保留原有刀的校准值，未指定轨迹参数的刀继续由客户端按模型测量。
+- Tetra 拔刀剑（`SlashBladeModularItem`）和电刀（`ItemFEModularBlade`，能量刀 `ItemFEBlade` 的子类）都是 `ItemSlashBlade`。SlashBladeTetra 用名刀锻造时把原刀整个 `bladeState`（翻译键、模型、SA、颜色）写进 Tetra 刀，查表按 `bladeState` 的翻译键，所以继承了名刀定义的 Tetra 刀自动用原刀的风格、配色、繁简档和轨迹形状；没有继承名刀的 Tetra 刀（翻译键 `item.slashbladetetra.slashblade`）保持原效果。2026-12-09 核对存档：继承「天顶·裂空」的 Tetra 刀翻译键为 `item.slashblade_sendims.zenith_final`。
 - SA 特效对所有刀生效（刀表外的刀用 SA 的默认风格和刀的召唤剑颜色）。
 
 风格（`BladeVfxStyle`）：steel、moon、frost、flame、madflame、thunder、sakura、blood、void、holy、cursed、wind、water、life、shadow、tech、fox、jade、prism。每个风格有默认配色、轨迹纹理（平滑、条纹、火焰、电光、雾）和命中点缀（余烬、樱瓣、冰晶、电弧、血滴、烟、闪烁、狐火、风线、涟漪、叶片、火花）。

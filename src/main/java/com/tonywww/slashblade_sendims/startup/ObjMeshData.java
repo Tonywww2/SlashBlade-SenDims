@@ -168,7 +168,30 @@ public final class ObjMeshData {
         boolean is(String expected) { return ends[0] - starts[0] == expected.length() && line.regionMatches(starts[0], expected, 0, expected.length()); }
         boolean startsWith(char value) { return line.charAt(starts[0]) == value; }
         String text(int token) { return line.substring(starts[token], ends[token]); }
-        float floating(int token) { return Float.parseFloat(text(token)); }
+        float floating(int token) {
+            int start = starts[token], end = ends[token];
+            boolean negative = line.charAt(start) == '-';
+            int cursor = negative ? start + 1 : start;
+            if (end - cursor <= 15) {
+                long value = 0, divisor = 1;
+                boolean decimal = false;
+                for (; cursor < end; cursor++) {
+                    char ch = line.charAt(cursor);
+                    if (ch == '.' && !decimal) {
+                        decimal = true;
+                    } else {
+                        if (!digit(ch)) return Float.parseFloat(text(token));
+                        value = value * 10 + (ch - '0');
+                        if (decimal) divisor *= 10;
+                    }
+                }
+                double result = (double) value / divisor;
+                // Avoid double rounding at a float midpoint.
+                if ((Double.doubleToRawLongBits(result) & 0x1fffffffL) != 0x10000000L)
+                    return (float) (negative ? -result : result);
+            }
+            return Float.parseFloat(text(token));
+        }
         boolean decimal(int token) {
             int at = starts[token], end = ends[token];
             if (at < end && line.charAt(at) == '-') at++;
