@@ -5,6 +5,7 @@ import com.tonywww.slashblade_sendims.items.StructureQuill;
 import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IAdvancedRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
@@ -12,6 +13,7 @@ import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.ModList;
 import net.tracen.umapyoi.item.ItemRegistry;
 import org.jetbrains.annotations.NotNull;
 
@@ -31,6 +33,16 @@ public class JEICompat implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new StackRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
+        if (ModList.get().isLoaded(MaterialTraitCategory.DLC)) {
+            registration.addRecipeCategories(new MaterialTraitCategory(registration.getJeiHelpers().getGuiHelper()));
+        }
+    }
+
+    @Override
+    public void registerAdvanced(IAdvancedRegistration registration) {
+        if (ModList.get().isLoaded(MaterialTraitCategory.DLC)) {
+            registration.addTypedRecipeManagerPlugin(MaterialTraitCategory.TYPE, new MaterialTraitRecipes());
+        }
     }
 
     @Override
