@@ -96,7 +96,12 @@
           }
         ]
       },
-      "anchor": "tetra:item",
+      "anchor": [
+        [
+          "tetra:type/GuiSchematicList",
+          "tetra:type/GuiModuleList"
+        ]
+      ],
       "requires": {
         "type": "all",
         "of": [
@@ -188,7 +193,14 @@
             ]
           }
         ]
-      }
+      },
+      "anchor": [
+        [
+          "tetra:material/0",
+          "tetra:type/GuiSchematicList",
+          "tetra:type/GuiModuleList"
+        ]
+      ]
     },
     {
       "id": "review",

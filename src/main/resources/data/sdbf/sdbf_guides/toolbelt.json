@@ -27,7 +27,11 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ]
     },
     {
       "id": "store",
@@ -42,7 +46,18 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        [
+          "curio:belt",
+          "slots:container"
+        ]
+      ],
+      "screen": [
+        "curios:curios_container_v2",
+        "curios:curios_container",
+        "tetra:modular_toolbelt"
+      ]
     },
     {
       "id": "open",
@@ -79,7 +94,14 @@
           }
         ]
       },
-      "anchor": "tetra:item",
+      "anchor": [
+        [
+          "tetra:type/ToolRequirementGui",
+          "tetra:type/GuiSchematicList",
+          "tetra:type/GuiModuleList",
+          "tetra:item"
+        ]
+      ],
       "requires": {
         "type": "screen_open",
         "screen": "tetra:workbench"

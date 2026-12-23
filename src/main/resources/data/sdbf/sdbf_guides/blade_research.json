@@ -55,7 +55,10 @@
           }
         ]
       },
-      "anchor": "slot:3",
+      "anchor": [
+        "slots:0-2",
+        "slot:3"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:research"

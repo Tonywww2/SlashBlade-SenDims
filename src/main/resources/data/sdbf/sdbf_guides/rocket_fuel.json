@@ -78,7 +78,10 @@
         "type": "custom",
         "name": "sdbf:refinery"
       },
-      "anchor": "slot:1"
+      "anchor": [
+        "slot:1",
+        "panel:43,22,12,46"
+      ]
     },
     {
       "id": "output",
@@ -102,7 +105,14 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slot:3",
+        "slot:4",
+        "panel:100,22,12,46",
+        "panel:150,22,13,46"
+      ],
+      "screen": "sdbf:refinery"
     },
     {
       "id": "finish",

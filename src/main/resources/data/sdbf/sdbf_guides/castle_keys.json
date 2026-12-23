@@ -153,7 +153,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ],
+      "screen": "minecraft:crafting"
     },
     {
       "id": "finish",

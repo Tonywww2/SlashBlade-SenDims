@@ -46,8 +46,24 @@ public final class GuideRuntime {
     private static int maxStep;
     private static long stepStart;
     private static long frozenAt;
-    /** 每次换步骤加一，卡片据此判断要不要重画。 */
+    /** 判定每次换步骤加一，瞬时条件据此重新取基准。 */
     private static int version;
+
+    /**
+     * 界面上显示的步骤。判定随时往前走，不漏掉连着做的动作；显示在每步完成后停一下打勾，再跟上来。
+     * shown < step 或 finished 时，眼前这一步已经完成。
+     */
+    private static int shown = -1;
+    private static final int HOLD = 20, HOLD_SHORT = 10;
+    /** 打勾还要停留的 tick 数和总数。按 → 翻过的文字页、停留期间又完成的步骤用短的。 */
+    private static int hold, holdTotal;
+    /** 最后一步已经完成，等打勾显示完再结束。 */
+    private static boolean finished;
+    /** 眼前显示的步骤每换一次加一，线框和卡片据此重新排版。 */
+    private static int view;
+    /** 眼前这一步开始显示、打上勾的时间。 */
+    private static long viewStart, checkedAt;
+
     private static final Map<Integer, ItemStack> SNAPSHOTS = new HashMap<>();
     /** 最近一次按下的键或鼠标键（给 key 条件用）和时间。 */
     private static InputConstants.Key lastInput;
@@ -78,15 +94,47 @@ public final class GuideRuntime {
     }
 
     static boolean showsNext() {
-        return reviewMode || reviewStep || guide.confirm || step().advanceKey;
+        return hold > 0 || reviewMode || reviewStep || guide.confirm || step().advanceKey;
     }
 
     static boolean canAdvance() {
         return reviewMode || reviewStep || (guide.confirm ? confirmed : step().advanceKey);
     }
 
-    public static boolean isLastStep() {
+    private static boolean isLastStep() {
         return guide != null && step >= guide.steps.size() - 1;
+    }
+
+    static GuideDefinition.Step shownStep() {
+        return guide == null || shown < 0 || shown >= guide.steps.size() ? null : guide.steps.get(shown);
+    }
+
+    public static int shownIndex() {
+        return shown;
+    }
+
+    static int view() {
+        return view;
+    }
+
+    /** 眼前这一步完成了，正停着打勾。 */
+    static boolean holding() {
+        return hold > 0;
+    }
+
+    /** 眼前这一步要打勾：停留期间，或者逐步确认的指南等玩家按 →。 */
+    static boolean checked() {
+        return hold > 0 || confirmed && !reviewMode && !reviewStep && step().done != null;
+    }
+
+    /** 打勾以后过了多久。 */
+    static long checkedMs() {
+        return Util.getMillis() - checkedAt;
+    }
+
+    /** 停留走完的比例。 */
+    static float holdProgress(float partial) {
+        return holdTotal <= 0 ? 1f : Math.max(0f, Math.min(1f, (holdTotal - hold + partial) / holdTotal));
     }
 
     static GuideDefinition.Step step() {
@@ -97,12 +145,9 @@ public final class GuideRuntime {
         return version;
     }
 
-    static long stepStart() {
-        return stepStart;
-    }
-
+    /** 计时条件从这一步显示出来开始算。 */
     static long stepAgeMs() {
-        return Util.getMillis() - stepStart;
+        return shown < step ? 0 : Util.getMillis() - viewStart;
     }
 
     /** 这一步开始以后最近按下的键或鼠标键；没有返回 null。 */
@@ -143,7 +188,9 @@ public final class GuideRuntime {
         frozenAt = 0;
         lastInput = null;
         lastInputTime = 0;
-        enter(targetStep, false);
+        shown = -1;
+        finished = false;
+        jump(targetStep, false);
         AutoClient.started(id, manual, replaying);
     }
 
@@ -171,6 +218,10 @@ public final class GuideRuntime {
     /** 跳过整个教程（跳过键）。 */
     static void skip() {
         if (guide == null) return;
+        if (finished) {
+            finish();
+            return;
+        }
         GuideNetwork.sendToServer(new GuideNetwork.Progress(guide.id, step, GuideNetwork.SKIPPED, replay));
         clear();
     }
@@ -188,11 +239,15 @@ public final class GuideRuntime {
         confirmed = false;
         step = -1;
         maxStep = 0;
+        shown = -1;
+        hold = 0;
+        finished = false;
         frozenAt = 0;
         lastInput = null;
         lastInputTime = 0;
         SNAPSHOTS.clear();
         version++;
+        view++;
         GuideOverlay.reset();
         GuideWorldAnchor.reset();
         if (ModList.get().isLoaded("tetra")) TetraGuideAdapter.cancelCraftAttempt();
@@ -213,33 +268,84 @@ public final class GuideRuntime {
         if (report) GuideNetwork.sendToServer(new GuideNetwork.Progress(guide.id, step, GuideNetwork.RUNNING, replay));
     }
 
+    /** 换到某一步，显示同时跟过去。 */
+    private static void jump(int index, boolean report) {
+        enter(index, report);
+        follow();
+    }
+
+    /** 显示直接跟到判定所在的步骤。 */
+    private static void follow() {
+        if (shown == step && hold == 0) return;
+        shown = step;
+        hold = 0;
+        view++;
+        viewStart = Util.getMillis();
+    }
+
+    /** 往回翻以眼前显示的这一步为准；最后一步打完勾就结束，不再往回翻。 */
     private static void stepBack() {
-        if (guide == null) return;
-        if (step > 0) {
+        if (guide == null || finished) return;
+        if (shown > 0) {
             if (!reviewMode) reviewStep = true;
-            enter(step - 1, reviewMode);
-        } else if (AutoClient.hasPreviousGuide()) {
+            jump(shown - 1, reviewMode);
+        } else if (hold == 0 && AutoClient.hasPreviousGuide()) {
             AutoClient.requestPreviousGuide();
         }
     }
 
     private static void stepForward() {
-        if (guide == null || !canAdvance()) return;
+        if (guide == null) return;
+        if (hold > 0) {
+            // 停留期间再按一次就不等了
+            hold = 0;
+            showNext();
+            return;
+        }
+        if (!canAdvance()) return;
         if (reviewStep) {
             int next = step + 1;
             if (next >= maxStep) reviewStep = false;
-            if (next < guide.steps.size()) enter(next, false);
-        } else if (reviewMode || guide.confirm) {
-            advance();
+            if (next < guide.steps.size()) jump(next, false);
+        } else if (reviewMode) {
+            complete(0);
+        } else if (guide.confirm) {
+            // 有判定的步骤在满足条件时就打过勾了
+            complete(step().done == null ? HOLD_SHORT : 0);
         } else {
-            // 二类保留原条件，包括“界面仍然打开 AND 按 →”等组合。
+            // 二类保留原条件，包括“界面仍然打开 AND 按 →”等组合。当场判定，免得同一 tick 的鼠标点击把 → 顶掉。
             remember(InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_RIGHT));
+            if (step().done != null && step().done.test()) complete(HOLD_SHORT);
         }
     }
 
-    private static void advance() {
-        if (isLastStep()) finish();
-        else enter(step + 1, true);
+    /** 当前步骤完成：判定立刻转到下一步，显示停 ticks 打勾。 */
+    private static void complete(int ticks) {
+        if (isLastStep()) {
+            finished = true;
+            version++;
+        } else enter(step + 1, true);
+        if (hold > 0) return; // 前一步的勾还没放完，轮到这一步时再打
+        hold = ticks;
+        if (ticks == 0) showNext();
+        else check(ticks);
+    }
+
+    private static void check(int ticks) {
+        hold = holdTotal = ticks;
+        checkedAt = Util.getMillis();
+    }
+
+    /** 勾放完了，显示下一步；它如果也已经完成，接着打勾。 */
+    private static void showNext() {
+        if (finished && shown == step) {
+            finish();
+            return;
+        }
+        shown++;
+        view++;
+        viewStart = checkedAt = Util.getMillis();
+        if (shown < step || finished) check(HOLD_SHORT);
     }
 
     /** 进入步骤后第一次看到这个格子时记下物品，供 slot_changed 比较。 */
@@ -254,24 +360,37 @@ public final class GuideRuntime {
         if (guide == null || event.phase != TickEvent.Phase.END) return;
         if (Minecraft.getInstance().player == null) return;
         if (AutoClient.frozen()) {
+            // 暂停时不画指南，没必要让勾继续占着
+            if (finished) {
+                finish();
+                return;
+            }
+            follow();
             if (frozenAt == 0) frozenAt = Util.getMillis();
             return;
         }
         if (frozenAt != 0) {
-            stepStart += Util.getMillis() - frozenAt;
+            long paused = Util.getMillis() - frozenAt;
+            stepStart += paused;
+            viewStart += paused;
             frozenAt = 0;
         }
+        if (hold > 0 && --hold == 0) {
+            showNext();
+            if (guide == null) return;
+        }
         GuideWorldAnchor.tick();
-        if (reviewMode || reviewStep || confirmed) return;
+        if (finished || reviewMode || reviewStep || confirmed) return;
         GuideDefinition.Step s = guide.steps.get(step);
         if (guide.confirm) {
             // 瞬时事件（如切换 JEI 分类）只要满足一次即可；离开界面仍能翻页。
             if (s.requires == null || s.requires.test()) {
                 confirmed = s.done == null ? s.advanceKey : s.done.test();
+                if (confirmed && hold == 0) checkedAt = Util.getMillis();
                 return;
             }
         } else if (s.done != null && s.done.test()) {
-            advance();
+            complete(HOLD);
             return;
         } else if (s.requires == null || s.requires.test()) {
             return;
@@ -283,7 +402,7 @@ public final class GuideRuntime {
             if (prev.done == null || !prev.done.test()) break;
             back--;
         }
-        enter(Math.max(0, back), true);
+        jump(Math.max(0, back), true);
     }
 
     @SubscribeEvent
@@ -322,7 +441,7 @@ public final class GuideRuntime {
         InputConstants.Key pressed = InputConstants.getKey(key, event.getScanCode());
         remember(pressed);
         if (jeiStep()) JeiGuideAdapter.remember(pressed);
-        if ("tetra:craft".equals(step().anchor) && ModList.get().isLoaded("tetra")) TetraGuideAdapter.cancelCraftAttempt();
+        if (craftStep()) TetraGuideAdapter.cancelCraftAttempt();
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -358,7 +477,7 @@ public final class GuideRuntime {
     public static void screenMouse(ScreenEvent.MouseButtonPressed.Pre event) {
         if (guide == null || AutoClient.frozen()) return;
         if (jeiStep()) JeiGuideAdapter.remember(InputConstants.Type.MOUSE.getOrCreate(event.getButton()));
-        if ("tetra:craft".equals(step().anchor) && ModList.get().isLoaded("tetra")) {
+        if (craftStep()) {
             TetraGuideAdapter.cancelCraftAttempt();
             if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
                 TetraGuideAdapter.craftClicked(event.getScreen(), event.getMouseX(), event.getMouseY());
@@ -367,7 +486,11 @@ public final class GuideRuntime {
     }
 
     private static boolean jeiStep() {
-        return step().anchor.startsWith("jei:") && ModList.get().isLoaded("jei");
+        return step().anchor("jei:") != null && ModList.get().isLoaded("jei");
+    }
+
+    private static boolean craftStep() {
+        return step().anchor("tetra:craft") != null && ModList.get().isLoaded("tetra");
     }
 
     private static void remember(InputConstants.Key key) {

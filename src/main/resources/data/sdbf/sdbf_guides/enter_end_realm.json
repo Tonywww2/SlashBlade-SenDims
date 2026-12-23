@@ -14,7 +14,14 @@
       "done": {
         "type": "custom",
         "name": "sdbf:petals"
-      }
+      },
+      "anchor": [
+        [
+          "curio:blessing_petals",
+          "widget:CuriosButton"
+        ],
+        "item:slashblade_sendims:blessing_petals"
+      ]
     },
     {
       "id": "travel",

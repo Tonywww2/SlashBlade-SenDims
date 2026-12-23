@@ -27,7 +27,14 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        [
+          "curio:uma_soul",
+          "widget:CuriosButton"
+        ],
+        "item:umapyoi:uma_soul"
+      ]
     },
     {
       "id": "blade",

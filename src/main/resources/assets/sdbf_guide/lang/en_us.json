@@ -337,6 +337,8 @@
   "sdbf_guide.card.free": "Browse freely",
   "sdbf_guide.card.prior": "Reviewing a step",
   "sdbf_guide.card.ready": "Step complete",
+  "sdbf_guide.card.done": "Done — moving to the next step",
+  "sdbf_guide.card.done_last": "Done — guide finished",
   "sdbf_guide.card.wait": "Finish the current task",
   "sdbf_guide.card.auto": "Auto-advance on completion",
   "sdbf_guide.card.confirm": "Confirm to proceed",

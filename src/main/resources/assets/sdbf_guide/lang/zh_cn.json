@@ -337,6 +337,8 @@
   "sdbf_guide.card.free": "自由翻页",
   "sdbf_guide.card.prior": "回看中",
   "sdbf_guide.card.ready": "已完成当前步骤",
+  "sdbf_guide.card.done": "已完成，即将进入下一步",
+  "sdbf_guide.card.done_last": "已完成，指南结束",
   "sdbf_guide.card.wait": "等待完成当前操作",
   "sdbf_guide.card.auto": "完成后自动继续",
   "sdbf_guide.card.confirm": "确认后继续",

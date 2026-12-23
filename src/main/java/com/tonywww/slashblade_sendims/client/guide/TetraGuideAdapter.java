@@ -5,17 +5,22 @@ import net.minecraft.Util;
 import com.tonywww.slashblade_sendims.SenDims;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 import se.mickelus.mutil.gui.GuiAttachment;
 import se.mickelus.mutil.gui.GuiElement;
+import se.mickelus.mutil.gui.GuiString;
 import se.mickelus.tetra.blocks.workbench.gui.CraftButtonGui;
 import se.mickelus.tetra.blocks.workbench.gui.GuiModule;
 import se.mickelus.tetra.blocks.workbench.gui.GuiSchematicList;
 import se.mickelus.tetra.blocks.workbench.gui.GuiSlotDetail;
 import se.mickelus.tetra.blocks.workbench.gui.WorkbenchScreen;
 import se.mickelus.tetra.items.modular.IModularItem;
+import se.mickelus.tetra.items.modular.impl.holo.gui.HoloGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloBreadcrumbsGui;
 import se.mickelus.tetra.module.ItemModule;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
 
@@ -23,8 +28,13 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 /**
- * Tetra 加工台的锚点和条件。只在装了 Tetra 时才会加载这个类。
+ * Tetra 加工台和全息球的锚点、条件。只在装了 Tetra 时才会加载这个类。
  * 界面元素用 mutil 的布局规则算绝对坐标，每帧只遍历需要的那棵子树。
+ * <ul>
+ * <li>加工台：item、material/N、module/&lt;部件&gt;、schematic/&lt;图纸&gt;、craft</li>
+ * <li>加工台和全息球都能用：type/&lt;元素类名&gt;、label/&lt;翻译键&gt;（带这段文字的按钮或列表项）</li>
+ * <li>全息球：holo/&lt;物品 id&gt; —— 物品图标</li>
+ * </ul>
  */
 final class TetraGuideAdapter {
     private TetraGuideAdapter() {
@@ -41,6 +51,8 @@ final class TetraGuideAdapter {
     private static final Field LIST_GROUP = field(GuiSchematicList.class, "listGroup");
     private static final Field LIST_SCHEMATICS = field(GuiSchematicList.class, "schematics");
     private static final Field LIST_PAGE = field(GuiSchematicList.class, "page");
+    private static final Field HOLO_GUI = field(HoloGui.class, "defaultGui");
+    private static final Field TEXT = field(GuiString.class, "string");
     private static final int SCHEMATIC_PAGE = 8;
     /** 中心格的菱形底图：48×48 贴图在 (136, 42)，菱形中心像素在贴图 (24, 23)、外沿半径 18，所以可见部分是 (142, 47) 起 37×37。 */
     private static final int ITEM_X = 142, ITEM_Y = 47, ITEM_SIZE = 37;
@@ -73,6 +85,9 @@ final class TetraGuideAdapter {
 
     /** anchor 已去掉 "tetra:" 前缀，写出内容本身的范围（不含留白）。找不到时返回 false。 */
     static boolean resolve(Screen screen, String anchor, GuideRect out) {
+        if (anchor.startsWith("type/") || anchor.startsWith("label/") || anchor.startsWith("holo/")) {
+            return search(screen, anchor, out);
+        }
         if (!(screen instanceof WorkbenchScreen wb)) return false;
         int left = wb.getGuiLeft(), top = wb.getGuiTop();
         if (anchor.equals("item")) {
@@ -124,18 +139,90 @@ final class TetraGuideAdapter {
         return false;
     }
 
-    /** 深度优先找第一个可见且满足条件的元素，写出它的绝对范围。 */
-    private static boolean find(GuiElement e, int ex, int ey, java.util.function.Predicate<GuiElement> match, GuideRect out) {
+    /** 在加工台或全息球的整棵元素树里按类名、文字或物品找。 */
+    private static boolean search(Screen screen, String anchor, GuideRect out) {
+        GuiElement root;
+        int x, y;
+        if (screen instanceof WorkbenchScreen wb) {
+            root = (GuiElement) get(DEFAULT_GUI, wb);
+            x = wb.getGuiLeft();
+            y = wb.getGuiTop();
+        } else if (screen instanceof HoloGui) {
+            root = (GuiElement) get(HOLO_GUI, screen);
+            x = root == null ? 0 : (screen.width - root.getWidth()) / 2;
+            y = root == null ? 0 : (screen.height - root.getHeight()) / 2;
+        } else return false;
+        if (root == null || !root.isVisible()) return false;
+        String name = anchor.substring(anchor.indexOf('/') + 1);
+        if (anchor.startsWith("type/")) return find(root, x, y, e -> e.getClass().getSimpleName().equals(name), true, out);
+        if (anchor.startsWith("label/")) {
+            String text = I18n.get(name);
+            return find(root, x, y, e -> labelled(e, text), true, out);
+        }
+        if (!find(root, x, y, e -> holoItem(e) instanceof IModularItem item
+                && name.equals(String.valueOf(ForgeRegistries.ITEMS.getKey(item.getItem()))), false, out)) return false;
+        // 图标是 64×64 里的一个菱形，只圈看得见的部分
+        out.set(out.cx() - ITEM_SIZE / 2f, out.cy() - ITEM_SIZE / 2f, ITEM_SIZE, ITEM_SIZE);
+        return true;
+    }
+
+    private static Class<?> holoItemClass;
+    private static Field holoItem;
+
+    /** 全息球里的物品图标对应的物品，不是图标时返回 null。工程按 Tetra 6.11 编译，实例用 6.9，这个类只有 6.9 有，所以按类名认。 */
+    private static Object holoItem(GuiElement e) {
+        Class<?> type = e.getClass();
+        if (type != holoItemClass) {
+            if (!type.getSimpleName().equals("HoloItemGui")) return null;
+            holoItemClass = type;
+            holoItem = field(type, "item");
+        }
+        return get(holoItem, e);
+    }
+
+    private static boolean labelled(GuiElement e, String text) {
+        List<GuiElement> children = e.getChildren();
+        for (int i = 0, n = children.size(); i < n; i++) {
+            if (children.get(i) instanceof GuiString label && text.equals(get(TEXT, label))) return true;
+        }
+        return false;
+    }
+
+    /** 元素自己的范围，再加上直接子元素超出去的部分：有的分组没有宽高，有的图标比底框大。 */
+    private static void cover(GuiElement e, int x, int y, GuideRect out) {
+        int x0 = x, y0 = y, x1 = x + e.getWidth(), y1 = y + e.getHeight();
+        boolean empty = x1 <= x0 || y1 <= y0;
         List<GuiElement> children = e.getChildren();
         for (int i = 0, n = children.size(); i < n; i++) {
             GuiElement c = children.get(i);
-            if (!c.isVisible() || c.getOpacity() <= 0.05f) continue;
+            if (!c.isVisible() || c.getOpacity() <= 0.05f || c.getWidth() <= 0 || c.getHeight() <= 0) continue;
+            int cx = childX(e, c, x), cy = childY(e, c, y);
+            x0 = empty ? cx : Math.min(x0, cx);
+            y0 = empty ? cy : Math.min(y0, cy);
+            x1 = empty ? cx + c.getWidth() : Math.max(x1, cx + c.getWidth());
+            y1 = empty ? cy + c.getHeight() : Math.max(y1, cy + c.getHeight());
+            empty = false;
+        }
+        out.set(x0, y0, x1 - x0, y1 - y0);
+    }
+
+    private static boolean find(GuiElement e, int ex, int ey, java.util.function.Predicate<GuiElement> match, GuideRect out) {
+        return find(e, ex, ey, match, false, out);
+    }
+
+    /** 深度优先找第一个可见且满足条件的元素，写出它的绝对范围。全息球顶部的路径文字和列表项同名，不算。 */
+    private static boolean find(GuiElement e, int ex, int ey, java.util.function.Predicate<GuiElement> match, boolean whole, GuideRect out) {
+        List<GuiElement> children = e.getChildren();
+        for (int i = 0, n = children.size(); i < n; i++) {
+            GuiElement c = children.get(i);
+            if (!c.isVisible() || c.getOpacity() <= 0.05f || c instanceof HoloBreadcrumbsGui) continue;
             int cx = childX(e, c, ex), cy = childY(e, c, ey);
             if (match.test(c)) {
-                out.set(cx, cy, c.getWidth(), c.getHeight());
+                if (whole) cover(c, cx, cy, out);
+                else out.set(cx, cy, c.getWidth(), c.getHeight());
                 return true;
             }
-            if (find(c, cx, cy, match, out)) return true;
+            if (find(c, cx, cy, match, whole, out)) return true;
         }
         return false;
     }

@@ -36,7 +36,11 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ]
     },
     {
       "id": "station",
@@ -99,7 +103,10 @@
           }
         ]
       },
-      "anchor": "slot:1",
+      "anchor": [
+        "panel:52,14,64,54",
+        "slot:1"
+      ],
       "requires": {
         "type": "screen_open",
         "screen": "minecraft:stonecutter"

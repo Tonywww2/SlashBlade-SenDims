@@ -983,15 +983,15 @@
     "items": [],
     "zh": [
       "地面连击 A",
-      "手持 [拔刀剑] 在地面连续短按四次 [右键]，中间不要停顿；强化状态下可再接第 5 下打出三段追击。"
+      "手持 [拔刀剑] 在地面连续短按三次 [右键]，中间不要停顿，打出两记横斩和一记纵斩。"
     ],
     "en": [
       "Ground Combo A",
-      "With a [SlashBlade] on the ground, tap [Right-Click] four times without pausing; when empowered, a fifth tap adds three strikes."
+      "With a [SlashBlade] on the ground, tap [Right-Click] three times without pausing: two horizontal cuts, then a vertical one."
     ],
     "group": 2,
     "order": 44,
-    "steps": 4,
+    "steps": 2,
     "manual": true,
     "confirm": false
   },
@@ -1004,15 +1004,15 @@
     "items": [],
     "zh": [
       "地面连击 B",
-      "手持 [拔刀剑] 落地连按三次 [右键]，在第 3 下纵斩后略作停顿再按，即可转入多段连斩与收尾斩击。"
+      "手持 [拔刀剑] 落地连按三次 [右键]，在第 3 下纵斩后略作停顿再按，转入多段连斩，最后停手等刀收回鞘中。"
     ],
     "en": [
       "Ground combo B",
-      "Tap [Right-Click] three times on the ground with a [SlashBlade], pause briefly, then tap to enter a flurry and finishing cuts."
+      "Tap [Right-Click] three times on the ground with a [SlashBlade], pause briefly, then tap to enter a flurry. Stop and let the blade sheathe."
     ],
     "group": 2,
     "order": 45,
-    "steps": 4,
+    "steps": 2,
     "manual": true,
     "confirm": false
   },
@@ -1033,7 +1033,7 @@
     ],
     "group": 2,
     "order": 46,
-    "steps": 3,
+    "steps": 2,
     "manual": true,
     "confirm": false
   },

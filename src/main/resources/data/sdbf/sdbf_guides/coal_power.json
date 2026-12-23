@@ -114,7 +114,12 @@
       "done": {
         "type": "timer",
         "seconds": 6
-      }
+      },
+      "anchor": [
+        "panel:146,32,13,46",
+        "slot:0"
+      ],
+      "screen": "sdbf:generator"
     }
   ]
 }

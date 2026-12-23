@@ -38,7 +38,12 @@
           }
         ]
       },
-      "anchor": "block:ad_astra:coal_generator"
+      "anchor": [
+        "slot:0",
+        "panel:146,32,13,46",
+        "block:ad_astra:coal_generator"
+      ],
+      "screen": "sdbf:generator"
     },
     {
       "id": "hold",
@@ -98,7 +103,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:scanner"
-      }
+      },
+      "anchor": "slots:0-2"
     },
     {
       "id": "close",

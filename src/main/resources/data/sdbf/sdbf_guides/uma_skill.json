@@ -47,7 +47,10 @@
           }
         ]
       },
-      "anchor": "slot:0",
+      "anchor": [
+        "slot:0",
+        "slot:1"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:study"
@@ -86,7 +89,10 @@
           }
         ]
       },
-      "anchor": "slot:2",
+      "anchor": [
+        "slot:2",
+        "panel:28,17,119,23"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:study"
@@ -105,7 +111,9 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": "slot:2",
+      "screen": "sdbf:study"
     }
   ]
 }

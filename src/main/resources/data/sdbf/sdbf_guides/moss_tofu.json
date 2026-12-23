@@ -72,7 +72,11 @@
       "done": {
         "type": "has_item",
         "item": "kubejs:moss_stone_tofu"
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ]
     },
     {
       "id": "finish",

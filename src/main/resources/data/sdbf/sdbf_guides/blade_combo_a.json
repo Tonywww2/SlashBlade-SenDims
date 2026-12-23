@@ -18,14 +18,14 @@
       "anchor": "hud:crosshair"
     },
     {
-      "id": "opening",
+      "id": "combo",
       "text": {
-        "zh_cn": "站在地面连续短按两次 [{bind:key.use}]，观察接连挥出的两记横斩。",
-        "en_us": "On the ground, tap [{bind:key.use}] twice to perform two consecutive horizontal cuts."
+        "zh_cn": "站在地面连续短按三次 [{bind:key.use}]，中间别停顿：两记横斩，接一记纵斩。",
+        "en_us": "On the ground, tap [{bind:key.use}] three times without pausing: two horizontal cuts, then a vertical one."
       },
       "prompt": {
-        "zh_cn": "已核对可按 [→] 继续。",
-        "en_us": "Once checked, press [→] to continue."
+        "zh_cn": "打出后自动完成，也可按 [→] 跳过。",
+        "en_us": "Completes once you land it, or press [→] to skip."
       },
       "done": {
         "type": "all",
@@ -39,7 +39,7 @@
             "of": [
               {
                 "type": "custom",
-                "name": "sdbf:a2"
+                "name": "sdbf:a3"
               },
               {
                 "type": "key",
@@ -53,59 +53,6 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:blade"
-      }
-    },
-    {
-      "id": "finish",
-      "text": {
-        "zh_cn": "从头连续短按四次，别在第 2、3 击后停顿，留意后两击接出的纵斩与斜斩。",
-        "en_us": "Restart and tap four times without pausing after hit 2 or 3, watching the vertical and diagonal follow-ups."
-      },
-      "prompt": {
-        "zh_cn": "已核对可按 [→] 继续。",
-        "en_us": "Once checked, press [→] to continue."
-      },
-      "done": {
-        "type": "all",
-        "of": [
-          {
-            "type": "custom",
-            "name": "sdbf:blade"
-          },
-          {
-            "type": "any",
-            "of": [
-              {
-                "type": "custom",
-                "name": "sdbf:a4"
-              },
-              {
-                "type": "key",
-                "key": "key.keyboard.right"
-              }
-            ]
-          }
-        ]
-      },
-      "anchor": "hud:crosshair",
-      "requires": {
-        "type": "custom",
-        "name": "sdbf:blade"
-      }
-    },
-    {
-      "id": "boost",
-      "text": {
-        "zh_cn": "强化状态下第 4 击威力更高，还能再接第 5 次输入，打出追加的三段斩击。",
-        "en_us": "While empowered, hit 4 grows stronger and a fifth input chains into three extra strikes."
-      },
-      "prompt": {
-        "zh_cn": "了解后按 [→] 结束。",
-        "en_us": "Press [→] to finish."
-      },
-      "done": {
-        "type": "key",
-        "key": "key.keyboard.right"
       }
     }
   ]

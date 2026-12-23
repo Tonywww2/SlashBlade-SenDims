@@ -44,6 +44,16 @@ public final class GuideRect {
         return this;
     }
 
+    /** 扩成能同时包住 o 的范围。 */
+    public GuideRect join(GuideRect o) {
+        float right = Math.max(x + w, o.x + o.w), bottom = Math.max(y + h, o.y + o.h);
+        x = Math.min(x, o.x);
+        y = Math.min(y, o.y);
+        w = right - x;
+        h = bottom - y;
+        return this;
+    }
+
     public float cx() {
         return x + w * 0.5f;
     }

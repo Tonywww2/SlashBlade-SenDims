@@ -55,7 +55,11 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:ae"
-      }
+      },
+      "anchor": [
+        "panel:80,4,89,12",
+        "panel:8,18,160,16"
+      ]
     },
     {
       "id": "return",
@@ -70,7 +74,13 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "panel:8,18,160,16",
+        "slots:player",
+        "block:minecraft:barrel"
+      ],
+      "screen": "sdbf:ae"
     }
   ]
 }

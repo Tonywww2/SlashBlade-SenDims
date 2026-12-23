@@ -34,6 +34,9 @@ public final class JeiGuideAdapter implements IModPlugin {
     }
     private static int lookupVersion = -1;
     private static String lookup = "";
+    private static Field listContents;
+    private static Method listArea;
+    private static boolean listUnavailable;
     private static Field tabArea;
     private static Field tabs;
     private static Field logic;
@@ -136,6 +139,7 @@ public final class JeiGuideAdapter implements IModPlugin {
             out.set(area.getX(), area.getY(), area.getWidth(), area.getHeight());
             return true;
         }
+        if (anchor.equals("jei:list")) return !recipeScreen() && !listUnavailable && resolveList(out);
         if (!anchor.equals("jei:categories") || !recipeScreen() || tabAreaUnavailable) return false;
         try {
             if (tabs == null) tabs = field(screen.getClass(), "recipeGuiTabs");
@@ -150,6 +154,29 @@ public final class JeiGuideAdapter implements IModPlugin {
         } catch (ReflectiveOperationException | RuntimeException e) {
             tabAreaUnavailable = true;
             SenDims.LOGGER.warn("[sdbf guide] JEI tab bounds unavailable", e);
+            return false;
+        }
+    }
+
+    /** The whole ingredient list, for steps that have not singled out an ingredient yet. */
+    private static boolean resolveList(GuideRect out) {
+        var overlay = runtime.getIngredientListOverlay();
+        if (!overlay.isListDisplayed()) return false;
+        try {
+            if (listContents == null) listContents = field(overlay.getClass(), "contents");
+            Object contents = listContents.get(overlay);
+            if (listArea == null) {
+                listArea = contents.getClass().getMethod("getSlotBackgroundArea");
+                listArea.setAccessible(true);
+            }
+            Object area = listArea.invoke(contents);
+            int width = coordinate(area, "getWidth"), height = coordinate(area, "getHeight");
+            if (width <= 0 || height <= 0) return false;
+            out.set(coordinate(area, "getX"), coordinate(area, "getY"), width, height);
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            listUnavailable = true;
+            SenDims.LOGGER.warn("[sdbf guide] JEI ingredient list bounds unavailable", e);
             return false;
         }
     }

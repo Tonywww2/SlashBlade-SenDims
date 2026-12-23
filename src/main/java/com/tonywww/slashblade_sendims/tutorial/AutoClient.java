@@ -449,9 +449,9 @@ public final class AutoClient {
     }
 
     public static String opener(String text) {
-        if (active == TOWN_GUIDE && !GuideRuntime.isReviewMode() && !read.contains(TERRA_INTRO) && GuideRuntime.stepIndex() == 0)
+        if (active == TOWN_GUIDE && !GuideRuntime.isReviewMode() && !read.contains(TERRA_INTRO) && GuideRuntime.shownIndex() == 0)
             return text + "\n" + Component.translatable(PREFIX + "town").getString();
-        if (active != COAL_POWER || automatic != active || replay || GuideRuntime.stepIndex() != 0 || MC.screen != null) return text;
+        if (active != COAL_POWER || automatic != active || replay || GuideRuntime.shownIndex() != 0 || MC.screen != null) return text;
         if ("打开 Ad Astra 的 [燃煤发电机]。".equals(text)) return "把 Ad Astra 的 [燃煤发电机] 放到机器旁，按 [右键] 打开，并备好 [煤炭] 或 [木炭]。";
         if ("Open the Ad Astra [Coal Generator].".equals(text)) return "Place the Ad Astra [Coal Generator] next to your machine, [Right-Click] to open it, and bring [Coal] or [Charcoal].";
         return text;

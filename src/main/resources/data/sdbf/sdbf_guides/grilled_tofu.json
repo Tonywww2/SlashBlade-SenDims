@@ -70,7 +70,12 @@
           }
         ]
       },
-      "anchor": "slot:0",
+      "anchor": [
+        "slot:0",
+        "slot:1",
+        "panel:79,34,24,17",
+        "slot:2"
+      ],
       "requires": {
         "type": "screen_open",
         "screen": "minecraft:furnace"
@@ -85,7 +90,9 @@
       "done": {
         "type": "timer",
         "seconds": 6
-      }
+      },
+      "anchor": "slot:2",
+      "screen": "minecraft:furnace"
     }
   ]
 }

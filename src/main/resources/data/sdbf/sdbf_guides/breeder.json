@@ -43,7 +43,11 @@
       "requires": {
         "type": "screen_open",
         "screen": "easy_villagers:breeder"
-      }
+      },
+      "anchor": [
+        "slots:0-3",
+        "slots:4-7"
+      ]
     },
     {
       "id": "baby",
@@ -67,7 +71,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slots:4-7",
+        "block:easy_villagers:breeder"
+      ],
+      "screen": "easy_villagers:breeder"
     }
   ]
 }

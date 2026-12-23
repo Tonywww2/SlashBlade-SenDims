@@ -73,12 +73,13 @@ final class GuideSprites {
     }
 
     /** 在矩形四角放 Tetra 的括角，向外偏移 out 像素。四角各 5×5，宽高任意（调用方保证不小于 6，否则角会重叠）。 */
-    static void brackets(Matrix4f m, float x, float y, float w, float h, float out, float a) {
+    static void brackets(Matrix4f m, float x, float y, float w, float h, float out, int rgb, float a) {
         float x0 = x - out, y0 = y - out, x1 = x + w + out - BR, y1 = y + h + out - BR;
-        quad(m, x0, y0, x0 + BR, y0 + BR, BR_U, BR_V, BR_U + BR, BR_V + BR, 1f, 1f, 1f, a);
-        quad(m, x1, y0, x1 + BR, y0 + BR, BR_U + BR_FAR, BR_V, BR_U + BR_FAR + BR, BR_V + BR, 1f, 1f, 1f, a);
-        quad(m, x0, y1, x0 + BR, y1 + BR, BR_U, BR_V + BR_FAR, BR_U + BR, BR_V + BR_FAR + BR, 1f, 1f, 1f, a);
-        quad(m, x1, y1, x1 + BR, y1 + BR, BR_U + BR_FAR, BR_V + BR_FAR, BR_U + BR_FAR + BR, BR_V + BR_FAR + BR, 1f, 1f, 1f, a);
+        float r = (rgb >> 16 & 0xFF) / 255f, g = (rgb >> 8 & 0xFF) / 255f, b = (rgb & 0xFF) / 255f;
+        quad(m, x0, y0, x0 + BR, y0 + BR, BR_U, BR_V, BR_U + BR, BR_V + BR, r, g, b, a);
+        quad(m, x1, y0, x1 + BR, y0 + BR, BR_U + BR_FAR, BR_V, BR_U + BR_FAR + BR, BR_V + BR, r, g, b, a);
+        quad(m, x0, y1, x0 + BR, y1 + BR, BR_U, BR_V + BR_FAR, BR_U + BR, BR_V + BR_FAR + BR, r, g, b, a);
+        quad(m, x1, y1, x1 + BR, y1 + BR, BR_U + BR_FAR, BR_V + BR_FAR, BR_U + BR_FAR + BR, BR_V + BR_FAR + BR, r, g, b, a);
     }
 
     /** Tetra 提示面板，宽 140、高度拉伸中段。 */

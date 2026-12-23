@@ -27,7 +27,8 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": "item:slashblade_sendims:deeprealm_certificate"
     },
     {
       "id": "equip",
@@ -42,7 +43,14 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        [
+          "curio:drc",
+          "widget:CuriosButton"
+        ],
+        "item:slashblade_sendims:deeprealm_certificate"
+      ]
     },
     {
       "id": "route",

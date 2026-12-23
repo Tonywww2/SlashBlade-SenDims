@@ -14,7 +14,11 @@
       "done": {
         "type": "custom",
         "name": "sdbf:quest_book"
-      }
+      },
+      "anchor": [
+        "widget:SidebarGroupGuiButton",
+        "item:ftbquests:book"
+      ]
     },
     {
       "id": "zoom",
@@ -38,7 +42,9 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:quest_book"
-      }
+      },
+      "anchor": "quest:map",
+      "side": "right"
     },
     {
       "id": "links",
@@ -66,7 +72,15 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:quest_book"
-      }
+      },
+      "anchor": [
+        [
+          "quest:prev",
+          "quest:map"
+        ],
+        "quest:next",
+        "quest:links"
+      ]
     }
   ]
 }

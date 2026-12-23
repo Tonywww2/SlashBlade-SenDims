@@ -50,7 +50,10 @@
           }
         ]
       },
-      "anchor": "slot:1",
+      "anchor": [
+        "slot:1",
+        "panel:43,22,12,46"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:loader"
@@ -89,7 +92,11 @@
           }
         ]
       },
-      "anchor": "slot:3",
+      "anchor": [
+        "slot:3",
+        "panel:100,22,12,46",
+        "panel:150,22,13,46"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:loader"
@@ -117,7 +124,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slot:4",
+        "slot:3"
+      ],
+      "screen": "sdbf:loader"
     },
     {
       "id": "finish",

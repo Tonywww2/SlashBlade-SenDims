@@ -43,7 +43,13 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "widget:gui.confluence.quest@0,-48,270,42",
+        "widget:gui.confluence.quest"
+      ],
+      "screen": "sdbf:angler",
+      "side": "above"
     },
     {
       "id": "fish",

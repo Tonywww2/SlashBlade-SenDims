@@ -60,7 +60,10 @@
           }
         ]
       },
-      "anchor": "slot:1",
+      "anchor": [
+        "slot:1",
+        "slot:2"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:goddess"
@@ -96,7 +99,10 @@
           }
         ]
       },
-      "anchor": "slot:0",
+      "anchor": [
+        "slot:0",
+        "panel:9,112,158,5"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:goddess"
@@ -112,7 +118,11 @@
         "type": "has_item",
         "item": "umapyoi:uma_soul"
       },
-      "anchor": "slot:3"
+      "anchor": [
+        "slot:3",
+        "panel:9,112,158,5"
+      ],
+      "screen": "sdbf:goddess"
     },
     {
       "id": "finish",

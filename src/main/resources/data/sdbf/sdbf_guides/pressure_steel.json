@@ -68,7 +68,11 @@
         "type": "key",
         "key": "key.keyboard.right"
       },
-      "anchor": "block:pneumaticcraft:pressure_chamber_valve"
+      "anchor": [
+        "panel:110,23,44,44",
+        "block:pneumaticcraft:pressure_chamber_valve"
+      ],
+      "screen": "pneumaticcraft:pressure_chamber_valve"
     },
     {
       "id": "output",

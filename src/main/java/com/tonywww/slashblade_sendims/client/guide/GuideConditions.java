@@ -146,15 +146,7 @@ public final class GuideConditions {
             case "kubejs": {
                 // 由 GuideApi.registerCondition 注册（KubeJS 客户端脚本）；没注册时视为不满足
                 String name = GsonHelper.getAsString(o, "name");
-                return () -> {
-                    Predicate<net.minecraft.world.entity.player.Player> test = GuideApi.condition(name);
-                    var player = Minecraft.getInstance().player;
-                    try {
-                        return test != null && player != null && test.test(player);
-                    } catch (RuntimeException e) {
-                        return false;
-                    }
-                };
+                return () -> custom(name);
             }
             case "advancement": {
                 // 只认得进度界面里看得见的进度（服务端只把这些同步给客户端）
@@ -173,6 +165,16 @@ public final class GuideConditions {
                     return ModList.get().isLoaded("tetra") ? TetraGuideAdapter.condition(type, o) : FALSE;
                 }
                 throw new IllegalArgumentException("unknown guide condition " + type);
+        }
+    }
+
+    static boolean custom(String name) {
+        Predicate<net.minecraft.world.entity.player.Player> test = GuideApi.condition(name);
+        var player = Minecraft.getInstance().player;
+        try {
+            return test != null && player != null && test.test(player);
+        } catch (RuntimeException e) {
+            return false;
         }
     }
 

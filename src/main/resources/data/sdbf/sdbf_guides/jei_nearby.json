@@ -7,7 +7,12 @@
   "steps": [
     {
       "id": "prepare",
-      "anchor": "block:minecraft:chest@6",
+      "anchor": [
+        [
+          "slots:container",
+          "block:minecraft:chest@6"
+        ]
+      ],
       "text": {
         "zh_cn": "在 [工作台] 旁放一个 [箱子]，把身上所有 [圆石] 放进去，至少放 1 块。背包里留 1 根 [木棍]，试试不拿出圆石就合成 [拉杆]。",
         "en_us": "Place a [Chest] next to a [Crafting Table]. Put all your [Cobblestone] in it (at least one block). Keep a [Stick] in your inventory to craft a [Lever]."
@@ -19,11 +24,18 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "screen": [
+        "minecraft:generic_9x3",
+        "minecraft:generic_9x6"
+      ]
     },
     {
       "id": "workbench",
-      "anchor": "block:minecraft:crafting_table@6",
+      "anchor": [
+        "block:minecraft:crafting_table@6",
+        "craft:grid"
+      ],
       "text": {
         "zh_cn": "站在 [箱子] 6 格以内，打开普通 [工作台]，清空九宫格。转移配方时，JEI 会尝试从附近容器补齐背包里缺的材料。",
         "en_us": "Stand within 6 blocks of the [Chest]. Open the [Crafting Table] and clear the grid. JEI can look in nearby containers for ingredients missing from your inventory."
@@ -87,11 +99,17 @@
             "slot": 9
           }
         ]
-      }
+      },
+      "screen": "minecraft:crafting"
     },
     {
       "id": "recipes",
-      "anchor": "jei:ingredients",
+      "anchor": [
+        [
+          "jei:ingredients",
+          "jei:list"
+        ]
+      ],
       "text": {
         "zh_cn": "在 JEI 搜索 [拉杆]。将鼠标悬停在右侧列表的 [拉杆] 上，按 [{jei:recipes}] 查看合成配方。",
         "en_us": "Search JEI for [Lever]. Hover over the [Lever] in the item list and press [{jei:recipes}] to see its crafting recipe."
@@ -142,7 +160,7 @@
     },
     {
       "id": "take",
-      "anchor": "slot:0",
+      "anchor": "craft:result",
       "text": {
         "zh_cn": "转移成功后，材料会摆进工作台。点击输出格的 [拉杆] 才会完成合成。以后合成时，可以把常用材料放在工作台旁的箱子里。",
         "en_us": "A successful transfer fills the grid. Take the [Lever] from the output slot to finish crafting. Keep common ingredients in a chest beside your crafting table for future recipes."
@@ -154,7 +172,8 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "screen": "minecraft:crafting"
     }
   ]
 }

@@ -33,7 +33,12 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ],
+      "screen": "minecraft:crafting"
     },
     {
       "id": "open",
@@ -134,7 +139,13 @@
           }
         ]
       },
-      "anchor": "tetra:material/0",
+      "anchor": [
+        [
+          "tetra:material/0",
+          "tetra:type/GuiSchematicList",
+          "tetra:type/GuiModuleList"
+        ]
+      ],
       "requires": {
         "type": "all",
         "of": [

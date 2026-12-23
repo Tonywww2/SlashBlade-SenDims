@@ -27,7 +27,13 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slot:0",
+        "slot:1",
+        "slot:2"
+      ],
+      "screen": "minecraft:anvil"
     },
     {
       "id": "can",
@@ -51,7 +57,13 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slot:3",
+        "slot:4",
+        "panel:100,22,12,46"
+      ],
+      "screen": "sdbf:loader"
     },
     {
       "id": "oxygen",

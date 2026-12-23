@@ -25,7 +25,12 @@
       "done": {
         "type": "custom",
         "name": "sdbf:space_book_or_helmet"
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ],
+      "screen": "minecraft:crafting"
     },
     {
       "id": "can",
@@ -36,7 +41,12 @@
       "done": {
         "type": "has_item",
         "item": "#ad_astra_giselle_addon:oxygen_cans"
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ],
+      "screen": "minecraft:crafting"
     },
     {
       "id": "anvil",
@@ -47,7 +57,13 @@
       "done": {
         "type": "custom",
         "name": "sdbf:space_helmet_owned"
-      }
+      },
+      "anchor": [
+        "slot:0",
+        "slot:1",
+        "slot:2"
+      ],
+      "screen": "minecraft:anvil"
     },
     {
       "id": "wear",
@@ -58,7 +74,9 @@
       "done": {
         "type": "custom",
         "name": "sdbf:space_helmet"
-      }
+      },
+      "anchor": "slot:5",
+      "screen": "sdbf:inventory"
     },
     {
       "id": "fill",
@@ -69,7 +87,13 @@
       "done": {
         "type": "timer",
         "seconds": 8
-      }
+      },
+      "anchor": [
+        "slot:3",
+        "slot:4",
+        "panel:100,22,12,46"
+      ],
+      "screen": "sdbf:loader"
     }
   ]
 }

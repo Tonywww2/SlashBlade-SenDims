@@ -52,7 +52,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:trade"
-      }
+      },
+      "anchor": "panel:5,18,88,20"
     },
     {
       "id": "inspect",
@@ -67,7 +68,9 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": "panel:5,18,88,140",
+      "screen": "sdbf:trade"
     }
   ]
 }

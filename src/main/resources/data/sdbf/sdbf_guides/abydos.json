@@ -83,7 +83,13 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "centered:192,192,8,83,25,26",
+        "centered:192,192,69,69,54,54",
+        "centered:192,192,6,6,180,180"
+      ],
+      "screen": "sdbf:dhd"
     },
     {
       "id": "redstone",

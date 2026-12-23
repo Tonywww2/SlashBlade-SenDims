@@ -37,7 +37,10 @@ public final class GuideDefinition {
 
     public static final class Step {
         public final String id;
-        public final String anchor;
+        /** 线框：每一项画一个框；一项里写了几个候选时，用第一个能找到的。 */
+        final GuideAnchors.Anchor[][] anchors;
+        /** 只在这些界面里圈界面元素，空表示不限：容器的 MenuType id，或 GuideApi 里注册的条件名。 */
+        final String[] screens;
         public final Text text;
         /** 独立显示在正文末尾的非引导操作提示（如“按 [→] 继续。”），可为空。 */
         public final Text prompt;
@@ -50,10 +53,11 @@ public final class GuideDefinition {
         final boolean advanceKey;
         public final GuideConditions.Condition requires;
 
-        Step(String id, String anchor, Text text, Text prompt, String side, boolean dim, int pad,
+        Step(String id, GuideAnchors.Anchor[][] anchors, String[] screens, Text text, Text prompt, String side, boolean dim, int pad,
              GuideConditions.Goal goal, GuideConditions.Condition requires) {
             this.id = id;
-            this.anchor = anchor;
+            this.anchors = anchors;
+            this.screens = screens;
             this.text = text;
             this.prompt = prompt;
             this.side = side;
@@ -62,6 +66,13 @@ public final class GuideDefinition {
             this.done = goal.condition();
             this.advanceKey = goal.advanceKey();
             this.requires = requires;
+        }
+
+        /** 第一个以 prefix 开头的锚点原文，没有返回 null。 */
+        String anchor(String prefix) {
+            for (GuideAnchors.Anchor[] options : anchors)
+                for (GuideAnchors.Anchor a : options) if (a.text().startsWith(prefix)) return a.text();
+            return null;
         }
     }
 
@@ -114,7 +125,8 @@ public final class GuideDefinition {
             JsonObject o = arr.get(i).getAsJsonObject();
             steps.add(new Step(
                     GsonHelper.getAsString(o, "id", "step" + i),
-                    GsonHelper.getAsString(o, "anchor", ""),
+                    GuideAnchors.parse(o.get("anchor")),
+                    GuideAnchors.strings(o.get("screen")),
                     Text.of(o.get("text")),
                     Text.of(o.get("prompt")),
                     GsonHelper.getAsString(o, "side", "auto"),

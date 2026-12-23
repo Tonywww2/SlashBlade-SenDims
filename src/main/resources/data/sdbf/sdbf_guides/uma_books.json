@@ -27,7 +27,8 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": "item:umapyoi:skill_book"
     },
     {
       "id": "match",
@@ -42,7 +43,12 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "slot:0",
+        "slot:1"
+      ],
+      "screen": "sdbf:study"
     },
     {
       "id": "plan",

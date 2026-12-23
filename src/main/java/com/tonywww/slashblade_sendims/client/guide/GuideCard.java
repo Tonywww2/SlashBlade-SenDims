@@ -25,19 +25,19 @@ import static com.tonywww.slashblade_sendims.client.guide.GuideOverlay.quad;
 final class GuideCard {
     private GuideCard() {}
 
-    static final int SIGNAL = 0xF6DF44;
+    static final int SIGNAL = 0xF6DF44, DONE = 0x6FDC6A;
     private static final int CHALK = 0xF7F9F7, SECONDARY = 0xCCD6D8;
-    private static final int PAD = 8, LINE = 11;
+    private static final int PAD = 8, LINE = 11, CHECK = 12;
     private static final Pattern EMPHASIS = Pattern.compile("\\[([^]]+)]");
     private static final Minecraft MC = Minecraft.getInstance();
-    private static int version = -1, width, height, countX;
+    private static int view = -1, width, height, countX;
     private static float scale;
-    private static boolean ready, hud, hasPrevious;
+    private static boolean ready, checked, hud, hasPrevious;
     private static String language = "", count;
     private static List<FormattedCharSequence> title, body, status, hint;
 
     static void dispose() {
-        version = -1;
+        view = -1;
     }
 
     /** 优先利用容器外的空白，小窗口等比缩小，避免遮挡物品栏、字幕和准星。 */
@@ -46,16 +46,18 @@ final class GuideCard {
         if (screen == null) desired = Math.min(desired, g.guiWidth() / 2 - 22);
         int space = desired;
         if (screen instanceof AbstractContainerScreen<?> panel) {
-            int rightSpace = g.guiWidth() - panel.getGuiLeft() - panel.getXSize();
-            space = (anchored ? panel.getGuiLeft() : rightSpace) - 16;
+            float s = GuideAnchors.scale(panel);
+            int left = Math.round(panel.getGuiLeft() * s), rightSpace = g.guiWidth() - left - Math.round(panel.getXSize() * s);
+            space = (anchored ? left : rightSpace) - 16;
         }
         int w = Math.min(desired, Math.max(140, space));
         String lang = MC.getLanguageManager().getSelected();
-        boolean enabled = GuideRuntime.canAdvance();
+        boolean done = GuideRuntime.checked(), enabled = !GuideRuntime.holding() && GuideRuntime.canAdvance();
         boolean previous = AutoClient.hasPreviousGuide();
-        if (version != GuideRuntime.version() || w != width || ready != enabled || hasPrevious != previous
+        if (view != GuideRuntime.view() || w != width || ready != enabled || checked != done || hasPrevious != previous
                 || !language.equals(lang) || hud != (screen == null)) {
-            version = GuideRuntime.version();
+            view = GuideRuntime.view();
+            checked = done;
             language = lang;
             width = w;
             hud = screen == null;
@@ -74,19 +76,21 @@ final class GuideCard {
     private static void layout() {
         Font font = MC.font;
         var guide = GuideRuntime.guide();
-        var step = GuideRuntime.step();
+        var step = GuideRuntime.shownStep();
+        boolean last = GuideRuntime.shownIndex() >= guide.steps.size() - 1;
         boolean review = GuideRuntime.isReviewMode(), prior = GuideRuntime.isReviewingStep();
         int available = width - 2 * PAD;
-        count = (GuideRuntime.stepIndex() + 1) + "/" + guide.steps.size();
+        count = (GuideRuntime.shownIndex() + 1) + "/" + guide.steps.size();
         countX = width - PAD - font.width(count);
         String name = guide.title.resolve() + (review ? I18n.get("sdbf_guide.review_tag") : "");
         title = font.split(Component.literal(name).withStyle(style -> style.withBold(true)), countX - PAD - 5);
         body = font.split(emphasize(replaceLabels(AutoClient.opener(step.text.resolve()))), available);
 
         // 逐步确认只在满足条件后提示 →，手册及回看则始终允许翻页。
-        String next = I18n.get(GuideRuntime.isLastStep() ? "sdbf_guide.prompt.finish" : "sdbf_guide.prompt.next");
+        String next = I18n.get(last ? "sdbf_guide.prompt.finish" : "sdbf_guide.prompt.next");
         String note;
-        if (review) note = next;
+        if (GuideRuntime.holding()) note = I18n.get(last ? "sdbf_guide.card.done_last" : "sdbf_guide.card.done");
+        else if (review) note = next;
         else if (prior) note = I18n.get("sdbf_guide.prompt.forward");
         else if (guide.confirm) {
             if (!ready) note = I18n.get("sdbf_guide.card.wait");
@@ -96,11 +100,11 @@ final class GuideCard {
             note = replaceLabels(step.prompt.resolve());
             if (note.isBlank()) note = next;
         } else note = I18n.get("sdbf_guide.card.auto");
-        status = font.split(Component.literal(note), available);
+        status = font.split(Component.literal(note), checked ? available - CHECK : available);
 
         String skipKey = GuideKeys.SKIP.getTranslatedKeyMessage().getString();
         String actions;
-        if (GuideRuntime.stepIndex() > 0) {
+        if (GuideRuntime.shownIndex() > 0) {
             actions = I18n.get(review ? "sdbf_guide.hint.review_step_back" : "sdbf_guide.hint.step_back", skipKey);
         } else if (hasPrevious) {
             actions = I18n.get(review ? "sdbf_guide.hint.review_prev" : "sdbf_guide.hint.prev",
@@ -135,28 +139,35 @@ final class GuideCard {
         quad(vc, m, 2, 2, width + 2, height + 2, 0x10161C, .14f * alpha);
         quad(vc, m, 0, 0, width, height, 0x181E20, .84f * alpha);
         GuideOverlay.outline(vc, m, 0, 0, width, height, CHALK, .36f * alpha);
-        quad(vc, m, 0, 0, 2, height, SIGNAL, alpha);
+        quad(vc, m, 0, 0, 2, height, checked ? DONE : SIGNAL, alpha);
         int steps = GuideRuntime.guide().steps.size();
         float segment = (width - 2 * PAD + 2f) / steps;
         for (int i = 0; i < steps; i++) {
             float x0 = PAD + i * segment;
             quad(vc, m, x0, track, x0 + segment - Math.min(2, segment * .25f), track + 1,
-                    i <= GuideRuntime.stepIndex() ? SIGNAL : 0x636969, alpha);
+                    i > GuideRuntime.shownIndex() ? 0x636969 : checked && i == GuideRuntime.shownIndex() ? DONE : SIGNAL, alpha);
+        }
+        if (checked) {
+            // 完成提示：绿色底条加勾；停留的时间沿卡片底边走完
+            int sy = track + 6 + LINE * body.size() + 4;
+            quad(vc, m, 2, sy - 3, width, sy + LINE * status.size(), DONE, .2f * alpha);
+            GuideOverlay.check(vc, m, PAD, sy + 1, DONE, GuideRuntime.checkedMs() / (float) GuideOverlay.CHECK_MS, alpha);
+            if (GuideRuntime.holding()) quad(vc, m, 2, height - 1, 2 + (width - 2) * GuideRuntime.holdProgress(MC.getFrameTime()), height, DONE, alpha);
         }
         g.flush();
-        MC.font.drawInBatch(count, countX, PAD, a | SIGNAL, false, m, g.bufferSource(),
+        MC.font.drawInBatch(count, countX, PAD, a | (checked ? DONE : SIGNAL), false, m, g.bufferSource(),
                 Font.DisplayMode.NORMAL, 0, 0xF000F0);
-        lines(g, title, PAD, a | CHALK);
-        int ty = lines(g, body, track + 6, a | CHALK);
-        ty = lines(g, status, ty + 4, a | (ready ? SIGNAL : SECONDARY));
-        lines(g, hint, ty + 3, a | SECONDARY);
+        lines(g, title, PAD, PAD, a | CHALK);
+        int ty = lines(g, body, PAD, track + 6, a | CHALK);
+        ty = lines(g, status, checked ? PAD + CHECK : PAD, ty + 4, a | (checked ? DONE : ready ? SIGNAL : SECONDARY));
+        lines(g, hint, PAD, ty + 3, a | SECONDARY);
         g.flush();
         g.pose().popPose();
     }
 
-    private static int lines(GuiGraphics g, List<FormattedCharSequence> lines, int y, int color) {
+    private static int lines(GuiGraphics g, List<FormattedCharSequence> lines, int x, int y, int color) {
         for (FormattedCharSequence line : lines) {
-            MC.font.drawInBatch(line, PAD, y, color, false, g.pose().last().pose(),
+            MC.font.drawInBatch(line, x, y, color, false, g.pose().last().pose(),
                     g.bufferSource(), Font.DisplayMode.NORMAL, 0, 0xF000F0);
             y += LINE;
         }

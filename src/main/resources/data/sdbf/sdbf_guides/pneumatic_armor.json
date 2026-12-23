@@ -69,7 +69,13 @@
           }
         ]
       },
-      "anchor": "tetra:material/0",
+      "anchor": [
+        [
+          "tetra:material/0",
+          "tetra:type/GuiSchematicList",
+          "tetra:type/GuiModuleList"
+        ]
+      ],
       "requires": {
         "type": "all",
         "of": [
@@ -143,7 +149,10 @@
           }
         ]
       },
-      "anchor": "tetra:craft",
+      "anchor": [
+        "tetra:craft",
+        "tetra:type/WorkbenchStatsGui"
+      ],
       "requires": {
         "type": "all",
         "of": [

@@ -44,7 +44,13 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "item:confluence:platinum_coin",
+        "item:confluence:gold_coin",
+        "item:confluence:silver_coin",
+        "item:confluence:copper_coin"
+      ]
     },
     {
       "id": "budget",

@@ -58,7 +58,18 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        [
+          "widget:button.confluence.reforge",
+          "slot:0"
+        ],
+        "panel:115,49,38,50"
+      ],
+      "screen": [
+        "sdbf:goblin",
+        "sdbf:reforge"
+      ]
     }
   ]
 }

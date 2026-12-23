@@ -25,7 +25,9 @@
       "done": {
         "type": "custom",
         "name": "sdbf:found"
-      }
+      },
+      "anchor": "slots:player",
+      "screen": "sdbf:inventory"
     },
     {
       "id": "check",

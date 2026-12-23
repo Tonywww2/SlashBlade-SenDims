@@ -62,12 +62,21 @@
         "en_us": "Keep tapping for combo A. Pause after hit 2 for C or hit 3 for B. Practice each combo in the Guidebook as its guide unlocks."
       },
       "prompt": {
-        "zh_cn": "了解后按 [→] 结束。",
-        "en_us": "Press [→] to finish."
+        "zh_cn": "按 [→] 结束，稍后也会自动结束。",
+        "en_us": "Press [→] to finish, or wait a moment."
       },
       "done": {
-        "type": "key",
-        "key": "key.keyboard.right"
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          },
+          {
+            "type": "timer",
+            "seconds": 10
+          }
+        ]
       }
     }
   ]

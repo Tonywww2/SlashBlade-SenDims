@@ -42,7 +42,18 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:holo"
-      }
+      },
+      "anchor": [
+        [
+          "tetra:type/HoloVariantListGui",
+          "tetra:label/tetra/schematic/armor/chest/base/vanilla.name",
+          "tetra:label/tetra.slot.chest/base",
+          "tetra:holo/geotetraarmor:chest",
+          "tetra:label/ADDON"
+        ],
+        "tetra:label/tetra/schematic/armor/chest/base/heavy.name"
+      ],
+      "side": "right"
     },
     {
       "id": "sort",
@@ -70,7 +81,15 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:holo"
-      }
+      },
+      "anchor": [
+        [
+          "tetra:label/attribute.name.generic.armor",
+          "tetra:label/tetra.stats.armor",
+          "tetra:type/HoloSortButton"
+        ]
+      ],
+      "side": "right"
     },
     {
       "id": "compare",
@@ -98,7 +117,12 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:holo"
-      }
+      },
+      "anchor": [
+        "tetra:type/HoloVariantListGui",
+        "tetra:type/HoloVariantDetailGui"
+      ],
+      "side": "right"
     }
   ]
 }

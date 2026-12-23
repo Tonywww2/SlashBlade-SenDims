@@ -23,7 +23,8 @@
             "name": "sdbf:inventory"
           }
         ]
-      }
+      },
+      "anchor": "item:slashblade_sendims:deeprealm_certificate"
     },
     {
       "id": "life",
@@ -60,7 +61,11 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:inventory"
-      }
+      },
+      "anchor": [
+        "item:slashblade_sendims:deeprealm_certificate",
+        "item:#slashblade_sendims:drc_health_material_0"
+      ]
     },
     {
       "id": "damage",
@@ -97,7 +102,11 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:inventory"
-      }
+      },
+      "anchor": [
+        "item:slashblade_sendims:deeprealm_certificate",
+        "item:#slashblade_sendims:drc_damage_material_0"
+      ]
     },
     {
       "id": "rank",
@@ -134,7 +143,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:inventory"
-      }
+      },
+      "anchor": "item:slashblade_sendims:deeprealm_certificate"
     },
     {
       "id": "check",
@@ -149,7 +159,14 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        [
+          "curio:drc",
+          "widget:CuriosButton"
+        ],
+        "item:slashblade_sendims:deeprealm_certificate"
+      ]
     }
   ]
 }

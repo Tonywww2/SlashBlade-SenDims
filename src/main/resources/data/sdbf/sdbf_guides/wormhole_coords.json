@@ -51,7 +51,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "centered:324,185,215,18,102,12",
+        "centered:324,185,131,160,62,11"
+      ],
+      "screen": "sdbf:target_screen"
     },
     {
       "id": "write",

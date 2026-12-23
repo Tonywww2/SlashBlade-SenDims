@@ -83,7 +83,10 @@
         "type": "has_item",
         "item": "tofucraft:blocktofuishi"
       },
-      "anchor": "tetra:item"
+      "anchor": [
+        "tetra:type/GuiActionButton",
+        "tetra:item"
+      ]
     },
     {
       "id": "finish",

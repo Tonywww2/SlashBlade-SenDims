@@ -7,7 +7,12 @@
   "steps": [
     {
       "id": "recipes",
-      "anchor": "jei:ingredients",
+      "anchor": [
+        [
+          "jei:ingredients",
+          "jei:list"
+        ]
+      ],
       "text": {
         "zh_cn": "打开背包，确认 JEI 物品列表已显示。将鼠标悬停在列表中的 [铁锭] 上，按 [{jei:recipes}] 查看配方。",
         "en_us": "Open your inventory with the JEI item list visible. Hover over [Iron Ingot] in the list and press [{jei:recipes}] to view its recipes."
@@ -19,7 +24,12 @@
     },
     {
       "id": "uses",
-      "anchor": "jei:ingredients",
+      "anchor": [
+        [
+          "jei:ingredients",
+          "jei:list"
+        ]
+      ],
       "text": {
         "zh_cn": "按 [Esc] 返回物品列表，再次悬停在 [铁锭] 上并按 [{jei:uses}]，查看它能用于哪些配方。",
         "en_us": "Press [Esc] to return to the list, then hover over [Iron Ingot] again and press [{jei:uses}] to see what uses it."

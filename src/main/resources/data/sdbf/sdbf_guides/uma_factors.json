@@ -43,7 +43,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:factor"
-      }
+      },
+      "anchor": "slot:0"
     },
     {
       "id": "preview",
@@ -58,7 +59,12 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "slot:0",
+        "slots:1-9"
+      ],
+      "screen": "sdbf:factor"
     }
   ]
 }

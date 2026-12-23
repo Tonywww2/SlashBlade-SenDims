@@ -14,7 +14,14 @@
       "done": {
         "type": "custom",
         "name": "sdbf:nectar"
-      }
+      },
+      "anchor": [
+        [
+          "curio:the_nectar_quest",
+          "widget:CuriosButton"
+        ],
+        "item:slashblade_sendims:the_nectar_quest"
+      ]
     },
     {
       "id": "travel",

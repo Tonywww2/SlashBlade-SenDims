@@ -37,7 +37,10 @@
           }
         ]
       },
-      "anchor": "slot:0",
+      "anchor": [
+        "slot:0",
+        "panel:102,103,65,5"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:train"
@@ -86,7 +89,10 @@
           }
         ]
       },
-      "anchor": "slot:1",
+      "anchor": [
+        "slots:1-6",
+        "panel:102,103,65,5"
+      ],
       "requires": {
         "type": "custom",
         "name": "sdbf:train"
@@ -105,7 +111,12 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "panel:102,103,65,5",
+        "slot:0"
+      ],
+      "screen": "sdbf:train"
     }
   ]
 }

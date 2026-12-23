@@ -64,7 +64,10 @@
         "type": "has_item",
         "item": "tofucraft:tofumetal"
       },
-      "anchor": "tetra:item"
+      "anchor": [
+        "tetra:type/GuiActionButton",
+        "tetra:item"
+      ]
     },
     {
       "id": "finish",

@@ -68,7 +68,11 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ]
     }
   ]
 }

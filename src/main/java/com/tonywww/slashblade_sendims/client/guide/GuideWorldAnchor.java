@@ -57,16 +57,17 @@ public final class GuideWorldAnchor {
         lastDim = null;
     }
 
-    private static boolean wanted() {
-        GuideDefinition.Step s = GuideRuntime.step();
-        return s != null && s.anchor.startsWith("block:");
+    /** 眼前这一步要圈的方块；没有返回 null。 */
+    private static String wanted() {
+        GuideDefinition.Step s = GuideRuntime.shownStep();
+        return s == null ? null : s.anchor("block:");
     }
 
     /** 记下这一帧的相机矩阵（AFTER_LEVEL 不在光影的阴影阶段触发）。 */
     @SubscribeEvent
     public static void stage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
-        if (!GuideRuntime.active() || !wanted()) {
+        if (!GuideRuntime.active() || wanted() == null) {
             captured = false;
             return;
         }
@@ -81,8 +82,8 @@ public final class GuideWorldAnchor {
 
     /** 每 tick 由 GuideRuntime 调用：锚点变了就重新解析，每 10 tick 找一次最近的方块。 */
     static void tick() {
-        GuideDefinition.Step s = GuideRuntime.step();
-        if (s == null || !s.anchor.startsWith("block:")) {
+        String wanted = wanted();
+        if (wanted == null) {
             found = null;
             spec = null;
             return;
@@ -94,8 +95,8 @@ public final class GuideWorldAnchor {
             found = null;
             searchTimer = 0;
         }
-        if (!s.anchor.equals(spec)) {
-            spec = s.anchor;
+        if (!wanted.equals(spec)) {
+            spec = wanted;
             parse(spec.substring(6));
             searchTimer = 0;
             found = null;

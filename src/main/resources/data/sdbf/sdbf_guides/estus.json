@@ -67,7 +67,13 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        [
+          "jei:ingredients",
+          "jei:list"
+        ]
+      ]
     }
   ]
 }

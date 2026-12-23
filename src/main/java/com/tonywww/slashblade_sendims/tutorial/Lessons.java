@@ -50,7 +50,16 @@ public final class Lessons {
     }
     private static boolean isScreen(String... names) {
         if (screen() == null) return false;
-        for (Class<?> c = screen().getClass(); c != null; c = c.getSuperclass())
+        Object shown = screen();
+        // supermartijn642's core lib wraps its GUIs, so the screen itself is always a WidgetScreen.
+        if (shown.getClass().getSimpleName().equals("WidgetScreen")) {
+            try {
+                shown = shown.getClass().getMethod("getWidget").invoke(shown);
+            } catch (ReflectiveOperationException e) {
+                return false;
+            }
+        }
+        for (Class<?> c = shown.getClass(); c != null; c = c.getSuperclass())
             for (String n : names) if (c.getSimpleName().equals(n)) return true;
         return false;
     }
@@ -340,10 +349,9 @@ public final class Lessons {
             register("parry", p -> parryVersion == GuideRuntime.version());
             register("art", p -> artVersion == GuideRuntime.version());
             combo("a1", "combo_a1");
-            combo("a2", "combo_a2");
             combo("a3", "combo_a3");
-            combo("a4", "combo_a4", "combo_a4_ex", "combo_a5ex");
-            combo("b", "combo_b1", "combo_b2", "combo_b3", "combo_b4", "combo_b5", "combo_b6", "combo_b7");
+            // B counts once the blade is sheathed: either after stopping early (hit 1 has its own state), or after all seven hits.
+            combo("b", "combo_b1_end3", "combo_b_end3", "combo_b7_end");
             combo("c", "combo_c");
             combo("upper", "upperslash", "upperslash_jump");
             combo("rapid", "rapid_slash", "rapid_slash_quick");

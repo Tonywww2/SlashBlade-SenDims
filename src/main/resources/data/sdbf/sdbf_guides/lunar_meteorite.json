@@ -64,7 +64,14 @@
           }
         ]
       },
-      "anchor": "block:minecraft:furnace"
+      "anchor": [
+        "slot:0",
+        "slot:1",
+        "panel:79,34,24,17",
+        "slot:2",
+        "block:minecraft:furnace"
+      ],
+      "screen": "minecraft:furnace"
     },
     {
       "id": "finish",

@@ -100,12 +100,21 @@
         "en_us": "Aerial B delivers two pairs of hits. If you land before the branch, gain more height first and adjust the pause."
       },
       "prompt": {
-        "zh_cn": "按 [→] 结束。",
-        "en_us": "Press [→] to finish."
+        "zh_cn": "按 [→] 结束，稍后也会自动结束。",
+        "en_us": "Press [→] to finish, or wait a moment."
       },
       "done": {
-        "type": "key",
-        "key": "key.keyboard.right"
+        "type": "any",
+        "of": [
+          {
+            "type": "key",
+            "key": "key.keyboard.right"
+          },
+          {
+            "type": "timer",
+            "seconds": 10
+          }
+        ]
       }
     }
   ]

@@ -52,7 +52,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:electric_furnace"
-      }
+      },
+      "anchor": "slots:1-4"
     },
     {
       "id": "carbon",
@@ -89,7 +90,8 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:electric_furnace"
-      }
+      },
+      "anchor": "slots:1-4"
     },
     {
       "id": "collect",
@@ -113,7 +115,13 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slots:5-8",
+        "panel:75,50,20,12",
+        "panel:152,35,13,46"
+      ],
+      "screen": "sdbf:electric_furnace"
     },
     {
       "id": "finish",

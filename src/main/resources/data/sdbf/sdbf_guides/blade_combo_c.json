@@ -18,14 +18,14 @@
       "anchor": "hud:crosshair"
     },
     {
-      "id": "branch",
+      "id": "combo",
       "text": {
-        "zh_cn": "在地面连续短按两次 [{bind:key.use}]，略作停顿后再按一次，打出两段高伤斩击。",
-        "en_us": "Tap [{bind:key.use}] twice on the ground, pause briefly, and tap again for two heavy cuts."
+        "zh_cn": "在地面连续短按两次 [{bind:key.use}]，略停后再按一次，打出两段高伤斩击。\n若打出纵斩，把第 3 下放慢些；若从头起手，就缩短停顿。",
+        "en_us": "Tap [{bind:key.use}] twice on the ground, pause briefly, and tap again for two heavy cuts.\nGot a vertical cut? Delay the third tap. Back to the opener? Shorten the pause."
       },
       "prompt": {
-        "zh_cn": "已核对可按 [→] 继续。",
-        "en_us": "Once checked, press [→] to continue."
+        "zh_cn": "打出后自动完成，也可按 [→] 跳过。",
+        "en_us": "Completes once you land it, or press [→] to skip."
       },
       "done": {
         "type": "all",
@@ -53,21 +53,6 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:blade"
-      }
-    },
-    {
-      "id": "check",
-      "text": {
-        "zh_cn": "若打出了纵斩，说明第 3 下按得太早；若回到起手第一击，则把停顿缩短一些。",
-        "en_us": "A vertical cut means the third tap was too early; restarting the opener means the pause was too long."
-      },
-      "prompt": {
-        "zh_cn": "按 [→] 结束。",
-        "en_us": "Press [→] to finish."
-      },
-      "done": {
-        "type": "key",
-        "key": "key.keyboard.right"
       }
     }
   ]

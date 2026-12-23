@@ -27,7 +27,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "slots:1-16",
+        "slot:0"
+      ],
+      "screen": "confluence:hardmode_anvil"
     },
     {
       "id": "place",

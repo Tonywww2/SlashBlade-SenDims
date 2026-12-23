@@ -39,7 +39,11 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "tetra:type/GuiActionButton",
+        "tetra:item"
+      ]
     },
     {
       "id": "charcoal",
@@ -63,7 +67,11 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "tetra:type/GuiActionButton",
+        "tetra:item"
+      ]
     },
     {
       "id": "mix",
@@ -87,7 +95,11 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "craft:grid",
+        "craft:result"
+      ]
     },
     {
       "id": "smelt",
@@ -112,7 +124,14 @@
           }
         ]
       },
-      "anchor": "block:minecraft:blast_furnace"
+      "anchor": [
+        "slot:0",
+        "slot:1",
+        "panel:79,34,24,17",
+        "slot:2",
+        "block:minecraft:blast_furnace"
+      ],
+      "screen": "minecraft:blast_furnace"
     },
     {
       "id": "finish",

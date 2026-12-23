@@ -52,7 +52,11 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:inscriber"
-      }
+      },
+      "anchor": [
+        "panel:45,16,16,16",
+        "panel:45,62,16,16"
+      ]
     },
     {
       "id": "gold",
@@ -89,7 +93,11 @@
       "requires": {
         "type": "custom",
         "name": "sdbf:inscriber"
-      }
+      },
+      "anchor": [
+        "panel:63,39,16,16",
+        "panel:135,39,6,18"
+      ]
     },
     {
       "id": "take",
@@ -113,7 +121,12 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": [
+        "panel:113,40,16,16",
+        "panel:135,39,6,18"
+      ],
+      "screen": "sdbf:inscriber"
     },
     {
       "id": "finish",

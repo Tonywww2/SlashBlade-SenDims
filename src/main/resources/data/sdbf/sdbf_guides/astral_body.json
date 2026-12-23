@@ -40,7 +40,8 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": "item:kubejs:astral_gem_agent_low|kubejs:astral_gem_agent_mid|kubejs:astral_gem_agent_high"
     },
     {
       "id": "process",
@@ -55,7 +56,8 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": "item:kubejs:astral_gem_agent_low|kubejs:astral_gem_agent_mid|kubejs:astral_gem_agent_high"
     },
     {
       "id": "paper",
@@ -70,7 +72,8 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": "item:minecraft:paper"
     },
     {
       "id": "body",
@@ -94,7 +97,9 @@
             "key": "key.keyboard.right"
           }
         ]
-      }
+      },
+      "anchor": "slots:container",
+      "screen": "sdbf:astral"
     },
     {
       "id": "finish",

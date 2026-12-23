@@ -51,7 +51,14 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "panel:38,19,16,16",
+        "panel:13,19,16,64",
+        "panel:105,25,13,50",
+        "panel:79,19,16,64"
+      ],
+      "screen": "sdbf:thermo_plant"
     },
     {
       "id": "mix",
@@ -66,7 +73,13 @@
       "done": {
         "type": "key",
         "key": "key.keyboard.right"
-      }
+      },
+      "anchor": [
+        "panel:13,19,36,64",
+        "panel:99,19,16,64",
+        "panel:73,67,16,16"
+      ],
+      "screen": "sdbf:mixer"
     },
     {
       "id": "cool",
@@ -91,7 +104,16 @@
           }
         ]
       },
-      "anchor": "block:minecraft:chest|minecraft:barrel"
+      "anchor": [
+        [
+          "item:pneumaticcraft:plastic|pneumaticcraft:plastic_bucket",
+          "block:minecraft:chest|minecraft:barrel"
+        ]
+      ],
+      "screen": [
+        "minecraft:generic_9x3",
+        "minecraft:generic_9x6"
+      ]
     },
     {
       "id": "finish",
