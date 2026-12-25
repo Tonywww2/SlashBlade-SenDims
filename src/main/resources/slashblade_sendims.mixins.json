@@ -65,6 +65,8 @@
     "port.server.SkillBooksItemListingMixin",
     "port.server.TerraNpcMixin",
     "port.server.VillagerTradeHandlerMixin",
+    "deeprealm4th.DecorationGuardMixin",
+    "deeprealm4th.StructureDecorationMixin",
     "minecraft.MineshaftStructureMixin",
     "minecraft.DeepRealmStructureSetsMixin",
     "titan.TitanStructureMixin",

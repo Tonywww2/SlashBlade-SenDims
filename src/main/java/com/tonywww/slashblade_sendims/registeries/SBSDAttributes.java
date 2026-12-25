@@ -35,7 +35,7 @@ public class SBSDAttributes {
             () -> new PercentBasedAttribute("attribute.name.sbsd.ap_gain_percentage", 1.0d, 0.0d, 512.0d).setSyncable(true));
 
     public static final RegistryObject<Attribute> MADNESS_REDUCE = ATTRIBUTES.register("madness_reduce",
-            () -> new RangedAttribute("attribute.name.sbsd.madness_reduce", 0.0d, 0.0d, 512.0d).setSyncable(true));
+            () -> new RangedAttribute("attribute.name.sbsd.madness_reduce", 0.0d, -512.0d, 512.0d).setSyncable(true));
 
     public static final RegistryObject<Attribute> FRENZY_RESISTANCE = ATTRIBUTES.register("frenzy_resistance",
             () -> new PercentBasedAttribute("attribute.name.sbsd.frenzy_resistance", 0.0d, 0.0d, 1.0d).setSyncable(true));
