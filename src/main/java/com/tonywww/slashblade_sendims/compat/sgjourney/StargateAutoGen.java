@@ -45,7 +45,8 @@ public final class StargateAutoGen {
     }
 
     private static void onDial(StargateEvent.Dial event) {
-        if (!SenDimsConfig.STARGATE_AUTOGEN.get() || event.action() != Dialing.Action.EXECUTE) {
+        // The auto-dialer only dials after a SIMULATE_ENOUGH_ENERGY attempt succeeds, so that attempt counts as a dial.
+        if (!SenDimsConfig.STARGATE_AUTOGEN.get() || event.action() == Dialing.Action.SIMULATE) {
             return;
         }
         Stargate dialing = event.getStargate();
@@ -55,13 +56,15 @@ public final class StargateAutoGen {
         MinecraftServer server = event.getServer();
         AddressRegion currentRegion = dialing.getAddressRegion();
         AddressRegion dialedRegion = resolveRegion(server, currentRegion, event.getDialedAddress());
-        if (dialedRegion == null || dialedRegion.equals(currentRegion)
-                || StargateNetwork.get(server).hasStargatesInRegion(dialedRegion.getResourceKey())) {
+        if (dialedRegion == null || dialedRegion.equals(currentRegion)) {
             return;
         }
         try {
-            ensureStargate(server, dialedRegion);
-        } catch (RuntimeException e) {
+            if (!hasStargate(StargateNetwork.get(server), dialedRegion.getResourceKey())) {
+                StargateDialNotice.waking(dialing);
+                ensureStargate(server, dialedRegion);
+            }
+        } catch (RuntimeException | LinkageError e) {
             SenDims.LOGGER.error("Stargate auto-generation failed for solar system {}", dialedRegion.getResourceKey().location(), e);
         }
     }
@@ -73,6 +76,22 @@ public final class StargateAutoGen {
             case ADDRESS_8_CHEVRON -> Universe.get(server).getAddressRegionFromExtragalacticAddress(address);
             default -> null;
         };
+    }
+
+    /**
+     * Drops registered gates whose block is gone (for example after the dimension's region files were deleted), because
+     * one of them makes every dial to the solar system fail. Gates are checked in dialing order up to the first usable one.
+     */
+    private static boolean hasStargate(StargateNetwork network, ResourceKey<AddressRegion> region) {
+        for (Stargate gate : List.copyOf(network.getStargatesInRegion(region))) {
+            if (!gate.checkValidity()) {
+                SenDims.LOGGER.info("Stargate auto-generation: removed missing Stargate {} from solar system {}", gate.get9ChevronAddress(), region.location());
+                network.removeStargate(gate);
+            } else if (!gate.isObstructed()) {
+                return true;
+            }
+        }
+        return network.hasStargatesInRegion(region);
     }
 
     private static void ensureStargate(MinecraftServer server, AddressRegion region) {

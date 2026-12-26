@@ -4,6 +4,8 @@ import com.tonywww.slashblade_sendims.SenDims;
 import com.tonywww.slashblade_sendims.network.SukunaVisualPacket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import org.joml.Vector3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -29,6 +31,7 @@ public final class SukunaVisualClient {
     private static final MultiBufferSource.BufferSource BUFFERS=MultiBufferSource.immediate(
             new com.mojang.blaze3d.vertex.BufferBuilder(262144));
     private static final ResourceLocation TEXTURE=SenDims.prefix("textures/effect/holy_sword_light.png");
+    private static final RenderType SHRINE=RenderType.entityCutoutNoCull(TEXTURE,false);
     private static final RenderType BODY=RenderType.entityTranslucent(TEXTURE);
     private static final RenderType LIGHT=RenderType.entityTranslucentEmissive(TEXTURE,false);
     private static Object world;
@@ -37,6 +40,15 @@ public final class SukunaVisualClient {
         var level=Minecraft.getInstance().level;
         if(level!=world) {world=level;DOMAINS.clear();CUTS.clear();}
     }
+
+    /** Only an active shrine turns the guard. A space cut or adaptation never opens it. */
+    public static float bladeAge(UUID owner) {
+        var mc = Minecraft.getInstance();
+        Visual domain = DOMAINS.get(owner);
+        if (domain == null || mc.level == null || mc.level != world) return -1;
+        return (float) (mc.level.getGameTime() - domain.began) + mc.getFrameTime();
+    }
+
     public static void accept(SukunaVisualPacket p) {
         world();var level=Minecraft.getInstance().level;
         if(level==null || !p.valid() || !level.dimension().location().equals(p.dimension()))return;
@@ -62,12 +74,15 @@ public final class SukunaVisualClient {
         Vec3 camera=e.getCamera().getPosition();double now=mc.level.getGameTime()+e.getPartialTick();
         for(Visual v:DOMAINS.values())draw(v,now,camera,e);
         for(Visual v:CUTS)draw(v,now,camera,e);
-        BUFFERS.endBatch(BODY);BUFFERS.endBatch(LIGHT);
+        BUFFERS.endBatch(SHRINE);BUFFERS.endBatch(BODY);BUFFERS.endBatch(LIGHT);
     }
     private static void draw(Visual v,double now,Vec3 camera,RenderLevelStageEvent e) {
         var p=v.packet;double dist=p.origin().distanceToSqr(camera);
         if(dist>128*128 || !e.getFrustum().isVisible(new AABB(p.origin(),p.origin()).inflate(21,12,21)))return;
         float age=(float)(now-v.began);
+        if(p.stage()==SukunaVisualPacket.Stage.DOMAIN) {
+            drawShrine(e,p,camera,SukunaGeometry.domainAlpha(age));
+        }
         SukunaGeometry.draw(p,age,dist<48*48,(a,b,c,d,rgb,alpha,glow)->{
             if(alpha<=.005F)return;
             var buffer=BUFFERS.getBuffer(glow?LIGHT:BODY);
@@ -77,6 +92,50 @@ public final class SukunaVisualClient {
             vertex(buffer,e.getPoseStack().last(),c.subtract(camera),normal,rgb,alpha,1,1);
             vertex(buffer,e.getPoseStack().last(),d.subtract(camera),normal,rgb,alpha,0,1);
         });
+    }
+    private static void drawShrine(RenderLevelStageEvent event,SukunaVisualPacket packet,Vec3 camera,float alpha) {
+        Vec3 forward=packet.forward();
+        // Leave the third-person camera in front of the jaws. Only the visual anchor moves.
+        Vec3 anchor=packet.origin().subtract(forward.scale(8.5));
+        Vec3 middle=anchor.add(0,5,0);
+        if(!event.getFrustum().isVisible(new AABB(middle,middle).inflate(6.6,5.7,6.6))) return;
+        Vec3 offset=anchor.subtract(camera);
+        double sideways=offset.x*forward.z-offset.z*forward.x;
+        double clearance=Math.max(Math.abs(sideways),Math.abs(offset.dot(forward)));
+        // Prevent a wall of teeth across the screen when walking through a domain.
+        double vertical=Math.max(offset.y,-offset.y-6);
+        alpha*=Math.max(0,Math.min(1,Math.max(vertical,clearance-3.3)));
+        if(alpha<=.005F) return;
+
+        var mesh=offset.lengthSqr()<48*48 ? MalevolentShrineModel.NEAR : MalevolentShrineModel.FAR;
+        // Sorting the complete roof and all four jaws is only necessary during fades.
+        var buffer=BUFFERS.getBuffer(alpha<1 ? BODY : SHRINE);
+        var stack=event.getPoseStack();
+        stack.pushPose();
+        try {
+            stack.translate(offset.x,offset.y,offset.z);
+            stack.mulPose(Axis.YP.rotation((float)Math.atan2(forward.x,forward.z)));
+            var pose=stack.last();
+            Vector3f position=new Vector3f(), normal=new Vector3f();
+            for(var face:mesh) {
+                Vec3 n=face.normal();
+                pose.normal().transform((float)n.x,(float)n.y,(float)n.z,normal);
+                shrineVertex(buffer,pose,position,normal,face.a(),face.rgb(),alpha);
+                shrineVertex(buffer,pose,position,normal,face.b(),face.rgb(),alpha);
+                shrineVertex(buffer,pose,position,normal,face.c(),face.rgb(),alpha);
+                shrineVertex(buffer,pose,position,normal,face.d(),face.rgb(),alpha);
+            }
+        } finally {
+            stack.popPose();
+        }
+    }
+
+    private static void shrineVertex(VertexConsumer buffer,PoseStack.Pose pose,Vector3f position,
+            Vector3f normal,Vec3 p,int rgb,float alpha) {
+        pose.pose().transformPosition((float)p.x,(float)p.y,(float)p.z,position);
+        buffer.vertex(position.x,position.y,position.z,((rgb>>16)&255)/255f,((rgb>>8)&255)/255f,
+                (rgb&255)/255f,alpha,.5f,.5f,OverlayTexture.NO_OVERLAY,LightTexture.FULL_BRIGHT,
+                normal.x,normal.y,normal.z);
     }
     private static void vertex(VertexConsumer b,PoseStack.Pose pose,Vec3 p,Vec3 n,int rgb,float alpha,float u,float v) {
         b.vertex(pose.pose(),(float)p.x,(float)p.y,(float)p.z)

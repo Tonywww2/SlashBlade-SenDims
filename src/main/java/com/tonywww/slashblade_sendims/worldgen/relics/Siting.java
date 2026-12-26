@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.block.Rotation;
@@ -25,6 +26,7 @@ final class Siting {
     private int rx,rz;
     private final Map<Long,NoiseColumn> cache=new HashMap<>();
     private final NoiseColumn center;
+    private LevelHeightAccessor probeHeights;
 
     Siting(GenerationContext c,int x,int z,int w,int d,int h,int below) {
         context=c;
@@ -36,13 +38,33 @@ final class Siting {
         depth=below;
         top=c.heightAccessor().getMaxBuildHeight()-1;
         sea=c.chunkGenerator().getSeaLevel();
+        probeHeights=c.heightAccessor();
         center=column(0,0);
     }
 
     private NoiseColumn column(int dx,int dz) {
         long k=((long)dx<<32) | (dz&0xffffffffL);
         return cache.computeIfAbsent(k,ignored->context.chunkGenerator().getBaseColumn(x+dx,z+dz,
-                context.heightAccessor(),context.randomState()));
+                probeHeights,context.randomState()));
+    }
+
+    // Only narrow secondary probes. The centre is full height and determines the same
+    // set of ledges on every rotation. Keep whole noise cells at their original world Y.
+    private void limitDeepProbes(int lowest, int highest) {
+        var full=context.heightAccessor();
+        if(probeHeights!=full || !RelicStructure.isDeepOne(context))return;
+        // A different preliminary surface could change aquifers. Deep One's constant
+        // zero never crosses NoiseChunk's surface threshold, even on a shorter column.
+        var initial=context.randomState().router().initialDensityWithoutJaggedness();
+        if(initial.minValue()!=0 || initial.maxValue()!=0)return;
+        var generator=(NoiseBasedChunkGenerator)context.chunkGenerator();
+        int cell=generator.generatorSettings().value().noiseSettings().getCellHeight();
+        int bottom=Math.max(generator.getMinY(),full.getMinBuildHeight());
+        int end=Math.min(generator.getMinY()+generator.getGenDepth(),full.getMaxBuildHeight());
+        if(bottom%cell!=0 || end%cell!=0 || lowest<bottom || highest>=end || lowest>highest)return;
+        int from=Math.floorDiv(lowest,cell)*cell;
+        int to=(Math.floorDiv(highest,cell)+1)*cell;
+        probeHeights=LevelHeightAccessor.create(from,to-from);
     }
     private static boolean solid(NoiseColumn a,int y) {
         var state=a.getBlock(y);
@@ -168,6 +190,7 @@ final class Siting {
         var fluid=((NoiseBasedChunkGenerator)context.chunkGenerator()).generatorSettings()
                 .value().defaultFluid().getFluidState().getType();
         if(!center.getBlock(sea-1).getFluidState().is(fluid))return -1;
+        limitDeepProbes(sea-1,Math.max(sea-1,y+height-1));
         for(var a:grid(false)){
             if(!a.getBlock(sea-1).getFluidState().is(fluid) || !clear(a,sea,y+height-1))return -1;
         }
@@ -189,6 +212,17 @@ final class Siting {
             }
         } else lid=ceiling(center,low,high);
         if(lid>high || lid<low+height+depth+3)return -1;
+        if(deep) {
+            // Include every permitted drop, the lowest hanging pod and both blocks
+            // of the last possible solid pair in ceiling(start, start + 46).
+            int first=Math.max(low+depth+1,lid-height-26), last=lid-height-3;
+            int below=Math.min(depth,5), above=Math.max(0,height-2);
+            for(var tie:local) {
+                if(tie.getY()<0)below=Math.max(below,-tie.getY());
+                else above=Math.max(above,tie.getY()+47);
+            }
+            limitDeepProbes(first-below,Math.min(top,last+above));
+        }
         var anchors=lazyColumns(local,rot);
         var cols=grid(true);
         // Lower the whole truss when a nearby lip drops below the centre. A higher deck is
@@ -228,30 +262,46 @@ final class Siting {
                     QuartPos.fromBlock(y),QuartPos.fromBlock(z),context.randomState().sampler())))ledges.add(y);
         if(ledges.isEmpty())return -1;
         int start=context.random().nextInt(ledges.size());
+        int foundation=temple?17:mine?32:24;
+        boolean deep=site.startsWith("deep_");
+        if(deep) {
+            // Union of all possible grid, doorway and pier reads, including failed
+            // candidates. Rotation only changes X/Z. Do not narrow to the winning Y.
+            int below=mine?16:18, above=Math.max(gap,5);
+            for(var tie:ties) {
+                below=Math.max(below,foundation-tie.getY());
+                above=Math.max(above,tie.getY());
+            }
+            limitDeepProbes(ledges.get(0)-below,ledges.get(ledges.size()-1)+above);
+        }
         int best=-1,rank=Integer.MIN_VALUE;
         var cols=grid(false);
+        int minGround=temple?11:mine?6:8, minOpen=temple?6:mine?4:9, minHead=temple?4:mine?3:7;
+        candidate:
         for(int k=0;k<ledges.size();k++){
             int y=ledges.get((start+k)%ledges.size());
-            int clearHead=0,open=0,ground=0,wet=0;
+            if(temple && !solid(center,y-1))continue;
+            int clearHead=0,open=0,ground=0,remaining=cols.size();
+            boolean wet=false;
             for(var a:cols){
-                if(!a.getBlock(y+1).getFluidState().isEmpty())wet++;
+                if(!a.getBlock(y+1).getFluidState().isEmpty())wet=true;
                 if(floor(a,y,y-(mine?16:18))>=y-(mine?16:18))ground++;
                 if(clear(a,y+1,y+3))open++;
                 if(clear(a,y+1,y+gap))clearHead++;
+                remaining--;
+                // Other dimensions keep their original full grid and pier traversal.
+                if((deep || remaining==0) && (wet || ground+remaining<minGround ||
+                        open+remaining<minOpen || clearHead+remaining<minHead))
+                    continue candidate;
             }
-            // A temple can be cut into a cavern wall. The open side must face its doorway.
-            if(temple) {
-                if(wet>0 || ground<11 || open<6 || clearHead<4 || !solid(center,y-1))continue;
-                if(!templeApproach(y,r))continue;
-            } else if(open<(mine?4:9) || clearHead<(mine?3:7) || ground<(mine?6:8) || wet>0)continue;
-            boolean chasm=false;
+            // A tie always keeps the first accepted ledge in the original random order.
+            int score=clearHead+2*ground+(mine?Math.min(open,8):open);
+            if((deep && score<=rank) || (temple && !templeApproach(y,r)))continue;
             for(var p:ties) {
                 var q=p.rotate(r);
-                int pier=y+q.getY(),stop=pier-(temple?17:mine?32:24);
-                if(floor(column(q.getX(),q.getZ()),pier,stop)<stop){chasm=true;break;}
+                int pier=y+q.getY(),stop=pier-foundation;
+                if(floor(column(q.getX(),q.getZ()),pier,stop)<stop)continue candidate;
             }
-            if(chasm)continue;
-            int score=clearHead+2*ground+(mine?Math.min(open,8):open);
             if(score>rank){rank=score;best=y;}
         }
         return best;

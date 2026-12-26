@@ -23,6 +23,7 @@ public final class SlashArtCosts {
     private static final Set<String> NATIVE_SUPERS = Set.of(
             "slashblade_sendims:nameless_threefold", "slashblade_sendims:caliburn",
             "slashblade_sendims:excalibur", "slashblade_sendims:malevolent_shrine",
+            "slashblade_sendims:unlimited_void",
             "sjap_adder:dead_ball", "sjap_adder:dead_ball_ex");
     private final Map<String, Price> prices = new HashMap<>();
     private final Price standard;

@@ -1,6 +1,8 @@
 package com.tonywww.slashblade_sendims.worldgen;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.worldgen.mega.MegaStructure;
+import com.tonywww.slashblade_sendims.worldgen.mega.MegaPiece;
 import com.tonywww.slashblade_sendims.worldgen.relics.AisleClearance;
 import com.tonywww.slashblade_sendims.worldgen.relics.RelicPiece;
 import com.tonywww.slashblade_sendims.worldgen.relics.RelicStructure;
@@ -75,6 +77,10 @@ public class SaturnRingWorldGenRegistry {
             STRUCTURE_TYPES.register("relic_site", () -> () -> RelicStructure.CODEC);
     public static final RegistryObject<StructurePieceType> RELIC_PIECE =
             STRUCTURE_PIECES.register("relic_piece", () -> RelicPiece::new);
+    public static final RegistryObject<StructureType<MegaStructure>> MEGA =
+            STRUCTURE_TYPES.register("mega", () -> () -> MegaStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> MEGA_PIECE =
+            STRUCTURE_PIECES.register("mega", () -> MegaPiece::new);
 
     private static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
             DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, SenDims.MOD_ID);

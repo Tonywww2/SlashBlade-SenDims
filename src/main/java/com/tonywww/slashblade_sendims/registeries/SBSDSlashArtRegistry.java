@@ -10,6 +10,9 @@ import net.minecraftforge.registries.RegistryObject;
 public class SBSDSlashArtRegistry {
 
     public static final DeferredRegister<SlashArts> SLASH_ARTS = DeferredRegister.create(SlashArts.REGISTRY_KEY, SenDims.MOD_ID);
+    public static final RegistryObject<SlashArts> UNLIMITED_VOID = SLASH_ARTS.register("unlimited_void",
+            () -> new SlashArts(entity -> SBSDComboRegistry.UNLIMITED_VOID.getId())
+                    .setComboStateSuper(entity -> SBSDComboRegistry.UNLIMITED_VOID.getId()));
     public static final RegistryObject<SlashArts> MALEVOLENT_SHRINE = SLASH_ARTS.register("malevolent_shrine",
             () -> new SlashArts(entity -> SBSDComboRegistry.MALEVOLENT_SHRINE.getId())
                     .setComboStateSuper(entity -> SBSDComboRegistry.MALEVOLENT_SHRINE.getId()));
@@ -58,6 +61,19 @@ public class SBSDSlashArtRegistry {
     public static final RegistryObject<SlashArts> CF_TRUE_NIGHT_SLASH = register("cf_true_night_slash", SBSDComboRegistry.CF_TRUE_NIGHT_SLASH.getId());
     public static final RegistryObject<SlashArts> CF_HOLY_REND = register("cf_holy_rend", SBSDComboRegistry.CF_HOLY_REND.getId());
     public static final RegistryObject<SlashArts> CF_TERRA_BEAM = register("cf_terra_beam", SBSDComboRegistry.CF_TERRA_BEAM.getId());
+
+    // ---- 早期刀的剑技 ----
+    public static final RegistryObject<SlashArts> SCULK_ECHO = register("sculk_echo", SBSDComboRegistry.SCULK_ECHO.getId());
+    public static final RegistryObject<SlashArts> FIVE_PETAL_PLUM = register("five_petal_plum", SBSDComboRegistry.FIVE_PETAL_PLUM.getId());
+    public static final RegistryObject<SlashArts> YUZUKI_DRIVE = register("yuzuki_drive", SBSDComboRegistry.YUZUKI_DRIVE.getId());
+    public static final RegistryObject<SlashArts> FADED_TWOFOLD = register("faded_twofold", SBSDComboRegistry.FADED_TWOFOLD.getId());
+    public static final RegistryObject<SlashArts> GINKGO_FALL = register("ginkgo_fall", SBSDComboRegistry.GINKGO_FALL.getId());
+    public static final RegistryObject<SlashArts> OROCHI_BITE = register("orochi_bite", SBSDComboRegistry.OROCHI_BITE.getId());
+    public static final RegistryObject<SlashArts> GHOST_WAIL = register("ghost_wail", SBSDComboRegistry.GHOST_WAIL.getId());
+    public static final RegistryObject<SlashArts> CROW_FEATHERS = register("crow_feathers", SBSDComboRegistry.CROW_FEATHERS.getId());
+    public static final RegistryObject<SlashArts> GATHERING_CLOUDS = register("gathering_clouds", SBSDComboRegistry.GATHERING_CLOUDS.getId());
+    public static final RegistryObject<SlashArts> FOX_FIRE = register("fox_fire", SBSDComboRegistry.FOX_FIRE.getId());
+    public static final RegistryObject<SlashArts> EVOLUTION = register("evolution", SBSDComboRegistry.EVOLUTION.getId());
 
     public static RegistryObject<SlashArts> register(String name, ResourceLocation resourceLocation) {
         return SLASH_ARTS.register(name, () -> new SlashArts((e) -> resourceLocation));

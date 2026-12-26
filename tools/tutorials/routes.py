@@ -97,7 +97,7 @@ def add_routes(start, put, box, shot, finish):
     put(c,"elder_bosses:haligtree_altar")
     shot(c,"按 JEI 配方，用 [晶核莲]、绯红材料和 [下界疣] 合成 [腐化晶莲]。","Follow JEI to combine a [Crystalotus], crimson materials, and [Nether Wart] into a [Corrupted Crystalotus].",icon="midnight:crystalotus")
     shot(c,"找到 [圣树祈愿石]，确认周围留有充足的战斗空间。","Locate a [Haligtree Altar] and ensure there is plenty of room to fight.",c)
-    shot(c,"准备就绪后，手持 [腐化晶莲] [右键] [圣树祈愿石] 即可开启挑战。","When ready, [Right-Click] the [Haligtree Altar] with the [Corrupted Crystalotus] to begin the fight.",icon="kubejs:corrupted_crystalotus",click="right",success=True)
+    shot(c,"准备就绪后，主手持 [腐化晶莲]，按住 [潜行] 并 [右键] [圣树祈愿石]，即可召唤马莲妮娅。","When ready, [Sneak] + [Right-Click] the [Haligtree Altar] with the [Corrupted Crystalotus] in your main hand to summon Malenia.",icon="kubejs:corrupted_crystalotus",click="sneak right",success=True)
     finish()
 
 

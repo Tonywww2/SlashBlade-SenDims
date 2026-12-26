@@ -239,8 +239,9 @@ tasks.named('compileJava') { dependsOn extractTutorialApi }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fileTree(tutorialMods) {
-        include 'ftb-library-forge-*.jar', 'appliedenergistics2-forge-*.jar', 'findme-*-forge.jar', 'emberbium-*.jar'
+        include 'ftb-library-forge-*.jar', 'appliedenergistics2-forge-*.jar', 'findme-*-forge.jar', 'emberbium-*.jar', 'emberlens-*.jar'
     }
+    compileOnly fileTree(tutorialMods) { include 'SkyblockBuilder-1.20.1-*.jar' }
     compileOnly confluenceJar
     compileOnly files(extractTutorialApi.map { it.destinationDir }).asFileTree.matching { include '*.jar' }
 

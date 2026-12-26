@@ -53,25 +53,35 @@ public final class SukunaArts {
         }
     }
     private SukunaArts() {}
+
+    /** 两种领域都在扣 AP 前检查原生起手条件。无量空处不能在结算前重开。 */
+    private static boolean domain(ResourceLocation id) {
+        return ID.equals(id) || UnlimitedVoid.ID.equals(id);
+    }
+    private static boolean alreadyOpen(ResourceLocation id, LivingEntity user) {
+        return UnlimitedVoid.ID.equals(id) && UnlimitedVoid.active(user);
+    }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void release(SlashBladeEvent.PerformSlashArtEvent event) {
-        if(!ID.equals(event.getComboState()) || event.getEntityLiving().level().isClientSide()
+        if(!domain(event.getComboState()) || event.getEntityLiving().level().isClientSide()
                 || event.getType()==SlashArts.ArtsType.Fail) return;
         var state=event.getSlashBladeState();
         var current=state==null ? null : ComboStateRegistry.REGISTRY.get().getValue(
                 state.resolvCurrentComboStateTicks(event.getEntityLiving()).getValue());
-        if(state==null || state.isBroken() || state.isSealed() || current==null || current.getPriority()<=50)
+        if(state==null || state.isBroken() || state.isSealed() || current==null || current.getPriority()<=50
+                || alreadyOpen(event.getComboState(),event.getEntityLiving()))
             event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void superRelease(SuperSlashArtsReleaseEvent event) {
         ServerPlayer player=event.getPlayer();var state=NamelessSeries.getBladeState(player);
-        if(state==null || !ID.equals(state.getSlashArtsKey())) return;
+        if(state==null || !domain(state.getSlashArtsKey())) return;
         var current=ComboStateRegistry.REGISTRY.get().getValue(state.resolvCurrentComboStateTicks(player).getValue());
         var types=SwordType.from(player.getMainHandItem());
         if(!player.onGround() || state.isBroken() || state.isSealed() || state.getDamage()>0
                 || !types.contains(SwordType.BEWITCHED) || !types.contains(SwordType.FIERCEREDGE)
-                || current==null || current.getPriority()<=50) event.setCanceled(true);
+                || current==null || current.getPriority()<=50
+                || alreadyOpen(state.getSlashArtsKey(),player)) event.setCanceled(true);
     }
     public static void begin(LivingEntity user) {
         if(!(user.level() instanceof ServerLevel level)) return;

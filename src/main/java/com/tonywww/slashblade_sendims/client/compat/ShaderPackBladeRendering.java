@@ -48,7 +48,7 @@ public final class ShaderPackBladeRendering {
         return sink instanceof PlainVertexConsumer wrapped ? wrapped.delegate : sink;
     }
 
-    private static boolean shaderPackInUse() {
+    static boolean shaderPackInUse() {
         if (!initialized) {
             initialized = true;
             try {

@@ -1,29 +1,41 @@
 package com.tonywww.slashblade_sendims.se;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.capability.slashblade.ISlashBladeState;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
+import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.registry.slashblade.PropertiesDefinition;
+import mods.flammpfeil.slashblade.registry.slashblade.SlashBladeDefinition;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.ForgeRegistries;
+import se.mickelus.tetra.items.modular.IModularItem;
 
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 拔刀剑的 SE 和耐久在生成物品时写进 NBT，修改刀的定义不会影响已有的刀。
  * 这里把已有的刀补到当前定义：玩家背包里的刀在更新时检查一次，处理后打上版本标记。
  * 按当前定义新生成的刀在生成时直接打上标记（见 SlashBladeDefinitionMixin），不会被重复处理。
+ * 版本 1 补 SE、耐久与附魔（{@link #RULES}）；版本 2 换基础攻击与 SA（{@link #BEFORE}）。
  */
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID)
 public final class BladeDefinitionMigration {
     public static final String REVISION_TAG = "sbsd_def_rev";
-    public static final int REVISION = 1;
+    public static final int REVISION = 2;
 
     /**
      * addEffects：缺少就补上的 SE；maxDamageDelta：耐久上限的增量；
@@ -68,21 +80,160 @@ public final class BladeDefinitionMigration {
                     new Rule(List.of(ZENITH_APEX, SKY_RIFT), 0, 0, Map.of(SHARPNESS, 10, UNBREAKING, 10)))
     );
 
+    /** 2026-12-25 调整前的基础攻击与 SA（没有写 SA 的只调了攻击）：刀上的值还和这里相同，才换成当前定义里的值。 */
+    private record Before(ResourceLocation blade, float attack, ResourceLocation art) {}
+
+    private static final Map<String, Before> BEFORE = """
+            blades_derby:uma_black 7
+            blades_derby:uma_hishi 4.5 slashblade:drive_vertical
+            blades_derby:uma_odachi_halo 7
+            cialloblade:ciallo 9
+            last_smith:bamboo_hermit 6
+            last_smith:bamboo_top 4 slashblade:judgement_cut
+            last_smith:eievui 4 slashblade:judgement_cut
+            last_smith:evil_kataware 11
+            last_smith:exorcism_ginkgo 5 last_smith:sakura_blistering_swords
+            last_smith:exorcism_sakura 5
+            last_smith:exorcism_yuki 5 last_smith:sakura_blistering_swords
+            last_smith:kusabimaru 5
+            last_smith:nagasada 4
+            last_smith:nameless_odachi 5
+            last_smith:sagequoia 6
+            last_smith:silverbamboo_top 5 slashblade:judgement_cut
+            last_smith:uma_cafe 5 last_smith:sakura_blistering_swords
+            last_smith:uma_digital 5 last_smith:sakura_blistering_swords
+            last_smith:uma_rice_shower 5 last_smith:sakura_blistering_swords
+            pseudoedge_break_dawn:blackpixie 8
+            pseudoedge_break_dawn:kingblade 7
+            pseudoedge_break_dawn:kumasakura 6 slashblade_sendims:wave_edge_ammo
+            pseudoedge_break_dawn:latent 9
+            pseudoedge_break_dawn:magicblade 11.5
+            pseudoedge_break_dawn:pseudosword 7.5
+            pseudoedge_break_dawn:purplesblade 6.5
+            pseudoedge_break_dawn:vitex 9.5
+            pseudoedge_break_dawn:xblades 10
+            sjap_adder:agito_ex 7.5
+            sjap_adder:break_moon 3 slashblade_sendims:wave_edge_ammo
+            sjap_adder:frostbane_moonveil 8.5
+            sjap_adder:rainbow_slash 6
+            sjap_adder:sliver_yasha_true 13
+            sjap_adder:white_sword 8
+            slashblade:agito 7 slashblade_sendims:wave_edge_ammo
+            slashblade:diamond_sword 4.5
+            slashblade:doutanuki 5
+            slashblade:egg_lan 5
+            slashblade:fox_black 5
+            slashblade:fox_white 5 slashblade:judgement_cut
+            slashblade:koseki 5
+            slashblade:monster_muramasa 6.5
+            slashblade:muramasa 9
+            slashblade:nameless_faded 7.5 slashblade:judgement_cut
+            slashblade:nameless_lone 10 slashblade:storm_bias_start
+            slashblade:orotiagito 7.5
+            slashblade:orotiagito_sealed 6.5 slashblade_sendims:wave_edge_ammo
+            slashblade:ruby 5 slashblade:judgement_cut
+            slashblade:ruined_sword 13
+            slashblade:sange 6
+            slashblade:tagayasan 5
+            slashblade:tofu_diamond_plus 7.5
+            slashblade:yasha 6 slashblade_sendims:sakura_end_ammo
+            slashblade:yasha_true 6 slashblade:circle_slash
+            slashblade:yuzukitukumo 4.5
+            slashblade_addon:aquablaze 11
+            slashblade_addon:blue 4.5 slashblade:judgement_cut
+            slashblade_addon:dark_raven 4.5 slashblade_sendims:wave_edge_ammo
+            slashblade_addon:fluorescent_bar 2 slashblade:judgement_cut
+            slashblade_addon:frost_wolf 7
+            slashblade_addon:katana 3
+            slashblade_addon:kirisaya 9
+            slashblade_addon:laemmle 11
+            slashblade_addon:murakumo 8.5 slashblade_sendims:sakura_end_ammo
+            slashblade_addon:nihil 8
+            slashblade_addon:nihilex 10
+            slashblade_addon:snow_crow 6 slashblade:judgement_cut
+            slashblade_addon:tachi 3
+            slashblade_addon:tboen 4.25 slashblade_sendims:sakura_end_ammo
+            slashblade_addon:wanderer 5
+            slashblade_addon:wanderer_hf 6
+            slashblade_addon:yukari 6 slashblade:drive_horizontal
+            slashblade_sendims:cf_bee_keeper 5 slashblade:circle_slash
+            slashblade_sendims:cf_blade_of_grass 4.5
+            slashblade_sendims:cf_blood_butcherer 5 slashblade:circle_slash
+            slashblade_sendims:cf_lights_bane 5 slashblade:drive_horizontal
+            slashblade_sendims:cf_muramasa 6.5
+            slashblade_sendims:cf_nights_edge 12.5
+            slashblade_sendims:cf_phaseblade 8 slashblade:drive_vertical
+            slashblade_sendims:cf_starfury 3 slashblade:drive_vertical
+            slashblade_sendims:cf_volcano 10
+            """.lines().map(row -> row.split(" ")).collect(Collectors.toUnmodifiableMap(
+            row -> "item." + row[0].replace(':', '.'),
+            row -> new Before(new ResourceLocation(row[0]), Float.parseFloat(row[1]),
+                    row.length > 2 ? new ResourceLocation(row[2]) : null)));
+
     private BladeDefinitionMigration() {}
+
+    /** 两把豆腐刀的攻击写在物品代码里，不走刀定义，启动时改一次。 */
+    @Mod.EventBusSubscriber(modid = SenDims.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class ItemBlades {
+        private ItemBlades() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent event) {
+            event.enqueueWork(() -> {
+                attack("slashblade_tofu_metal", 4.0F);
+                attack("slashblade_tofu_diamond", 5.0F);
+            });
+        }
+
+        private static void attack(String item, float value) {
+            Item blade = ForgeRegistries.ITEMS.getValue(new ResourceLocation("slashblade_addon", item));
+            if (!(blade instanceof ItemSlashBlade)) return;
+            try {
+                Field field = blade.getClass().getDeclaredField("baseAttack");
+                field.setAccessible(true);
+                field.setFloat(blade, value);
+            } catch (ReflectiveOperationException | RuntimeException error) {
+                SenDims.LOGGER.warn("Could not adjust the base attack of {}", item, error);
+            }
+        }
+    }
 
     /** 新生成的刀已经符合当前定义，直接打标记。 */
     public static void stamp(ItemStack blade, String translationKey) {
-        if (!blade.isEmpty() && translationKey != null && RULES.containsKey(translationKey)) {
+        if (!blade.isEmpty() && translationKey != null
+                && (RULES.containsKey(translationKey) || BEFORE.containsKey(translationKey))) {
             blade.getOrCreateTag().putInt(REVISION_TAG, REVISION);
         }
     }
 
     /** 返回是否修改了这把刀。 */
-    public static boolean migrate(ItemStack blade, ISlashBladeState state) {
+    public static boolean migrate(ItemStack blade, ISlashBladeState state, Level level) {
         if (blade.isEmpty() || state == null) return false;
-        if (blade.hasTag() && blade.getTag().getInt(REVISION_TAG) >= REVISION) return false;
-        Rule rule = RULES.get(state.getTranslationKey());
-        if (rule == null) return false;
+        int revision = blade.hasTag() ? blade.getTag().getInt(REVISION_TAG) : 0;
+        if (revision >= REVISION) return false;
+        Rule rule = revision < 1 ? RULES.get(state.getTranslationKey()) : null;
+        Before before = BEFORE.get(state.getTranslationKey());
+        if (rule == null && before == null) return false;
+        if (rule != null) apply(rule, blade, state);
+        if (before != null) renew(before, blade, state, level);
+        blade.getOrCreateTag().putInt(REVISION_TAG, REVISION);
+        return true;
+    }
+
+    /** Tetra 拔刀剑的攻击由材料决定，只换 SA。 */
+    private static void renew(Before before, ItemStack blade, ISlashBladeState state, Level level) {
+        SlashBladeDefinition definition = SlashBlade.getSlashBladeDefinitionRegistry(level).get(before.blade());
+        if (definition == null) return;
+        PropertiesDefinition now = definition.getStateDefinition();
+        if (Mth.equal(state.getBaseAttackModifier(), before.attack()) && !(blade.getItem() instanceof IModularItem)) {
+            state.setBaseAttackModifier(now.getBaseAttackModifier());
+        }
+        if (before.art() != null && before.art().equals(state.getSlashArtsKey())) {
+            state.setSlashArtsKey(now.getSpecialAttackType());
+        }
+    }
+
+    private static void apply(Rule rule, ItemStack blade, ISlashBladeState state) {
         for (ResourceLocation effect : rule.addEffects()) {
             if (!state.hasSpecialEffect(effect)) state.addSpecialEffect(effect);
         }
@@ -103,13 +254,11 @@ public final class BladeDefinitionMigration {
             }
             if (changed) EnchantmentHelper.setEnchantments(enchantments, blade);
         }
-        blade.getOrCreateTag().putInt(REVISION_TAG, REVISION);
-        return true;
     }
 
     @SubscribeEvent
     public static void onUpdate(SlashBladeEvent.UpdateEvent event) {
         if (event.getLevel() == null || event.getLevel().isClientSide() || !(event.getEntity() instanceof Player)) return;
-        migrate(event.getBlade(), event.getSlashBladeState());
+        migrate(event.getBlade(), event.getSlashBladeState(), event.getLevel());
     }
 }

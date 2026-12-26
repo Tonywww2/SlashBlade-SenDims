@@ -12,13 +12,22 @@ import mods.flammpfeil.slashblade.init.DefaultResources;
 import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import mods.flammpfeil.slashblade.util.AttackManager;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.function.Consumer;
+
 public class SBSDComboRegistry {
     public static final DeferredRegister<ComboState> COMBO_STATES = DeferredRegister.create(ComboState.REGISTRY_KEY, SenDims.MOD_ID);
+    public static final RegistryObject<ComboState> UNLIMITED_VOID = COMBO_STATES.register("unlimited_void",
+            ComboState.Builder.newInstance().startAndEnd(400, 429).priority(50)
+                    .motionLoc(DefaultResources.ExMotionLocation)
+                    .next(new ComboState.TimeoutNext(8, entity -> SlashBlade.prefix("none")))
+                    .nextOfTimeout(entity -> SlashBlade.prefix("none"))
+                    .clickAction(UnlimitedVoid::begin)::build);
     public static final RegistryObject<ComboState> MALEVOLENT_SHRINE = COMBO_STATES.register("malevolent_shrine",
             ComboState.Builder.newInstance().startAndEnd(400,429).priority(50)
                     .motionLoc(DefaultResources.ExMotionLocation)
@@ -386,6 +395,42 @@ public class SBSDComboRegistry {
                             .build())
                     .addHitEffect(StunManager::setStun)
                     ::build);
+
+    // ---- 早期刀的剑技，每一拍的伤害见 EarlyBladeArts，画面见 EarlyArtScripts ----
+    public static final RegistryObject<ComboState> SCULK_ECHO = early("sculk_echo", 400, 459, "drive_horizontal_end", EarlyBladeArts::sculkEcho);
+    public static final RegistryObject<ComboState> FIVE_PETAL_PLUM = early("five_petal_plum", 710, 764, "combo_b7_end", EarlyBladeArts::fivePetalPlum);
+    public static final RegistryObject<ComboState> FADED_TWOFOLD = early("faded_twofold", 400, 451, "combo_c_end", EarlyBladeArts::fadedTwofold);
+    public static final RegistryObject<ComboState> OROCHI_BITE = early("orochi_bite", 800, 839, "combo_a4_ex_end", EarlyBladeArts::orochiBite);
+    public static final RegistryObject<ComboState> GINKGO_FALL = early("ginkgo_fall", 1900, 1923, "judgement_cut_sheath", EarlyBladeArts::ginkgoFall);
+    public static final RegistryObject<ComboState> GHOST_WAIL = early("ghost_wail", 725, 743, "circle_slash_end", EarlyBladeArts::ghostWail);
+    public static final RegistryObject<ComboState> CROW_FEATHERS = early("crow_feathers", 1300, 1328, "aerial_rave_a3_end", EarlyBladeArts::crowFeathers);
+    public static final RegistryObject<ComboState> GATHERING_CLOUDS = early("gathering_clouds", 1600, 1659, "drive_vertical_end", EarlyBladeArts::gatheringClouds);
+    public static final RegistryObject<ComboState> FOX_FIRE = early("fox_fire", 1900, 1923, "judgement_cut_sheath", EarlyBladeArts::foxFire);
+    /** 幻影刃·结月：横斩接竖斩，两段动作各放一道幻影刃 */
+    public static final RegistryObject<ComboState> YUZUKI_DRIVE = step("yuzuki_drive", 400, 412, "yuzuki_drive_vertical", EarlyBladeArts::yuzukiDrive);
+    public static final RegistryObject<ComboState> YUZUKI_DRIVE_VERTICAL = early("yuzuki_drive_vertical", 1600, 1659, "drive_vertical_end", entity -> {});
+    /** 进化：三刀借用普通连段的前三式 */
+    public static final RegistryObject<ComboState> EVOLUTION = step("evolution", 1, 9, "evolution_second", EarlyBladeArts::evolution);
+    public static final RegistryObject<ComboState> EVOLUTION_SECOND = step("evolution_second", 100, 109, "evolution_third", entity -> {});
+    public static final RegistryObject<ComboState> EVOLUTION_THIRD = early("evolution_third", 200, 218, "combo_a3_end", entity -> {});
+
+    /** 动作放到第 15 帧后可以接别的招式。 */
+    private static RegistryObject<ComboState> early(String name, int start, int end, String finish, Consumer<LivingEntity> action) {
+        return COMBO_STATES.register(name, ComboState.Builder.newInstance().startAndEnd(start, end).priority(50)
+                .motionLoc(DefaultResources.ExMotionLocation)
+                .next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
+                .nextOfTimeout(entity -> SlashBlade.prefix(finish))
+                .clickAction(action).addTickAction(FallHandler::fallDecrease).addHitEffect(StunManager::setStun)::build);
+    }
+
+    /** 中间段：自动进入下一段，途中不接别的招式。 */
+    private static RegistryObject<ComboState> step(String name, int start, int end, String following, Consumer<LivingEntity> action) {
+        return COMBO_STATES.register(name, ComboState.Builder.newInstance().startAndEnd(start, end).priority(50)
+                .motionLoc(DefaultResources.ExMotionLocation)
+                .next(entity -> SenDims.prefix(name))
+                .nextOfTimeout(entity -> SenDims.prefix(following))
+                .clickAction(action).addTickAction(FallHandler::fallDecrease).addHitEffect(StunManager::setStun)::build);
+    }
 
     public static void register(IEventBus bus) {
         COMBO_STATES.register(bus);

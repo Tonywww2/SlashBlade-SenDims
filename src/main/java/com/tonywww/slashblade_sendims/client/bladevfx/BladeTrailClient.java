@@ -71,6 +71,16 @@ public final class BladeTrailClient {
         layerEntity = entity;
     }
 
+    /** Shared by hand-model animations, independently of whether trails are enabled. */
+    static LivingEntity currentHolder(ItemStack stack) {
+        LivingEntity holder = layerEntity;
+        if (holder == null && firstPerson) holder = Minecraft.getInstance().player;
+        if (holder == null || holder.getMainHandItem() != stack || holder.isRemoved()
+                || !holder.isAlive() || holder.isSpectator() || holder.level() != Minecraft.getInstance().level)
+            return null;
+        return holder;
+    }
+
     public static void endLayer() {
         flush(false);
         layerEntity = null;

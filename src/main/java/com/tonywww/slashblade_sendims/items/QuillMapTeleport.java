@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.items;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.worldgen.mega.MegaProtection;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -183,7 +184,10 @@ public final class QuillMapTeleport {
                 if (feetY < minFeet || feetY > maxFeet) {
                     continue;
                 }
-                BlockPos head = new BlockPos(x, feetY + 1, z);
+                BlockPos feet = new BlockPos(x, feetY, z);
+                BlockPos checked = MegaProtection.quillDestination(level, feet, breaker);
+                if (checked == null || !feet.equals(checked)) return checked;
+                BlockPos head = feet.above();
                 if (level.getBlockEntity(head) != null) {
                     continue;
                 }
@@ -210,12 +214,19 @@ public final class QuillMapTeleport {
             return;
         }
         var tooltip = event.getToolTip();
-        tooltip.add(Component.translatable(MSG + "tooltip.target", target.x(), target.z()).withStyle(ChatFormatting.GRAY));
+        // 旧的要塞、地牢地图没有记录高度，存的是 0
+        boolean hasHeight = target.y() != 0;
+        tooltip.add((hasHeight ? Component.translatable(MSG + "tooltip.target_height", target.x(), target.y(), target.z())
+                : Component.translatable(MSG + "tooltip.target", target.x(), target.z())).withStyle(ChatFormatting.GRAY));
         Player player = event.getEntity();
         int tier = -1;
         if (player != null && player.level().dimension().equals(target.dimension())) {
             double distance = horizontalDistance(player, target);
             tooltip.add(Component.translatable(MSG + "tooltip.distance", Math.round(distance)).withStyle(ChatFormatting.GRAY));
+            if (hasHeight) {
+                int rise = target.y() - Mth.floor(player.getY());
+                tooltip.add(Component.translatable(MSG + (rise < 0 ? "tooltip.lower" : "tooltip.higher"), Math.abs(rise)).withStyle(ChatFormatting.GRAY));
+            }
             tier = distance <= DIRECT_RANGE ? 0 : distance <= PEARL_RANGE ? 1 : 2;
         } else if (player != null) {
             tooltip.add(Component.translatable(MSG + "wrong_dimension").withStyle(ChatFormatting.RED));

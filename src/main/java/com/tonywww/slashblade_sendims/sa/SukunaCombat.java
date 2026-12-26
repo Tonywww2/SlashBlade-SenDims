@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
 
-/** Shared damage accounting for space cuts and the domain. */
+/** Shared damage accounting for space cuts and both domains. */
 public final class SukunaCombat {
     private static final ThreadLocal<Integer> SECONDARY = ThreadLocal.withInitial(() -> 0);
     private SukunaCombat() {}
@@ -33,6 +33,15 @@ public final class SukunaCombat {
         finally {state.setOnClick(clicked);}
     }
     public static boolean damage(LivingEntity user, LivingEntity target, double base, float ratio) {
+        return damage(user, target, base, ratio, false);
+    }
+
+    /** 无量空处额外结算等量魔法伤害，附魔、耐久和命中事件仍只触发一次。 */
+    static boolean magicCut(LivingEntity user, LivingEntity target, double base, float ratio) {
+        return damage(user, target, base, ratio, true);
+    }
+
+    private static boolean damage(LivingEntity user, LivingEntity target, double base, float ratio, boolean magic) {
         var state=NamelessSeries.getBladeState(user);
         if(state==null || !enemy(user,target) || !Double.isFinite(base) || base<=0) return false;
         boolean clicked=state.onClick();state.setOnClick(true);
@@ -44,7 +53,12 @@ public final class SukunaCombat {
             target.invulnerableTime=0;
             var physical=user instanceof Player p ? user.damageSources().playerAttack(p) : user.damageSources().mobAttack(user);
             boolean hit=target.hurt(physical,amount);
-            if(target.isAlive()) hit |= TrueDamage.deal(user,target,amount);
+            if (target.isAlive() && magic) {
+                target.invulnerableTime = 0;
+                hit |= target.hurt(user.damageSources().indirectMagic(user, user), amount);
+            } else if (target.isAlive()) {
+                hit |= TrueDamage.deal(user, target, amount);
+            }
             if(hit) {
                 AttackHelper.handleEnchantmentsAndDurability(user,target);
                 if(user instanceof Player player) {

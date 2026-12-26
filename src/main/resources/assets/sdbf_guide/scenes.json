@@ -2219,9 +2219,9 @@
           1,
           2
         ],
-        "text": "When ready, [Right-Click] the [Haligtree Altar] with the [Corrupted Crystalotus] to begin the fight.",
+        "text": "When ready, [Sneak] + [Right-Click] the [Haligtree Altar] with the [Corrupted Crystalotus] in your main hand to summon Malenia.",
         "show": [],
-        "click": "right",
+        "click": "sneak right",
         "ticks": 100,
         "success": true,
         "icon": "kubejs:corrupted_crystalotus"
@@ -3717,7 +3717,7 @@
           1,
           2
         ],
-        "text": "[Right-Click] the [Portal Stabilizer] with the programmed [Target Device] to transfer the target.",
+        "text": "[Right-Click] the portal with the programmed [Target Device] and drag the target into the portal's list.",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -3729,7 +3729,7 @@
           1,
           2
         ],
-        "text": "Verify the dimension and coordinates, then supply power to open the wormhole portal.",
+        "text": "Select the target, verify its dimension and coordinates, supply power, then click [Open].",
         "show": [
           [
             2,

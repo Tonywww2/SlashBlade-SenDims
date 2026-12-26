@@ -20,8 +20,8 @@
     {
       "id": "cycle",
       "text": {
-        "zh_cn": "留意当前第一项报价，按 [{bind:key.easy_villagers.cycle_trades}] 刷新交易（已成交的村民无法刷新）。",
-        "en_us": "Note the first offer and press [{bind:key.easy_villagers.cycle_trades}] to reroll (traded villagers are locked)."
+        "zh_cn": "按 [{bind:key.traderefresh.refresh}] 刷新一次交易，按住会连续刷新（成交过的村民无法刷新）。",
+        "en_us": "Press [{bind:key.traderefresh.refresh}] to reroll the trades once, or hold it to keep rerolling (traded villagers are locked)."
       },
       "prompt": {
         "zh_cn": "确认无误后按 [→] 继续。",
@@ -54,6 +54,23 @@
         "name": "sdbf:trade"
       },
       "anchor": "panel:5,18,88,20"
+    },
+    {
+      "id": "target",
+      "text": {
+        "zh_cn": "在右侧 JEI 里搜到想要的商品，按 [Enter] 退出搜索框，再把鼠标停在它上面按住 [{bind:key.traderefresh.refresh}]。刷到它会自动停下，并响一声。",
+        "en_us": "Search JEI on the right for the item you want, press [Enter] to leave the search box, then hover it and hold [{bind:key.traderefresh.refresh}]. Rerolling stops by itself, with a chime, once that item shows up."
+      },
+      "prompt": {
+        "zh_cn": "刷到后按 [→] 继续。",
+        "en_us": "Once it shows up, press [→] to continue."
+      },
+      "done": {
+        "type": "key",
+        "key": "key.keyboard.right"
+      },
+      "anchor": "jei:list",
+      "screen": "sdbf:trade"
     },
     {
       "id": "inspect",

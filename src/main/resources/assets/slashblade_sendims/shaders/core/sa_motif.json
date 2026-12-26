@@ -1,0 +1,26 @@
+{
+  "vertex": "slashblade_sendims:ritual_fullscreen",
+  "fragment": "slashblade_sendims:sa_motif",
+  "attributes": [
+    "Position"
+  ],
+  "samplers": [],
+  "uniforms": [
+    {
+      "name": "Cell",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "Time",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    }
+  ]
+}

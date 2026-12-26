@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims;
 
+import com.tonywww.slashblade_sendims.events.WorldAccess;
 import com.tonywww.slashblade_sendims.leader.SBSDLeader;
 import com.tonywww.slashblade_sendims.utils.MobAttackManager;
 import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
@@ -145,11 +146,11 @@ public class SBSDValues {
 
     // Miscs
     public static int GEM_UPGRADE_COST = 2;
-    public static String DISABLE_RENDER_BOARDER_STAGE = "sdbf.world_lock";
+    public static String DISABLE_RENDER_BOARDER_STAGE = WorldAccess.STAGE;
     public static final Map<ResourceLocation, Integer> HEIGHT_BOARDER_Y = new HashMap<>();
 
     static {
-        HEIGHT_BOARDER_Y.put(Level.OVERWORLD.location(), 280);
+        HEIGHT_BOARDER_Y.put(Level.OVERWORLD.location(), WorldAccess.BARRIER_Y);
     }
 
     public static void notifyPlayer(Player player, MutableComponent translatable) {

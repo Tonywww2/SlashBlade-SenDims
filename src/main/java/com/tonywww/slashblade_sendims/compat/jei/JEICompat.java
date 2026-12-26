@@ -5,17 +5,25 @@ import com.tonywww.slashblade_sendims.items.StructureQuill;
 import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IAdvancedRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import org.jetbrains.annotations.NotNull;
+import org.violetmoon.quark.content.experimental.module.EnchantmentsBegoneModule;
 
 @JeiPlugin
 public class JEICompat implements IModPlugin {
@@ -82,6 +90,28 @@ public class JEICompat implements IModPlugin {
                     if (!tag.contains("skill")) return "";
                     return tag.getString("skill");
                 }));
+    }
+
+    /** 藏起已移除的附魔：各模组自己放进创造栏的附魔书，以及 JEI Enchants 按注册表列出的页面。 */
+    @Override
+    public void onRuntimeAvailable(@NotNull IJeiRuntime runtime) {
+        if (!ModList.get().isLoaded("quark")) return;
+        var ingredients = runtime.getIngredientManager();
+        var books = ingredients.getAllIngredients(VanillaTypes.ITEM_STACK).stream()
+                .filter(stack -> stack.is(Items.ENCHANTED_BOOK)
+                        && EnchantmentHelper.getEnchantments(stack).keySet().stream().anyMatch(JEICompat::isHidden))
+                .toList();
+        if (!books.isEmpty()) ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, books);
+        if (ModList.get().isLoaded("jei_enchants")) {
+            runtime.getRecipeManager().hideRecipes(RecipeType.create("jei_enchants", "enchant", Enchantment.class),
+                    ForgeRegistries.ENCHANTMENTS.getValues().stream().filter(JEICompat::isHidden).toList());
+        }
+    }
+
+    /** Quark 配置里移除的附魔，以及神化灌注配方的内部占位。 */
+    private static boolean isHidden(Enchantment enchantment) {
+        return EnchantmentsBegoneModule.shouldBegone(enchantment)
+                || new ResourceLocation("apotheosis", "infusion").equals(ForgeRegistries.ENCHANTMENTS.getKey(enchantment));
     }
 
 }

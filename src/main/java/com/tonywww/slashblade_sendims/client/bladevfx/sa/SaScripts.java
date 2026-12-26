@@ -27,6 +27,7 @@ public final class SaScripts {
         SCRIPTS.put(ResourceLocation.fromNamespaceAndPath("slashblade", "drive_vertical"), new DriveVertical());
         SCRIPTS.put(ResourceLocation.fromNamespaceAndPath("slashblade", "judgement_cut"), new JudgementCut());
         SCRIPTS.put(ResourceLocation.fromNamespaceAndPath("slashblade", "void_slash"), new VoidSlash());
+        EarlyArtScripts.addTo(SCRIPTS);
     }
 
     private SaScripts() {

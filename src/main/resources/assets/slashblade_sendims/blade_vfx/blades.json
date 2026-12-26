@@ -1443,6 +1443,12 @@
    "edge": 0.3,
    "trail": 1.0
   },
+  "slashblade_sendims:limitless": {
+   "style": "void",
+   "stage": 4,
+   "primary": "#66DCFF",
+   "secondary": "#6644CC"
+  },
   "slashblade_sendims:mizushi": {
    "style": "cursed",
    "stage": 4,

@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.mixin.apothicattributes;
 
+import com.tonywww.slashblade_sendims.mixin.minecraft.LivingEntityStateAccessor;
 import dev.shadowsoffire.attributeslib.impl.AttributeEvents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,6 +18,7 @@ import dev.shadowsoffire.attributeslib.util.AttributesUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -43,7 +45,7 @@ public class AttributeEventsMixin {
 
     @Inject(method = "meleeDamageAttributes", at = @At("HEAD"), cancellable = true)
     private void takeOverMeleeDamageAttributes(LivingAttackEvent e, CallbackInfo ci) {
-        if (e.getEntity().level().isClientSide || e.getEntity().isDeadOrDying()) {
+        if (e.getEntity().level().isClientSide || e.getEntity().isDeadOrDying() || sendims$blockedByCooldown(e)) {
             ci.cancel();
             return;
         }
@@ -57,7 +59,9 @@ public class AttributeEventsMixin {
             float fireDmg = (float) attacker.getAttributeValue(ALObjects.Attributes.FIRE_DAMAGE.get());
             float coldDmg = (float) attacker.getAttributeValue(ALObjects.Attributes.COLD_DAMAGE.get());
             LivingEntity target = e.getEntity();
+            LivingEntityStateAccessor state = (LivingEntityStateAccessor) target;
             int time = target.invulnerableTime;
+            float lastHurt = state.sendims$getLastHurt();
             target.invulnerableTime = 0;
             if (hpDmg > 0.001 && AttributesLib.localAtkStrength >= 0.85F) {
                 target.hurt(src(ALObjects.DamageTypes.CURRENT_HP_DAMAGE, attacker), AttributesLib.localAtkStrength * hpDmg * target.getHealth());
@@ -75,12 +79,24 @@ public class AttributeEventsMixin {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.min(100, (int) (2 * coldDmg)), Math.min(3, Mth.floor(coldDmg / 25))));
             }
             target.invulnerableTime = time;
+            state.sendims$setLastHurt(lastHurt);
             if (target.isDeadOrDying()) {
                 target.getPersistentData().putBoolean("apoth.killed_by_aux_dmg", true);
             }
         }
         noRecurse = false;
         ci.cancel();
+    }
+
+    /**
+     * 会被无敌帧完全挡掉的命中不结算附加伤害。一次斩击对多部位 Boss 的每节身体各判定一次，
+     * 本体伤害由无敌帧去重，附加伤害每次都清空无敌帧，不拦住就会按节数重复结算。
+     */
+    @Unique
+    private static boolean sendims$blockedByCooldown(LivingAttackEvent e) {
+        LivingEntity target = e.getEntity();
+        return target.invulnerableTime > 10 && !e.getSource().is(DamageTypeTags.BYPASSES_COOLDOWN)
+                && e.getAmount() <= ((LivingEntityStateAccessor) target).sendims$getLastHurt();
     }
 
     @Unique

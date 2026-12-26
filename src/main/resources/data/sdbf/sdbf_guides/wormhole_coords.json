@@ -8,7 +8,7 @@
     {
       "id": "open",
       "text": {
-        "zh_cn": "抵达目的地后手持 [目标定位仪]，点击 [右键] 打开坐标界面。",
+        "zh_cn": "抵达目的地后手持 [目标设定器]，点击 [右键] 打开坐标界面。",
         "en_us": "At your destination, hold the [Target Definition Device] and [Right-Click] to open its coordinate screen."
       },
       "prompt": {
@@ -32,8 +32,8 @@
     {
       "id": "save",
       "text": {
-        "zh_cn": "保存当前位置后关闭界面，保持手持已记录坐标的 [目标定位仪]。",
-        "en_us": "Save your current location, close the screen, and hold the programmed [Target Definition Device]."
+        "zh_cn": "先给当前位置 [输入名称]，再点 [保存]，然后关闭界面，继续拿着 [目标设定器]。",
+        "en_us": "[Type a name] for this spot, click [Save], then close the screen and keep holding the [Target Definition Device]."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -53,16 +53,16 @@
         ]
       },
       "anchor": [
-        "centered:324,185,215,18,102,12",
-        "centered:324,185,131,160,62,11"
+        "centered:272,184,16,47,167,14",
+        "centered:272,184,188,46,68,16"
       ],
       "screen": "sdbf:target_screen"
     },
     {
       "id": "write",
       "text": {
-        "zh_cn": "回到传送门旁，先 [右键] 激活 [传送门稳定器]，再手持 [目标定位仪] 对其 [右键] 写入坐标。",
-        "en_us": "Back at the frame, [Right-Click] the [Portal Stabilizer] to activate it, then [Right-Click] it with the device to write coords."
+        "zh_cn": "回到传送门旁，先 [右键] 激活 [传送门稳定器]，再手持 [目标设定器] [右键] 传送门，把左侧的目标拖到右侧列表。",
+        "en_us": "Back at the frame, [Right-Click] the [Portal Stabilizer] to activate it, then [Right-Click] the portal with the device and drag the target from the left list to the right."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -86,8 +86,8 @@
     {
       "id": "confirm",
       "text": {
-        "zh_cn": "核对传送门内的维度与坐标是否与刚保存的目标一致，确认无误后再通电。",
-        "en_us": "Verify that the portal's dimension and coordinates match your saved target before supplying power."
+        "zh_cn": "选中刚复制的目标，核对维度与坐标，供电后点击 [开启]。",
+        "en_us": "Select the copied target, check its dimension and coordinates, supply power, then click [Open]."
       },
       "prompt": {
         "zh_cn": "核对后按 [→] 继续。",

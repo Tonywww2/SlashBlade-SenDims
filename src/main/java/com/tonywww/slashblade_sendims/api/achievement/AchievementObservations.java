@@ -61,9 +61,17 @@ public final class AchievementObservations {
     }
 
     public static void queenPrize(ServerPlayer player) {
+        playerSignal(player, "queen_prize");
+    }
+
+    public static void anchorUnlocked(ServerPlayer player) {
+        playerSignal(player, "anchor_unlocked");
+    }
+
+    private static void playerSignal(ServerPlayer player, String signal) {
         if (!(player instanceof FakePlayer)) {
             MinecraftForge.EVENT_BUS.post(new AchievementObservationEvent(
-                    player.server, "queen_prize", player.getUUID(), null, List.of()));
+                    player.server, signal, player.getUUID(), null, List.of()));
         }
     }
 }

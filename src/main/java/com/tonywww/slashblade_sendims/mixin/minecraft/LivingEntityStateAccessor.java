@@ -9,4 +9,11 @@ public interface LivingEntityStateAccessor {
     /** Game time of the last damage this entity took (vanilla {@code lastDamageStamp}). */
     @Accessor("lastDamageStamp")
     long sendims$getLastDamageStamp();
+
+    /** Amount of the last hit that landed; later hits within the invulnerability frames must exceed it. */
+    @Accessor("lastHurt")
+    float sendims$getLastHurt();
+
+    @Accessor("lastHurt")
+    void sendims$setLastHurt(float amount);
 }

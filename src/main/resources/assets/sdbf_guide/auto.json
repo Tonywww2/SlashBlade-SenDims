@@ -165,15 +165,15 @@
     ],
     "zh": [
       "刷新村民交易",
-      "往 [村民交易所] 放入未交易过的村民和工作站，打开交易界面即可刷新报价。"
+      "往 [村民交易所] 放入未交易过的村民和工作站，打开交易界面即可刷新报价，刷到指定的商品会自动停下。"
     ],
     "en": [
       "Cycling Villager Trades",
-      "Put an untraded villager and a workstation in a [Trader], then open its menu to cycle offers."
+      "Put an untraded villager and a workstation in a [Trader], then open its menu to cycle offers. Rerolling can stop by itself at the item you point to."
     ],
     "group": 0,
     "order": 7,
-    "steps": 3,
+    "steps": 4,
     "manual": true,
     "confirm": false
   },
@@ -3384,7 +3384,7 @@
     ],
     "zh": [
       "记录并写入传送坐标",
-      "在目的地持 [目标定位仪] 按 [右键] 保存坐标，回到传送门先激活 [传送门稳定器]，再按 [右键] 写入并核对。"
+      "在目的地持 [目标设定器] 按 [右键] 保存坐标，回到传送门先激活 [传送门稳定器]，再按 [右键] 写入并核对。"
     ],
     "en": [
       "Saving and Writing Portal Coords",

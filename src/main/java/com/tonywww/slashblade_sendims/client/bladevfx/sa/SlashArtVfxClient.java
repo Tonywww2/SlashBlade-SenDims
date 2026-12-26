@@ -83,6 +83,7 @@ public final class SlashArtVfxClient {
             ACTIVE.clear();
             level = mc.level;
         }
+        UnlimitedVoidVisuals.tick(level);
         if (level == null || mc.isPaused()) return;
         SaEntityVisuals.tick(level);
         // 特效关掉后，进行中的 SA 时间轴也一并停掉（不再触发屏幕效果和粒子）
@@ -105,13 +106,14 @@ public final class SlashArtVfxClient {
     }
 
     public static boolean hasActive() {
-        return !ACTIVE.isEmpty();
+        return !ACTIVE.isEmpty() || UnlimitedVoidVisuals.active();
     }
 
     public static void renderWorld(Matrix4f pose, Matrix3f normal, Camera camera, float partialTick,
             MultiBufferSource buffers) {
-        if (ACTIVE.isEmpty() || level == null) return;
+        if (level == null || !hasActive()) return;
         SaScript.Ctx ctx = new SaScript.Ctx(pose, normal, camera, partialTick, buffers);
+        UnlimitedVoidVisuals.render(ctx, level);
         for (SaInstance sa : ACTIVE) {
             float t = level.getGameTime() - sa.start + partialTick;
             sa.script.render(sa, t, ctx);

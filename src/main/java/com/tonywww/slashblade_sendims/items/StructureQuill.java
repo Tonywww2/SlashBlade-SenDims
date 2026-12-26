@@ -318,7 +318,10 @@ public class StructureQuill extends Item {
                 Pair<BlockPos, Holder<Structure>> pair = generator.getNearestGeneratedStructure(
                         entry.getValue(), level, structureManager, center, skipKnownStructures, concentricRings);
                 if (pair != null) {
-                    return InteractionResultHolder.success(pair.getFirst());
+                    // 这里返回的高度固定为 0，换成结构中心的高度
+                    BlockPos found = pair.getFirst();
+                    BlockPos structureCenter = checkStructureAt(level, entry.getValue(), concentricRings, new ChunkPos(found), false);
+                    return InteractionResultHolder.success(structureCenter == null ? found : found.atY(structureCenter.getY()));
                 }
             }
         }

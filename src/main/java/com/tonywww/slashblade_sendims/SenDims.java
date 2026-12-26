@@ -8,6 +8,7 @@ import java.util.Optional;
 import com.tonywww.slashblade_sendims.kubejs.SBSDPlugin;
 import com.tonywww.slashblade_sendims.network.LeaderParryFeedbackPacket;
 import com.tonywww.slashblade_sendims.network.LeaderStateSyncPacket;
+import com.tonywww.slashblade_sendims.network.UnlimitedVoidPacket;
 import com.tonywww.slashblade_sendims.network.MadnessSyncPacket;
 import com.tonywww.slashblade_sendims.registeries.*;
 import net.minecraft.resources.ResourceLocation;
@@ -35,7 +36,7 @@ public class SenDims {
 
     public static ServerScheduler serverScheduler;
 
-    private static final String PROTOCOL_VERSION = "12";
+    private static final String PROTOCOL_VERSION = "13";
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
             prefix("main"),
             () -> PROTOCOL_VERSION,
@@ -118,6 +119,9 @@ public class SenDims {
         NETWORK.registerMessage(10, LeaderParryFeedbackPacket.class,
                 LeaderParryFeedbackPacket::encode, LeaderParryFeedbackPacket::decode,
                 LeaderParryFeedbackPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        NETWORK.registerMessage(11, UnlimitedVoidPacket.class,
+                UnlimitedVoidPacket::encode, UnlimitedVoidPacket::decode,
+                UnlimitedVoidPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     static {

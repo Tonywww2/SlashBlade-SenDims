@@ -1,0 +1,23 @@
+{
+  "name": "slashblade_sendims:limitless",
+  "enchantments": [
+    {"id": "minecraft:sharpness", "lvl": 5},
+    {"id": "minecraft:unbreaking", "lvl": 3},
+    {"id": "minecraft:looting", "lvl": 3}
+  ],
+  "properties": {
+    "attack_base": 65.0,
+    "slash_art": "slashblade_sendims:unlimited_void",
+    "special_effects": [
+      "slashblade_sendims:infinity",
+      "slashblade_sendims:reverse_cursed_technique"
+    ],
+    "sword_type": ["bewitched"]
+  },
+  "render": {
+    "carry_type": "katana",
+    "model": "slashblade_sendims:model/limitless/limitless.obj",
+    "texture": "slashblade_sendims:model/limitless/limitless.png",
+    "summon_sword_color": 6741247
+  }
+}

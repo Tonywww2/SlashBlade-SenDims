@@ -3,52 +3,25 @@ package com.tonywww.slashblade_sendims.client;
 import com.tonywww.slashblade_sendims.network.SukunaVisualPacket;
 import net.minecraft.world.phys.Vec3;
 
-/** Bounded procedural shrine and planar cuts, using standard entity materials. */
+/** Domain markings and planar cuts, using standard entity materials. */
 public final class SukunaGeometry {
     private static final Vec3 UP=new Vec3(0,1,0);
-    private static final int BONE=0xADA18C,RED=0x661C23,BLACK=0x151017,WHITE=0xFFF6EB;
+    private static final int RED=0x661C23,BLACK=0x151017,WHITE=0xFFF6EB;
     @FunctionalInterface public interface Sink {
         void quad(Vec3 a,Vec3 b,Vec3 c,Vec3 d,int rgb,float alpha,boolean glow);
     }
     private SukunaGeometry() {}
     private static double clamp(double n) {return Math.max(0,Math.min(1,n));}
     private static double noise(long seed,int index) {return HolySwordGeometry.noise(seed,index);}
+    static float domainAlpha(float age) {
+        return (float)(clamp(age/6)*clamp((150-age)/8));
+    }
     public static void draw(SukunaVisualPacket p,float age,boolean detail,Sink s) {
         Vec3 x=p.forward().cross(UP).normalize(),z=p.forward(),o=p.origin();
         switch(p.stage()) {
             case DOMAIN -> {
-                float alpha=(float)(clamp(age/6)*clamp((150-age)/8));
+                float alpha=domainAlpha(age);
                 if(alpha<=0)return;
-                Vec3 c=o.subtract(z.scale(4));
-                box(s,c,x,z,3.5,.3,2.5,BLACK,alpha,false);
-                box(s,c.add(0,.6,0),x,z,3,.3,2.1,BONE,alpha,false);
-                for(int side:new int[]{-1,1})for(int back:new int[]{-1,1}) {
-                    Vec3 pillar=c.add(x.scale(side*2.4)).add(z.scale(back*1.5));
-                    box(s,pillar.add(0,3.1,0),x,z,.25,2.5,.28,BONE,alpha,false);
-                    box(s,pillar.add(0,1.1,0),x,z,.48,.25,.48,RED,alpha,false);
-                    box(s,pillar.add(0,5.5,0),x,z,.5,.23,.5,BONE,alpha,false);
-                }
-                box(s,c.add(0,2.6,0),x,z,1.5,1.8,.8,BLACK,alpha,false);
-                box(s,c.add(0,4.5,0),x,z,1.65,.22,1,RED,alpha,false);
-                roof(s,c.add(0,5.7,0),x,z,3.9,2.7,1.1,RED,alpha);
-                roof(s,c.add(0,7.0,0),x,z,2.7,1.9,.8,BLACK,alpha);
-                for(int side:new int[]{-1,1}) {
-                    line(s,c.add(x.scale(side*3.8)).add(0,5.7,0),
-                            c.add(x.scale(side*4.6)).add(0,6.7,0),z,UP,.14,BONE,alpha,false);
-                    line(s,c.add(x.scale(side*2.6)).add(0,7,0),
-                            c.add(x.scale(side*3.2)).add(0,7.8,0),z,UP,.12,BONE,alpha,false);
-                }
-                // Skull-like reliquaries and a toothed mouth, built as closed solids.
-                int skulls=detail?5:3;
-                for(int i=0;i<skulls;i++) {
-                    Vec3 skull=c.add(x.scale((i-(skulls-1)*.5)*1.1)).add(z.scale(2.15)).add(0,1.1,0);
-                    box(s,skull,x,z,.48,.42,.3,BONE,alpha,false);
-                    for(int sign:new int[]{-1,1})box(s,skull.add(x.scale(sign*.2)).add(z.scale(.31)),
-                            x,z,.12,.13,.025,BLACK,alpha,false);
-                }
-                Vec3 mouth=c.add(z.scale(.85)).add(0,2.5,0);
-                for(int i=0;i<7;i++)for(int sign:new int[]{-1,1})
-                    box(s,mouth.add(x.scale((i-3)*.37)).add(0,sign*.8,0),x,z,.1,.27,.12,BONE,alpha,false);
                 ring(s,o.add(0,.07,0),16,.09,RED,alpha*.75F,detail?64:40);
                 ring(s,o.add(0,.08,0),15.7,.025,WHITE,alpha*.45F,detail?64:40);
                 domainBoundary(s,o,alpha,detail);
@@ -120,24 +93,6 @@ public final class SukunaGeometry {
                 line(s,p.add(0,-6,0),p.add(0,6,0),radial,radial.cross(UP),.018,RED,alpha*.35F,true);
             }
         }
-    }
-    private static void box(Sink s,Vec3 o,Vec3 right,Vec3 forward,double w,double h,double d,int color,float a,boolean glow) {
-        Vec3 x=right.scale(w),y=UP.scale(h),z=forward.scale(d);
-        Vec3 p=o.subtract(x).subtract(y).subtract(z),q=o.add(x).subtract(y).subtract(z);
-        Vec3 r=o.add(x).add(y).subtract(z),t=o.subtract(x).add(y).subtract(z);
-        Vec3 u=o.subtract(x).subtract(y).add(z),v=o.add(x).subtract(y).add(z);
-        Vec3 j=o.add(x).add(y).add(z),k=o.subtract(x).add(y).add(z);
-        s.quad(p,q,r,t,color,a,glow);s.quad(v,u,k,j,color,a,glow);
-        s.quad(u,p,t,k,color,a,glow);s.quad(q,v,j,r,color,a,glow);
-        s.quad(t,r,j,k,color,a,glow);s.quad(u,v,q,p,color,a,glow);
-    }
-    private static void roof(Sink s,Vec3 c,Vec3 x,Vec3 z,double w,double d,double h,int color,float alpha) {
-        Vec3[] a=new Vec3[4],b=new Vec3[4];
-        double[] dz={-d,-d*.15,d*.15,d},dy={0,h,h,0};
-        for(int i=0;i<4;i++) {a[i]=c.subtract(x.scale(w)).add(z.scale(dz[i])).add(0,dy[i],0);
-            b[i]=c.add(x.scale(w)).add(z.scale(dz[i])).add(0,dy[i],0);}
-        s.quad(a[3],a[2],a[1],a[0],color,alpha,false);s.quad(b[0],b[1],b[2],b[3],color,alpha,false);
-        for(int i=0;i<4;i++) {int j=(i+1)%4;s.quad(a[i],a[j],b[j],b[i],color,alpha,false);}
     }
     private static void line(Sink s,Vec3 a,Vec3 b,Vec3 x,Vec3 y,double w,int color,float alpha,boolean glow) {
         for(Vec3 axis:new Vec3[]{x,y}) {Vec3 d=axis.scale(w);
