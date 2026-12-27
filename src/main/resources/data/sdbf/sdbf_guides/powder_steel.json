@@ -20,8 +20,8 @@
     {
       "id": "iron",
       "text": {
-        "zh_cn": "用石级或更高等级的锤子粉碎 [铁锭]，取出 [铁粉]。",
-        "en_us": "Crush an [Iron Ingot] with a stone-tier or better hammer and take the [Iron Dust]."
+        "zh_cn": "用石级或更高等级的 [锤子] 粉碎 [铁锭]，取出 [铁粉]。",
+        "en_us": "Crush an [Iron Ingot] with a stone-tier or better [Hammer] and take the [Iron Dust]."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",

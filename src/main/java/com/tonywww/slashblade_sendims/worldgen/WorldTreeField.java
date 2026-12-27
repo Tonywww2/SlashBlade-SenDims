@@ -471,7 +471,8 @@ public final class WorldTreeField {
                 return trunkSlices;
             }
         }
-        private boolean trunkContains(double px,int y,double pz) {
+        /** Point query on this trunk only. No branch expansion or neighbouring terrain columns. */
+        public boolean trunkContains(double px,int y,double pz) {
             if(y<base-6 || y>top-2) return false;
             TrunkSlice c=trunkSlices()[y-MIN_Y];
             double angle=Math.atan2(pz-c.z,px-c.x);

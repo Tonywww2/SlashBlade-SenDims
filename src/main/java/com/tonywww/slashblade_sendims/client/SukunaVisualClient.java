@@ -1,16 +1,20 @@
 package com.tonywww.slashblade_sendims.client;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas;
+import com.tonywww.slashblade_sendims.client.bladevfx.VfxShaders;
 import com.tonywww.slashblade_sendims.network.SukunaVisualPacket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import org.joml.Vector3f;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -34,6 +38,8 @@ public final class SukunaVisualClient {
     private static final RenderType SHRINE=RenderType.entityCutoutNoCull(TEXTURE,false);
     private static final RenderType BODY=RenderType.entityTranslucent(TEXTURE);
     private static final RenderType LIGHT=RenderType.entityTranslucentEmissive(TEXTURE,false);
+    /** Shader packs turn LIGHT into an additive layer. Black and gold need this lit one instead. */
+    private static final RenderType MARK=ArtCanvas.lit("sukuna",TEXTURE);
     private static Object world;
     private SukunaVisualClient() {}
     private static void world() {
@@ -74,26 +80,45 @@ public final class SukunaVisualClient {
         Vec3 camera=e.getCamera().getPosition();double now=mc.level.getGameTime()+e.getPartialTick();
         for(Visual v:DOMAINS.values())draw(v,now,camera,e);
         for(Visual v:CUTS)draw(v,now,camera,e);
-        BUFFERS.endBatch(SHRINE);BUFFERS.endBatch(BODY);BUFFERS.endBatch(LIGHT);
+        BUFFERS.endBatch(SHRINE);BUFFERS.endBatch(BODY);BUFFERS.endBatch(MARK);BUFFERS.endBatch(LIGHT);
     }
     private static void draw(Visual v,double now,Vec3 camera,RenderLevelStageEvent e) {
         var p=v.packet;double dist=p.origin().distanceToSqr(camera);
         if(dist>128*128 || !e.getFrustum().isVisible(new AABB(p.origin(),p.origin()).inflate(21,12,21)))return;
         float age=(float)(now-v.began);
+        boolean pack=VfxShaders.packInUse();
+        int light=pack?firelight(p.origin()):LightTexture.FULL_BRIGHT;
         if(p.stage()==SukunaVisualPacket.Stage.DOMAIN) {
-            drawShrine(e,p,camera,SukunaGeometry.domainAlpha(age));
+            drawShrine(e,p,camera,SukunaGeometry.domainAlpha(age),pack,light);
         }
         SukunaGeometry.draw(p,age,dist<48*48,(a,b,c,d,rgb,alpha,glow)->{
             if(alpha<=.005F)return;
-            var buffer=BUFFERS.getBuffer(glow?LIGHT:BODY);
+            var type=glow?LIGHT:BODY;
+            if(pack) {
+                // Packs drop faint texels, so the additive strokes fade by colour. A brighter red keeps its hue there.
+                if(rgb==SukunaGeometry.WHITE) {rgb=dim(rgb,alpha*.8F);alpha=1;}
+                else if(rgb==SukunaGeometry.RED) {rgb=dim(0xFF2A38,alpha*1.5F);alpha=1;}
+                else type=MARK;
+            }
+            var buffer=BUFFERS.getBuffer(type);
             Vec3 normal=b.subtract(a).cross(c.subtract(a)).normalize();
-            vertex(buffer,e.getPoseStack().last(),a.subtract(camera),normal,rgb,alpha,0,0);
-            vertex(buffer,e.getPoseStack().last(),b.subtract(camera),normal,rgb,alpha,1,0);
-            vertex(buffer,e.getPoseStack().last(),c.subtract(camera),normal,rgb,alpha,1,1);
-            vertex(buffer,e.getPoseStack().last(),d.subtract(camera),normal,rgb,alpha,0,1);
+            vertex(buffer,e.getPoseStack().last(),a.subtract(camera),normal,rgb,alpha,0,0,light);
+            vertex(buffer,e.getPoseStack().last(),b.subtract(camera),normal,rgb,alpha,1,0,light);
+            vertex(buffer,e.getPoseStack().last(),c.subtract(camera),normal,rgb,alpha,1,1,light);
+            vertex(buffer,e.getPoseStack().last(),d.subtract(camera),normal,rgb,alpha,0,1,light);
         });
     }
-    private static void drawShrine(RenderLevelStageEvent event,SukunaVisualPacket packet,Vec3 camera,float alpha) {
+    private static int dim(int rgb,float k) {
+        k=Math.min(1,k);
+        return (int)((rgb>>16&255)*k)<<16|(int)((rgb>>8&255)*k)<<8|(int)((rgb&255)*k);
+    }
+    /** Under a shader pack the shrine takes the local daylight, with its own fire so that it survives the night. */
+    private static int firelight(Vec3 at) {
+        int packed=LevelRenderer.getLightColor(Minecraft.getInstance().level,BlockPos.containing(at));
+        return LightTexture.pack(Math.max(12,LightTexture.block(packed)),LightTexture.sky(packed));
+    }
+    private static void drawShrine(RenderLevelStageEvent event,SukunaVisualPacket packet,Vec3 camera,float alpha,
+            boolean pack,int light) {
         Vec3 forward=packet.forward();
         // Leave the third-person camera in front of the jaws. Only the visual anchor moves.
         Vec3 anchor=packet.origin().subtract(forward.scale(8.5));
@@ -108,8 +133,9 @@ public final class SukunaVisualClient {
         if(alpha<=.005F) return;
 
         var mesh=offset.lengthSqr()<48*48 ? MalevolentShrineModel.NEAR : MalevolentShrineModel.FAR;
-        // Sorting the complete roof and all four jaws is only necessary during fades.
-        var buffer=BUFFERS.getBuffer(alpha<1 ? BODY : SHRINE);
+        // Sorting the complete roof and all four jaws is only necessary during fades. Shader packs have already
+        // resolved their opaque pass by now, so there the solid shrine has to stay on the translucent one.
+        var buffer=BUFFERS.getBuffer(alpha<1 || pack ? BODY : SHRINE);
         var stack=event.getPoseStack();
         stack.pushPose();
         try {
@@ -120,27 +146,28 @@ public final class SukunaVisualClient {
             for(var face:mesh) {
                 Vec3 n=face.normal();
                 pose.normal().transform((float)n.x,(float)n.y,(float)n.z,normal);
-                shrineVertex(buffer,pose,position,normal,face.a(),face.rgb(),alpha);
-                shrineVertex(buffer,pose,position,normal,face.b(),face.rgb(),alpha);
-                shrineVertex(buffer,pose,position,normal,face.c(),face.rgb(),alpha);
-                shrineVertex(buffer,pose,position,normal,face.d(),face.rgb(),alpha);
+                shrineVertex(buffer,pose,position,normal,face.a(),face.rgb(),alpha,0,0,light);
+                shrineVertex(buffer,pose,position,normal,face.b(),face.rgb(),alpha,1,0,light);
+                shrineVertex(buffer,pose,position,normal,face.c(),face.rgb(),alpha,1,1,light);
+                shrineVertex(buffer,pose,position,normal,face.d(),face.rgb(),alpha,0,1,light);
             }
         } finally {
             stack.popPose();
         }
     }
 
+    /** The four corners need distinct UVs. Shader packs derive a tangent from them and turn white without one. */
     private static void shrineVertex(VertexConsumer buffer,PoseStack.Pose pose,Vector3f position,
-            Vector3f normal,Vec3 p,int rgb,float alpha) {
+            Vector3f normal,Vec3 p,int rgb,float alpha,float u,float v,int light) {
         pose.pose().transformPosition((float)p.x,(float)p.y,(float)p.z,position);
         buffer.vertex(position.x,position.y,position.z,((rgb>>16)&255)/255f,((rgb>>8)&255)/255f,
-                (rgb&255)/255f,alpha,.5f,.5f,OverlayTexture.NO_OVERLAY,LightTexture.FULL_BRIGHT,
+                (rgb&255)/255f,alpha,u,v,OverlayTexture.NO_OVERLAY,light,
                 normal.x,normal.y,normal.z);
     }
-    private static void vertex(VertexConsumer b,PoseStack.Pose pose,Vec3 p,Vec3 n,int rgb,float alpha,float u,float v) {
+    private static void vertex(VertexConsumer b,PoseStack.Pose pose,Vec3 p,Vec3 n,int rgb,float alpha,float u,float v,int light) {
         b.vertex(pose.pose(),(float)p.x,(float)p.y,(float)p.z)
                 .color((rgb>>16)&255,(rgb>>8)&255,rgb&255,(int)(Math.max(0,Math.min(1,alpha))*255))
-                .uv(u,v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT)
+                .uv(u,v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light)
                 .normal(pose.normal(),(float)n.x,(float)n.y,(float)n.z).endVertex();
     }
 }

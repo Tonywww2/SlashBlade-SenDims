@@ -67,7 +67,7 @@ public final class UnlimitedVoid {
 
         boolean valid() {
             if (user.isRemoved() || !user.isAlive() || user.isSpectator() || user.level() != level
-                    || user.getMainHandItem() != blade || user.getBoundingBox().getCenter().distanceToSqr(origin) > RADIUS * RADIUS)
+                    || user.getMainHandItem() != blade)
                 return false;
             var state = NamelessSeries.getBladeState(user);
             return state != null && !state.isBroken() && !state.isSealed() && ID.equals(state.getSlashArtsKey());

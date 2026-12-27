@@ -1,0 +1,8 @@
+{
+  "size": 1,
+  "operation": "SET",
+  "order": 6,
+  "icon": "slashblade_sendims:slot/astral_medal",
+  "add_cosmetic": false,
+  "render_toggle": true
+}

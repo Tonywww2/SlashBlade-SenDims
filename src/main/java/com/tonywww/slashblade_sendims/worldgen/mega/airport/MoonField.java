@@ -71,7 +71,7 @@ final class MoonField {
             int u=Math.abs(x);
             int a=Math.floorDiv(x,12),b=Math.floorDiv(z,12);
             int p=t.pattern(a,b)&255;
-            PortBlock tile=p<9?ROCK:p<22?MOON_TILE:TILE;
+            PortBlock tile=p<9?ROCK:p<22?STONE:TILE;
             if(u>545&&(Math.floorMod(x,12)==0||Math.floorMod(z,12)==0))tile=STONE;
             // Dual maintenance roads behind the aircraft stand limit. No passenger
             // bridges or parked fuselages extend this far out onto the movement area.

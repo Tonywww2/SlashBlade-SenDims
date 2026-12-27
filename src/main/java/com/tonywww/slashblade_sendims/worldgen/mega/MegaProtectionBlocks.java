@@ -40,6 +40,8 @@ public final class MegaProtectionBlocks {
         int y = pos.getY() - room.center().getY();
         Direction d = room.facing();
         int x = dx * d.getStepZ() - dz * d.getStepX(), z = dx * d.getStepX() + dz * d.getStepZ();
+        if (room.district()) return ExpanseTerrain.inside(level, room, pos, false);
+        if (room.kind().equals("causeway")) return true;
         if (room.role().equals("porch")) {
             // links.landing: deck and backing, both pairs of posts, top ties and the
             // five-wide lane. Keep the two side strips available for a grave.
@@ -243,8 +245,14 @@ public final class MegaProtectionBlocks {
         BlockPos free = null;
         for (BlockPos p : BlockPos.withinManhattan(suggested, 8, 4, 8)) {
             MegaRoom room = MegaProtection.protectedRoom(level, p);
-            if (room == null || room.id() != here.id() || reserved(level, room, p)
+            if (room == null || room.id() != here.id()
                     || here.role().equals("porch") && !room.role().equals("porch")) continue;
+            if (room.district() && !room.role().equals("passage")) {
+                // The immutable rooms still need a grave location off the door axes.
+                int dx = Math.abs(p.getX() - room.center().getX());
+                int dz = Math.abs(p.getZ() - room.center().getZ());
+                if (Math.min(dx, dz) < 3 || Math.max(dx, dz) > 17 || p.getY() <= room.center().getY()) continue;
+            } else if (reserved(level, room, p)) continue;
             var chunk = level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4);
             if (chunk == null || !chunk.getBlockState(p).isAir()) continue;
             if (MegaProtectionSafety.safe(level, p, null)) return p.immutable();

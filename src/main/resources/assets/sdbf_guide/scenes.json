@@ -271,7 +271,7 @@
           1,
           2
         ],
-        "text": "Open a [Tetra Workbench], place the tofu block in the center, and hammer it using a tier 2 or better [Tetra Hammer].",
+        "text": "Open the [Tetra Workbench], place the [Tofu Block] in the center, and hammer it using at least a tier-2 [Tetra Hammer].",
         "show": [
           [
             2,
@@ -2825,7 +2825,7 @@
           1,
           2
         ],
-        "text": "Wait at least 8 ticks between clicks on the same block—pausing over 60 ticks resets progress.",
+        "text": "Wait at least 8 ticks between [Right-Click] inputs on the same block—pausing over 60 ticks resets progress.",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -3705,7 +3705,7 @@
           1,
           2
         ],
-        "text": "At your destination, [Right-Click] a [Target Device] to save the position, then return and check the coordinates.",
+        "text": "At your destination, [Right-Click] a [Target Definition Device] to save the position, then return and check the coordinates.",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -3717,7 +3717,7 @@
           1,
           2
         ],
-        "text": "[Right-Click] the portal with the programmed [Target Device] and drag the target into the portal's list.",
+        "text": "[Right-Click] the portal with the programmed [Target Definition Device] and drag the target into the portal's list.",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -3729,7 +3729,7 @@
           1,
           2
         ],
-        "text": "Select the target, verify its dimension and coordinates, supply power, then click [Open].",
+        "text": "Select the target, verify its dimension and coordinates, supply power, then click \"Open\".",
         "show": [
           [
             2,
@@ -4329,7 +4329,7 @@
           1,
           2
         ],
-        "text": "The purple grid represents the 4×5 board of an [Astral Body]. Process your gems in your inventory first.",
+        "text": "The purple grid represents the 4×5 board of an [Astral Body]. Process your [Gem] in your inventory first.",
         "show": [
           [
             1,
@@ -4349,7 +4349,7 @@
           1,
           2
         ],
-        "text": "Pick up a [Gem Processing Agent] on your cursor and [Right-Click] a gem, then inspect its affixes on success.",
+        "text": "Pick up a [Gem Processing Agent] on your cursor and [Right-Click] a [Gem], then inspect its affixes on success.",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -4361,7 +4361,7 @@
           1,
           2
         ],
-        "text": "Next, pick up [Paper] and [Right-Click] the processed gem to turn it into a filler.",
+        "text": "Next, pick up [Paper] and [Right-Click] the processed [Gem] to turn it into a [Gem Filler].",
         "show": [],
         "click": "right",
         "ticks": 100,
@@ -4373,7 +4373,7 @@
           1,
           2
         ],
-        "text": "Open the [Astral Body] and drop the filler into an empty cell—the lit square marks an example spot.",
+        "text": "Open the [Astral Body] and drop the [Gem Filler] into an empty cell—the lit square marks an example spot.",
         "show": [],
         "click": "",
         "ticks": 100,
@@ -4507,7 +4507,7 @@
           2,
           2
         ],
-        "text": "Place one [Chiseled Stone Bricks] block on top of the middle brick. Keep the brick underneath.",
+        "text": "Place one [Chiseled Stone Bricks] on top of the middle [Stone Bricks], keeping the base underneath.",
         "show": [
           [
             2,
@@ -4526,7 +4526,7 @@
           2,
           2
         ],
-        "text": "In the target dimension, hold the [Map] made by the [Structure Quill] in your main hand. Ordinary maps have no destination.",
+        "text": "In the target dimension, hold the [Map] made by the [Structure Quill] in your main hand; ordinary maps have no destination.",
         "show": [],
         "click": "",
         "ticks": 115,
@@ -4538,7 +4538,7 @@
           2,
           2
         ],
-        "text": "Hold [Map Teleport Powder] in your offhand. Craft it in any order with an Ender Pearl, a Proud Soul, Glowstone Dust and Redstone Dust.",
+        "text": "Hold [Map Teleport Powder] in your offhand—craft it shapelessly from 1 [Ender Pearl], 1 [Proud Soul], 1 [Glowstone Dust], and 1 [Redstone Dust].",
         "show": [],
         "click": "",
         "ticks": 135,
@@ -4550,7 +4550,7 @@
           2,
           2
         ],
-        "text": "Stand upright and [Right-Click] the [Chiseled Stone Bricks] to start. Sneak-clicking only shows a preview.",
+        "text": "Stand upright and [Right-Click] the [Chiseled Stone Bricks] to start; [Sneak] + [Right-Click] only shows a preview.",
         "show": [],
         "click": "right",
         "ticks": 105,
@@ -4563,7 +4563,7 @@
           2,
           2
         ],
-        "text": "Stay within 6 blocks and keep both items in hand for about 2 seconds. A successful trip uses one powder. Reuse the map and altar.",
+        "text": "Stay within 6 blocks and keep both items in hand for about 2 seconds. A successful trip uses 1 [Map Teleport Powder]; the [Map] and altar are reusable.",
         "show": [],
         "click": "",
         "ticks": 135,

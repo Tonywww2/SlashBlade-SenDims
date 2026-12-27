@@ -32,8 +32,8 @@
     {
       "id": "save",
       "text": {
-        "zh_cn": "先给当前位置 [输入名称]，再点 [保存]，然后关闭界面，继续拿着 [目标设定器]。",
-        "en_us": "[Type a name] for this spot, click [Save], then close the screen and keep holding the [Target Definition Device]."
+        "zh_cn": "先为当前位置输入名称，再点击「保存」，随后关闭界面并继续拿着 [目标设定器]。",
+        "en_us": "Type a name for this spot, click \"Save\", then close the screen while keeping the [Target Definition Device] in hand."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -62,7 +62,7 @@
       "id": "write",
       "text": {
         "zh_cn": "回到传送门旁，先 [右键] 激活 [传送门稳定器]，再手持 [目标设定器] [右键] 传送门，把左侧的目标拖到右侧列表。",
-        "en_us": "Back at the frame, [Right-Click] the [Portal Stabilizer] to activate it, then [Right-Click] the portal with the device and drag the target from the left list to the right."
+        "en_us": "Back at the frame, [Right-Click] the [Portal Stabilizer] to activate it, then [Right-Click] the portal with the [Target Definition Device] and drag the target from the left list to the right."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -86,8 +86,8 @@
     {
       "id": "confirm",
       "text": {
-        "zh_cn": "选中刚复制的目标，核对维度与坐标，供电后点击 [开启]。",
-        "en_us": "Select the copied target, check its dimension and coordinates, supply power, then click [Open]."
+        "zh_cn": "选中刚复制的目标，核对维度与坐标，供电后点击「开启」。",
+        "en_us": "Select the copied target, verify its dimension and coordinates, supply power, and click \"Open\"."
       },
       "prompt": {
         "zh_cn": "核对后按 [→] 继续。",

@@ -170,12 +170,12 @@ final class MoonWeathering {
             double glass = sq((a - .12) * 2.3) + sq((b + .07 + .14 * a) * 3.7) + .57 * rock;
             PortBlock skin;
             if (glass < (worn ? .39 : 1.0))
-                skin = glass < .1 ? DARK : chip > .18 ? MUD : GRAY;
+                skin = chip > .18 ? RUBBLE : GRAY;
             else if (d < .68) skin = rock > .52 ? ROCK : rock < -.54 ? GRAY : RUBBLE;
             else if (d < .93 + .08 * fold) skin = rock > .15 ? STONE : RUBBLE;
             else if (d < 1.1 + .07 * chip && lip > .54)
                 skin = rock > .42 ? LIGHT : chip < -.32 ? RUBBLE : ROCK;
-            else skin = chip > .31 ? ROCK : fold < -.15 ? RUBBLE : STONE;
+            else skin = chip > .31 ? STONE : fold < -.15 ? RUBBLE : ROCK;
             relief(t, x, z, y, skin);
         }
     }
@@ -203,20 +203,20 @@ final class MoonWeathering {
                 double split = Math.abs(line - .54 + .18 * p);
                 if (p > .91 + .09 * grit || main > w && (split > w * .34 || field < -.29)) return;
                 if (main < .21 * w && field + .32 * grit > p - .68)
-                    relief(t, x, z, -1, grit > .18 ? MUD : DARK);
+                    relief(t, x, z, -1, grit > .18 ? RUBBLE : GRAY);
                 else if (main < .59 * w || split < .19 * w)
                     t.set(x, 0, z, field < -.17 ? RUBBLE : GRAY);
                 else if (grit > p - .63)
                     t.set(x, 0, z, grit > .36 ? ROCK : STONE);
             } else {
                 // A narrow jet splits off the wider plume. Both lose continuity
-                // near their tips. Their bright axes are broken concrete spall.
+                // near their tips. Their bright axes are powdered regolith.
                 double core = Math.abs(line - .14 * p);
                 double fork = Math.abs(line + .24 + .33 * p);
                 double w = (.49 - .31 * p) * (1 + .58 * grit);
                 double dist = Math.min(core, fork * 2.5);
                 if (dist > w || p > .87 + .16 * field || field + .33 * grit < p - 1.05) return;
-                PortBlock stain = dist < .22 * w ? SMOOTH : dist < .54 * w ? ROCK : RUBBLE;
+                PortBlock stain = dist < .22 * w ? DUST : dist < .54 * w ? ROCK : RUBBLE;
                 if (grit > .5 && field > .14 && p < .64 && dist > .43 * w)
                     relief(t, x, z, 1, grit > .68 ? ROCK : RUBBLE);
                 else t.set(x, 0, z, stain);
@@ -253,12 +253,12 @@ final class MoonWeathering {
             if ((key & 3) == 0) face *= 1.8;
             double chip = sq((p - .78) * 8) + sq((s - .49) * 6);
             if (mass < -.12 && face > 1 && chip > 1) return;
-            t.set(x, 0, z, fold < -.28 ? RUBBLE : fleck > .24 ? ROCK : STONE);
+            t.set(x, 0, z, fold < -.28 ? RUBBLE : fleck > .24 ? ROCK : DUST);
             if (face < .94 || chip < .76 && fleck > -.42) {
                 t.set(x, 1, z, face < .72 ? RUBBLE : ROCK);
                 if (width >= 4 && face < .63 && a - b < .34) t.set(x, 2, z, fleck > 0 ? STONE : RUBBLE);
             } else if (mass > .28) {
-                t.set(x, 1, z, fold > .3 ? STONE : RUBBLE);
+                t.set(x, 1, z, fold > .3 ? RUBBLE : DUST);
                 if (width >= 5 && mass > .77) t.set(x, 2, z, fleck > .1 ? ROCK : RUBBLE);
             } else if (mass > .09 && fleck > -.12) {
                 t.set(x, 1, z, SLAB);

@@ -3,6 +3,7 @@ package com.tonywww.slashblade_sendims.registeries;
 import com.tonywww.slashblade_sendims.SenDims;
 import com.tonywww.slashblade_sendims.items.BlessingPetals;
 import com.tonywww.slashblade_sendims.items.TofuAccessory;
+import com.tonywww.slashblade_sendims.items.AstralMedal;
 import com.tonywww.slashblade_sendims.items.TheNectarQuest;
 import com.tonywww.slashblade_sendims.items.BloodJade;
 import com.tonywww.slashblade_sendims.items.BloodMarrow;
@@ -23,6 +24,16 @@ import com.tonywww.slashblade_sendims.items.PrincipleOfSwordArts;
 public class SBSDItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SenDims.MOD_ID);
+
+    public static final RegistryObject<Item> ASTRAL_MEDAL = ITEMS.register("astral_medal", AstralMedal::new);
+    public static final RegistryObject<Item> ARID_STAR_SEAL = seal("arid");
+    public static final RegistryObject<Item> INFERNAL_STAR_SEAL = seal("infernal");
+    public static final RegistryObject<Item> WOODLAND_STAR_SEAL = seal("woodland");
+    public static final RegistryObject<Item> OCEANIC_STAR_SEAL = seal("oceanic");
+
+    private static RegistryObject<Item> seal(String branch) {
+        return ITEMS.register(branch + "_star_seal", () -> new AstralMedal.Seal(branch));
+    }
 
     public static final RegistryObject<Item> TWILIGHT_BLADE_WARDEN_SPAWN_EGG = ITEMS.register("twilight_blade_warden_spawn_egg",
             () -> new ForgeSpawnEggItem(SBSDEntities.TWILIGHT_BLADE_WARDEN, 0x2B2440, 0x6FD3FF, new Item.Properties()));

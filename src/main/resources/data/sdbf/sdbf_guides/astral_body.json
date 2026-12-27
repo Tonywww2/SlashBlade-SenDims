@@ -8,8 +8,8 @@
     {
       "id": "agent",
       "text": {
-        "zh_cn": "在背包中备好宝石，以及一份 [初阶宝石加工剂]、[中阶宝石加工剂] 或 [高阶宝石加工剂]。",
-        "en_us": "Keep a gem and a low-, mid-, or high-tier [Gem Processing Agent] in your inventory."
+        "zh_cn": "在背包中备好 [宝石]，以及一份 [初阶宝石加工剂]、[中阶宝石加工剂] 或 [高阶宝石加工剂]。",
+        "en_us": "Keep a [Gem] and a low-, mid-, or high-tier [Gem Processing Agent] in your inventory."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -46,8 +46,8 @@
     {
       "id": "process",
       "text": {
-        "zh_cn": "在背包中拿起加工剂，对宝石点击 [右键] 进行加工，并查看结果与词缀。",
-        "en_us": "Pick up the agent in your inventory and [Right-Click] the gem, then inspect its result and affixes."
+        "zh_cn": "在背包中拿起 [宝石加工剂]，对 [宝石] 点击 [右键] 进行加工，并查看结果与词缀。",
+        "en_us": "Pick up the [Gem Processing Agent] in your inventory and [Right-Click] the [Gem], then inspect its result and affixes."
       },
       "prompt": {
         "zh_cn": "完成后按 [→] 继续。",
@@ -62,8 +62,8 @@
     {
       "id": "paper",
       "text": {
-        "zh_cn": "在背包中拿起 [纸]，[右键] 点击已加工的宝石即可制成 [宝石填充物]。",
-        "en_us": "Pick up [Paper] and [Right-Click] a processed gem to turn it into a [Gem Filler]."
+        "zh_cn": "在背包中拿起 [纸]，[右键] 点击已加工的 [宝石] 即可制成 [宝石填充物]。",
+        "en_us": "Pick up [Paper] and [Right-Click] a processed [Gem] to turn it into a [Gem Filler]."
       },
       "prompt": {
         "zh_cn": "完成后按 [→] 继续。",

@@ -7,13 +7,29 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** Only the interior of a real piece belongs to the level. Positions are in world space. */
 public record MegaRoom(String site, String role, String kind, String boss, long id, int slot, BlockPos center,
-                       BlockPos entry, BoundingBox box, Direction facing, int ports, int trail) {
+                       BlockPos entry, BoundingBox box, Direction facing, int ports, int trail,
+                       ExpanseBridge.Span approach) {
+    public MegaRoom(String site, String role, String kind, String boss, long id, int slot, BlockPos center,
+                    BlockPos entry, BoundingBox box, Direction facing, int ports, int trail) {
+        this(site, role, kind, boss, id, slot, center, entry, box, facing, ports, trail, null);
+    }
+
     public BlockPos local(int x, int y, int z) {
         return switch (facing) {
             case WEST -> center.offset(-z, y, x);
             case NORTH -> center.offset(-x, y, -z);
             case EAST -> center.offset(z, y, -x);
             default -> center.offset(x, y, z);
+        };
+    }
+
+    boolean district() { return kind.startsWith("district/"); }
+    int zone() { return trail & 15; }
+    boolean hub() { return role.equals("hub"); }
+    boolean battle() {
+        return switch (role) {
+            case "skirmish", "crossfire", "hold", "ambush", "elite", "vault" -> true;
+            default -> false;
         };
     }
 
@@ -46,13 +62,17 @@ public record MegaRoom(String site, String role, String kind, String boss, long 
         t.putByte("Face",(byte)facing.get2DDataValue());
         t.putByte("Open",(byte)ports);
         if(trail!=0)t.putByte("Trail",(byte)trail);
+        if (approach != null) t.putIntArray("Approach", approach.save());
         return t;
     }
 
     static MegaRoom decode(CompoundTag tag) {
         int[] a = tag.getIntArray("Bounds");
+        var face = Direction.from2DDataValue(tag.getByte("Face"));
+        long id = tag.getLong("Start");
+        var span = tag.contains("Approach") ? ExpanseBridge.Span.read(tag.getIntArray("Approach"), id, face) : null;
         return new MegaRoom(tag.getString("Site"),tag.getString("Role"),tag.getString("Room"),tag.getString("Boss"),
-            tag.getLong("Start"),tag.getInt("Slot"),BlockPos.of(tag.getLong("Floor")),BlockPos.of(tag.getLong("Door")),
-            new BoundingBox(a[0],a[1],a[2],a[3],a[4],a[5]),Direction.from2DDataValue(tag.getByte("Face")),tag.getByte("Open") & 255,tag.getByte("Trail") & 255);
+            id,tag.getInt("Slot"),BlockPos.of(tag.getLong("Floor")),BlockPos.of(tag.getLong("Door")),
+            new BoundingBox(a[0],a[1],a[2],a[3],a[4],a[5]),face, tag.getByte("Open") & 255, tag.getByte("Trail") & 255, span);
     }
 }

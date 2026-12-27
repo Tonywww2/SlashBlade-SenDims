@@ -14,12 +14,12 @@
         ]
       ],
       "text": {
-        "zh_cn": "在 [工作台] 旁放一个 [箱子]，把身上所有 [圆石] 放进去，至少放 1 块。背包里留 1 根 [木棍]，试试不拿出圆石就合成 [拉杆]。",
-        "en_us": "Place a [Chest] next to a [Crafting Table]. Put all your [Cobblestone] in it (at least one block). Keep a [Stick] in your inventory to craft a [Lever]."
+        "zh_cn": "在 [工作台] 旁放一个 [箱子]，把身上所有 [圆石] 放进去（至少放 1 块），背包里留 1 根 [木棍]，试试不拿出 [圆石] 就合成 [拉杆]。",
+        "en_us": "Place a [Chest] next to a [Crafting Table], store all your [Cobblestone] inside (at least 1), and keep a [Stick] in your inventory to craft a [Lever]."
       },
       "prompt": {
-        "zh_cn": "准备好后按 [→]。",
-        "en_us": "Press [→] when ready."
+        "zh_cn": "准备好后按 [→] 继续。",
+        "en_us": "Press [→] to continue when ready."
       },
       "done": {
         "type": "key",
@@ -37,12 +37,8 @@
         "craft:grid"
       ],
       "text": {
-        "zh_cn": "站在 [箱子] 6 格以内，打开普通 [工作台]，清空九宫格。转移配方时，JEI 会尝试从附近容器补齐背包里缺的材料。",
-        "en_us": "Stand within 6 blocks of the [Chest]. Open the [Crafting Table] and clear the grid. JEI can look in nearby containers for ingredients missing from your inventory."
-      },
-      "prompt": {
-        "zh_cn": "背包里要有 [木棍]，不能有 [圆石]。无需先按 [{bind:key.findme.search}] 搜索。",
-        "en_us": "Keep the [Stick] in your inventory and all [Cobblestone] in the chest. No need to press [{bind:key.findme.search}] first."
+        "zh_cn": "站在 [箱子] 6 格以内打开 [工作台] 并清空九宫格（保持背包有 [木棍]、无 [圆石]，无需先按 [{bind:key.findme.search}] 搜索）；JEI 转移配方时会自动从附近容器补料。",
+        "en_us": "Stand within 6 blocks of the [Chest], open the [Crafting Table], and clear its grid (keep the [Stick] on you and all [Cobblestone] in the [Chest]—no need to press [{bind:key.findme.search}] first)."
       },
       "done": {
         "type": "all",
@@ -111,12 +107,8 @@
         ]
       ],
       "text": {
-        "zh_cn": "在 JEI 搜索 [拉杆]。将鼠标悬停在右侧列表的 [拉杆] 上，按 [{jei:recipes}] 查看合成配方。",
-        "en_us": "Search JEI for [Lever]. Hover over the [Lever] in the item list and press [{jei:recipes}] to see its crafting recipe."
-      },
-      "prompt": {
-        "zh_cn": "若仍在输入文字，先点一下搜索框外的空白处。",
-        "en_us": "Click outside the search box first if it still has focus."
+        "zh_cn": "在 JEI 搜索 [拉杆]（若仍在输入文字，先点搜索框外空白处），将鼠标悬停在右侧列表的 [拉杆] 上按 [{jei:recipes}] 查看配方。",
+        "en_us": "Search JEI for [Lever] (click outside the search box if it still has focus), then hover over [Lever] in the list and press [{jei:recipes}] for recipes."
       },
       "done": {
         "type": "jei_lookup",
@@ -127,12 +119,12 @@
       "id": "transfer",
       "anchor": "jei:transfer/minecraft:lever",
       "text": {
-        "zh_cn": "找到上方是 [木棍]、下方是 [圆石] 的配方，点击旁边的 [＋] 转移物品。木棍来自背包，圆石从附近的箱子补入。",
-        "en_us": "Find the recipe with a [Stick] above [Cobblestone]. Click [＋] to fill the grid using the stick from your inventory and cobblestone from the chest."
+        "zh_cn": "找到上方是 [木棍]、下方是 [圆石] 的配方，点击旁边的「＋」转移物品；[木棍] 来自背包，[圆石] 会从附近 [箱子] 补入。",
+        "en_us": "Find the recipe with a [Stick] over [Cobblestone] and click \"+\" to fill the grid—the [Stick] comes from your inventory and [Cobblestone] from the nearby [Chest]."
       },
       "prompt": {
-        "zh_cn": "若提示缺料，靠近箱子并核对圆石。仍无法转移时可按 [→] 继续阅读。",
-        "en_us": "If ingredients are missing, check the chest and move closer. Press [→] to read on if the transfer still fails."
+        "zh_cn": "若提示缺料，靠近 [箱子] 并核对 [圆石]；仍无法转移时可按 [→] 继续。",
+        "en_us": "If ingredients are missing, move closer and check the [Chest]; press [→] to continue if transfer still fails."
       },
       "done": {
         "type": "any",
@@ -162,8 +154,8 @@
       "id": "take",
       "anchor": "craft:result",
       "text": {
-        "zh_cn": "转移成功后，材料会摆进工作台。点击输出格的 [拉杆] 才会完成合成。以后合成时，可以把常用材料放在工作台旁的箱子里。",
-        "en_us": "A successful transfer fills the grid. Take the [Lever] from the output slot to finish crafting. Keep common ingredients in a chest beside your crafting table for future recipes."
+        "zh_cn": "转移成功后材料会摆进 [工作台]，点击输出格的 [拉杆] 即可完成合成；平时可把常用材料放在 [工作台] 旁的 [箱子] 里。",
+        "en_us": "Once filled, take the [Lever] from the [Crafting Table] output slot to finish crafting. Keep common materials in a [Chest] beside your [Crafting Table]."
       },
       "prompt": {
         "zh_cn": "按 [→] 结束。",

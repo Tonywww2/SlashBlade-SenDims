@@ -61,6 +61,7 @@ public final class WorldTreeSeaChunkGenerator extends ChunkGenerator {
     @Override public void applyBiomeDecoration(WorldGenLevel level,ChunkAccess chunk,StructureManager structures){
         super.applyBiomeDecoration(level,chunk,structures);
         ecology.decorate(level,chunk,structures);
+        com.tonywww.slashblade_sendims.worldgen.mega.ExpanseSites.place(level,chunk);
     }
     @Override protected Codec<? extends ChunkGenerator> codec(){return CODEC;}
     @Override public int getGenDepth(){return WorldTreeField.HEIGHT;}

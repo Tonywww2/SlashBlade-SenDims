@@ -1,14 +1,14 @@
 {
   "title": {
     "zh_cn": "本格化前的最后检查",
-    "en_us": "Checks before finalizing"
+    "en_us": "Checks Before Finalizing"
   },
   "player_open": true,
   "steps": [
     {
       "id": "warning",
       "text": {
-        "zh_cn": "本格化不可逆，完成后 [马娘之魂] 便无法再涨属性或学技能。本引导不会要求你实际执行本格化。",
+        "zh_cn": "本格化不可逆，完成后 [马娘之魂] 便无法再涨属性或学技能。本指南不会要求你实际执行本格化。",
         "en_us": "Finalization is permanent: the [Umamusume Soul] can no longer gain stats or learn skills. This guide never requires you to finalize."
       },
       "prompt": {
@@ -54,7 +54,7 @@
         "en_us": "Close the menu to keep training, and only finalize once you're truly ready."
       },
       "prompt": {
-        "zh_cn": "按 [→] 仅结束本引导。",
+        "zh_cn": "按 [→] 仅结束本指南。",
         "en_us": "Press [→] simply to finish this guide."
       },
       "done": {

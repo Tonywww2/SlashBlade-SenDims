@@ -6,7 +6,7 @@
     {"id": "minecraft:looting", "lvl": 3}
   ],
   "properties": {
-    "attack_base": 65.0,
+    "attack_base": 77.0,
     "slash_art": "slashblade_sendims:unlimited_void",
     "special_effects": [
       "slashblade_sendims:infinity",

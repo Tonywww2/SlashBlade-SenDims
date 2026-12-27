@@ -1,7 +1,7 @@
 {
   "title": {
     "zh_cn": "SA 主动与 SE 被动",
-    "en_us": "Active SA and passive SE"
+    "en_us": "Active SA and Passive SE"
   },
   "player_open": true,
   "steps": [
@@ -73,7 +73,7 @@
     {
       "id": "se",
       "text": {
-        "zh_cn": "SE 按各自条件自动触发。复制 SA 需用 [耀魂宝珠]，可复制的 SE 则用 [耀魂结晶]，详见复制引导。",
+        "zh_cn": "SE 按各自条件自动触发；复制 SA 需用 [耀魂宝珠]，可复制的 SE 则用 [耀魂结晶]，详见对应复制指南。",
         "en_us": "SEs trigger on their own. Copy SAs with a [Proudsoul Sphere] and eligible SEs with a [Proudsoul Crystal]—see the copy guides."
       },
       "prompt": {

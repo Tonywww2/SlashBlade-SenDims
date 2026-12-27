@@ -2,23 +2,24 @@ package com.tonywww.slashblade_sendims.worldgen.mega;
 
 import com.tonywww.slashblade_sendims.worldgen.mega.airport.FlightRoute.Kind;
 import com.tonywww.slashblade_sendims.worldgen.mega.airport.FlightRoute.Mode;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.util.RandomSource;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import static com.tonywww.slashblade_sendims.worldgen.mega.MegaCombatWaves.*;
 
 /**
  * A sortie never introduces world bosses, raids or progression drops. The final
  * elite uses the same managed Leader AI and parry windows as the central level.
  */
 final class AirfieldWaves {
-    private static final String LUNAR="ad_astra:corrupted_lunarian";
-    private static final String CRAWLER="ad_astra:star_crawler";
     private static final String BOW="minecraft:pillager";
     private static final String CUTLASS="minecraft:vindicator";
 
     private AirfieldWaves(){}
 
-    static ListTag plan(MegaRoom room,MegaRun run,RandomSource rng,boolean party) {
+    static Map<String,String> plan(MegaRoom room,MegaRun run,RandomSource rng,boolean party) {
         var point=run.course.points[room.slot()];
         Kind kind=point.route().kind();
         Mode mode=point.node().mode();
@@ -31,53 +32,43 @@ final class AirfieldWaves {
             case CARGO, SECURITY -> CUTLASS;
             case MAINTENANCE, POWER -> rng.nextBoolean()?LUNAR:CUTLASS;
         };
-        ListTag waves=new ListTag();
-        // A narrow inspection tunnel has staggered pairs rather than a firing squad.
+        Map<String,String> squad=new LinkedHashMap<>();
         switch(mode) {
             case SWARM -> {
-                pack(waves,null,CRAWLER,second,light);
-                if(party||rng.nextInt(3)==0)pack(waves,null,second,raider);
+                add(squad,CRAWLER,second,light);
+                if(party||rng.nextInt(3)==0)add(squad,second,raider);
             }
             case CROSSFIRE -> {
-                pack(waves,null,BOW,light,second);
-                if(party||!narrow)pack(waves,null,raider,BOW);
+                add(squad,BOW,light,second);
+                if(party||!narrow)add(squad,raider,BOW);
             }
             case HOLD -> {
-                pack(waves,null,light,second,CRAWLER);
-                pack(waves,null,raider,second,narrow?CRAWLER:BOW);
-                if(party)pack(waves,null,raider,light);
+                add(squad,light,second,CRAWLER,raider,second,narrow?CRAWLER:BOW);
+                if(party)add(squad,raider,light);
             }
             case SIEGE -> {
-                pack(waves,null,raider,second,narrow?LUNAR:BOW);
-                if(point.finale()||party)pack(waves,null,light,CRAWLER,second);
-                if(point.finale())pack(waves,lead,light,narrow?second:BOW);
-                else pack(waves,null,light,second,raider);
+                if(point.finale())leader(squad,lead,light,narrow?second:BOW);
+                else add(squad,light,second,raider);
+                add(squad,raider,second,narrow?LUNAR:BOW);
+                if(point.finale()||party)add(squad,light,CRAWLER,second);
             }
             case ELITE -> {
-                if(point.finale())pack(waves,null,raider,second,light);
-                if(party&&!narrow)pack(waves,lead,BOW,second,light);
-                else pack(waves,lead,rng.nextBoolean()&&!narrow?BOW:second,light);
+                if(party&&!narrow)leader(squad,lead,BOW,second,light);
+                else leader(squad,lead,rng.nextBoolean()&&!narrow?BOW:second,light);
+                if(point.finale())add(squad,raider,second,light);
             }
             default -> throw new IllegalArgumentException("Noncombat airfield objective "+mode);
         }
         // Restoring the relay early shuts off one call for help. Taking the fight
         // first keeps that patrol in the encounter and adds salvage at the depot.
-        // Snapshot this decision as the encounter is built, never on a retry.
         if(!point.finale() && !run.has("HardRoute")){
             boolean relay=false;
             for(var node:run.course.points)if(node.node().mode()==Mode.RELAY){relay=true;break;}
             if(relay&&!run.has("CutPower")){
-                waves.getCompound(0).putString("4",narrow?second:BOW);
+                add(squad,narrow?second:BOW);
                 run.flag("HardRoute");
             }
         }
-        return waves;
-    }
-
-    private static void pack(ListTag waves,String leader,String... units) {
-        var wave=new CompoundTag();
-        if(leader!=null)wave.putString("Leader",leader);
-        for(int i=0;i<units.length;i++)wave.putString(Integer.toString(i),units[i]);
-        waves.add(wave);
+        return squad;
     }
 }

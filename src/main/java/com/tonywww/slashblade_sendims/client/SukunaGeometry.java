@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3;
 /** Domain markings and planar cuts, using standard entity materials. */
 public final class SukunaGeometry {
     private static final Vec3 UP=new Vec3(0,1,0);
-    private static final int RED=0x661C23,BLACK=0x151017,WHITE=0xFFF6EB;
+    static final int RED=0x661C23,BLACK=0x151017,WHITE=0xFFF6EB;
     @FunctionalInterface public interface Sink {
         void quad(Vec3 a,Vec3 b,Vec3 c,Vec3 d,int rgb,float alpha,boolean glow);
     }

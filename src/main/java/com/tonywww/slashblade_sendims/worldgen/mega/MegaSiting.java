@@ -348,18 +348,19 @@ public final class MegaSiting {
         for (int[] p : CORNERS) {
             var q = local(p[0], p[1]);
             var a = field.column(q.getX(), q.getZ());
-            if (a.floor < sea - 48 || a.floor > sea + 5) return FAIL;
+            // A stilted cloister can straddle the steep outer edge of the reef.
+            // Keep a genuine landfall on one side and take the long piles down to the bed.
+            if (a.floor < bottom + 2 || a.floor > sea + 5) return FAIL;
             if (a.floor >= sea - 11) shallow++;
             for (int y = sea + 6; y <= sea + maxY; y += 4) if (a.woodAt(y)) return FAIL;
         }
         for (Wing wing : extremes(rooms)) {
             var p = wing.post();
             var a = field.column(p.getX(), p.getZ());
-            int start = sea + wing.room().box().minY() - 1;
-            if (a.floor < Math.max(sea - 64, start - 80) || a.floor > sea + p.getY() + 5) return FAIL;
+            if (a.floor < bottom + 2 || a.floor > sea + p.getY() + 5) return FAIL;
             if (a.floor >= sea - 11) shallow++;
         }
-        return shallow >= 2 ? sea : FAIL;
+        return shallow >= 1 ? sea : FAIL;
     }
 
     private int orbit(List<MegaRoom> rooms) {

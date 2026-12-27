@@ -115,7 +115,17 @@ final class MegaProtectionSafety {
     }
 
     static BlockPos entrance(ServerLevel level, MegaRoom room, Entity entity) {
-        BlockPos pad = platform(level, room, room.entry(), "entry", entity);
+        BlockPos pad = platform(level, room, room.entry(), room.district() ? "hub" : "entry", entity);
+        if (pad == null) {
+            // Both public ends of the approach have a real threshold. Only try an
+            // alternative if its landing is already in a FULL chunk.
+            for (MegaRoom other : MegaIndex.in(level, room.id())) {
+                if (!other.hub() && !other.role().equals("entry")) continue;
+                if (!loaded(level, other.entry())) continue;
+                pad = platform(level, room, other.entry(), other.role(), entity);
+                if (pad != null) break;
+            }
+        }
         if (pad != null) return pad;
         if (!MegaRun.of(level, room.id()).shortcut()) return null;
         // Exceptional fallback only. Check compact metadata, never load the gate chunk.
@@ -131,6 +141,8 @@ final class MegaProtectionSafety {
         if (porch == null || !porch.role().equals("porch")) return null;
         MegaRoom door = MegaIndex.at(level, porch.local(0, 1, -4));
         Direction d = porch.facing();
+        if (door != null && door.hub() && door.id() == porch.id() && d == door.facing().getOpposite()
+                && door.local(0, 0, -24).equals(porch.center())) return door;
         return door != null && door.id() == porch.id() && door.facing() == porch.facing()
                 && (door.role().equals("entry") || door.role().equals("gate"))
                 && door.linked(d.getStepX(), d.getStepZ()) && porch.linked(-d.getStepX(), -d.getStepZ())
@@ -144,14 +156,16 @@ final class MegaProtectionSafety {
         MegaRoom porch = MegaIndex.at(level, center);
         MegaRoom door = doorAt(level, porch);
         if (door == null || door.id() != room.id() || !door.role().equals(role)
-                || !door.local(0, 1, 16).equals(center)) return null;
+                || !door.local(0, 1, door.hub() ? -25 : 16).equals(center)) return null;
+        int sign = door.hub() ? -1 : 1;
+        int start = door.hub() ? 19 : 10;
         for (int i = 0; i < 3; i++) {
             int side = i == 0 ? 0 : i == 1 ? -1 : 1;
             BlockPos pad = null;
-            for (int z = 10; z <= 16; z++) {
-                BlockPos step = door.local(side, 1, z);
+            for (int z = start; z <= start + 6; z++) {
+                BlockPos step = door.local(side, 1, sign * z);
                 if (!safe(level, step, entity)) break;
-                if (z >= 14 && porch.box().isInside(step)) pad = step;
+                if (z >= start + 4 && porch.box().isInside(step)) pad = step;
             }
             if (pad != null) return pad;
         }

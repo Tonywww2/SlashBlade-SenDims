@@ -26,8 +26,8 @@
     {
       "id": "travel",
       "text": {
-        "zh_cn": "在深境一层掷出 [末影之眼] 定位要塞，补齐传送门框架后进入末地。",
-        "en_us": "In Deep Realm I, follow [Eye of Ender] throws to a stronghold, fill the portal, and enter."
+        "zh_cn": "在深境一层掷出 [末影之眼] 定位要塞，补齐 [末地传送门框架] 后进入末地。",
+        "en_us": "Throw an [Eye of Ender] in Deep Realm I to locate a stronghold, complete the [End Portal Frame], and enter the End."
       },
       "done": {
         "type": "custom",

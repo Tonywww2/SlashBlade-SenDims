@@ -8,11 +8,11 @@
     "items": [],
     "zh": [
       "任务书缩放与导航",
-      "用 [任务书] 或背包「任务」按钮打开章节地图，按住 [Ctrl] 滚轮缩放，点开任务可看前后置。"
+      "用 [任务书] 或背包「任务」按钮打开章节地图，按住 [Ctrl] 滚动 [滚轮] 缩放，点开任务可看前后置。"
     ],
     "en": [
       "Quest Book Navigation",
-      "Open a chapter map via the [Quest Book] or \"Quests\" button, hold [Ctrl] + scroll to zoom, and click quests for links."
+      "Open chapter maps with the [Quest Book] or \"Quests\" button, hold [Ctrl] and [Scroll] to zoom, and click quests to view links."
     ],
     "group": 0,
     "order": 0,
@@ -33,7 +33,7 @@
     ],
     "en": [
       "Growing an Azalea Tree",
-      "Use [Bone Meal] on a [Moss Block] to get an [Azalea], then bone meal it into a tree for your first logs."
+      "Use [Bone Meal] on a [Moss Block] to get an [Azalea], then apply [Bone Meal] to grow an [Azalea Tree] for your first logs."
     ],
     "group": 0,
     "order": 1,
@@ -278,11 +278,11 @@
     ],
     "zh": [
       "制作苔藓毛豆石豆腐块",
-      "缺种子时可对 [苔藓块] 用 [骨粉] 打草获取；集齐种子、苔藓块和 [苔藓复合圆石] 各 1 个即可合成。"
+      "缺种子时可对 [苔藓块] 用 [骨粉] 打草获取；集齐种子、[苔藓块] 和 [苔藓复合圆石] 各 1 个即可合成。"
     ],
     "en": [
       "Crafting Moss Stone Tofu",
-      "Use [Bone Meal] on a [Moss Block] and break the grass for seeds; combine seeds, a moss block, and [Cobblestone With Moss]."
+      "Use [Bone Meal] on a [Moss Block] to get seeds; combine 1 seed, 1 [Moss Block], and 1 [Cobblestone With Moss] to craft it."
     ],
     "group": 0,
     "order": 12,
@@ -1007,7 +1007,7 @@
       "手持 [拔刀剑] 落地连按三次 [右键]，在第 3 下纵斩后略作停顿再按，转入多段连斩，最后停手等刀收回鞘中。"
     ],
     "en": [
-      "Ground combo B",
+      "Ground Combo B",
       "Tap [Right-Click] three times on the ground with a [SlashBlade], pause briefly, then tap to enter a flurry. Stop and let the blade sheathe."
     ],
     "group": 2,
@@ -1028,7 +1028,7 @@
       "手持 [拔刀剑] 落地连按两次 [右键]，略作停顿后再按一次，即可打出两段高伤斩击。"
     ],
     "en": [
-      "Ground combo C",
+      "Ground Combo C",
       "With a [SlashBlade] on the ground, tap [Right-Click] twice, pause briefly, then tap again for two heavy cuts."
     ],
     "group": 2,
@@ -1090,11 +1090,11 @@
     "items": [],
     "zh": [
       "特殊行动",
-      "练习方向闪避恢复行动力，以及潜行前进的瞬移与跃起。"
+      "练习方向闪避恢复行动力，以及按住 [潜行] 前进的瞬移与跃起。"
     ],
     "en": [
       "Special Moves",
-      "Practice directional dodges to restore AP, plus forward sneak warp and leap."
+      "Practice directional dodges to restore AP, plus forward [Sneak] warp and leap."
     ],
     "group": 2,
     "order": 49,
@@ -1135,7 +1135,7 @@
       "每把 [拔刀剑] 带 1 个主动 SA 与多个被动 SE；多数 SA 长按 [右键] 至刀鞘亮起松开即可释放。"
     ],
     "en": [
-      "Active SA and passive SE",
+      "Active SA and Passive SE",
       "Each [SlashBlade] has one active SA and optional passive SEs; most SAs fire by holding [Right-Click] until the sheath glows."
     ],
     "group": 2,
@@ -1158,7 +1158,7 @@
       "备好 [无铭刀「木偶」]、[木炭] 和 [研究台]；木偶是研究起点，无法直接改造，先查 JEI 核对图纸材料。"
     ],
     "en": [
-      "First blade research",
+      "First Blade Research",
       "Bring [Anonymity -Wood-], [Charcoal], and a [Research Table]. This starter blade cannot be modified directly—check JEI first."
     ],
     "group": 2,
@@ -1179,7 +1179,7 @@
       "持 [拔刀剑] 按住 [潜行] 配后退或前进按 [右键] 出上斩或迅冲斩（均可招架），空中后退为空坠斩。"
     ],
     "en": [
-      "Directional blade moves",
+      "Directional Blade Moves",
       "Hold [Sneak] + back or forward and tap [Right-Click] with a [SlashBlade] for Upper/Rapid Slash (both parry), or Aerial Cleave midair."
     ],
     "group": 2,
@@ -1200,7 +1200,7 @@
       "手持 [拔刀剑] 按 [空格] 起跳，空中连按三次 [右键] 为空中 A，前两击后稍停再按转空中 B。"
     ],
     "en": [
-      "Aerial combos A and B",
+      "Aerial Combos A and B",
       "Jump with [Space] holding a [SlashBlade]: tap [Right-Click] three times for aerial A, or pause after hit 2 for aerial B."
     ],
     "group": 2,
@@ -1244,7 +1244,7 @@
       "在 JEI 查看 [无名] 用途反推目标路线；两刀合 [无名] 会清空数据，请先把珍贵刀收好。"
     ],
     "en": [
-      "Nameless branches and data",
+      "Nameless Branches and Data",
       "Trace target blades from [Nameless] uses in JEI. Crafting it from two blades clears blade data, so store keepers first."
     ],
     "group": 2,
@@ -1286,7 +1286,7 @@
       "常规护甲抵扣量为护甲 ×（1 + 0.02 × 韧性）；低甲适合多段连斩，高甲优先用连击 C 等重击。"
     ],
     "en": [
-      "Choosing attacks against armor",
+      "Choosing Attacks Against Armor",
       "Armor blocks armor × (1 + 0.02 × toughness). Use flurries on light armor, and heavy hits like combo C on heavy armor."
     ],
     "group": 2,
@@ -1307,7 +1307,7 @@
       "带上 [拔刀剑] 与 [耀魂] 打开 [铁砧] 精炼，先记下锻造数；达上限时需换更高级耀魂。"
     ],
     "en": [
-      "Refining at an anvil",
+      "Refining at an Anvil",
       "Open an [Anvil] with a [SlashBlade] and [Proudsoul] to raise its refine count; switch to higher-tier souls at the cap."
     ],
     "group": 2,
@@ -1422,7 +1422,7 @@
       "将 [剑技绝艺总纲] 与 [耀魂宝珠] 合成带名单的特殊宝珠，再放入 [切石机] 挑选已吸收的 SA。"
     ],
     "en": [
-      "Copying SA via sword manual",
+      "Copying SA via Sword Manual",
       "Combine [Principle of Sword Arts] with a [Proudsoul Sphere], then place the result in a [Stonecutter] to pick a learned SA."
     ],
     "group": 2,
@@ -1445,7 +1445,7 @@
       "在 [银色马娘召唤基座] 抽 [褪色马娘之魂]，去 [三女神像] 激活佩戴，并保持未本格化以便训练学技能。"
     ],
     "en": [
-      "Umamusume Soul progression",
+      "Umamusume Soul Progression",
       "Draw a [Faded Umamusume Soul] at a [Silver Umamusume Pedestal], activate at [Three Goddesses Statue], and train before finalizing."
     ],
     "group": 2,
@@ -1487,7 +1487,7 @@
       "备好 [萝卜宝石] 或抽取券投给 [银色马娘召唤基座]；对它用 [书] 会转为 [银色支援相册基座]。"
     ],
     "en": [
-      "Silver pedestal draws",
+      "Silver Pedestal Draws",
       "Bring [Carat] or tickets to a [Silver Umamusume Pedestal]—using a [Book] converts it to a [Silver Support Album Pedestal]."
     ],
     "group": 2,
@@ -1533,7 +1533,7 @@
       "打开 [三女神像]，顶部放入 [褪色马娘之魂] 激活；需要继承因子时，先备好两份 [马娘的意志]。"
     ],
     "en": [
-      "Activation and inheritance",
+      "Activation and Inheritance",
       "Open the [Three Goddesses Statue] to activate a [Faded Umamusume Soul]; bring two [Umamusume Spirit] items to inherit factors."
     ],
     "group": 2,
@@ -1556,7 +1556,7 @@
       "带上未本格化且尚有耐久的 [马娘之魂] 与 [支援卡]，打开 [训练设施终端] 即可开始训练。"
     ],
     "en": [
-      "Training a soul",
+      "Training a Soul",
       "Bring an unfinalized [Umamusume Soul] with durability left and a [Support Card] to the [Training Terminal] to train."
     ],
     "group": 2,
@@ -1576,11 +1576,11 @@
     ],
     "zh": [
       "本格化前的最后检查",
-      "本格化不可逆，完成后 [马娘之魂] 无法再涨属性或学技能。本引导从不要求实际执行本格化。"
+      "本格化不可逆，完成后 [马娘之魂] 无法再涨属性或学技能。本指南从不要求实际执行本格化。"
     ],
     "en": [
-      "Checks before finalizing",
-      "Finalization permanently locks an [Umamusume Soul]'s stats and skills. This guide never requires you to finalize."
+      "Checks Before Finalizing",
+      "Finalization is permanent: the [Umamusume Soul] can no longer gain stats or learn skills. This guide never requires you to finalize."
     ],
     "group": 2,
     "order": 71,
@@ -1602,7 +1602,7 @@
       "带上未本格化的 [马娘之魂] 与 [技能书] 打开 [技能学习台]，先核对技能与智力门槛再取出。"
     ],
     "en": [
-      "Learning a skill",
+      "Learning a Skill",
       "Bring an unfinalized [Umamusume Soul] and [Skill Book] to the [Skill Learning Table] and verify the intelligence check."
     ],
     "group": 2,
@@ -1625,7 +1625,7 @@
       "悬停查看书名与说明：[技能书] 配合 [技能学习台] 学技能，[训练书] 用于提升属性，切勿混用。"
     ],
     "en": [
-      "Skill vs. training books",
+      "Skill vs. Training Books",
       "Check the tooltip: a [Skill Book] teaches a skill at the [Skill Learning Table], while a [Training Book] raises a stat."
     ],
     "group": 2,
@@ -1648,7 +1648,7 @@
       "带上 [马娘的意志] 打开 [因子拆解台]，查看红色因子「体质」（最高 III）；要留作继承的意志切勿拆解。"
     ],
     "en": [
-      "Factor breakdown & Constitution",
+      "Factor Breakdown & Constitution",
       "Inspect an [Umamusume Spirit] at the [Factor Decomposition Table] for \"Constitution\" (up to III); keep inheritance picks intact."
     ],
     "group": 2,
@@ -1694,7 +1694,7 @@
       "拿 [原素瓶] 受伤按 [右键] 饮用；+0 级由 [花园火石] 烧制，基础回 10 点生命，各级共享冷却。"
     ],
     "en": [
-      "Using and upgrading Estus Flask",
+      "Using and Upgrading Estus Flask",
       "Hold an [Estus Flask] (+0 smelted from [Garden Lighter]) and [Right-Click] to heal; all flask tiers share a cooldown."
     ],
     "group": 2,
@@ -1869,11 +1869,11 @@
     ],
     "zh": [
       "使用结构羽毛笔",
-      "用 [结构羽毛笔] 定位结构，查看地图上的水平距离，选择直接传送、使用 [末影珍珠] 或搭建地图传送仪式。"
+      "用 [结构羽毛笔] 定位结构，查看 [地图] 上的水平距离，选择直接传送、使用 [末影珍珠] 或搭建地图传送仪式。"
     ],
     "en": [
       "Using the Structure Quill",
-      "Locate a structure with a [Structure Quill]. Check the map distance to choose direct travel, an [Ender Pearl] or a map teleportation ritual."
+      "Locate structures with a [Structure Quill], check horizontal distance on the [Map], and choose direct travel, an [Ender Pearl], or the teleport ritual."
     ],
     "group": 3,
     "order": 84,
@@ -3267,11 +3267,11 @@
     ],
     "zh": [
       "把宝石制成填充物",
-      "紫色格子示意 [星界躯体] 的 4×5 盘面；装填前先在背包里加工宝石。"
+      "紫色格子示意 [星界躯体] 的 4×5 盘面；装填前先在背包里加工 [宝石]。"
     ],
     "en": [
       "Crafting Astral Fillers",
-      "The purple grid represents the 4×5 board of an [Astral Body]. Process your gems in your inventory first."
+      "The purple grid represents the 4×5 board of an [Astral Body]. Process your [Gem] in your inventory first."
     ],
     "group": 4,
     "order": 146,
@@ -3290,11 +3290,11 @@
     ],
     "zh": [
       "加工宝石与装入躯体",
-      "在背包用宝石加工剂 [右键] 加工宝石，再拿 [纸] 点 [右键] 制成 [宝石填充物]，装入 [星界躯体]。"
+      "在背包用 [宝石加工剂] [右键] 加工 [宝石]，再拿 [纸] 点 [右键] 制成 [宝石填充物]，装入 [星界躯体]。"
     ],
     "en": [
       "Processing & Slotting Astral Gems",
-      "[Right-Click] a gem with a [Gem Processing Agent], then with [Paper] to make a [Gem Filler] and slot it into your [Astral Body]."
+      "Use a [Gem Processing Agent] to [Right-Click] a [Gem], then [Right-Click] it with [Paper] for a [Gem Filler] to slot into an [Astral Body]."
     ],
     "group": 4,
     "order": 147,
@@ -3388,7 +3388,7 @@
     ],
     "en": [
       "Saving and Writing Portal Coords",
-      "Save coords with the [Target Definition Device] at your destination, then activate and [Right-Click] the [Portal Stabilizer]."
+      "Save coords with the [Target Definition Device] via [Right-Click], then activate the [Portal Stabilizer] and [Right-Click] to write and verify."
     ],
     "group": 4,
     "order": 151,
@@ -3566,11 +3566,11 @@
     "items": [],
     "zh": [
       "用 JEI 从附近容器取料",
-      "用背包里的 [木棍] 和附近箱子里的 [圆石]，在工作台用 JEI 转移配方，合成 [拉杆]。"
+      "用背包里的 [木棍] 和附近 [箱子] 里的 [圆石]，在 [工作台] 用 JEI 转移配方，合成 [拉杆]。"
     ],
     "en": [
       "Using Nearby Storage with JEI",
-      "Transfer a [Lever] recipe with JEI using a [Stick] from your inventory and [Cobblestone] from a nearby chest."
+      "Craft a [Lever] at a [Crafting Table] via JEI transfer using a [Stick] in your inventory and [Cobblestone] in a nearby [Chest]."
     ],
     "group": 1,
     "order": 159,
@@ -3587,11 +3587,11 @@
     "items": [],
     "zh": [
       "地图传送仪式",
-      "铺设 3×3 的 [石砖] 底座，用 [地图] 和 [地图传送粉] 激活中央的 [雕纹石砖]，前往远处的结构。"
+      "目标超过 3,000 格时，需要用仪式传送；先用 9 块 [石砖] 铺满 3×3 的底座。"
     ],
     "en": [
       "Map Teleportation Ritual",
-      "Build a 3×3 [Stone Bricks] base and activate the [Chiseled Stone Bricks] on top with a [Map] and [Map Teleport Powder]."
+      "Beyond 3,000 blocks, travel by ritual. Lay nine [Stone Bricks] in a solid 3×3 square."
     ],
     "group": 3,
     "order": 160,

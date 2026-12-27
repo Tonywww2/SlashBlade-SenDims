@@ -8,8 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -30,13 +28,14 @@ public final class MegaStructure extends Structure {
     public static final Codec<MegaStructure> CODEC=RecordCodecBuilder.create(i->i.group(
         settingsCodec(i),
         Codec.STRING.fieldOf("site").forGetter(s->s.site),
-        Codec.intRange(64,128).fieldOf("radius").forGetter(s->s.radius),
+        Codec.intRange(64,800).fieldOf("radius").forGetter(s->s.radius),
         BlockPos.CODEC.fieldOf("dais").forGetter(s->s.dais),
         Codec.intRange(0,100).fieldOf("chance").forGetter(s->s.chance),
         Codec.STRING.listOf().fieldOf("bosses").forGetter(s->s.bosses),
         Codec.STRING.listOf().fieldOf("normal").forGetter(s->s.normal),
         Codec.STRING.listOf().fieldOf("challenge").forGetter(s->s.challenge),
-        Frame.CODEC.listOf().fieldOf("frames").forGetter(s->s.frames)
+        Frame.CODEC.listOf().fieldOf("frames").forGetter(s->s.frames),
+        ExpansePlan.CODEC.optionalFieldOf("expanse").forGetter(s->s.expanse)
     ).apply(i,MegaStructure::new));
 
     private final String site;
@@ -44,13 +43,19 @@ public final class MegaStructure extends Structure {
     private final BlockPos dais;
     private final List<String> bosses,normal,challenge;
     private final List<Frame> frames;
+    private final Optional<ExpansePlan> expanse;
+    int radius() { return radius; }
+    ExpansePlan plan() { return expanse.orElse(null); }
 
     private MegaStructure(StructureSettings settings,String site,int radius,BlockPos dais,int chance,
-                          List<String> bosses,List<String> normal,List<String> challenge,List<Frame> frames) {
+                          List<String> bosses,List<String> normal,List<String> challenge,List<Frame> frames,Optional<ExpansePlan> expanse) {
         super(settings);
         this.site=site;this.radius=radius;this.dais=dais;this.chance=chance;
         this.bosses=List.copyOf(bosses);this.normal=List.copyOf(normal);this.challenge=List.copyOf(challenge);
         this.frames=List.copyOf(frames);
+        this.expanse=expanse;
+        if(site.equals("port")==expanse.isPresent() || expanse.isPresent() && radius<400)
+            throw new IllegalArgumentException("Invalid district layout: "+site);
         if(normal.isEmpty()||challenge.isEmpty()||bosses.isEmpty()||
             !Set.of("well","port","tide","rain","wax","ring","dock").contains(site))
             throw new IllegalArgumentException("Incomplete mega structure "+site);
@@ -60,23 +65,27 @@ public final class MegaStructure extends Structure {
     @Override public StructureType<?> type(){return SaturnRingWorldGenRegistry.MEGA.get();}
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        if(site.equals("well")&&!inSurvey(c))return Optional.empty();
+        if(plan()!=null&&!plan().eligible(c,radius))return Optional.empty();
         if (conflicts(c))return Optional.empty();
         BlockPos start=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
+        if(plan()!=null && (Math.abs((long)start.getX())+radius>=net.minecraft.world.level.Level.MAX_LEVEL_SIZE
+                || Math.abs((long)start.getZ())+radius>=net.minecraft.world.level.Level.MAX_LEVEL_SIZE)) return Optional.empty();
         // A rejected optional wing must not change the room seed of another structure start.
         var random=RandomSource.create(c.random().nextLong()^site.hashCode());
         boolean special=random.nextInt(100)<chance;
         int which=bosses.size()==2 && random.nextInt(5)<2?1:0;
         String boss=special?bosses.get(which):"";
         int orientation=site.equals("port")?0:random.nextInt(4);
-        for(int attempt=0;attempt<2;attempt++){
+        int attempts=site.equals("port")?2:site.equals("tide")||site.equals("dock")?8:5;
+        for(int attempt=0;attempt<attempts;attempt++){
             Rotation rot=site.equals("port")?Rotation.NONE:Rotation.values()[(orientation+attempt)&3];
             List<String> patterns=special?challenge:normal;
             String code=patterns.get(random.nextInt(patterns.size()));
-            MegaLayout layout=new MegaLayout(site,code,start,rot,radius,RandomSource.create(random.nextLong()),dais,boss,which);
+            MegaLayout layout=new MegaLayout(site,code,start,rot,plan()==null?radius:plan().centralRadius(),RandomSource.create(random.nextLong()),dais,boss,which);
             if(!layout.fits())continue;
             int y=MegaSiting.locate(c,site,rot,layout.rooms());
             if(y==Integer.MIN_VALUE)continue;
+            if(plan()!=null && plan().choose(c,start.above(y),layout.rooms().get(0),radius).isEmpty())continue;
             List<MegaLayout.Part> parts=layout.assemble(c);
             if(parts.isEmpty())continue;
             List<MegaPiece> pieces=new ArrayList<>(parts.size()+frames.size());
@@ -136,41 +145,9 @@ public final class MegaStructure extends Structure {
         }
         if(gap==1000) {
             if(site.equals("ring"))return 0;
-            gap=80;
+            gap=site.equals("tide")?168:80;
         }
         return hanging?gap:-gap;
-    }
-
-    /**
-     * The mine survey admits the well only on the first five picks of the actual shared
-     * Deep I lottery. /locate asks about every grid cell *before* running that lottery.
-     * Replay its short prefix without loading terrain or advancing the placement RNG.
-     * Later fallback slots stay available to the ordinary sites. A generation and a
-     * lookup apply exactly the same admission rule.
-     */
-    private boolean inSurvey(GenerationContext c) {
-        var set=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
-                .get(new ResourceLocation("sdbf","deep_realm_1/sites"));
-        if(set==null||set.structures().size()>63)return true;
-        var choices=set.structures();
-        int total=0;
-        for(var entry:choices)total+=entry.weight();
-        var rng=new WorldgenRandom(new LegacyRandomSource(0));
-        rng.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);
-        long skipped=0;
-        for(int attempt=0;attempt<5&&total>0;attempt++) {
-            int pick=rng.nextInt(total);
-            for(int i=0;i<choices.size();i++) {
-                if((skipped&(1L<<i))!=0)continue;
-                var entry=choices.get(i);
-                if((pick-=entry.weight())>=0)continue;
-                if(entry.structure().value()==this)return true;
-                total-=entry.weight();
-                skipped|=1L<<i;
-                break;
-            }
-        }
-        return false;
     }
 
     // Consult deterministic candidates and terrain. Never read neighbouring chunks or create starts.
@@ -179,11 +156,9 @@ public final class MegaStructure extends Structure {
             // The full-size port owns its engineering footprint. MoonAirport excludes
             // other starts there independently of which chunk finishes first.
             case "port" -> false;
-            case "tide" -> reserved(c,"sdbf:world_tree_dungeons/canopy_village",11)
-                || reserved(c,"sdbf:world_tree_dungeons/hollow_heart_corridors",10)
-                || reserved(c,"sdbf:world_tree_dungeons/sunken_root_observatory",11)
-                || reserved(c,"sdbf:relics/data",8)
-                || reserved(c,"sdbf:world_tree/water",8);
+            // The atlas now excludes competing starts only along real courts. A false
+            // positive from one of the many potential water/canopy lots must not veto a bay.
+            case "tide" -> false;
             case "ring" -> reserved(c,"sdbf:relics/ring_port",13)||reserved(c,"sdbf:relics/ring_habitat",13);
             case "wax" -> reserved(c,"sdbf:relics/hive",12)
                 || reserved(c,"the_bumblezone:sempiternal_sanctums",15)
@@ -208,16 +183,7 @@ public final class MegaStructure extends Structure {
                     return true;
                 }
                 if(Math.abs(p.x-x)>radius || Math.abs(p.z-z)>radius)continue;
-                if(!key.equals("sdbf:world_tree/water"))return true;
-                // Water lots are only 16 chunks apart. Avoid a landing or capsule if
-                // it fits the actual shoreline, not every potential patch of open sea.
-                for(var option:set.structures()) {
-                    var small=option.structure().value();
-                    if(!(small instanceof com.tonywww.slashblade_sendims.worldgen.WorldTreeSmallStructure))continue;
-                    var site=new GenerationContext(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),
-                            c.randomState(),c.structureTemplateManager(),c.seed(),p,c.heightAccessor(),small.biomes()::contains);
-                    if(small.findValidGenerationPoint(site).isPresent())return true;
-                }
+                return true;
             }
         return false;
     }

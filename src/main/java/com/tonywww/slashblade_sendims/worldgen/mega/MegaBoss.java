@@ -52,11 +52,10 @@ final class MegaBoss {
 
     private MegaBoss() {}
 
-    private static Mob apoth(ServerPlayer player, MegaRoom room, CompoundTag state) {
+    private static Mob apoth(ServerPlayer player, MegaRoom room) {
         ServerLevel level = player.serverLevel();
         RandomSource random = RandomSource.create(seed(level, room));
-        if (!state.contains("Luck")) state.putFloat("Luck", player.getLuck());
-        float luck = state.getFloat("Luck");
+        float luck = player.getLuck();
         BossRegistry registry = BossRegistry.INSTANCE;
         ApothBoss boss = registry.getRandomItem(random, luck, IDimensional.matches(level), IStaged.matches(player),
                 b -> {
@@ -70,13 +69,13 @@ final class MegaBoss {
         return boss.createBoss(level, room.center().above(), random, luck);
     }
 
-    static boolean spawn(ServerPlayer player, MegaRoom room, CompoundTag state, String unit, String id) {
+    static boolean spawn(ServerPlayer player, MegaRoom room, MegaRun run, CompoundTag live, String unit, String id) {
         ServerLevel level = player.serverLevel();
         if (!level.isPositionEntityTicking(room.center())) return false;
         boolean apoth = APOTH.equals(id);
         Mob mob;
         if (apoth) {
-            mob = apoth(player, room, state);
+            mob = apoth(player, room);
             if (mob == null || !mob.getPersistentData().getBoolean("apoth.boss")) return false;
         } else {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
@@ -89,9 +88,9 @@ final class MegaBoss {
         MegaCombat.bind(mob, room, unit);
         if (room.finale() && !arena && !leader) {
             if (room.site().equals("dock")) {
-                MegaCombat.mark(mob).putInt("Flank", state.getInt("Wave") == 0 ? -1 : 1);
+                MegaCombat.mark(mob).putInt("Flank", Integer.parseInt(unit) % 2 == 0 ? -1 : 1);
             } else if (room.site().equals("rain")) {
-                MegaCombat.mark(mob).putInt("Flank", state.getBoolean("Crops") ? 1 : -1);
+                MegaCombat.mark(mob).putInt("Flank", run.has("isolate_crops") ? 1 : -1);
             }
         }
         if (!apoth) {
@@ -99,10 +98,10 @@ final class MegaBoss {
             if (mob instanceof Pillager pillager) {
                 pillager.setCanJoinRaid(false);
                 mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
-            } else if (room.airside() && mob instanceof net.minecraft.world.entity.monster.Vindicator guard) {
+            } else if ((room.airside() || room.battle()) && mob instanceof net.minecraft.world.entity.monster.Vindicator guard) {
                 guard.setCanJoinRaid(false);
                 mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
-            } else if (mob instanceof Skeleton) {
+            } else if (mob instanceof Skeleton || room.battle() && mob instanceof net.minecraft.world.entity.monster.Stray) {
                 mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
             } else if (leader && mob instanceof Zombie) {
                 mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
@@ -110,10 +109,10 @@ final class MegaBoss {
         }
         if (!place(level, room, mob, unit, player, arena)) {
             // Some jet bridges are too low for a 2.4 m lunarian. A crawler is 1.3 m
-            // wide and cannot turn in every aisle. Keep the same wave/leader slot
+            // wide and cannot turn in every aisle. Keep the same guard/leader slot
             // and try one compact melee guard, never relax collision or lane checks.
             if (room.airside() && (id.equals("ad_astra:star_crawler") || id.equals("ad_astra:corrupted_lunarian")))
-                return spawn(player,room,state,unit,"minecraft:vindicator");
+                return spawn(player,room,run,live,unit,"minecraft:vindicator");
             return false;
         }
         if (SAMURAI.equals(id)) {
@@ -131,15 +130,14 @@ final class MegaBoss {
         }
         mob.setPersistenceRequired();
         mob.setCanPickUpLoot(false);
-        mob.restrictTo(room.center().above(), room.airside() ? (room.box().getXSpan()-1)/2 : arena ? 16 : 8);
+        if (arena) mob.restrictTo(room.center().above(), 16);
         for (EquipmentSlot slot : EquipmentSlot.values()) mob.setDropChance(slot, 0F);
         mob.refreshDimensions();
         if (!fits(level, room, mob, mob.blockPosition())) return false;
         // Apotheosis registers at join; the Warden normally initializes on its first AI step.
         // Suppress only the extra Leader health modifier on these two dedicated bosses.
         boolean warden = arena && WARDEN.equals(id);
-        if (warden || arena && apoth) mob.getPersistentData().putBoolean(SBSDValues.IS_INITIALIZED, true);
-        CompoundTag live = state.getCompound("Live");
+        if (warden || (arena || room.battle()) && apoth) mob.getPersistentData().putBoolean(SBSDValues.IS_INITIALIZED, true);
         live.putUUID(unit, mob.getUUID());
         if (!level.addFreshEntity(mob)) {
             live.remove(unit);
@@ -157,9 +155,10 @@ final class MegaBoss {
         return true;
     }
 
-    static void configureDockLeader(Entity entity, MegaRoom room) {
-        if (!(entity instanceof Elite_Draugr_Entity elite) || !room.site().equals("dock") || !room.finale()
-                || !MegaCombat.mark(elite).getString("Unit").equals("Leader") || MegaCombat.mark(elite).getBoolean("Child")) return;
+    static void configureDockLeader(Entity entity) {
+        CompoundTag mark = MegaCombat.mark(entity);
+        if (!(entity instanceof Elite_Draugr_Entity elite) || !mark.getString("Site").equals("dock") || !mark.getBoolean("Finale")
+                || !mark.getString("Unit").equals("Leader") || mark.getBoolean("Child")) return;
         if (!elite.getMainHandItem().is(Items.IRON_SWORD)) {
             elite.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
         }
@@ -174,6 +173,7 @@ final class MegaBoss {
     static boolean place(ServerLevel level, MegaRoom room, Mob mob, String unit, ServerPlayer player, boolean arena) {
         int offset = (int) (seed(level, room) & 3L);
         int rank = unit.equals("Leader") ? 2 : unit.charAt(0) - '0';
+        if (room.battle() && ExpanseCombat.position(level, room, mob, unit, player)) return true;
         if (room.airside())return level.hasChunkAt(room.center()) && post(level,room,mob,player,offset,rank);
         if (room.finale() && !arena) offset = 0;
         int flank = MegaCombat.mark(mob).getInt("Flank");
@@ -197,12 +197,13 @@ final class MegaBoss {
             mob.fallDistance = 0;
             return true;
         }
-        return false;
+        // The whole squad arrives at once, so the marked posts can run out.
+        return post(level, room, mob, player, offset, rank);
     }
 
     /** Follow the aisles, prefer opposite flanks and never spawn through a wall.
      * Test long lanes first for the crossbow, then the nearest dry L-shaped routes.
-     * This is evaluated on a spawn or a knockback recall, never as an AI path search. */
+     * This is evaluated on a spawn or when a guard is stuck, never as an AI path search. */
     private static boolean post(ServerLevel level,MegaRoom room,Mob mob,ServerPlayer player,int offset,int rank){
         var floor=room.center();
         if (level.getBlockState(floor).isFaceSturdy(level,floor,Direction.UP)
@@ -232,10 +233,14 @@ final class MegaBoss {
         return false;
     }
 
-    private static boolean fits(ServerLevel level, MegaRoom room, Mob mob, BlockPos pos) {
+    static boolean fits(ServerLevel level, MegaRoom room, Mob mob, BlockPos pos) {
         AABB box = mob.getBoundingBox().move(Vec3.atBottomCenterOf(pos).subtract(mob.position()));
         if (!level.isPositionEntityTicking(pos) || !supported(level, room, box) || !level.noCollision(mob, box)
                 || !level.getEntities(mob, box.inflate(.35, 0, .35), Entity::isAlive).isEmpty()) return false;
+
+        // District posts include balustrades and raised sniper decks with real stair access.
+        // A flat L-shaped ray to the floor below would reject these by construction.
+        if (room.battle()) return true;
 
         // Trace a full-width, dry route to the protected centre along either axis first.
         // The centre fallback must itself connect out to a spawn lane.

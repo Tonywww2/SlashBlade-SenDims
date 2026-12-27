@@ -49,6 +49,13 @@ public final class MegaEvents {
         MegaRoom room=MegaIndex.at(level,p.blockPosition());
         if(room==null||room.role().equals("porch")||!MegaProtection.admitted(p,room))return;
         MegaRun run=MegaRun.of(level,room.id());
+        if (room.district()) {
+            if (room.battle()) {
+                if (!MegaCombat.done(run,room.slot())) MegaCombat.visit(p,room,run);
+                if (p.tickCount%40==0) ExpanseFittings.pulse(p,room,run);
+            }
+            return;
+        }
         boolean gate=room.role().equals("gate")||room.role().equals("return");
         if(gate&&run.shortcut())openLoaded(level,room,run);
         if(!run.cleared()||room.role().equals("arena")&&!room.finale())MegaCombat.visit(p,room,run);
@@ -118,6 +125,13 @@ public final class MegaEvents {
         int side=delta.getX()*d.getStepZ()-delta.getZ()*d.getStepX();
         int depth=delta.getX()*d.getStepX()+delta.getZ()*d.getStepZ();
         MegaRun run=MegaRun.of(level,room.id());
+        if (room.district()) {
+            if (room.battle() && delta.getY()==0 && Math.abs(side)+Math.abs(depth)<=1) {
+                if (MegaCombat.activate(p,room,run)) consume(event);
+                ExpanseFittings.pulse(p,room,run);
+            }
+            return;
+        }
         if(role.equals("return")||role.equals("gate")) {
             if(run.shortcut())return;
             int wall=role.equals("gate")?11:0;

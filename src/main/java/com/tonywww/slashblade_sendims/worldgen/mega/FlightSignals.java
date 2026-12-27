@@ -73,17 +73,6 @@ final class FlightSignals {
                 14,.66,.22,.66,.09);
     }
 
-    static void reinforce(ServerLevel level,BlockPos pad,boolean elite) {
-        level.playSound(null,pad,elite?SoundEvents.BEACON_POWER_SELECT:SoundEvents.IRON_TRAPDOOR_OPEN,
-                SoundSource.HOSTILE,.84f,elite?.58f:.77f);
-        for(int d=0;d<8;d++){
-            double a=TURN*d/8;
-            level.sendParticles(elite?ParticleTypes.END_ROD:ParticleTypes.ELECTRIC_SPARK,
-                    pad.getX()+.5+1.7*Math.cos(a),pad.getY()+1.2,pad.getZ()+.5+1.7*Math.sin(a),
-                    3,.08,.18,.08,.04);
-        }
-    }
-
     static void solved(ServerLevel level,BlockPos pos,boolean last) {
         level.playSound(null,pos,last?SoundEvents.BEACON_ACTIVATE:SoundEvents.AMETHYST_BLOCK_CHIME,
                 SoundSource.BLOCKS,.83f,last?1.08f:1.42f);

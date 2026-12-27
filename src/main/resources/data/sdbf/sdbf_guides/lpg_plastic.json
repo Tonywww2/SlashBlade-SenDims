@@ -63,8 +63,8 @@
     {
       "id": "mix",
       "text": {
-        "zh_cn": "[流体混合器] 路线消耗 50 mB LPG 与 50 mB 生物柴油（压力 2.0），产出 200 mB 熔融塑料与灰烬。",
-        "en_us": "The [Fluid Mixer] combines 50 mB LPG and 50 mB biodiesel at 2.0 pressure for 200 mB molten plastic and ash."
+        "zh_cn": "[流体混合器] 路线消耗 50 mB LPG 与 50 mB 生物柴油（压力 2.0），产出 200 mB 熔融塑料与 [灰烬]。",
+        "en_us": "The [Fluid Mixer] combines 50 mB LPG and 50 mB biodiesel at 2.0 pressure for 200 mB molten plastic and [Ash]."
       },
       "prompt": {
         "zh_cn": "看完后按 [→] 继续。",

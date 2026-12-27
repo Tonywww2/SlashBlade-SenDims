@@ -19,8 +19,8 @@
     {
       "id": "part",
       "text": {
-        "zh_cn": "依次选择 ADDON → 胸甲 → 底甲，再点选「香草胸甲」或「重型胸甲」。",
-        "en_us": "Select ADDON → Chestplate → Base Plate, then pick the \"Vanilla\" or \"Heavy\" variant."
+        "zh_cn": "依次选择 ADDON › 胸甲 › 底甲，再点选「香草胸甲」或「重型胸甲」。",
+        "en_us": "Select ADDON › Chestplate › Base Plate, then pick the \"Vanilla\" or \"Heavy\" variant."
       },
       "prompt": {
         "zh_cn": "选好后按 [→] 继续。",

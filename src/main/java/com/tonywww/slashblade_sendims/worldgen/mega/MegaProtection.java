@@ -96,8 +96,10 @@ public final class MegaProtection {
         return room.box().maxY();
     }
 
-    private static boolean contains(MegaRoom room, BlockPos pos) {
+    private static boolean contains(ServerLevel level, MegaRoom room, BlockPos pos) {
         if (!room.box().isInside(pos)) return false;
+        if (room.approach() != null) return room.approach().contains(room.site(), pos);
+        if (room.district()) return ExpanseTerrain.inside(level, room, pos, true);
         int dx = pos.getX() - room.center().getX(), dz = pos.getZ() - room.center().getZ();
         return Math.abs(dx) + Math.abs(dz) <= chamfer(room) && pos.getY() <= roofY(room, pos);
     }
@@ -105,7 +107,7 @@ public final class MegaProtection {
     // The porch is protected against edits but is outside the admission boundary.
     static MegaRoom protectedRoom(ServerLevel level, BlockPos pos) {
         MegaRoom room = MegaIndex.at(level, pos);
-        return room == null || !contains(room, pos) || room.role().equals("scenery")
+        return room == null || !contains(level, room, pos) || room.role().equals("scenery")
                 || MegaRun.isClear(level, room.id()) ? null : room;
     }
 
@@ -280,12 +282,11 @@ public final class MegaProtection {
             if (!t.owns(end)) t.leave(player);
             t.denied = t.owns(end) ? null : end;
         } else if (!(from.distanceToSqr(now) <= 384 * 384)) {
-            // Longer than the largest possible site diagonal. Bound the work of a
-            // single malformed physical move without carrying a pass over the gap.
+            // Bound a single malformed physical move without carrying a pass over the gap.
             t.leave(player);
             t.denied = end;
         } else {
-            boolean inside = t.owns(end) && contains(end, BlockPos.containing(from));
+            boolean inside = t.owns(end) && contains(level, end, BlockPos.containing(from));
             boolean empty = end == null && t.pass == null && t.denied == null
                     && (Mth.floor(from.x) >> 4) == (pos.getX() >> 4) && (Mth.floor(from.z) >> 4) == (pos.getZ() >> 4)
                     && MegaIndex.near(level, pos).isEmpty();
@@ -318,7 +319,7 @@ public final class MegaProtection {
                 return;
             }
             cell.move(x == time ? sx : 0, y == time ? sy : 0, z == time ? sz : 0);
-            if (previous != null && contains(previous, cell)) continue;
+            if (previous != null && contains(level, previous, cell)) continue;
             MegaRoom next = cell.equals(target) ? end : guarded(level, cell);
             if (previous == null ? next != null : next == null || next.id() != previous.id()) {
                 t.leave(player);
@@ -340,9 +341,10 @@ public final class MegaProtection {
 
     private static boolean door(ServerPlayer player, MegaRoom room, Vec3 from, Vec3 to, double time) {
         ServerLevel level = player.serverLevel();
-        if (!room.role().equals("entry") && !(room.role().equals("gate") && MegaRun.of(level, room.id()).shortcut()))
+        if (!room.role().equals("entry") && !room.hub() && !(room.role().equals("gate") && MegaRun.of(level, room.id()).shortcut()))
             return false;
-        Direction d = room.facing();
+        Direction d = room.hub() ? room.facing().getOpposite() : room.facing();
+        int depth = room.hub() ? 20 : 11;
         int nx = d.getStepX(), nz = d.getStepZ();
         if ((to.x - from.x) * nx + (to.z - from.z) * nz >= 0) return false;
         Vec3 hit = from.lerp(to, time);
@@ -353,9 +355,10 @@ public final class MegaProtection {
         Entity vehicle = player.getVehicle();
         if (vehicle != null) y += Math.max(0, vehicle.getY() - to.y);
         double side = x * nz - z * nx;
-        if (Math.abs(x * nx + z * nz - 11.5) >= 1E-6 || Math.abs(side) >= 2.5
+        if (Math.abs(x * nx + z * nz - depth - .5) >= 1E-6 || Math.abs(side) >= 2.5
                 || y < 1 - 1E-6 || y >= 6) return false;
-        BlockPos mouth = room.local(Mth.floor(side + .5), Math.max(1, Mth.floor(y)), 11);
+        int sign = room.hub() ? -1 : 1;
+        BlockPos mouth = room.local(sign * Mth.floor(side + .5), Math.max(1, Mth.floor(y)), sign * depth);
         var chunk = level.getChunkSource().getChunkNow(mouth.getX() >> 4, mouth.getZ() >> 4);
         if (chunk == null || !chunk.getBlockState(mouth).getCollisionShape(chunk, mouth).isEmpty()) return false;
         BlockPos edge = mouth.relative(d);
@@ -463,7 +466,7 @@ public final class MegaProtection {
         MegaRoom part = MegaIndex.at(level, pos);
         if (part != null && part.role().equals("porch") && player.tickCount % 5 == 0)
             MegaProtectionBlocks.approach(level, part);
-        MegaRoom room = part != null && contains(part, pos) ? active(level, part) : null;
+        MegaRoom room = part != null && contains(level, part, pos) ? active(level, part) : null;
         if ((room != null || t.resume || t.checkBody) && !MegaProtectionSafety.loaded(level, pos)) return;
         if (t.denied != null && MegaRun.isClear(level, t.denied.id())) t.denied = null;
         if (t.resume) {

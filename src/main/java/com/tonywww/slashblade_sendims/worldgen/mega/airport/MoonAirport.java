@@ -159,43 +159,45 @@ public final class MoonAirport {
         chunk.setBlockState(pos,next,false);
     }
 
+    /** A mod block, or its vanilla stand-in when the mod does not register it. */
+    public static BlockState named(String name,net.minecraft.world.level.block.Block fallback) {
+        var b=ForgeRegistries.BLOCKS.getValue(new ResourceLocation(name));
+        if(b==null||b==Blocks.AIR||b.defaultBlockState().hasBlockEntity())b=fallback;
+        return b.defaultBlockState();
+    }
+
     /** Construct lazily after registry freeze. No energy networks, inventories or ticking props. */
     private static final class Palette {
         private static final BlockState TERRAIN=named("ad_astra:moon_stone",Blocks.STONE);
         private static final BlockState[] VALUES=java.util.Arrays.stream(PortBlock.PALETTE)
                 .map(Palette::material).toArray(BlockState[]::new);
-        private static BlockState named(String name,net.minecraft.world.level.block.Block fallback) {
-            var b=ForgeRegistries.BLOCKS.getValue(new ResourceLocation(name));
-            if(b==null||b==Blocks.AIR||b.defaultBlockState().hasBlockEntity())b=fallback;
-            return b.defaultBlockState();
-        }
         private static BlockState material(PortBlock k) {
             return switch(k) {
                 case AIR-> Blocks.AIR.defaultBlockState();
                 case WHITE-> Blocks.WHITE_CONCRETE.defaultBlockState();
                 case LIGHT-> Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
-                case GRAY-> Blocks.GRAY_CONCRETE.defaultBlockState();
-                case DARK-> Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+                case GRAY-> named("ad_astra:moon_deepslate",Blocks.GRAY_CONCRETE);
+                case DARK-> named("ad_astra:iron_panel",Blocks.POLISHED_DEEPSLATE);
                 case BLACK-> Blocks.BLACK_CONCRETE.defaultBlockState();
                 case BLUE-> Blocks.BLUE_CONCRETE.defaultBlockState();
                 case CYAN-> Blocks.CYAN_CONCRETE.defaultBlockState();
                 case SKY-> Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState();
                 case RED-> Blocks.RED_CONCRETE.defaultBlockState();
-                case ORANGE-> Blocks.ORANGE_CONCRETE.defaultBlockState();
+                case ORANGE-> named("ad_astra:desh_plateblock",Blocks.ORANGE_CONCRETE);
                 case YELLOW-> Blocks.YELLOW_CONCRETE.defaultBlockState();
                 case LIME-> Blocks.LIME_CONCRETE.defaultBlockState();
                 case GREEN-> Blocks.GREEN_CONCRETE.defaultBlockState();
                 case PURPLE-> Blocks.PURPLE_CONCRETE.defaultBlockState();
                 case BROWN-> Blocks.BROWN_CONCRETE.defaultBlockState();
-                case STONE-> Blocks.STONE.defaultBlockState();
-                case ROCK-> Blocks.ANDESITE.defaultBlockState();
-                case SLATE-> Blocks.DEEPSLATE_BRICKS.defaultBlockState();
-                case TILE-> Blocks.POLISHED_ANDESITE.defaultBlockState();
+                case STONE-> named("ad_astra:moon_deepslate",Blocks.STONE);
+                case ROCK-> named("ad_astra:moon_stone",Blocks.ANDESITE);
+                case SLATE-> named("ad_astra:moon_deepslate",Blocks.DEEPSLATE_BRICKS);
+                case TILE-> named("ad_astra:moon_stone_bricks",Blocks.POLISHED_ANDESITE);
                 case SMOOTH-> Blocks.SMOOTH_STONE.defaultBlockState();
-                case BRICK-> Blocks.STONE_BRICKS.defaultBlockState();
+                case BRICK-> named("ad_astra:moon_stone_bricks",Blocks.STONE_BRICKS);
                 case CUT-> Blocks.CUT_SANDSTONE.defaultBlockState();
                 case ICE-> Blocks.LIGHT_BLUE_TERRACOTTA.defaultBlockState();
-                case RUST-> Blocks.ORANGE_TERRACOTTA.defaultBlockState();
+                case RUST-> named("ad_astra:desh_plating",Blocks.ORANGE_TERRACOTTA);
                 case MUD-> Blocks.GRAY_TERRACOTTA.defaultBlockState();
                 case PALE-> Blocks.WHITE_TERRACOTTA.defaultBlockState();
                 case WOOD-> Blocks.SPRUCE_PLANKS.defaultBlockState();

@@ -47,8 +47,8 @@
     {
       "id": "stand",
       "text": {
-        "zh_cn": "将目标刀摆上 [刀挂台]，再手持 [耀魂结晶] 按 [{bind:key.attack}] 敲击刀挂台。",
-        "en_us": "Place the blade on a [Blade Stand], then strike the stand with [{bind:key.attack}] while holding the [Proudsoul Crystal]."
+        "zh_cn": "将目标刀摆上 [刀挂台]，再手持 [耀魂结晶] 按 [{bind:key.attack}] 敲击它。",
+        "en_us": "Place the target blade on a [Blade Stand], then strike it with [{bind:key.attack}] while holding the [Proudsoul Crystal]."
       },
       "prompt": {
         "zh_cn": "按 [→] 继续。",

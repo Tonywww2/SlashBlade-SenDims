@@ -5,6 +5,7 @@ import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas;
 import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas.Pen;
 import com.tonywww.slashblade_sendims.client.bladevfx.BladeVfxStyle;
 import com.tonywww.slashblade_sendims.client.bladevfx.VfxDraw;
+import com.tonywww.slashblade_sendims.client.bladevfx.VfxShaders;
 import com.tonywww.slashblade_sendims.config.SenDimsConfig;
 import com.tonywww.slashblade_sendims.network.UnlimitedVoidPacket;
 import net.minecraft.client.Minecraft;
@@ -52,13 +53,12 @@ public final class UnlimitedVoidVisuals {
     }
 
     /** The blade uses the same short-lived clock even with world particles disabled. */
-    public static float bladeAge(UUID owner, Vec3 center) {
+    public static float bladeAge(UUID owner) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) return -1;
         float age = -1;
         for (Field field : FIELDS.values()) {
             if (field.world != mc.level || !owner.equals(field.owner)) continue;
-            if (!field.collapsed && field.center.distanceToSqr(center) > RADIUS * RADIUS) continue;
             // Insertion order prefers a new cast over its predecessor's afterglow.
             float elapsed = (float) (mc.level.getGameTime() - field.start) + mc.getFrameTime();
             age = field.collapsed ? elapsed : Math.min(elapsed, DURATION);
@@ -134,19 +134,27 @@ public final class UnlimitedVoidVisuals {
     private static void sky(SaScript.Ctx ctx, Vec3 center, double radius, boolean detail, float open) {
         Vec3 origin = center.subtract(ctx.camera().getPosition());
         var out = ctx.buffers().getBuffer(atlasAlpha());
-        float u = (u0(DOT) + u1(DOT)) * 0.5F, v = (v0(DOT) + v1(DOT)) * 0.5F;
-        float alpha = open * Math.min(1.0F, SenDimsConfig.BLADE_VFX_INTENSITY.get().floatValue());
-        for (SkyVertex vertex : detail ? SKY : SIMPLE_SKY) {
+        // 只取光点正中约一个像素。四角的坐标不能相同：光影包靠它们推算切线，算不出来整面就是纯白。
+        float u = (u0(DOT) + u1(DOT)) * 0.5F, v = (v0(DOT) + v1(DOT)) * 0.5F, d = (u1(DOT) - u0(DOT)) / 128.0F;
+        // 光影包的天空更亮、灯光偏暖：盖深一些，少一点红，才还是蓝紫色。
+        boolean pack = VfxShaders.packInUse();
+        float alpha = open * Math.min(1.0F, SenDimsConfig.BLADE_VFX_INTENSITY.get().floatValue()) * (pack ? 1.4F : 1.0F);
+        SkyVertex[] mesh = detail ? SKY : SIMPLE_SKY;
+        for (int i = 0; i < mesh.length; i++) {
+            SkyVertex vertex = mesh[i];
+            int corner = i & 3, red = vertex.tint >> 16;
             VfxDraw.alpha(out, ctx.pose(), ctx.normal(), (float) (origin.x + radius * vertex.x),
                     (float) (origin.y + radius * vertex.y), (float) (origin.z + radius * vertex.z),
-                    u, v, vertex.tint, alpha * vertex.alpha);
+                    corner == 1 || corner == 2 ? u + d : u - d, corner >= 2 ? v + d : v - d,
+                    pack ? red * 3 / 5 << 16 | vertex.tint & 0xFFFF : vertex.tint, alpha * vertex.alpha);
         }
     }
 
     /** 同一份刀光图集，复用原有光影兼容、亮度及批量提交。 */
     private static Pen tile(Pen pen, int cell, boolean glow) {
-        return pen.texture(glow ? atlasAdd() : atlasAlpha(), glow,
+        pen.texture(glow ? atlasAdd() : atlasAlpha(), glow,
                 u0(cell), v1(cell), u1(cell) - u0(cell), v0(cell) - v1(cell));
+        return glow ? pen.flame() : pen;
     }
 
     private static void stars(Pen pen, Vec3 center, double radius, float age, boolean detail, float open) {

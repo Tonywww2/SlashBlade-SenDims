@@ -277,7 +277,9 @@ public final class ArtCanvas {
             return pack ? tile(sprite, tileGlow, true).flame() : bright().tile(sprite);
         }
 
-        private Pen flame() {
+        /** 发光层在光影包下偏暗偏暖，按火光的比例补回来；没开光影时不变。 */
+        public Pen flame() {
+            if (!pack) return this;
             blue = PACK_FIRE * intensity;
             red = blue * FIRE_RED;
             green = blue * FIRE_GREEN;

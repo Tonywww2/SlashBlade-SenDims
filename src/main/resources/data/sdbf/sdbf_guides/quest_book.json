@@ -23,8 +23,8 @@
     {
       "id": "zoom",
       "text": {
-        "zh_cn": "在地图空白处按住 [Ctrl] 并滚动滚轮缩放视图；若已到缩放极限，请反向滚动。",
-        "en_us": "Hold [Ctrl] and scroll over the map to zoom. If already at a zoom limit, scroll the opposite way."
+        "zh_cn": "在地图空白处按住 [Ctrl] 并滚动 [滚轮] 缩放视图；若已到缩放极限，请反向滚动。",
+        "en_us": "Hold [Ctrl] and [Scroll] over the map to zoom. If already at a zoom limit, scroll the opposite way."
       },
       "done": {
         "type": "all",

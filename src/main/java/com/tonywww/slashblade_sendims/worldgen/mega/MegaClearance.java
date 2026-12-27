@@ -20,8 +20,6 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid=SenDims.MOD_ID)
 public final class MegaClearance {
-    private static final ResourceLocation DOCK=ResourceLocation.fromNamespaceAndPath("ad_astra","glacio");
-    private static final ResourceLocation WAX=ResourceLocation.fromNamespaceAndPath("the_bumblezone","the_bumblezone");
     private static final Rotation[] ROTATIONS=Rotation.values();
     private MegaClearance(){}
 
@@ -29,28 +27,36 @@ public final class MegaClearance {
     public static void finished(ChunkEvent.Load event) {
         if(!event.isNewChunk()||!(event.getChunk() instanceof LevelChunk chunk)
                 ||!(chunk.getLevel() instanceof ServerLevel level))return;
-        var dim=level.dimension().location();
-        boolean dock=dim.equals(DOCK);
-        if(!dock&&!dim.equals(WAX))return;
-        boolean present=false;
-        for(var structure:chunk.getAllReferences().keySet()) {
-            if(structure instanceof MegaStructure){present=true;break;}
-        }
-        if(!present)return;
-        if(level.getServer().isSameThread())finish(level,chunk,dock);
-        else level.getServer().execute(()->finish(level,chunk,dock));
+        String site = ExpanseSites.site(level);
+        if (site == null || site.equals("ring") || site.equals("tide")) return;
+        if (level.getServer().isSameThread()) finish(level, chunk, site);
+        else level.getServer().execute(() -> finish(level, chunk, site));
     }
 
-    private static void finish(ServerLevel level,LevelChunk chunk,boolean dock) {
+    private static void finish(ServerLevel level, LevelChunk chunk, String site) {
+        boolean dock = site.equals("dock");
+        boolean cave = site.equals("well") || site.equals("rain");
         int x0=chunk.getPos().getMinBlockX(),z0=chunk.getPos().getMinBlockZ();
         BlockPos pos=new BlockPos(x0,0,z0);
+        var rooms = MegaIndex.near(level, pos);
+        if (rooms.isEmpty() && !dock) return;
         var cursor=new BlockPos.MutableBlockPos();
-        for(MegaRoom room:MegaIndex.near(level,pos)) {
-            if(!room.site().equals(dock?"dock":"wax"))continue;
-            var key=ResourceLocation.fromNamespaceAndPath("sdbf","mega/"+room.site()+"/"+room.kind());
-            var template=level.getStructureManager().get(key).orElse(null);
-            if(template==null)continue;
-            MegaBlocks parts=MegaBlocks.of(template);
+        for (MegaRoom room : rooms) {
+            if (!room.site().equals(site)) continue;
+            if (room.approach() != null) {
+                room.approach().draw(level,room,new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                        x0,level.getMinBuildHeight(),z0,x0+15,level.getMaxBuildHeight()-1,z0+15),chunk);
+                continue;
+            }
+            if (cave && !room.district()) continue;
+            MegaBlocks parts;
+            if(room.district())parts=ExpanseTemplates.get(level,room);
+            else {
+                var key=ResourceLocation.fromNamespaceAndPath("sdbf","mega/"+room.site()+"/"+room.kind());
+                var template=level.getStructureManager().get(key).orElse(null);
+                if(template==null)continue;
+                parts=MegaBlocks.of(template);
+            }
             var b=room.box();
             int turn=room.facing().get2DDataValue();
             if(b.getYSpan()!=parts.height||b.getXSpan()!=(turn%2==0?parts.width:parts.depth)
@@ -61,20 +67,29 @@ public final class MegaClearance {
                 int u=switch(turn){case 1->z-b.minZ();case 2->b.maxX()-x;case 3->b.maxZ()-z;default->x-b.minX();};
                 int v=switch(turn){case 1->b.maxX()-x;case 2->b.maxZ()-z;case 3->x-b.minX();default->z-b.minZ();};
                 int base=parts.index(u,v);
-                for(int y=0;y<parts.height;y++){
+                // Keep the same tapered excavation as the generator. In particular a native
+                // ice ridge or comb outside the chamfered hull is not an intrusion.
+                int lower=room.district()?parts.first(base):0;
+                int upper=room.district()?ExpanseTerrain.top(room,parts,base,x,z):parts.height-1;
+                // The cave canopy above the final authored block belongs to the biome.
+                if (cave) upper = parts.last(base);
+                boolean wing = room.district() && ExpanseTerrain.openWing(room, parts, u);
+                for(int y=lower;y<=upper;y++){
+                    if (wing && parts.cells[base + y] == MegaBlocks.KEEP) continue;
                     cursor.set(x,b.minY()+y,z);
                     BlockState from=chunk.getBlockState(cursor);
-                    if(dock? !from.is(Blocks.PACKED_ICE)&&!from.is(Blocks.POWDER_SNOW) : !intrudingComb(from))continue;
                     int k=base+y;
                     int idx=parts.portals!=null&&(parts.portals[k]&mask)!=0?0:Math.max(0,parts.cells[k]);
                     BlockState expected=parts.palette[turn][idx];
-                    if(from==expected||from.isAir()&&expected.isAir())continue;
-                    replace(chunk,level,cursor,expected);
+                    if (from.is(expected.getBlock()) || from.isAir() && expected.isAir()) continue;
+                    if (intrudes(from, site) || from.is(Blocks.SPAWNER)
+                            && inDoorway(room, parts, mask, u, v, y))
+                        replace(chunk,level,cursor,expected);
                 }
             }
         }
         if(dock)for(MegaRoom room:MegaIndex.around(level,pos)) {
-            if(!room.role().equals("porch"))continue;
+            if(!room.role().equals("porch") || room.kind().equals("causeway"))continue;
             // The three exterior steps lie just past the generated seven-block porch.
             // Replace only deep powder underfoot. Keep the thin surface snow.
             for(int u=-2;u<=2;u++)for(int v=4;v<=6;v++){
@@ -93,19 +108,45 @@ public final class MegaClearance {
         }
     }
 
-    private static boolean intrudingComb(BlockState s) {
+    // A native mineshaft can leave a cave-spider cage in the inner block
+    // of a new doorway. A cage elsewhere is not part of this repair.
+    private static boolean inDoorway(MegaRoom room, MegaBlocks parts, int mask, int u, int v, int y) {
+        if (!room.district()) return false;
+        int x = u - parts.width / 2, z = v - parts.depth / 2;
+        if (room.role().equals("passage")) return Math.abs(x) <= 2;
+        int h = y - (room.center().getY() - room.box().minY());
+        if (h < 1 || h > 5) return false;
+        return Math.abs(x) <= 2 && Math.abs(z) >= 19 && (mask & (z < 0 ? 1 : 4)) != 0
+                || Math.abs(z) <= 2 && Math.abs(x) >= 19 && (mask & (x < 0 ? 8 : 2)) != 0;
+    }
+
+    static boolean intrudes(BlockState s, String site) {
+        if (site.equals("dock")) return s.is(Blocks.PACKED_ICE)||s.is(Blocks.POWDER_SNOW);
+        // Neighbouring cave carvers can cut out a girder as well as place roots,
+        // clay, water and ores. Only newly generated, authored columns reach here.
+        if (site.equals("well") || site.equals("rain")) {
+            if (!s.hasBlockEntity()) return !s.is(Blocks.BEDROCK) && !ExpanseFittings.overlay(s.getBlock());
+            // Natural features with their own block entities can generate even
+            // inside a fresh passage. Keep all inventories and machines. The
+            // Quark monster box is a trap, including when embedded in a floor.
+            var id = BuiltInRegistries.BLOCK.getKey(s.getBlock());
+            return site.equals("well") && id.getNamespace().equals("quark") && id.getPath().equals("monster_box")
+                    || id.getNamespace().equals("undergarden") && id.getPath().equals("gronglet")
+                    || id.getNamespace().equals("confluence") && id.getPath().equals("moonglow");
+        }
+        if (!site.equals("wax")) return false;
         if(s.is(Blocks.CAVE_AIR)||s.is(Blocks.HONEYCOMB_BLOCK)||s.is(Blocks.HONEY_BLOCK))return true;
         if(s.isAir())return false;
         ResourceLocation id=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         if(id.getNamespace().equals("productivebees"))return id.getPath().equals("configurable_comb");
         return id.getNamespace().equals("the_bumblezone")&&switch(id.getPath()){
             case "porous_honeycomb_block","filled_porous_honeycomb_block","glistering_honey_crystal",
-                    "carvable_wax","pile_of_pollen"->true;
+                    "carvable_wax","pile_of_pollen","honeycomb_brood_block","sticky_honey_residue"->true;
             default->false;
         };
     }
 
-    private static void replace(LevelChunk chunk,ServerLevel level,BlockPos p,BlockState expected) {
+    static void replace(LevelChunk chunk,ServerLevel level,BlockPos p,BlockState expected) {
         chunk.setBlockState(p,expected,false);
         level.getLightEngine().checkBlock(p.immutable());
     }

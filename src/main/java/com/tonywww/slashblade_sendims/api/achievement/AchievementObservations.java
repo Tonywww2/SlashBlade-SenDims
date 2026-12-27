@@ -68,6 +68,19 @@ public final class AchievementObservations {
         playerSignal(player, "anchor_unlocked");
     }
 
+    public static void convergenceCleared(ServerLevel level, UUID playerId, boolean perfect) {
+        MinecraftForge.EVENT_BUS.post(new AchievementObservationEvent(
+                level.getServer(), perfect ? "perfect_convergence" : "convergence_cleared", playerId, null, List.of()));
+    }
+
+    public static boolean awardConvergence(ServerPlayer player) {
+        var advancement = player.server.getAdvancements().getAdvancement(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("sdbf", "challenges/convergence"));
+        if (advancement == null) return false;
+        player.getAdvancements().award(advancement, "clear");
+        return true;
+    }
+
     private static void playerSignal(ServerPlayer player, String signal) {
         if (!(player instanceof FakePlayer)) {
             MinecraftForge.EVENT_BUS.post(new AchievementObservationEvent(

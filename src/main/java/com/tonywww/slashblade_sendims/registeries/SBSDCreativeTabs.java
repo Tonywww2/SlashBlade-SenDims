@@ -28,6 +28,11 @@ public class SBSDCreativeTabs {
                         pOutput.accept(SBSDItems.THE_NECTAR_QUEST.get());
                         pOutput.accept(SBSDItems.TOFU_MINER_LANTERN.get());
                         pOutput.accept(SBSDItems.TOFU_HUNTER_KNIFE.get());
+                        pOutput.accept(SBSDItems.ARID_STAR_SEAL.get());
+                        pOutput.accept(SBSDItems.INFERNAL_STAR_SEAL.get());
+                        pOutput.accept(SBSDItems.WOODLAND_STAR_SEAL.get());
+                        pOutput.accept(SBSDItems.OCEANIC_STAR_SEAL.get());
+                        pOutput.accept(SBSDItems.ASTRAL_MEDAL.get());
                         pOutput.accept(SBSDItems.STRUCTURE_QUILL.get());
                         StructureQuillConfig.creativeTabStructures().forEach(structureId ->
                             pOutput.accept(StructureQuill.forStructure(structureId.toString())));

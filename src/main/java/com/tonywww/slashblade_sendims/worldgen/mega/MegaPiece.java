@@ -63,7 +63,7 @@ public final class MegaPiece extends StructurePiece {
     // Bumblezone ore veins use block entities even for a completely natural comb.
     // Let the new room replace them via WorldGenRegion, which also retires their NBT.
     // Keep unrelated containers, machines and player builds intact.
-    private boolean keepEntity(WorldGenLevel world,BlockState state) {
+    static boolean keepEntity(WorldGenLevel world,MegaRoom room,BlockState state) {
         if(!state.hasBlockEntity())return false;
         return !room.site().equals("wax") || !(world instanceof net.minecraft.server.level.WorldGenRegion)
                 || !COMB.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
@@ -75,15 +75,24 @@ public final class MegaPiece extends StructurePiece {
             carveAtrium(level,clip);
             return;
         }
-        var source=templates.get(template).orElse(null);
-        if (source==null || source.getSize().getY()==0)return;
-        var blocks=MegaBlocks.of(source);
+        if (paint(level, clip) && published.compareAndSet(false, true)) MegaIndex.publish(level.getLevel(),room);
+    }
+
+    boolean paint(WorldGenLevel level, BoundingBox clip) {
+        boolean area=room.district();
+        MegaBlocks blocks;
+        if (area) blocks=ExpanseTemplates.get(level.getLevel(),template);
+        else {
+            var source=templates.get(template).orElse(null);
+            if (source==null || source.getSize().getY()==0)return false;
+            blocks=MegaBlocks.of(source);
+        }
         boolean outer=room.role().equals("scenery");
         boolean porch=room.role().equals("porch");
         var b=room.box();
         if(b.getYSpan()!=blocks.height ||
             b.getXSpan()!=(rotation.ordinal()%2==0?blocks.width:blocks.depth)||
-            b.getZSpan()!=(rotation.ordinal()%2==0?blocks.depth:blocks.width))return;
+            b.getZSpan()!=(rotation.ordinal()%2==0?blocks.depth:blocks.width))return false;
         int ax=Math.max(b.minX(),clip.minX()),bx=Math.min(b.maxX(),clip.maxX());
         int az=Math.max(b.minZ(),clip.minZ()),bz=Math.min(b.maxZ(),clip.maxZ());
         int y0=origin.getY();
@@ -102,19 +111,27 @@ public final class MegaPiece extends StructurePiece {
                 case NONE -> dz;case CLOCKWISE_90 -> -dx;case CLOCKWISE_180 -> -dz;case COUNTERCLOCKWISE_90 -> dx;
             };
             int offset=blocks.index(u,v);
-            int low=outer?Math.max(ay,blocks.first(offset)):ay;
-            int high=outer?Math.min(by,blocks.last(offset)):by;
+            int low=outer||area?Math.max(ay,blocks.first(offset)):ay;
+            int high=area?Math.min(by,ExpanseTerrain.top(room,blocks,offset,x,z)):
+                    outer?Math.min(by,blocks.last(offset)):by;
+            if (high < low) continue;
+            boolean sparse = outer || area && ExpanseTerrain.openWing(room, blocks, u);
             for(int y=low;y<=high;y++){
                 int at=offset+y;
                 int key=blocks.cells[at];
-                if(outer && key==MegaBlocks.KEEP)continue;
+                if(sparse && key==MegaBlocks.KEEP)continue;
                 if(blocks.portals!=null && (blocks.portals[at]&mask)!=0)key=MegaBlocks.CLEAR;
                 BlockState state=palette[Math.max(0,key)];
                 cursor.set(x,y+y0,z);
                 var original=level.getBlockState(cursor);
-                if(original==state||state.isAir()&&original.isAir()||original.is(Blocks.BEDROCK)||keepEntity(level,original))continue;
+                if(original==state||state.isAir()&&original.isAir()||original.is(Blocks.BEDROCK)||keepEntity(level,room,original))continue;
                 level.setBlock(cursor,state,18);
             }
+            if (area) ExpanseTerrain.finishColumn(level,room,cursor,x,z,y0+low,y0+blocks.last(offset));
+        }
+        if (area) {
+            ExpanseFittings.place(level,clip,room,blocks);
+            return true;
         }
         if(outer){
             for(var mark:blocks.markers) {
@@ -127,7 +144,7 @@ public final class MegaPiece extends StructurePiece {
                     if(material!=Blocks.AIR)tie(level,clip,at,dir,material.defaultBlockState(),72);
                 }
             }
-            return;
+            return false;
         }
         if (support!=0) {
             var dir=support>0?Direction.UP:Direction.DOWN;
@@ -145,7 +162,7 @@ public final class MegaPiece extends StructurePiece {
             }
         }
         MegaFittings.place(level,clip,room,supply);
-        if(published.compareAndSet(false,true))MegaIndex.publish(level.getLevel(),room);
+        return true;
     }
 
     private void carveAtrium(WorldGenLevel world,BoundingBox clip) {
@@ -166,7 +183,7 @@ public final class MegaPiece extends StructurePiece {
                 if(h>=0&&h<32&&Math.abs(dx)<=24&&Math.abs(dz)<=24)continue;
                 p.set(x,y,z);
                 var s=world.getBlockState(p);
-                if(s.isAir()||keepEntity(world,s)||s.is(Blocks.BEDROCK)||!s.getFluidState().isEmpty())continue;
+                if(s.isAir()||keepEntity(world,room,s)||s.is(Blocks.BEDROCK)||!s.getFluidState().isEmpty())continue;
                 world.setBlock(p,Blocks.CAVE_AIR.defaultBlockState(),18);
             }
         }

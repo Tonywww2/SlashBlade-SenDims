@@ -12,8 +12,8 @@
         "en_us": "Hold [Bone Meal] and press [{bind:key.use}] on a [Moss Block] until an [Azalea] or [Flowering Azalea] appears."
       },
       "prompt": {
-        "zh_cn": "若场上已有杜鹃花丛，也可直接按 [→] 继续。",
-        "en_us": "If an Azalea is already nearby, press [→] to continue."
+        "zh_cn": "若场上已有 [杜鹃花丛]，也可直接按 [→] 继续。",
+        "en_us": "If an [Azalea] is already nearby, press [→] to continue."
       },
       "done": {
         "type": "any",

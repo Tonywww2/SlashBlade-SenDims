@@ -28,12 +28,12 @@ import java.util.WeakHashMap;
 /**
  * The public districts are small independent expeditions. The central Jigsaw remains the
  * only protected dungeon. Players may start at any ordinary node and join one another
- * without an entry token. Progress, one-time payment and wave queues share MegaRun.
+ * without an entry token. Progress, one-time payment and spent combat points share MegaRun.
  */
 @Mod.EventBusSubscriber(modid=SenDims.MOD_ID)
 public final class Airfield {
     private static final int BASE=-1536;
-    private static final String FOUND="Survey", HELD="Secured";
+    private static final String FOUND="Survey";
     private static final WeakHashMap<ServerPlayer,Visitor> VISITORS=new WeakHashMap<>();
 
     private Airfield(){}
@@ -183,17 +183,15 @@ public final class Airfield {
                 }
                 continue;
             }
+            // Its guards are out already. There is nothing left here to trigger or to advertise.
+            if(!use&&run!=null&&p.node().mode().combat()&&MegaCombat.fighting(run,p.slot()))continue;
             boolean ready=!p.finale()||found==(1<<p.goal())-1||payoff;
             if(!use&&player.tickCount%20==0&&dist<31*31&&Math.abs(dy)<=6)
                 FlightSignals.beacon(player,pad,p,ready,payoff);
-            // A saved wave is not a live fight. Re-entry after a retreat must
-            // once again satisfy line of sight and the tight floor trigger.
-            boolean busy=run!=null&&p.node().mode().combat()&&MegaCombat.active(run,p.slot(),now);
-            double trigger=busy?n.radius()+1:Math.min(14,n.radius()*.84);
-            if(!use&&(!busy&&(dist>trigger*trigger||Math.abs(dy)>2.1)
-                    || busy&&(Math.abs(dx)>trigger||Math.abs(dz)>trigger||dy>2||dy< -4)))continue;
-            double score=dist+dy*dy*6-(busy?4096:0);
-            if(score>=nearest||!busy&&!use&&!visible(level,player,pad))continue;
+            double trigger=Math.min(14,n.radius()*.84);
+            if(!use&&(dist>trigger*trigger||Math.abs(dy)>2.1))continue;
+            double score=dist+dy*dy*6;
+            if(score>=nearest||!use&&!visible(level,player,pad))continue;
             if(run==null)run=MegaRun.of(level,id);
             if(!run.has("Stamped"))run.flag("Stamped");
             if(run.course==null)run.course=new Course(id,FlightRoute.points(p.course()));
@@ -231,14 +229,13 @@ public final class Airfield {
             return;
         }
         Mode mode=point.node().mode();
-        if(mode.combat()&&(run.number(HELD)&1<<slot)==0){
-            if(!MegaCombat.active(run,slot,now)) {
-                if(player.isCreative()&&!use)return;
-                FlightSignals.alert(player.serverLevel(),pad,point);
-            }
+        if(mode.combat()&&!MegaCombat.done(run,slot)){
+            if(player.isCreative()&&!use)return;
+            boolean armed=!MegaCombat.spent(run,slot);
             if(use||player.serverLevel().getDifficulty()==Difficulty.PEACEFUL)
                 MegaCombat.activate(player,room,run);
             else MegaCombat.visit(player,room,run);
+            if(armed&&MegaCombat.spent(run,slot))FlightSignals.alert(player.serverLevel(),pad,point);
             return;
         }
         // Search caches are found on contact. Relays require a short inspection,
@@ -258,10 +255,8 @@ public final class Airfield {
     static void victory(ServerLevel level,MegaRoom room,MegaRun run,ServerPlayer winner){
         if(winner==null||run.course==null||winner.serverLevel()!=level)return;
         Point p=run.course.points[room.slot()];
-        if(p.node().mode()==Mode.HOLD){
-            run.set(HELD,run.number(HELD)|1<<p.slot());
-            FlightSignals.bearing(winner,room.center());
-        } else complete(winner,run,p);
+        if(p.node().mode()==Mode.HOLD)FlightSignals.bearing(winner,room.center());
+        else complete(winner,run,p);
     }
 
     private static void complete(ServerPlayer player,MegaRun run,Point point){

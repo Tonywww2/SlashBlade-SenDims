@@ -10,7 +10,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -21,7 +20,7 @@ import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.EntityMobGriefingEvent;
@@ -64,37 +63,14 @@ public final class MegaCombatHooks {
             "final_samurai:slash", "confluence:little_hornet");
 
     public static void tick(Entity entity, Runnable original) {
-        ServerLevel level = (ServerLevel) entity.level();
-        MegaRoom room = current(level, entity);
-        if (room == null || level.getDifficulty() == Difficulty.PEACEFUL) {
-            entity.discard();
-            return;
-        }
-        boolean child = mark(entity).getBoolean("Child");
-        if (!room.box().isInside(entity.blockPosition()) || child && !room.box().isInside(BlockPos.containing(
-                entity.position().add(entity.getDeltaMovement())))) {
-            if (child || !(entity instanceof Mob mob) || !recall(level, room, mob)) {
-                entity.discard();
-                return;
-            }
-        }
-        if (entity instanceof Mob mob && !child && mob.tickCount % 20 == 0) {
-            if (!mob.isAlive()) {
+        if (entity.tickCount % 20 == 0 && entity instanceof Mob mob) {
+            ServerLevel level = (ServerLevel) entity.level();
+            // Summoned hornets leave with their queen.
+            if (!mob.isAlive() || mark(mob).getBoolean("Child") && !enlisted(level, mob)) {
                 mob.discard();
                 return;
             }
-            boolean stuck = mob.isInWall();
-            if (room.site().equals("ring") && !mob.onGround() && mob.getY() > room.center().getY() + 1.5) {
-                mob.setDeltaMovement(mob.getDeltaMovement().multiply(.8, 0, .8).add(0, -.35, 0));
-                mob.fallDistance = 0;
-                var data = mark(mob);
-                data.putInt("Air", data.getInt("Air") + 1);
-                stuck |= data.getInt("Air") >= 4;
-            } else mark(mob).remove("Air");
-            if (stuck && !recall(level, room, mob)) {
-                mob.discard();
-                return;
-            }
+            if (!mark(mob).getBoolean("Child")) patrol(level, mob);
         }
         Entity previous = CASTING.get();
         CASTING.set(entity);
@@ -106,16 +82,34 @@ public final class MegaCombatHooks {
         }
     }
 
-    private static boolean recall(ServerLevel level, MegaRoom room, Mob mob) {
-        for (ServerPlayer player : level.players()) {
-            if (participant(player, room) && MegaBoss.place(level, room, mob, mark(mob).getString("Unit"),
-                    player, room.role().equals("arena"))) {
-                mob.getNavigation().stop();
-                mob.setTarget(player);
-                return true;
-            }
+    /** Unstick the guard, point it at whoever is in its room, and walk it back when nobody is left to fight. */
+    private static void patrol(ServerLevel level, Mob mob) {
+        MegaRoom room = home(level, mob);
+        if (room == null) return;
+        boolean inside = room.box().isInside(mob.blockPosition()), stuck = mob.isInWall();
+        if (inside && room.site().equals("ring") && !mob.onGround() && mob.getY() > room.center().getY() + 1.5) {
+            mob.setDeltaMovement(mob.getDeltaMovement().multiply(.8, 0, .8).add(0, -.35, 0));
+            mob.fallDistance = 0;
+            var data = mark(mob);
+            data.putInt("Air", data.getInt("Air") + 1);
+            stuck |= data.getInt("Air") >= 4;
+        } else mark(mob).remove("Air");
+        if (room.battle() && !inside) {
+            // Re-enter at a real post only while a player is inside the home room.
+            // Adjacent objectives cannot be dragged into the same corridor indefinitely.
+            stuck = true;
+            mob.setTarget(null);
         }
-        return false;
+        if (!stuck && mob.getTarget() != null) return;
+        for (ServerPlayer player : level.players()) {
+            if (player.isCreative() || !participant(player, room) || stuck && !MegaBoss.place(level, room, mob,
+                    mark(mob).getString("Unit"), player, room.role().equals("arena"))) continue;
+            if (stuck) mob.getNavigation().stop();
+            mob.setTarget(player);
+            return;
+        }
+        BlockPos center = room.center();
+        if (!inside) mob.getNavigation().moveTo(center.getX() + .5, center.getY() + 1, center.getZ() + .5, 1);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -124,9 +118,8 @@ public final class MegaCombatHooks {
         Entity entity = event.getEntity();
         if (marked(entity)) {
             // Never query blocks from the chunk load callback.
-            MegaRoom room = current(level, entity);
-            if (room == null) event.setCanceled(true);
-            else MegaBoss.configureDockLeader(entity, room);
+            if (enlisted(level, entity)) MegaBoss.configureDockLeader(entity);
+            else event.setCanceled(true);
             return;
         }
         if (event.loadedFromDisk() || entity instanceof Player) return;
@@ -139,14 +132,13 @@ public final class MegaCombatHooks {
             String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()));
             if (!SPELLS.contains(id)) return;
         }
-        MegaRoom room = current(level, parent);
-        if (room == null || !room.box().isInside(entity.blockPosition())) {
+        if (!enlisted(level, parent)) {
             event.setCanceled(true);
             return;
         }
-        if (entity instanceof Mob mob && room.site().equals("wax")) {
-            // Three places are reserved for the Queen's own hornets in the instance budget.
-            long count = level.getEntitiesOfClass(Mob.class, AABB.of(room.box()),
+        if (entity instanceof Mob mob && mark(parent).getString("Site").equals("wax")) {
+            // The Queen keeps at most three hornets of her own.
+            long count = level.getEntitiesOfClass(Mob.class, parent.getBoundingBox().inflate(32),
                     e -> e.getType() == mob.getType() && marked(e)).size();
             if (count >= 3) {
                 event.setCanceled(true);
@@ -162,10 +154,12 @@ public final class MegaCombatHooks {
     @SubscribeEvent
     public static void leave(EntityLeaveLevelEvent event) {
         Entity e = event.getEntity();
-        if (event.getLevel() instanceof ServerLevel level && marked(e) && e instanceof Mob
-                && e.getTeam() != null && SBSDValues.LEADER_TEAM_NAME.equals(e.getTeam().getName())) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !marked(e) || !(e instanceof Mob)) return;
+        if (e.getTeam() != null && SBSDValues.LEADER_TEAM_NAME.equals(e.getTeam().getName())) {
             level.getScoreboard().removePlayerFromTeam(e.getScoreboardName());
         }
+        // Unloading keeps the guard on its roster. Removal by a command or another mod does not.
+        if (e.getRemovalReason() != null && e.getRemovalReason().shouldDestroy()) strike(level, e, null);
     }
 
     private static ServerPlayer player(Entity source) {
@@ -174,17 +168,15 @@ public final class MegaCombatHooks {
         return source instanceof ServerPlayer p ? p : null;
     }
 
-    private static boolean allowed(ServerLevel level, Entity source, Entity target) {
-        MegaRoom room = current(level, source);
-        return room != null && target instanceof ServerPlayer p && p.serverLevel() == level && participant(p, room);
+    /** A guard only fights real players, wherever they are. It ignores pets, passers-by and the other guards. */
+    private static boolean allowed(ServerLevel level, Entity target) {
+        return target instanceof ServerPlayer p && p.serverLevel() == level && !(p instanceof FakePlayer)
+                && p.isAlive() && !p.isSpectator();
     }
 
     private static void contribute(Entity guard, ServerPlayer player) {
-        if (player == null || !(guard.level() instanceof ServerLevel level) || player.serverLevel() != level
-                || level.getDifficulty() == Difficulty.PEACEFUL) return;
-        MegaRoom room = current(level, guard);
-        if (room != null && room.box().isInside(guard.blockPosition()) && participant(player, room)) {
-            MegaEvents.enroll(player, MegaRun.of(level, room.id()));
+        if (guard.level() instanceof ServerLevel level && allowed(level, player) && enlisted(level, guard)) {
+            MegaEvents.enroll(player, MegaRun.of(level, mark(guard).getLong("Id")));
         }
     }
 
@@ -219,7 +211,7 @@ public final class MegaCombatHooks {
     public static void target(LivingChangeTargetEvent event) {
         LivingEntity e = event.getEntity();
         if (event.getNewTarget() != null && marked(e) && e.level() instanceof ServerLevel level
-                && !allowed(level, e, event.getNewTarget())) event.setNewTarget(null);
+                && !allowed(level, event.getNewTarget())) event.setNewTarget(null);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -229,10 +221,10 @@ public final class MegaCombatHooks {
         Entity attacker = event.getSource().getEntity();
         Entity direct = event.getSource().getDirectEntity();
         Entity guard = marked(attacker) ? attacker : marked(direct) ? direct : null;
-        if (guard != null && !allowed(level, guard, victim)) {
+        if (guard != null && !allowed(level, victim)) {
             event.setCanceled(true);
         } else if (marked(victim)) {
-            if (attacker != null && !allowed(level, victim, player(attacker))) event.setCanceled(true);
+            if (attacker != null && !allowed(level, player(attacker))) event.setCanceled(true);
             if (attacker == null && (event.getSource().is(OXYGEN) || event.getSource().is(DamageTypes.FREEZE))) {
                 switch (mark(victim).getString("Site")) {
                     case "port", "ring", "dock" -> event.setCanceled(true);
@@ -248,11 +240,11 @@ public final class MegaCombatHooks {
         ServerPlayer winner = player(source.getEntity());
         if (winner == null && source.getEntity() == null && !source.is(DamageTypes.GENERIC_KILL)
                 && !source.is(DamageTypes.FELL_OUT_OF_WORLD)) winner = player(mob.getKillCredit());
+        strike(level, mob, allowed(level, winner) ? winner : null);
         // Honey slimes split in remove() if their health is zero, including DISCARDED.
         mob.setHealth(mob.getMaxHealth());
         mob.discard();
         level.sendParticles(ParticleTypes.POOF, mob.getX(), mob.getY() + .6, mob.getZ(), 12, .4, .35, .4, .03);
-        defeat(level, mob, winner);
         return true;
     }
 
@@ -309,9 +301,11 @@ public final class MegaCombatHooks {
     public static void teleport(EntityTeleportEvent event) {
         Entity e = event.getEntity();
         if (!marked(e) || !(e.level() instanceof ServerLevel level)) return;
-        MegaRoom room = current(level, e);
+        MegaRoom room = home(level, e);
         BlockPos pos = BlockPos.containing(event.getTarget());
-        if (room == null || !room.box().isInside(pos) || !level.isPositionEntityTicking(pos)) event.setCanceled(true);
+        // A blink must not carry a boss through the wall of its own arena.
+        if (!level.isPositionEntityTicking(pos) || room != null && room.box().isInside(e.blockPosition())
+                && !room.box().isInside(pos)) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -331,7 +325,6 @@ public final class MegaCombatHooks {
         if (!marked(source)) source = explosion.getIndirectSourceEntity();
         if (!marked(source) || !(source.level() instanceof ServerLevel level)) return;
         event.getAffectedBlocks().clear();
-        Entity owner = source;
-        event.getAffectedEntities().removeIf(e -> !allowed(level, owner, e));
+        event.getAffectedEntities().removeIf(e -> !allowed(level, e));
     }
 }

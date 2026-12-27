@@ -6,7 +6,7 @@
     {"id": "minecraft:looting", "lvl": 3}
   ],
   "properties": {
-    "attack_base": 65.0,
+    "attack_base": 77.0,
     "slash_art": "slashblade_sendims:malevolent_shrine",
     "special_effects": [
       "slashblade_sendims:mahoraga_false",

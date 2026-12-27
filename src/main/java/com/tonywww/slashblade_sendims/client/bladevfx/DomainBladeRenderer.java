@@ -53,7 +53,7 @@ public final class DomainBladeRenderer {
         var holder = BladeTrailClient.currentHolder(event.getStack());
         if (holder == null) return -1;
         float age = voidBlade
-                ? UnlimitedVoidVisuals.bladeAge(holder.getUUID(), holder.getBoundingBox().getCenter())
+                ? UnlimitedVoidVisuals.bladeAge(holder.getUUID())
                 : SukunaVisualClient.bladeAge(holder.getUUID());
         if (age < 0) return -1;
         var state = NamelessSeries.getBladeState(holder);

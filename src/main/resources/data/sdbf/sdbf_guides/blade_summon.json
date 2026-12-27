@@ -35,8 +35,8 @@
     {
       "id": "rush",
       "text": {
-        "zh_cn": "按住 [潜行] 前进并长按幻影剑键，松开射出急袭；改按后退并长按，则在锁定目标周围生成剑环。",
-        "en_us": "Move forward with [Sneak] and hold the sword key, then release for a barrage. Move back with [Sneak] instead to ring a locked target."
+        "zh_cn": "按住 [潜行] 前进并长按 [{bind:key.slashblade.summon_blade}]，松开射出急袭；按住 [潜行] 后退并长按 [{bind:key.slashblade.summon_blade}]，则在锁定目标周围生成剑环。",
+        "en_us": "Hold [Sneak], move forward, and hold [{bind:key.slashblade.summon_blade}], then release for a barrage; hold [Sneak], move back, and hold [{bind:key.slashblade.summon_blade}] to ring a locked target."
       },
       "prompt": {
         "zh_cn": "按 [→] 继续。",
@@ -50,8 +50,8 @@
     {
       "id": "rain",
       "text": {
-        "zh_cn": "先按住 [潜行] 后退，再立刻前进并长按幻影剑键，五月雨会落在锁定目标上方（未锁定时在前方）。",
-        "en_us": "Step back with [Sneak], then move forward and hold the sword key to call sword rain above your locked target, or ahead if unlocked."
+        "zh_cn": "先按住 [潜行] 后退，再立刻前进并长按 [{bind:key.slashblade.summon_blade}]，五月雨会落在锁定目标上方（未锁定时在前方）。",
+        "en_us": "Step back with [Sneak], then move forward and hold [{bind:key.slashblade.summon_blade}] to call sword rain above your locked target, or ahead if unlocked."
       },
       "prompt": {
         "zh_cn": "按 [→] 结束。",

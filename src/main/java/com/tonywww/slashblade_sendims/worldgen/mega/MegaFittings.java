@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.worldgen.mega;
 
+import com.tonywww.slashblade_sendims.worldgen.mega.airport.MoonAirport;
 import com.tonywww.slashblade_sendims.worldgen.mega.airport.PortCrates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,7 +60,7 @@ final class MegaFittings {
         if(r.trail()==0)return;
         Block band=switch(r.site()){
             case "well" -> Blocks.CALCITE;
-            case "port" -> Blocks.ORANGE_TERRACOTTA;
+            case "port" -> MoonAirport.named("ad_astra:desh_plating",Blocks.ORANGE_TERRACOTTA).getBlock();
             case "rain" -> Blocks.YELLOW_TERRACOTTA;
             case "wax" -> Blocks.YELLOW_GLAZED_TERRACOTTA;
             case "tide" -> Blocks.DARK_PRISMARINE;

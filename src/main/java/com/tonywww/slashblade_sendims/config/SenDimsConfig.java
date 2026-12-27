@@ -7,6 +7,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 
 /** One local COMMON config; client preferences are not synchronized from a server. */
 public final class SenDimsConfig {
+    public enum AstralMedalMode { AUTO, REDUCED, OFF }
+    public static final ForgeConfigSpec.EnumValue<AstralMedalMode> ASTRAL_MEDAL_MODE;
     public static final String FILE_NAME = StartupSettings.FILE_NAME;
     public static final ForgeConfigSpec SPEC;
 
@@ -86,6 +88,8 @@ public final class SenDimsConfig {
                 .define("attributeIcons", true);
         builder.pop();
         builder.push("rendering");
+        ASTRAL_MEDAL_MODE = builder.comment("Back halo of the Astral Medal. AUTO changes detail with distance, REDUCED uses a single simplified layer, OFF hides the halo. Does not affect trial warnings.")
+                .defineEnum("astralMedalMode", AstralMedalMode.AUTO);
         GRINDER_GEOMETRY = builder.comment("Cache static grinder sword geometry and streamline animated submission. False restores CCL rendering.")
                 .define("draconicGrinderGeometry", true);
         GRINDER_CACHE_MIB = builder.comment("Hard geometry-array budget per grinder renderer, including all idle poses. Zero uses upstream rendering.")

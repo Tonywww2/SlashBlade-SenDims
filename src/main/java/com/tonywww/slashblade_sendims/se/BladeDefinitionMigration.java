@@ -30,12 +30,13 @@ import java.util.stream.Collectors;
  * 拔刀剑的 SE 和耐久在生成物品时写进 NBT，修改刀的定义不会影响已有的刀。
  * 这里把已有的刀补到当前定义：玩家背包里的刀在更新时检查一次，处理后打上版本标记。
  * 按当前定义新生成的刀在生成时直接打上标记（见 SlashBladeDefinitionMixin），不会被重复处理。
- * 版本 1 补 SE、耐久与附魔（{@link #RULES}）；版本 2 换基础攻击与 SA（{@link #BEFORE}）。
+ * 版本 1 补 SE、耐久与附魔（{@link #RULES}）；版本 2 换基础攻击与 SA（{@link #BEFORE}）；
+ * 版本 3 换 2.x～4.x 的基础攻击（{@link #BEFORE_MID}）。
  */
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID)
 public final class BladeDefinitionMigration {
     public static final String REVISION_TAG = "sbsd_def_rev";
-    public static final int REVISION = 2;
+    public static final int REVISION = 3;
 
     /**
      * addEffects：缺少就补上的 SE；maxDamageDelta：耐久上限的增量；
@@ -83,7 +84,7 @@ public final class BladeDefinitionMigration {
     /** 2026-12-25 调整前的基础攻击与 SA（没有写 SA 的只调了攻击）：刀上的值还和这里相同，才换成当前定义里的值。 */
     private record Before(ResourceLocation blade, float attack, ResourceLocation art) {}
 
-    private static final Map<String, Before> BEFORE = """
+    private static final Map<String, Before> BEFORE = table("""
             blades_derby:uma_black 7
             blades_derby:uma_hishi 4.5 slashblade:drive_vertical
             blades_derby:uma_odachi_halo 7
@@ -165,10 +166,78 @@ public final class BladeDefinitionMigration {
             slashblade_sendims:cf_phaseblade 8 slashblade:drive_vertical
             slashblade_sendims:cf_starfury 3 slashblade:drive_vertical
             slashblade_sendims:cf_volcano 10
-            """.lines().map(row -> row.split(" ")).collect(Collectors.toUnmodifiableMap(
-            row -> "item." + row[0].replace(':', '.'),
-            row -> new Before(new ResourceLocation(row[0]), Float.parseFloat(row[1]),
-                    row.length > 2 ? new ResourceLocation(row[2]) : null)));
+            """);
+
+    /** 2026-12-26 按阶段和造价调整 2.x～4.x 之前的基础攻击。 */
+    private static final Map<String, Before> BEFORE_MID = table("""
+            energyblade:hf_blade 19.5
+            foxextra:foxex_black 19
+            foxextra:foxex_white 19
+            foxextra:foxexfinal 25
+            last_smith:amagumo_kaze 54
+            last_smith:amagumo_kumo 72
+            last_smith:amagumo_munin 87
+            last_smith:bunshi 60
+            last_smith:evil_shura 23
+            last_smith:fushigiri 25.5
+            last_smith:hakurouken 70
+            last_smith:hakurouken_nether 57.5
+            last_smith:nameless_odachi 15
+            last_smith:roukanken 57.5
+            last_smith:roukanken_nether 57
+            last_smith:silverbamboo_blood 21
+            pseudoedge_break_dawn:dragonblade 34
+            redtassel:redtassel_slashblade 75.5
+            sjap_adder:agito_true_ex 21
+            sjap_adder:black_soul 29.5
+            sjap_adder:blue_dream 47.5
+            sjap_adder:crimsoncherryex 57.5
+            sjap_adder:dragon_bone_ice 55
+            sjap_adder:kamuy_dark 49
+            sjap_adder:kamuy_death 60
+            sjap_adder:kamuy_life 50
+            sjap_adder:kamuyex_dark 102
+            sjap_adder:kamuyex_death 85
+            sjap_adder:kamuyex_fire 79
+            sjap_adder:kamuyex_ligghtning 102
+            sjap_adder:kamuyex_water 102
+            sjap_adder:nihil_soul 27
+            sjap_adder:nihilbxex 81.25
+            sjap_adder:nihilulex 63
+            slashblade:dissociator 22.5
+            slashblade:greatsword_of_damnation_full 78
+            slashblade:greatsword_of_damnation_plus 31
+            slashblade:mahakala_black 52
+            slashblade:moonveil 19
+            slashblade:nameless_thunder 25
+            slashblade:red_blade_black_soul 63.5
+            slashblade:ssa_hayate 24.5
+            slashblade:ssa_raye 22.5
+            slashblade:ssa_roze 18.5
+            slashblade:wakizashi 42.5
+            slashblade_addon:crimsoncherry 50
+            slashblade_addon:frosty_cherry 23
+            slashblade_addon:green_mist 25
+            slashblade_addon:hf_murasama 49
+            slashblade_addon:kamuy_fire 72.5
+            slashblade_addon:moonlight_cherry 21
+            slashblade_addon:nihilbx 67
+            slashblade_addon:nihilul 55
+            slashblade_addon:terra_blade 45
+            slashblade_sendims:caliburn 70
+            slashblade_sendims:cf_true_excalibur 30
+            slashblade_sendims:excalibur 90
+            slashblade_sendims:limitless 65
+            slashblade_sendims:mizushi 65
+            slashblade_sendims:zenith_false_black_crown 81.25
+            """);
+
+    private static Map<String, Before> table(String rows) {
+        return rows.lines().map(row -> row.split(" ")).collect(Collectors.toUnmodifiableMap(
+                row -> "item." + row[0].replace(':', '.'),
+                row -> new Before(new ResourceLocation(row[0]), Float.parseFloat(row[1]),
+                        row.length > 2 ? new ResourceLocation(row[2]) : null)));
+    }
 
     private BladeDefinitionMigration() {}
 
@@ -201,7 +270,8 @@ public final class BladeDefinitionMigration {
     /** 新生成的刀已经符合当前定义，直接打标记。 */
     public static void stamp(ItemStack blade, String translationKey) {
         if (!blade.isEmpty() && translationKey != null
-                && (RULES.containsKey(translationKey) || BEFORE.containsKey(translationKey))) {
+                && (RULES.containsKey(translationKey) || BEFORE.containsKey(translationKey)
+                || BEFORE_MID.containsKey(translationKey))) {
             blade.getOrCreateTag().putInt(REVISION_TAG, REVISION);
         }
     }
@@ -212,10 +282,12 @@ public final class BladeDefinitionMigration {
         int revision = blade.hasTag() ? blade.getTag().getInt(REVISION_TAG) : 0;
         if (revision >= REVISION) return false;
         Rule rule = revision < 1 ? RULES.get(state.getTranslationKey()) : null;
-        Before before = BEFORE.get(state.getTranslationKey());
-        if (rule == null && before == null) return false;
+        Before early = revision < 2 ? BEFORE.get(state.getTranslationKey()) : null;
+        Before mid = BEFORE_MID.get(state.getTranslationKey());
+        if (rule == null && early == null && mid == null) return false;
         if (rule != null) apply(rule, blade, state);
-        if (before != null) renew(before, blade, state, level);
+        if (early != null) renew(early, blade, state, level);
+        if (mid != null) renew(mid, blade, state, level);
         blade.getOrCreateTag().putInt(REVISION_TAG, REVISION);
         return true;
     }
