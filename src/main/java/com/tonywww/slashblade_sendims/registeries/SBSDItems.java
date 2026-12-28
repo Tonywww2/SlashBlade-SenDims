@@ -95,50 +95,54 @@ public class SBSDItems {
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.COMMON),
-                    10, 0f, 420
+                    10, 0f, 320
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_1 = ITEMS.register("estus_flask_1",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.UNCOMMON),
-                    16, 0.1f, 400
+                    20, 0.1f, 300
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_2 = ITEMS.register("estus_flask_2",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.UNCOMMON),
-                    32, 0.2f, 380
+                    40, 0.2f, 280
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_3 = ITEMS.register("estus_flask_3",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.RARE),
-                    64, 0.3f, 360
+                    80, 0.3f, 260
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_4 = ITEMS.register("estus_flask_4",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.RARE),
-                    128, 0.4f, 340
+                    160, 0.4f, 240
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_5 = ITEMS.register("estus_flask_5",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.EPIC),
-                    256, 0.5f, 320
+                    320, 0.5f, 220
             ));
     public static final RegistryObject<Item> ESTUS_FLASK_6 = ITEMS.register("estus_flask_6",
             () -> new EstusFlask(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .rarity(Rarity.EPIC),
-                    512, 0.55f, 300
+                    640, 0.55f, 200
             ));
+
+    // Only the centrifugal separator accepts this item, not Thermal's generic machine slots.
+    public static final RegistryObject<Item> HEATED_COMB_AUGMENT = ITEMS.register("heated_comb_augment",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> INTEGRAL_COMPONENT_5 = ITEMS.register("integral_component_5",
             () -> new IntegralComponent(new Item.Properties()

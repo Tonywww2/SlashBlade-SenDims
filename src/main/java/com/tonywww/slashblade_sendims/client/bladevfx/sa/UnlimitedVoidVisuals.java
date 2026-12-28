@@ -1,6 +1,8 @@
 package com.tonywww.slashblade_sendims.client.bladevfx.sa;
 
 import com.tonywww.slashblade_sendims.client.SimplifiedBladeRendering;
+import com.tonywww.slashblade_sendims.client.zenith.ArtDirection;
+import com.tonywww.slashblade_sendims.client.zenith.ArtEdges;
 import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas;
 import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas.Pen;
 import com.tonywww.slashblade_sendims.client.bladevfx.BladeVfxStyle;
@@ -28,7 +30,9 @@ public final class UnlimitedVoidVisuals {
     private static final Vec3 UP = new Vec3(0, 1, 0);
     private static final Map<Long, Field> FIELDS = new LinkedHashMap<>();
 
-    private record Field(ClientLevel world, long start, Vec3 center, Vec3 front, boolean collapsed, UUID owner) {}
+    private record Field(ClientLevel world, long start, Vec3 center, Vec3 front, boolean collapsed, UUID owner, int confirmed) {
+        float age(double now) { return Math.min(confirmed+INTERVAL-.001F, (float)(now-start)); }
+    }
 
     private UnlimitedVoidVisuals() {}
 
@@ -36,20 +40,34 @@ public final class UnlimitedVoidVisuals {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().location().equals(packet.dimension())) return;
         if (packet.age() == UnlimitedVoidPacket.CANCEL) {
+            ArtDirection.end(ArtDirection.Art.VOID,packet.id());
             FIELDS.remove(packet.id());
             return;
         }
+        Field old=FIELDS.get(packet.id());
+        if (packet.age()%INTERVAL!=0 || old!=null && old.world==level && old.confirmed>=packet.age()) return;
         Vec3 front = Vec3.directionFromRotation(0.0F, packet.yaw());
+        ArtDirection.accept(ArtDirection.Art.VOID,packet.id(),packet.owner(),packet.origin(),front,packet.age());
         FIELDS.put(packet.id(), new Field(level, level.getGameTime() - packet.age(), packet.origin(), front,
-                packet.age() == DURATION, packet.owner()));
-        while (FIELDS.size() > 8) FIELDS.remove(FIELDS.keySet().iterator().next());
+                packet.age() == DURATION, packet.owner(),packet.age()));
+        if (FIELDS.size() > 8) {
+            var player = Minecraft.getInstance().player;
+            var it = FIELDS.entrySet().iterator();
+            while (it.hasNext()) {
+                var entry = it.next();
+                if (player != null && player.getUUID().equals(entry.getValue().owner)) continue;
+                it.remove();
+                break;
+            }
+            if (FIELDS.size() > 8) FIELDS.remove(FIELDS.keySet().iterator().next());
+        }
     }
 
     static void tick(ClientLevel level) {
         if (FIELDS.isEmpty()) return;
         if (level == null) FIELDS.clear();
         else FIELDS.values().removeIf(field -> field.world != level
-                || level.getGameTime() - field.start >= DURATION + AFTERGLOW);
+                || level.getGameTime() - field.start - field.confirmed >= (field.collapsed ? AFTERGLOW : 50));
     }
 
     /** The blade uses the same short-lived clock even with world particles disabled. */
@@ -60,7 +78,7 @@ public final class UnlimitedVoidVisuals {
         for (Field field : FIELDS.values()) {
             if (field.world != mc.level || !owner.equals(field.owner)) continue;
             // Insertion order prefers a new cast over its predecessor's afterglow.
-            float elapsed = (float) (mc.level.getGameTime() - field.start) + mc.getFrameTime();
+            float elapsed = field.age(mc.level.getGameTime() + (double)mc.getFrameTime());
             age = field.collapsed ? elapsed : Math.min(elapsed, DURATION);
         }
         return age;
@@ -77,10 +95,10 @@ public final class UnlimitedVoidVisuals {
         for (Field field : FIELDS.values()) {
             double distance = field.center.distanceToSqr(ctx.camera().getPosition());
             if (field.world != world || distance > range * range) continue;
-            float age = world.getGameTime() - field.start + ctx.partialTick();
+            float age = field.age(world.getGameTime() + (double)ctx.partialTick());
             if (age < 0 || age >= DURATION + AFTERGLOW) continue;
             if (field.collapsed) {
-                if (pen != null) finish(pen, field, age - DURATION);
+                finish(ctx, pen, field, age - DURATION);
                 continue;
             }
             // 即便客户端先到第 60 刻，仍等服务端确认，换刀取消时不会误放收束斩。
@@ -194,16 +212,25 @@ public final class UnlimitedVoidVisuals {
         float merge = Mth.clamp((age - (DURATION - INTERVAL)) / INTERVAL, 0, 1);
         double spin = age * 0.085 + merge * merge * Math.PI;
         double spread = open * (1 - merge * merge);
+        float aperture = open * (0.61F + .39F * Math.min(age / 50, 1)) * (1-merge*merge*.98F);
         Vec3 tilt = UP.scale(0.4).add(field.front.scale(0.9165));
-        tile(pen, DISC, false).sprite(focus, 3.4 * open, 3.4 * open, 0, 0x020318, open);
-        tile(pen, RUNE_RING, true).sprite(focus, 3.0 * open, 3.0 * open, -spin, ICE, open * 0.8F);
-        tile(pen, RING, true).sprite(focus, 2.3 * open, 2.3 * open, 0, PURPLE, open);
+        tile(pen, DISC, false).sprite(focus, 3.4 * aperture, 3.4 * aperture, 0, 0x020318, open);
+        tile(pen, RUNE_RING, true).sprite(focus, 3.0 * aperture, 3.0 * aperture, -spin, ICE, open * 0.8F);
+        tile(pen, RING, true).sprite(focus, 2.3 * aperture, 2.3 * aperture, 0, PURPLE, open);
         tile(pen, FLASH, true);
         for (int i = 0; i < LAYERS; i++) {
             double a = i * TURN / LAYERS - age * 0.018;
             float lit = Mth.clamp((age - i * INTERVAL) * 0.5F, 0, 1);
-            pen.arc(focus, side, UP, 1.58 * open, 1.76 * open, Vec3.ZERO, a, a + TURN / LAYERS - 0.11,
+            pen.arc(focus, side, UP, 1.58 * aperture, 1.76 * aperture, Vec3.ZERO, a, a + TURN / LAYERS - 0.11,
                     0.5F, 0.5F, 0.08F, 10, i % 2 == 0 ? BLUE : PURPLE, open * (0.08F + lit));
+            if (lit>0) {
+                for (int band=0;band<4;band++) {
+                    double u=a+band*.228;
+                    double inner=aperture*(1.89+band*.037);
+                    pen.arc(focus,side,UP,inner,inner+aperture*(.27-band*.053),Vec3.ZERO,
+                            u,u+.231,.5F,.5F,.07F,3,ICE,lit*.84F);
+                }
+            }
         }
         for (int sign = -1; sign <= 1; sign += 2) {
             double a = spin + (sign < 0 ? Math.PI : 0);
@@ -216,14 +243,17 @@ public final class UnlimitedVoidVisuals {
         }
     }
 
-    private static void finish(Pen pen, Field field, float elapsed) {
+    private static void finish(SaScript.Ctx ctx, Pen pen, Field field, float elapsed) {
         float fade = Mth.clamp(1.0F - elapsed / AFTERGLOW, 0, 1);
         Vec3 focal = focus(field);
-        Vec3 axis = field.front.cross(UP).add(0, 0.18, 0).normalize();
-        tile(pen, FLASH, true).sprite(focal, 7.0, 7.0, 0, PURPLE, fade);
+        Vec3 axis = field.front.cross(UP).normalize();
+        double reach = RADIUS * Math.min(1, .14 + elapsed * .97);
+        ArtEdges.stroke(ctx.buffers().getBuffer(ArtEdges.TYPE), ctx.pose(), ctx.normal(), ctx.camera().getPosition(),
+                focal.subtract(axis.scale(reach)), focal.add(axis.scale(reach)), ArtEdges.HORIZON, 1,
+                1.82 * (.49 + .51 * fade), Math.min(1, 1.35F * fade));
+        if (pen == null) return;
+        tile(pen, FLASH, true).sprite(focal, 6.0, 6.0, 0, PURPLE, fade * .62F);
         tile(pen, FLARE, true).sprite(focal, 5.0, 5.0, 0, ICE, fade);
-        tile(pen, BEAM, true).beam(focal.subtract(axis.scale(RADIUS)), axis, RADIUS * 2, 0.55 * fade, PURPLE, fade);
-        pen.beam(focal.subtract(axis.scale(RADIUS)), axis, RADIUS * 2, 0.12 * fade, ICE, fade);
         tile(pen, SHOCK, true).ground(field.center.add(0, -0.8, 0), RADIUS * 2.3 * fade, 0, PURPLE, fade);
     }
 }

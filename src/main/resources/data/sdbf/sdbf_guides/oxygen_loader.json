@@ -43,6 +43,10 @@
                 "item": "minecraft:water_bucket"
               },
               {
+                "type": "custom",
+                "name": "sdbf:bucket_returned"
+              },
+              {
                 "type": "key",
                 "key": "key.keyboard.right"
               }
@@ -82,7 +86,12 @@
               {
                 "type": "slot_item",
                 "slot": 3,
-                "item": "ad_astra_giselle_addon:oxygen_can"
+                "item": "#ad_astra_giselle_addon:oxygen_cans"
+              },
+              {
+                "type": "slot_item",
+                "slot": 4,
+                "item": "#ad_astra_giselle_addon:oxygen_cans"
               },
               {
                 "type": "key",
@@ -117,7 +126,7 @@
         "of": [
           {
             "type": "has_item",
-            "item": "ad_astra_giselle_addon:oxygen_can"
+            "item": "#ad_astra_giselle_addon:oxygen_cans"
           },
           {
             "type": "key",

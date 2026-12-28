@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.mixin;
 
+import com.tonywww.slashblade_sendims.compat.RenderBackend;
 import java.util.List;
 import java.util.Set;
 
@@ -18,8 +19,29 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
         return null;
     }
 
+    // Skip only hooks into the replaced renderers and the direct BufferBuilder batch path.
+    // The generic OBJ face emitter works with ordinary VertexConsumers on both backends.
+    private static boolean requiresGlRenderer(String target, String mixin) {
+        return target.startsWith("net.irisshaders.iris.")
+                || mixin.endsWith(".iris.ProgramCacheSyncMixin")
+                || mixin.contains(".mixin.embeddium.")
+                || mixin.endsWith(".sketchrender.SketchIndirectChunkRendererMixin")
+                || mixin.endsWith(".sketchrender.SketchRegionMeshDataStorageMixin")
+                || mixin.endsWith(".sketchrender.SketchViewportMixin")
+                || mixin.endsWith(".port.client.WavefrontObjectMixin")
+                || mixin.endsWith(".port.client.BufferPolygonsMixin")
+                || mixin.endsWith(".port.client.ShaderCompatMixin")
+                || mixin.endsWith(".minecraft.ChunkRenderDispatcherBufferPoolMixin")
+                || mixin.endsWith(".performance.SlashBladeGroupMixin")
+                || mixin.endsWith(".performance.BladeBufferMixin")
+                || mixin.endsWith(".performance.BladePlainConsumerAccessor")
+                || mixin.endsWith(".slashblade.WavefrontObjectShaderPackMixin")
+                || mixin.endsWith(".minecraft.LevelRendererShaderPackBladeMixin");
+    }
+
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (RenderBackend.vulkanActive() && requiresGlRenderer(targetClassName, mixinClassName)) return false;
         if (mixinClassName.endsWith("ServerTrailMixin")
                 && !net.minecraftforge.fml.loading.FMLLoader.getDist().isDedicatedServer()) {
             return false;

@@ -35,7 +35,7 @@ final class ExpanseMap {
 
     // Defer room binding until all neighbouring shell choices are known.
     // These short-lived draws never enter the per-level cache.
-    private record Draw(int slot, BlockPos center, Rotation turn, int links, int markers) {}
+    private record Draw(int slot, BlockPos center, Rotation turn, int links, int markers, int joined) {}
 
     private ExpanseMap(MegaRoom entry, BlockPos door, BlockPos base, int centralRadius,
                        ExpanseServiceSpan service) {
@@ -115,13 +115,17 @@ final class ExpanseMap {
                     ? rotation : Rotation.values()[rng.nextInt(4)];
             if (entry.site().equals("well")) turn = freightTurn(group, cell.ports(), rotation, turn);
             int ports = cell.ports() | (cell.mode() == 0 ? 1 : 0);
-            int changes = 0;
+            int changes = 0, joined = 0;
             for (int i = 0; i < 4; i++) {
                 if ((cell.ports() & 1 << i) == 0) continue;
                 Direction d = NESW[i];
                 var next = neighbors.get(ChunkPos.asLong(cell.x() + d.getStepX(), cell.z() + d.getStepZ()));
                 if (next == null || (next.ports() & 1 << (i ^ 2)) == 0) throw new IllegalStateException("Unpaired door " + cell);
                 if (cell.zone() != next.zone()) changes |= 1 << i;
+                // Decide from the fitted graph, after rerouting around trees. No new door
+                // through an unopened wall, across districts, or onto a different deck.
+                boolean share = cell.zone() == next.zone() && cell.height() == next.height();
+                if (share) joined |= 1 << i;
                 if (i == 0 || i == 3) continue;
                 int delta = next.height() - cell.height();
                 int rise = Math.abs(delta);
@@ -129,20 +133,23 @@ final class ExpanseMap {
                 var mid = center.relative(dir, 24).above(Math.min(0, delta));
                 var face = delta < 0 ? dir.getOpposite() : dir;
                 int axial = face.getAxis() == Direction.Axis.X ? 10 : 5;
-                map.add(slot++, "passage", picker.choose("ramp_" + rise), mid, ExpansePlan.turn(face),
-                        ExpanseTemplates.LINK_PIVOT, ExpanseTemplates.linkCorner(rise), axial, cell.zone());
+                // Keep the bag stream independent of the join, including the room picks downstream.
+                ResourceLocation ramp = picker.choose("ramp_" + rise);
+                map.add(slot++, "passage", share ? ExpanseHalls.bay(entry.site(), cell.zone()) : ramp,
+                        mid, ExpansePlan.turn(face), share ? ExpanseHalls.PIVOT : ExpanseTemplates.LINK_PIVOT,
+                        share ? ExpanseHalls.CORNER : ExpanseTemplates.linkCorner(rise), axial, cell.zone(), 0);
             }
             // Compass bits are in world coordinates. Zone and wayfinding bits are serialized
             // in Trail, never in a second saved-data file or a ticking block entity.
             int links = rotate(ports, rotation) | rotate(changes, rotation) << 4;
             int markers = cell.zone() | rotate(cell.guide(), rotation) << 4;
-            draws[n] = new Draw(slot++, center, turn, links, markers);
+            draws[n] = new Draw(slot++, center, turn, links, markers, rotate(joined, rotation));
         }
         ExpanseNeighbors.separate(cells, shells, plan.pools().size());
         for (int n = 0; n < draws.length; n++) {
             Draw d = draws[n];
             map.add(d.slot, ExpansePlan.ROLES[cells.get(n).mode()], shells[n], d.center, d.turn,
-                    new BlockPos(20, 3, 20), new BlockPos(40, 23, 40), d.links, d.markers);
+                    new BlockPos(20, 3, 20), new BlockPos(40, 23, 40), d.links, d.markers, d.joined);
         }
         for (var span : ExpanseBridge.connect(base, entry, hub)) {
             var room = new MegaRoom(entry.site(), "porch", "causeway", "", entry.id(), slot++,
@@ -174,13 +181,13 @@ final class ExpanseMap {
     }
 
     private void add(int slot, String role, ResourceLocation key, BlockPos center, Rotation rotation,
-                     BlockPos pivot, BlockPos size, int ports, int trail) {
+                     BlockPos pivot, BlockPos size, int ports, int trail, int joined) {
         var origin = center.subtract(pivot.rotate(rotation));
         var bounds = BoundingBox.fromCorners(origin, origin.offset(size.rotate(rotation)));
         var kind = key.getPath().substring(("mega/" + site + "/").length());
         var room = new MegaRoom(site, role, kind, "", id, slot, center, door,
                 bounds, rotation.rotate(Direction.SOUTH), ports, trail);
-        index(new Tile(room, key, origin, rotation, new AtomicBoolean()));
+        index(new Tile(joined == 0 ? room : room.joined(joined), key, origin, rotation, new AtomicBoolean()));
     }
 
     /** Shuffle each real Jigsaw pool as a bag. Never immediately repeat a choice if an

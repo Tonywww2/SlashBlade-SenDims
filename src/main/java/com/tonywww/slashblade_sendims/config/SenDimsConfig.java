@@ -25,6 +25,13 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.DoubleValue RITUAL_SHADER_PACK_GLOW;
     public static final ForgeConfigSpec.IntValue RITUAL_MAX_DISTANCE;
     public static final ForgeConfigSpec.IntValue RITUAL_CANVAS_RESOLUTION;
+    public static final ForgeConfigSpec.BooleanValue SA_CINEMA;
+    public static final ForgeConfigSpec.BooleanValue SA_DOMAIN_SCREEN;
+    public static final ForgeConfigSpec.DoubleValue SA_CAMERA;
+    public static final ForgeConfigSpec.DoubleValue SA_ROLL;
+    public static final ForgeConfigSpec.DoubleValue SA_BLUR;
+    public static final ForgeConfigSpec.DoubleValue SA_INVERSION;
+    public static final ForgeConfigSpec.DoubleValue SA_IMPACT_VOLUME;
     public static final ForgeConfigSpec.BooleanValue ZENITH_ENABLED;
     public static final ForgeConfigSpec.BooleanValue ZENITH_SCREEN_EFFECTS;
     public static final ForgeConfigSpec.DoubleValue ZENITH_FLASH_INTENSITY;
@@ -163,10 +170,27 @@ public final class SenDimsConfig {
                 .defineInRange("canvasResolution", 1024, 512, 2048);
         builder.pop();
 
+        builder.push("slashArtDirection");
+        SA_CINEMA = builder.comment("Opt in to directed shots in rear third person only. Moving, aiming or attacking gives the camera back.")
+                .define("cinematicCamera", false);
+        SA_DOMAIN_SCREEN = builder.comment("Caster-only refraction and domain lighting. Other players still see the world geometry.")
+                .define("domainScreen", true);
+        SA_CAMERA = builder.comment("Cinematic dolly and lens movement. Set to zero for a fixed viewpoint.")
+                .defineInRange("cameraMotion", 1.0, 0.0, 1.0);
+        SA_ROLL = builder.comment("Roll of the cinematic camera.")
+                .defineInRange("cameraRoll", 1.0, 0.0, 1.0);
+        SA_BLUR = builder.comment("Peripheral blur on cuts, never applied to HUD.")
+                .defineInRange("edgeBlur", 0.72, 0.0, 1.0);
+        SA_INVERSION = builder.comment("Local negative silhouettes and fractured planes.")
+                .defineInRange("inversion", 0.8, 0.0, 1.0);
+        SA_IMPACT_VOLUME = builder.comment("Added blade Foley and domain impacts. Vanilla player sound volume also applies.")
+                .defineInRange("impactVolume", 0.90, 0.0, 1.0);
+        builder.pop();
+
         builder.push("zenithVisuals");
         ZENITH_ENABLED = builder.comment("Visuals for the True Judgement Cut Slash Art (world slashes and screen effects). Client visuals only; damage is unaffected.")
                 .define("enabled", true);
-        ZENITH_SCREEN_EFFECTS = builder.comment("Screen layer: cut lines, frozen frame and shattering. Shown to every player within 64 blocks of the cast.")
+        ZENITH_SCREEN_EFFECTS = builder.comment("Screen layer: cut lines, frozen frame and shattering. Only the caster sees the screen layer.")
                 .define("screenEffects", true);
         ZENITH_FLASH_INTENSITY = builder.comment("Strength of the white flashes. Lower it, or set 0, if bright flashes are uncomfortable.")
                 .defineInRange("flashIntensity", 1.0, 0.0, 1.0);

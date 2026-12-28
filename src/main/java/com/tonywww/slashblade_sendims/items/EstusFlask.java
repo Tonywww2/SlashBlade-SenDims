@@ -29,21 +29,40 @@ public class EstusFlask extends Item {
         ALL_ESTUS_FLASKS.add(this);
     }
 
+    /** Hotkey and tutorial share the same search. Never use a slot or a tier supplied by a client. */
+    @Nullable
+    public static EstusFlask bestCarriedBy(Player player) {
+        EstusFlask best = player.getOffhandItem().getItem() instanceof EstusFlask flask ? flask : null;
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.getItem() instanceof EstusFlask flask && (best == null || flask.CONST_AMOUNT > best.CONST_AMOUNT)) {
+                best = flask;
+            }
+        }
+        return best;
+    }
+
+    public static void useCarried(Player player) {
+        if (!player.isAlive() || player.isSpectator() || player.getHealth() >= player.getMaxHealth()) return;
+        EstusFlask flask = bestCarriedBy(player);
+        if (flask != null) flask.drink(player);
+    }
+
+    private boolean drink(Player player) {
+        if (!player.isAlive() || player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return false;
+        float missing = player.getMaxHealth() - player.getHealth();
+        if (missing <= 0) return false;
+        if (!player.level().isClientSide()) {
+            for (EstusFlask flask : ALL_ESTUS_FLASKS) player.getCooldowns().addCooldown(flask, CD);
+            player.heal(Math.min(missing, CONST_AMOUNT + missing * PERCENTAGE_AMOUNT));
+            player.level().playSound(null, player.blockPosition(), SoundEvents.HONEY_DRINK, player.getSoundSource(), 1.0f, 0.75f);
+        }
+        return true;
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-
-        if (level.isClientSide()) return super.use(level, player, hand);
-
-        float loseAmount = player.getMaxHealth() - player.getHealth();
-        float healAmount = Math.min(loseAmount, CONST_AMOUNT + (loseAmount * PERCENTAGE_AMOUNT));
-        player.heal(healAmount);
-        ALL_ESTUS_FLASKS.forEach((flask) -> {
-            player.getCooldowns().addCooldown(flask, CD);
-
-        });
-        player.playSound(SoundEvents.HONEY_DRINK, 1.0f, 0.75f);
-
-        return super.use(level, player, hand);
+        ItemStack stack = player.getItemInHand(hand);
+        return drink(player) ? InteractionResultHolder.sidedSuccess(stack, level.isClientSide()) : InteractionResultHolder.pass(stack);
     }
 
     @Override
@@ -51,6 +70,8 @@ public class EstusFlask extends Item {
         tooltips.add(Component.translatable("ui.slashblade_sendims.estus_flask.base").append(String.valueOf(CONST_AMOUNT)));
         tooltips.add(Component.translatable("ui.slashblade_sendims.estus_flask.percentage").append(String.valueOf((int) (PERCENTAGE_AMOUNT * 100f)) + '%'));
 
+        tooltips.add(Component.translatable("ui.slashblade_sendims.estus_flask.shortcut",
+                Component.keybind("key.slashblade_sendims.estus_flask"), CD / 20));
         super.appendHoverText(stack, level, tooltips, advanced);
     }
 }

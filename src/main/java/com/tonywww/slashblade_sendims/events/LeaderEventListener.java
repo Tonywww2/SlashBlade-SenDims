@@ -6,6 +6,7 @@ import com.tonywww.slashblade_sendims.leader.ExternalLeaderController;
 import com.tonywww.slashblade_sendims.leader.LeaderCombatHandler;
 import com.tonywww.slashblade_sendims.leader.LeaderManager;
 import com.tonywww.slashblade_sendims.leader.ManagedLeaderController;
+import com.tonywww.slashblade_sendims.worldgen.mega.MegaCombat;
 import com.tonywww.slashblade_sendims.SBSDValues;
 import com.tonywww.slashblade_sendims.registeries.SBSDAttributes;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
@@ -56,7 +57,12 @@ public class LeaderEventListener {
                 || !(event.getEntity() instanceof LivingEntity living)) {
             return;
         }
+        // Registration rebuilds the leader team and can refill health. A saved encounter
+        // keeps the remaining health of the very same guard across chunk unloads.
+        boolean resume = event.loadedFromDisk() && MegaCombat.marked(living);
+        float health = resume ? living.getHealth() : 0;
         LeaderManager.applyRegistration(living);
+        if (resume && living.getHealth() > health) living.setHealth(health);
     }
 
     @SubscribeEvent

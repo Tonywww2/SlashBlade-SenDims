@@ -50,15 +50,14 @@ public final class MegaEvents {
         if(room==null||room.role().equals("porch")||!MegaProtection.admitted(p,room))return;
         MegaRun run=MegaRun.of(level,room.id());
         if (room.district()) {
-            if (room.battle()) {
-                if (!MegaCombat.done(run,room.slot())) MegaCombat.visit(p,room,run);
-                if (p.tickCount%40==0) ExpanseFittings.pulse(p,room,run);
-            }
+            if (!room.role().equals("passage")) MegaCombat.visit(p,room,run);
+            if (room.battle() && p.tickCount%40==0) ExpanseFittings.pulse(p,room,run);
             return;
         }
         boolean gate=room.role().equals("gate")||room.role().equals("return");
         if(gate&&run.shortcut())openLoaded(level,room,run);
-        if(!run.cleared()||room.role().equals("arena")&&!room.finale())MegaCombat.visit(p,room,run);
+        // The finale unlocks the structure, not every untouched wing in it.
+        MegaCombat.visit(p,room,run);
         if(p.tickCount%40==0 && p.distanceToSqr(room.center().getX()+.5,room.center().getY()+1,room.center().getZ()+.5)<225) {
             boolean nursery=room.site().equals("wax")&&(room.role().equals("switch")||room.role().equals("alternate"));
             if(nursery&&nurseryAvailable(room,run) ||
@@ -151,6 +150,10 @@ public final class MegaEvents {
             return;
         }
         if(!MegaFittings.panel(role)||delta.getY()!=0||Math.abs(side)+Math.abs(depth)>2)return;
+        if (role.equals("fight")) {
+            if (MegaCombat.activate(p,room,run)) consume(event);
+            return;
+        }
         if(room.site().equals("wax")&&run.has("claimed"))return;
         if(run.cleared()&&(!room.finale()||run.has("claimed"))&&!role.equals("arena")&&!role.equals("sample")&&!role.equals("alternate"))return;
         int choice=side>0?1:0;

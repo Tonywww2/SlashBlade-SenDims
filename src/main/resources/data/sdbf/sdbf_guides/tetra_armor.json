@@ -74,7 +74,9 @@
           "tetra:material/0",
           "tetra:type/GuiSchematicList",
           "tetra:type/GuiModuleList"
-        ]
+        ],
+        "tetra:material/1",
+        "tetra:material/2"
       ],
       "requires": {
         "type": "all",

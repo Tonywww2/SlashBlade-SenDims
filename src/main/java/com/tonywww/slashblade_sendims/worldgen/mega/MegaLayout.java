@@ -217,7 +217,8 @@ final class MegaLayout {
             var b=connectors.get(a.pos().relative(JigsawBlock.getFrontFacing(a.state())));
             if(b==null||!JigsawBlock.canAttach(a,b))return List.of();
         }
-        return out;
+        // Only a validated pair of existing faces may become an internal doorway.
+        return MegaInterior.join(out,connectors);
     }
 
     private ResourceLocation choose(StructureTemplatePool pool,String group,Set<ResourceLocation> used,Set<String> families) {

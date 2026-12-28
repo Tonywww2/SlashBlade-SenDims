@@ -15,6 +15,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
@@ -63,14 +64,38 @@ public final class MegaCombatHooks {
             "final_samurai:slash", "confluence:little_hornet");
 
     public static void tick(Entity entity, Runnable original) {
-        if (entity.tickCount % 20 == 0 && entity instanceof Mob mob) {
+        if (entity instanceof Mob mob) {
             ServerLevel level = (ServerLevel) entity.level();
-            // Summoned hornets leave with their queen.
-            if (!mob.isAlive() || mark(mob).getBoolean("Child") && !enlisted(level, mob)) {
-                mob.discard();
-                return;
+            var data = mark(mob);
+            int stagger = mob.tickCount + mob.getId();
+            if (data.getBoolean("Child")) {
+                if (stagger % 20 == 0 && (!mob.isAlive() || !enlisted(level, mob))) {
+                    mob.discard();
+                    return;
+                }
+            } else if (mob.isAlive()) {
+                // ServerLevel increments tickCount outside this wrapper. A player entering
+                // range wakes the same UUID at its current health, including after reload.
+                // Never pause a named boss, a projectile, physics in flight or peaceful cleanup.
+                if (data.getBoolean("AtRest") && (!mob.onGround() || mob.hurtTime > 0 || mob.isOnFire()
+                        || mob.isInWaterOrBubble())) data.remove("AtRest");
+                if (mob.tickCount <= 1 || stagger % 10 == 0) {
+                    boolean rest = !data.getString("Unit").equals("Boss") && mob.onGround()
+                            && !mob.isOnFire() && !mob.isInWaterOrBubble() && mob.hurtTime == 0
+                            && level.getNearestPlayer(mob, 56.0) == null;
+                    if (rest && !data.getBoolean("AtRest")) {
+                        MegaRoom home = home(level, mob);
+                        rest = home != null && home.box().isInside(mob.blockPosition());
+                    }
+                    if (rest && !data.getBoolean("AtRest")) {
+                        mob.setTarget(null);
+                        mob.getNavigation().stop();
+                        data.putBoolean("AtRest", true);
+                    } else if (!rest) data.remove("AtRest");
+                }
+                if (data.getBoolean("AtRest") && level.getDifficulty() != Difficulty.PEACEFUL) return;
+                if (stagger % 20 == 0) patrol(level, mob);
             }
-            if (!mark(mob).getBoolean("Child")) patrol(level, mob);
         }
         Entity previous = CASTING.get();
         CASTING.set(entity);
@@ -94,22 +119,29 @@ public final class MegaCombatHooks {
             data.putInt("Air", data.getInt("Air") + 1);
             stuck |= data.getInt("Air") >= 4;
         } else mark(mob).remove("Air");
-        if (room.battle() && !inside) {
+        if (!inside) {
             // Re-enter at a real post only while a player is inside the home room.
             // Adjacent objectives cannot be dragged into the same corridor indefinitely.
             stuck = true;
             mob.setTarget(null);
         }
-        if (!stuck && mob.getTarget() != null) return;
+        if (!stuck && mob.getTarget() != null) {
+            if (room.box().isInside(mob.getTarget().blockPosition())) return;
+            // Do not follow a fleeing player into the next department.
+            mob.setTarget(null);
+            mob.getNavigation().stop();
+        }
         for (ServerPlayer player : level.players()) {
             if (player.isCreative() || !participant(player, room) || stuck && !MegaBoss.place(level, room, mob,
-                    mark(mob).getString("Unit"), player, room.role().equals("arena"))) continue;
+                    mark(mob).getString("Unit"), player, room.role().equals("arena")
+                            && mark(mob).getString("Unit").equals("Boss"))) continue;
             if (stuck) mob.getNavigation().stop();
             mob.setTarget(player);
             return;
         }
         BlockPos center = room.center();
-        if (!inside) mob.getNavigation().moveTo(center.getX() + .5, center.getY() + 1, center.getZ() + .5, 1);
+        if (!inside && level.isPositionEntityTicking(center))
+            mob.getNavigation().moveTo(center.getX() + .5, center.getY() + 1, center.getZ() + .5, 1);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

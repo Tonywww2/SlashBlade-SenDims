@@ -39,7 +39,9 @@ public final class JeiGuideAdapter implements IModPlugin {
     private static boolean listUnavailable;
     private static Field tabArea;
     private static Field tabs;
-    private static Field logic;
+    private static Field logic, lookupState;
+    private static Method selectedCategory;
+    private static Object categoryQuery, firstCategory;
     private static boolean categoryUnavailable;
     private static boolean tabAreaUnavailable;
     private static final String TRANSFER = "jei:transfer/";
@@ -63,12 +65,23 @@ public final class JeiGuideAdapter implements IModPlugin {
     public void onRuntimeUnavailable() {
         runtime = null;
         lookupVersion = -1;
+        categoryQuery = firstCategory = null;
+    }
+
+    static void enterStep() {
+        categoryQuery = firstCategory = null;
+        var step = GuideRuntime.step();
+        // Prime the baseline before the first tick, while the previous check mark is still visible.
+        if (step != null && step.anchor("jei:categories") != null) categoryChanged();
     }
 
     static void remember(InputConstants.Key key) {
         if (runtime == null || recipeScreen()) return;
+        lookupVersion = -1;
         var overlay = runtime.getIngredientListOverlay();
-        if (!overlay.isListDisplayed() || overlay.hasKeyboardFocus() || overlay.getIngredientUnderMouse().isEmpty()) return;
+        // JEI lets a click open a result before it releases search focus on mouse-up.
+        if (key.getType() != InputConstants.Type.MOUSE && overlay.hasKeyboardFocus()) return;
+        if (!overlay.isListDisplayed() || overlay.getIngredientUnderMouse().isEmpty()) return;
         if (mapping("recipes").isActiveAndMatches(key)) lookup = "recipes";
         else if (mapping("uses").isActiveAndMatches(key)) lookup = "uses";
         else return;
@@ -95,25 +108,7 @@ public final class JeiGuideAdapter implements IModPlugin {
                 }
                 yield () -> recipeScreen() && lookupVersion == GuideRuntime.version() && lookup.equals(kind);
             }
-            case "jei_category_changed" -> new GuideConditions.Condition() {
-                private int version = -1;
-                private Object first;
-
-                @Override
-                public boolean test() {
-                    if (!recipeScreen()) return false;
-                    if (version != GuideRuntime.version()) {
-                        version = GuideRuntime.version();
-                        first = null;
-                    }
-                    Object now = category();
-                    if (first == null) {
-                        first = now;
-                        return false;
-                    }
-                    return now != null && !first.equals(now);
-                }
-            };
+            case "jei_category_changed" -> JeiGuideAdapter::categoryChanged;
             default -> throw new IllegalArgumentException("unknown guide condition " + type);
         };
     }
@@ -249,17 +244,37 @@ public final class JeiGuideAdapter implements IModPlugin {
         return runtime != null && Minecraft.getInstance().screen == runtime.getRecipesGui();
     }
 
-    private static Object category() {
-        if (categoryUnavailable) return null;
+    private static boolean categoryChanged() {
+        if (categoryUnavailable) return false;
         try {
+            if (!recipeScreen()) {
+                categoryQuery = firstCategory = null;
+                return false;
+            }
             Object screen = runtime.getRecipesGui();
             if (logic == null) logic = field(screen.getClass(), "logic");
             Object view = logic.get(screen);
-            return view.getClass().getMethod("getSelectedRecipeCategory").invoke(view);
+            if (selectedCategory == null) {
+                selectedCategory = view.getClass().getMethod("getSelectedRecipeCategory");
+                try {
+                    lookupState = field(view.getClass(), "state");
+                } catch (NoSuchFieldException ignored) {
+                    // Older layouts can still compare categories while the same screen stays open.
+                }
+            }
+            // JEI reuses RecipesGui across searches. Only a change within this lookup is a tab switch.
+            Object query = lookupState == null ? view : lookupState.get(view);
+            Object now = selectedCategory.invoke(view);
+            if (categoryQuery != query || firstCategory == null) {
+                categoryQuery = query;
+                firstCategory = now;
+                return false;
+            }
+            return now != null && !firstCategory.equals(now);
         } catch (ReflectiveOperationException | RuntimeException e) {
             categoryUnavailable = true;
             SenDims.LOGGER.warn("[sdbf guide] JEI category detection unavailable", e);
-            return null;
+            return false;
         }
     }
 

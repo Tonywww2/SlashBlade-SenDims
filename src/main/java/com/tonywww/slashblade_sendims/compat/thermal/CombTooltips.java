@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.compat.thermal;
 
+import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -17,10 +18,15 @@ public final class CombTooltips {
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
-        if (SIEVE.equals(id) || MACHINE.equals(id)) {
+        if (MACHINE.equals(id)) {
+            event.getToolTip().add(Component.translatable("tooltip.slashblade_sendims.comb_processing",
+                    SBSDItems.HEATED_COMB_AUGMENT.get().getDescription()).withStyle(ChatFormatting.GOLD));
+        } else if (event.getItemStack().is(SBSDItems.HEATED_COMB_AUGMENT.get())) {
+            event.getToolTip().add(Component.translatable("tooltip.slashblade_sendims.heated_comb_augment",
+                    Component.translatable("block.thermal.machine_centrifuge")).withStyle(ChatFormatting.GOLD));
+        } else if (SIEVE.equals(id)) {
             event.getToolTip().add(Component.translatable("tooltip.slashblade_sendims.comb_sieve",
-                    Component.translatable("block.thermal.machine_centrifuge"),
-                    Component.translatable("item.thermal.machine_output_augment")).withStyle(ChatFormatting.GOLD));
+                    SBSDItems.HEATED_COMB_AUGMENT.get().getDescription()).withStyle(ChatFormatting.GRAY));
         }
     }
 }

@@ -9,9 +9,6 @@ import com.tonywww.slashblade_sendims.se.NamelessSeries;
 import mods.flammpfeil.slashblade.util.TargetSelector;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -77,10 +74,6 @@ public final class UnlimitedVoid {
             UnlimitedVoidPacket.send(level, id, origin, yaw, age, user.getUUID());
         }
 
-        void sound(SoundEvent sound, float volume, float pitch) {
-            level.playSound(null, origin.x, origin.y, origin.z, sound, SoundSource.PLAYERS, volume, pitch);
-        }
-
         List<LivingEntity> targets() {
             var area = TargetSelector.getAreaAttackPredicate(0.0D);
             return level.getEntitiesOfClass(LivingEntity.class, bounds, target ->
@@ -101,15 +94,11 @@ public final class UnlimitedVoid {
                 target.addEffect(new MobEffectInstance(stasis, REFRESH + 1, partial ? 0 : 1, false, false, true), user);
                 if (!partial && target.hasEffect(stasis)) target.setDeltaMovement(Vec3.ZERO);
             }
-            if (age % 20 == 0) visual(age);
-            if (age == 0) sound(SoundEvents.BEACON_ACTIVATE, 1.0F, 0.55F);
-            if (imprint) sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.72F, 0.65F + (age / INTERVAL) * 0.16F);
+            if (imprint) visual(age); // One authoritative cue per imprint, including the first.
         }
 
         void collapse() {
             visual(DURATION);
-            sound(SoundEvents.WARDEN_SONIC_BOOM, 0.8F, 1.35F);
-            sound(SoundEvents.AMETHYST_BLOCK_BREAK, 1.0F, 0.75F);
             for (LivingEntity target : targets()) {
                 int count = layers.getOrDefault(target.getUUID(), 0);
                 if (count == 0) continue;

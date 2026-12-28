@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -23,7 +24,7 @@ public final class MegaClearance {
     private static final Rotation[] ROTATIONS=Rotation.values();
     private MegaClearance(){}
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void finished(ChunkEvent.Load event) {
         if(!event.isNewChunk()||!(event.getChunk() instanceof LevelChunk chunk)
                 ||!(chunk.getLevel() instanceof ServerLevel level))return;
@@ -55,7 +56,7 @@ public final class MegaClearance {
                 var key=ResourceLocation.fromNamespaceAndPath("sdbf","mega/"+room.site()+"/"+room.kind());
                 var template=level.getStructureManager().get(key).orElse(null);
                 if(template==null)continue;
-                parts=MegaBlocks.of(template);
+                parts=MegaInterior.adapt(room,MegaBlocks.of(template));
             }
             var b=room.box();
             int turn=room.facing().get2DDataValue();
@@ -113,7 +114,12 @@ public final class MegaClearance {
     private static boolean inDoorway(MegaRoom room, MegaBlocks parts, int mask, int u, int v, int y) {
         if (!room.district()) return false;
         int x = u - parts.width / 2, z = v - parts.depth / 2;
-        if (room.role().equals("passage")) return Math.abs(x) <= 2;
+        if (room.role().equals("passage")) return Math.abs(x) <= (room.sharedBay() ? 7 : 2);
+        if (room.union() != 0) {
+            int faces = MegaBlocks.localMask(room.union(), ROTATIONS[room.facing().get2DDataValue()]);
+            if (Math.abs(x) <= 7 && Math.abs(z) >= 16 && (faces & (z < 0 ? 1 : 4)) != 0
+                    || Math.abs(z) <= 7 && Math.abs(x) >= 16 && (faces & (x < 0 ? 8 : 2)) != 0) return true;
+        }
         int h = y - (room.center().getY() - room.box().minY());
         if (h < 1 || h > 5) return false;
         return Math.abs(x) <= 2 && Math.abs(z) >= 19 && (mask & (z < 0 ? 1 : 4)) != 0
@@ -135,13 +141,15 @@ public final class MegaClearance {
                     || id.getNamespace().equals("confluence") && id.getPath().equals("moonglow");
         }
         if (!site.equals("wax")) return false;
-        if(s.is(Blocks.CAVE_AIR)||s.is(Blocks.HONEYCOMB_BLOCK)||s.is(Blocks.HONEY_BLOCK))return true;
-        if(s.isAir())return false;
+        // Bumblezone tunnels cut with both normal air and cave air. A missing
+        // deck is restored only in the new chunk, inside an authored column.
+        if(s.isAir()||s.is(Blocks.HONEYCOMB_BLOCK)||s.is(Blocks.HONEY_BLOCK))return true;
         ResourceLocation id=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         if(id.getNamespace().equals("productivebees"))return id.getPath().equals("configurable_comb");
         return id.getNamespace().equals("the_bumblezone")&&switch(id.getPath()){
             case "porous_honeycomb_block","filled_porous_honeycomb_block","glistering_honey_crystal",
-                    "carvable_wax","pile_of_pollen","honeycomb_brood_block","sticky_honey_residue"->true;
+                    "sugar_infused_cobblestone","sugar_infused_stone","carvable_wax","pile_of_pollen",
+                    "honeycomb_brood_block","sticky_honey_residue"->true;
             default->false;
         };
     }

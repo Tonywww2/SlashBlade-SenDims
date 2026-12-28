@@ -8,11 +8,11 @@
     "items": [],
     "zh": [
       "任务书缩放与导航",
-      "用 [任务书] 或背包「任务」按钮打开章节地图，按住 [Ctrl] 滚动 [滚轮] 缩放，点开任务可看前后置。"
+      "用 [任务书] 或背包「任务」按钮打开章节地图。按住 [Ctrl] 滚动 [滚轮]，或按 [-] 和 [=] 缩放。点开任务可查看前后置。"
     ],
     "en": [
       "Quest Book Navigation",
-      "Open chapter maps with the [Quest Book] or \"Quests\" button, hold [Ctrl] and [Scroll] to zoom, and click quests to view links."
+      "Open chapter maps with the [Quest Book] or \"Quests\" button, zoom with [Ctrl] + [Scroll] or [-] and [=], and click quests to view links."
     ],
     "group": 0,
     "order": 0,
@@ -1691,11 +1691,11 @@
     ],
     "zh": [
       "使用与升级原素瓶",
-      "拿 [原素瓶] 受伤按 [右键] 饮用；+0 级由 [花园火石] 烧制，基础回 10 点生命，各级共享冷却。"
+      "受伤时用快捷键（默认 H）饮用最高级 [原素瓶]，或手持按 [右键]。烧制 [花园火石] 可得 +0 级原素瓶，各级共享冷却。"
     ],
     "en": [
       "Using and Upgrading Estus Flask",
-      "Hold an [Estus Flask] (+0 smelted from [Garden Lighter]) and [Right-Click] to heal; all flask tiers share a cooldown."
+      "Press the flask key (default H) to use your best [Estus Flask], or [Right-Click] while holding one. Smelt a [Garden Lighter] for +0. All tiers share a cooldown."
     ],
     "group": 2,
     "order": 76,

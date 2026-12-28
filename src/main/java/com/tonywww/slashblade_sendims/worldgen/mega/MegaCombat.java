@@ -13,13 +13,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraftforge.common.util.FakePlayer;
 
+import java.util.HashMap;
 import java.util.UUID;
 
-/**
- * A combat point is a single-use spawner. The first valid contact places every guard at once and spends it for good.
- * The guards may then leave the room, and they stay when the players do. Only their UUIDs are kept here,
- * to settle the objective once the last of them is gone.
- */
+/** Shared per-room progress. Only a rostered root entity can pay or advance a fight. */
 public final class MegaCombat {
     static final String MARK = "sdbf.mega_guard";
     private static final String ROOMS = "Combat";
@@ -32,7 +29,12 @@ public final class MegaCombat {
     }
 
     private static boolean relevant(MegaRoom room) {
-        return room.airside() || room.battle() || room.role().equals("fight") || room.role().equals("core") || room.role().equals("arena");
+        if (room.airside() || room.battle()) return true;
+        return switch (room.role()) {
+            case "hub", "hall", "cache", "entry", "gate", "side", "stair", "switch", "alternate",
+                    "sample", "fight", "core", "arena" -> true;
+            default -> false; // scenery, public approaches, doors and transit spans
+        };
     }
 
     private static CompoundTag state(MegaRun run, int slot) {
@@ -40,9 +42,7 @@ public final class MegaCombat {
     }
 
     static boolean spent(MegaRun run, int slot) {
-        CompoundTag state = state(run, slot);
-        // Older saves queued unfinished waves and withdrew their guards. Those points are armed again.
-        return !state.isEmpty() && !state.contains("Queue");
+        return !state(run, slot).isEmpty();
     }
 
     static boolean fighting(MegaRun run, int slot) {
@@ -54,27 +54,33 @@ public final class MegaCombat {
     }
 
     public static void visit(ServerPlayer player, MegaRoom room, MegaRun run) {
-        if (!relevant(room) || !participant(player, room)) return;
+        if (!relevant(room) || done(run, room.slot()) || !participant(player, room)) return;
         if (spent(run, room.slot())) {
-            settle(player.serverLevel(), room, run, player);
+            advance(player, room, run);
             return;
         }
-        if (player.serverLevel().getDifficulty() == Difficulty.PEACEFUL
-                || room.battle() && !ExpanseCombat.ready(player, room, run)) return;
-        // A doorway or an observation balcony is not the arena floor.
-        if (room.role().equals("arena")
-                && (player.getY() > room.center().getY() + 8 || !room.center().closerThan(player.blockPosition(), 19))) return;
+        if (player.serverLevel().getDifficulty() == Difficulty.PEACEFUL || !ready(player, room, run)) return;
         spend(player, room, run);
+    }
+
+    private static boolean ready(ServerPlayer player, MegaRoom room, MegaRun run) {
+        if (room.airside()) return true; // Airfield also checks floor, deck, objective and sight line.
+        int y = player.blockPosition().getY() - room.center().getY();
+        if (y < 0 || y > (room.role().equals("stair") ? 24 : room.district() ? 13 : 10)) return false;
+        ServerLevel level = player.serverLevel();
+        if (!level.isPositionEntityTicking(room.center())) return false;
+        if (room.district() && !ExpanseTerrain.inside(level, room, player.blockPosition(), false)) return false;
+        return !room.battle() || ExpanseCombat.ready(level, room, run);
     }
 
     public static boolean activate(ServerPlayer player, MegaRoom room, MegaRun run) {
         if (!relevant(room) || !participant(player, room) || done(run, room.slot())) return false;
-        if (room.battle() && !spent(run, room.slot()) && !ExpanseCombat.ready(player, room, run)) return false;
-        if (spent(run, room.slot())) muster(player, room, run);
-        else if (player.serverLevel().getDifficulty() == Difficulty.PEACEFUL) {
-            attach(run, room, new CompoundTag());
-            settle(player.serverLevel(), room, run, player);
-        } else spend(player, room, run);
+        if (spent(run, room.slot())) {
+            muster(player, room, run);
+            return true;
+        }
+        if (!ready(player, room, run)) return false;
+        spend(player, room, run);
         return true;
     }
 
@@ -88,43 +94,82 @@ public final class MegaCombat {
         return false;
     }
 
-    private static void attach(MegaRun run, MegaRoom room, CompoundTag live) {
-        CompoundTag state = new CompoundTag(), rooms = run.data().getCompound(ROOMS);
-        state.put("Live", live);
-        state.putBoolean("Major", !room.role().equals("fight") && !room.airside() && !room.battle());
-        rooms.put(Integer.toString(room.slot()), state);
+    private static void spend(ServerPlayer player, MegaRoom room, MegaRun run) {
+        CompoundTag point = new CompoundTag(), rooms = run.data().getCompound(ROOMS);
+        point.put("Live", new CompoundTag());
+        if (room.role().equals("core") || room.role().equals("arena")) point.putBoolean("Major", true);
+        if (player.serverLevel().getDifficulty() != Difficulty.PEACEFUL)
+            MegaDeployment.draw(player, room, run, point);
+        // Joining entities are checked against the roster during addFreshEntity.
+        rooms.put(Integer.toString(room.slot()), point);
         run.data().put(ROOMS, rooms);
         run.dirty();
+        advance(player, room, run);
     }
 
-    private static void spend(ServerPlayer player, MegaRoom room, MegaRun run) {
-        ServerLevel level = player.serverLevel();
-        boolean party = level.players().stream().anyMatch(p -> p != player && participant(p, room));
-        var squad = MegaCombatWaves.plan(level, room, run, party);
-        CompoundTag live = new CompoundTag();
-        // The join hook only admits guards that are already on the roster.
-        attach(run, room, live);
-        for (var guard : squad.entrySet()) {
-            if (MegaBoss.spawn(player, room, run, live, guard.getKey(), guard.getValue()) || !live.isEmpty()) continue;
-            // An empty optional boss registry must not permanently seal a district.
-            if (room.battle() && MegaCombatWaves.APOTH.equals(guard.getValue()) &&
-                    MegaBoss.spawn(player,room,run,live,"Leader","confluence:undead_miner")) continue;
-            // The boss or Leader comes first. Without footing for it the point stays armed.
-            run.data().getCompound(ROOMS).remove(Integer.toString(room.slot()));
-            return;
+    private static void advance(ServerPlayer player, MegaRoom room, MegaRun run) {
+        CompoundTag point = state(run, room.slot());
+        CompoundTag live = point.getCompound("Live");
+        if (!live.isEmpty()) reconcile(player.serverLevel(), room, run, live);
+        MegaDeployment.feed(player, room, run, point);
+        if (!MegaDeployment.pending(point) && point.getCompound("Live").isEmpty())
+            settle(player.serverLevel(), room, run, player);
+    }
+
+    static final class Watch {
+        long next;
+        HashMap<String,Long> missing;
+    }
+
+    // An entity may be temporarily absent while its chunk is being promoted. Only
+    // recover after five continuous seconds with a player here and every assigned
+    // chunk entity-ticking. No tickets, entity scans or credit for a vanished guard.
+    private static void reconcile(ServerLevel level, MegaRoom room, MegaRun run, CompoundTag live) {
+        if (run.checks == null) run.checks = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+        Watch watch = run.checks.get(room.slot());
+        long now = level.getGameTime();
+        if (watch == null) {
+            watch = new Watch();
+            run.checks.put(room.slot(), watch);
+        }
+        if (now < watch.next) return;
+        if (now > watch.next + 8) watch.missing = null;
+        watch.next = now + 20;
+        var b = room.box();
+        for (int cx = b.minX() >> 4; cx <= (b.maxX() >> 4); cx++) {
+            for (int cz = b.minZ() >> 4; cz <= (b.maxZ() >> 4); cz++) {
+                if (!level.isPositionEntityTicking(new BlockPos(cx << 4, b.minY(), cz << 4))) {
+                    watch.missing = null;
+                    return;
+                }
+            }
+        }
+        var entries = live.getAllKeys().iterator();
+        while (entries.hasNext()) {
+            String unit = entries.next();
+            if (level.getEntity(live.getUUID(unit)) != null) {
+                if (watch.missing != null) watch.missing.remove(unit);
+                continue;
+            }
+            if (watch.missing == null) watch.missing = new HashMap<>();
+            Long since = watch.missing.putIfAbsent(unit, now);
+            if (since != null && now - since >= 100) {
+                entries.remove();
+                watch.missing.remove(unit);
+                run.dirty();
+            }
         }
     }
 
-    /** Light up the survivors. One that no longer exists around here is written off, so a lost guard cannot block a run. */
+    /** The floor panel highlights the survivors, without bypassing the same grace period. */
     private static void muster(ServerPlayer player, MegaRoom room, MegaRun run) {
         ServerLevel level = player.serverLevel();
         CompoundTag live = state(run, room.slot()).getCompound("Live");
-        if (live.getAllKeys().removeIf(unit -> level.getEntity(live.getUUID(unit)) == null)) run.dirty();
         for (String unit : live.getAllKeys()) {
             if (level.getEntity(live.getUUID(unit)) instanceof Mob mob)
                 mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
         }
-        settle(level, room, run, player);
+        advance(player, room, run);
     }
 
     public static boolean marked(Entity entity) {
@@ -187,6 +232,8 @@ public final class MegaCombat {
         MegaRun run = MegaRun.of(level, tag.getLong("Id"));
         run.dirty();
         if (winner == null) return;
+        int tier = MegaCombatWaves.tier(tag.getString("Unit"));
+        if (tier != 0) MegaGuardLoot.award(level, guard, winner, tier);
         MegaEvents.enroll(winner, run);
         MegaRoom room = home(level, guard);
         if (room != null) settle(level, room, run, winner);
@@ -195,11 +242,16 @@ public final class MegaCombat {
     /** Closes a spent point once nobody is left on its roster. Runs for a player only, never from a removal callback. */
     private static void settle(ServerLevel level, MegaRoom room, MegaRun run, ServerPlayer winner) {
         CompoundTag state = state(run, room.slot());
-        if (state.getBoolean("Done") || !state.getCompound("Live").isEmpty()) return;
+        if (state.getBoolean("Done") || MegaDeployment.pending(state) || !state.getCompound("Live").isEmpty()) return;
+        if (run.checks != null) {
+            run.checks.remove(room.slot());
+            if (run.checks.isEmpty()) run.checks = null;
+        }
         if (room.battle() && ExpanseCombat.rally(level, room, run)) return;
         state.remove("Live");
         state.putBoolean("Done", true);
         run.dirty();
+        if (!MegaCombatWaves.battle(room, run)) return;
         BlockPos center = room.center();
         level.sendParticles(ParticleTypes.END_ROD, center.getX() + .5, center.getY() + 1.5,
                 center.getZ() + .5, 20, .9, .4, .9, .04);

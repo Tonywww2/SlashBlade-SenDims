@@ -97,7 +97,9 @@ final class TetraGuideAdapter {
         if (anchor.startsWith("material/")) {
             int index = parseInt(anchor.substring(9));
             List<Slot> slots = wb.getMenu().slots;
-            if (index < 0 || index + 1 >= slots.size()) return false;
+            UpgradeSchematic schematic = wb.getMenu().getTileEntity().getCurrentSchematic();
+            if (index < 0 || schematic == null || index >= schematic.getNumMaterialSlots()
+                    || index + 1 >= slots.size()) return false;
             Slot slot = slots.get(index + 1);
             if (!slot.isActive()) return false;
             out.set(left + slot.x, top + slot.y, 16, 16);
@@ -264,19 +266,29 @@ final class TetraGuideAdapter {
         }
     }
 
-    private record CraftAttempt(int version, Screen screen, ItemStack target, ItemStack material, long started) {}
+    private record CraftAttempt(int version, Screen screen, ItemStack target, ItemStack[] materials, long started) {}
+    private static int craftedVersion = -1;
 
     static void cancelCraftAttempt() {
+        attempt = null;
+        craftedVersion = -1;
+    }
+
+    // Tetra can finish on the client before the next tick. Check before another click takes the result.
+    static void beforeInput() {
+        if (attempt != null) crafted();
         attempt = null;
     }
 
     static void craftClicked(Screen screen, double x, double y) {
         GuideRect button = new GuideRect();
-        if (materialsReady() && resolve(screen, "craft", button)
-                && x >= button.x && y >= button.y && x < button.x + button.w && y < button.y + button.h) {
-            attempt = new CraftAttempt(GuideRuntime.version(), screen, GuideConditions.slotStack(0).copy(),
-                    GuideConditions.slotStack(1).copy(), Util.getMillis());
-        }
+        if (!resolve(screen, "craft", button)
+                || x < button.x || y < button.y || x >= button.x + button.w || y >= button.y + button.h) return;
+        ItemStack[] materials = readyMaterials();
+        ItemStack target = GuideConditions.slotStack(0);
+        if (materials == null || target == null || target.isEmpty()) return;
+        for (int i = 0; i < materials.length; i++) materials[i] = materials[i].copy();
+        attempt = new CraftAttempt(GuideRuntime.version(), screen, target.copy(), materials, Util.getMillis());
     }
 
     private static boolean craftingPending() {
@@ -288,24 +300,64 @@ final class TetraGuideAdapter {
     }
 
     private static boolean crafted() {
+        if (craftedVersion == GuideRuntime.version()) return true;
         if (!craftingPending()) return false;
         ItemStack target = GuideConditions.slotStack(0);
-        ItemStack material = GuideConditions.slotStack(1);
-        return target != null && target.getItem() instanceof IModularItem && !ItemStack.matches(attempt.target(), target)
-                && material != null && (material.isEmpty() || (ItemStack.isSameItemSameTags(material, attempt.material())
-                && material.getCount() < attempt.material().getCount()));
+        if (target == null || !(target.getItem() instanceof IModularItem) || ItemStack.matches(attempt.target(), target)) return false;
+        for (int i = 0; i < attempt.materials().length; i++) {
+            ItemStack before = attempt.materials()[i];
+            ItemStack now = GuideConditions.slotStack(i + 1);
+            if (now == null || !now.isEmpty() && (!ItemStack.isSameItemSameTags(now, before)
+                    || now.getCount() >= before.getCount())) return false;
+        }
+        craftedVersion = GuideRuntime.version();
+        attempt = null;
+        return true;
     }
 
-    private static boolean materialsReady() {
-        Screen screen = Minecraft.getInstance().screen;
-        if (!(screen instanceof WorkbenchScreen) || !(get(CURRENT_SCHEMATIC, screen) instanceof UpgradeSchematic schematic)
-                || !(get(SELECTED_SLOT, screen) instanceof String slot)) return false;
-        ItemStack target = GuideConditions.slotStack(0);
-        ItemStack material = GuideConditions.slotStack(1);
-        return target != null && !target.isEmpty() && material != null && !material.isEmpty()
-                && schematic.getNumMaterialSlots() == 1
-                && schematic.isMaterialsValid(target, slot, new ItemStack[]{material})
-                && material.getCount() >= schematic.getRequiredQuantity(target, 0, material);
+    /** Workbench slot 0 holds the input. Slots 1–3 correspond to schematic indices 0–2. */
+    private static ItemStack[] readyMaterials() {
+        if (!(Minecraft.getInstance().screen instanceof WorkbenchScreen wb)) return null;
+        var tile = wb.getMenu().getTileEntity();
+        UpgradeSchematic schematic = tile.getCurrentSchematic();
+        String slot = tile.getCurrentSlot();
+        if (schematic == null || slot == null) return null;
+        int count = schematic.getNumMaterialSlots();
+        if (count < 1 || count > 3) return null;
+        ItemStack[] materials = new ItemStack[count];
+        for (int i = 0; i < count; i++) {
+            ItemStack stack = GuideConditions.slotStack(i + 1);
+            if (stack == null || stack.isEmpty()) return null;
+            materials[i] = stack;
+        }
+        if (!matchesLesson(slot, materials[0])) return null;
+        // Vanilla equipment can be represented by a modular substitute in Tetra's preview.
+        ItemStack target = tile.getTargetItemStack();
+        if (target.isEmpty() || !schematic.isMaterialsValid(target, slot, materials)) return null;
+        for (int i = 0; i < count; i++) {
+            if (materials[i].getCount() < schematic.getRequiredQuantity(target, i, materials[i])) return null;
+        }
+        return materials;
+    }
+
+    private static boolean matchesLesson(String slot, ItemStack material) {
+        GuideDefinition guide = GuideRuntime.guide();
+        if (guide == null) return false;
+        return switch (guide.id.toString()) {
+            case "sdbf:blade_soul" -> slot.equals("slashblade/soul");
+            case "sdbf:pneumatic_armor" -> {
+                String part = switch (slot) {
+                    case "head/extra" -> "helmet";
+                    case "chest/extra" -> "chestplate";
+                    case "legs/extra" -> "leggings";
+                    case "feet/extra" -> "boots";
+                    default -> null;
+                };
+                yield part != null && ("pneumaticcraft:pneumatic_" + part)
+                        .equals(String.valueOf(ForgeRegistries.ITEMS.getKey(material.getItem())));
+            }
+            default -> true;
+        };
     }
 
     // ---------------------------------------------------------------- 条件
@@ -313,7 +365,7 @@ final class TetraGuideAdapter {
     static GuideConditions.Condition condition(String type, JsonObject o) {
         switch (type) {
             case "tetra_material_ready":
-                return TetraGuideAdapter::materialsReady;
+                return () -> readyMaterials() != null;
             case "tetra_craft_pending":
                 return TetraGuideAdapter::craftingPending;
             case "tetra_crafted":

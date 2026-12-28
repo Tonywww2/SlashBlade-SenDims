@@ -8,8 +8,8 @@
     {
       "id": "hold",
       "text": {
-        "zh_cn": "主手拿起 [原素瓶]。+0 级可由 [花园火石] 烧制获得，基础治疗量为 10 点。",
-        "en_us": "Hold an [Estus Flask] in your main hand. Smelt a [Garden Lighter] for a +0 flask, which heals up to 10 health."
+        "zh_cn": "把 [原素瓶] 放在背包或副手。烧制 [花园火石] 可获得 +0 级原素瓶，基础回复 10 点生命。",
+        "en_us": "Keep an [Estus Flask] in your inventory or offhand. Smelt a [Garden Lighter] for a +0 flask that heals up to 10 health."
       },
       "done": {
         "type": "custom",
@@ -19,8 +19,8 @@
     {
       "id": "drink",
       "text": {
-        "zh_cn": "生命值不满时按 [{bind:key.use}] 饮用；+0 级冷却 21 秒，且各级原素瓶共享冷却。",
-        "en_us": "Press [{bind:key.use}] when injured to drink. A +0 flask has a 21-second cooldown, shared across all tiers."
+        "zh_cn": "受伤时按 [{bind:key.slashblade_sendims.estus_flask}] 使用最高级原素瓶，也可手持按 [{bind:key.use}]。+0 级冷却 16 秒，所有等级共享冷却。",
+        "en_us": "When hurt, press [{bind:key.slashblade_sendims.estus_flask}] for your best flask or [{bind:key.use}] while holding one. All tiers share a cooldown, starting at 16 seconds for +0."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",

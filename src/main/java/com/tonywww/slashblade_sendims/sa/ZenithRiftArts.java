@@ -54,7 +54,7 @@ import java.util.UUID;
  * 天顶·裂空的 SA「真·次元斩」（设计见整合包 docs/development/最终天顶剑设计-2026-11-14.md）。
  * <p>
  * 时间线（tick）：0 起势，8–40 乱斩（每 2 tick 一次，共 16 次），40 定格，56 收刀，60 碎裂并结算终结伤害，80 解除定身与凝滞。
- * 画面全在客户端按时间表播放（{@link ZenithRiftPacket}），服务端只负责判定、伤害和音效。
+ * 服务端在实际斩击和收刀时发送节拍（{@link ZenithRiftPacket}），客户端只在相邻节拍之间推演。
  * 施放期间施放者无敌、定身（空中释放时悬停）；目标进入「次元凝滞」：首领和玩家减速 80%，其他目标完全定住。
  * 一旦放出就会放完：打开背包等界面、切换手持物品都不会打断，只有施放者死亡、离开维度或下线时提前结束。
  */
@@ -84,6 +84,10 @@ public final class ZenithRiftArts {
 
     private static final Map<UUID, Cast> CASTS = new HashMap<>();
     private static long nextId;
+    private static final ZenithRiftPacket.Stage[] GROUPS = {
+            ZenithRiftPacket.Stage.SLASH_1, ZenithRiftPacket.Stage.SLASH_2,
+            ZenithRiftPacket.Stage.SLASH_3, ZenithRiftPacket.Stage.SLASH_4
+    };
 
     private static final class Cast {
         final LivingEntity user;
@@ -91,18 +95,37 @@ public final class ZenithRiftArts {
         final ItemStack blade;
         final long started;
         final long id;
+        final float yaw;
         final long seed;
         final Vec3 origin;
+        final Vec3 focusOffset;
         final Map<UUID, Double> baseDamage = new HashMap<>();
 
-        Cast(LivingEntity user, ServerLevel level) {
+        Cast(LivingEntity user, ServerLevel level, ISlashBladeState state) {
             this.user = user;
             this.level = level;
             this.blade = user.getMainHandItem();
             this.started = level.getGameTime();
             this.id = ++nextId;
+            this.yaw = user.getYRot();
             this.seed = level.getRandom().nextLong();
             this.origin = user.position();
+            this.focusOffset = focus(state);
+        }
+
+        /** Lock-on is a composition hint only. The damage volume always stays on the caster. */
+        private Vec3 focus(ISlashBladeState state) {
+            Entity locked = state.getTargetEntity(level);
+            if (locked instanceof LivingEntity target && target != user && target.isAlive()
+                    && (!(user instanceof Player player) || !target.isInvisibleTo(player))) {
+                Vec3 center = target.getBoundingBox().getCenter();
+                Vec3 offset = center.subtract(origin);
+                Vec3 sight = center.subtract(user.getEyePosition());
+                if (offset.horizontalDistanceSqr() <= RADIUS * RADIUS && Math.abs(offset.y) <= HALF_HEIGHT
+                        && sight.lengthSqr() > 1 && sight.normalize().dot(user.getLookAngle()) > .62
+                        && user.hasLineOfSight(target)) return offset;
+            }
+            return Vec3.directionFromRotation(0, yaw).scale(5.2).add(0, 1.24, 0);
         }
 
         boolean valid() {
@@ -121,7 +144,7 @@ public final class ZenithRiftArts {
 
         void visual(ZenithRiftPacket.Stage stage) {
             ZenithRiftPacket.send(level, new ZenithRiftPacket(level.dimension().location(), id, stage, user.getId(),
-                    origin.x, origin.y, origin.z, (float) RADIUS, seed));
+                    origin.x, origin.y, origin.z, (float) RADIUS, seed, yaw, focusOffset));
         }
     }
 
@@ -158,7 +181,7 @@ public final class ZenithRiftArts {
         if (!(user.level() instanceof ServerLevel level) || casting(user)) return;
         ISlashBladeState state = NamelessSeries.getBladeState(user);
         if (state == null || !ID.equals(state.getComboSeq())) return;
-        Cast cast = new Cast(user, level);
+        Cast cast = new Cast(user, level, state);
         CASTS.put(user.getUUID(), cast);
         hold(user, true);
         cast.visual(ZenithRiftPacket.Stage.START);
@@ -206,14 +229,22 @@ public final class ZenithRiftArts {
             int hit = (elapsed - SLASH_START) / SLASH_INTERVAL;
             for (LivingEntity target : targets) damage(cast, target, SLASH_RATIO, 0.0F);
             sound(cast, SoundEvents.PLAYER_ATTACK_SWEEP, 0.9F, 1.1F + hit * 0.04F);
-            if (hit % 4 == 0) sound(cast, SoundEvents.GLASS_BREAK, 0.45F, 1.6F + hit * 0.02F);
+            if (hit % 4 == 0) {
+                cast.visual(GROUPS[hit / 4]);
+                sound(cast, SoundEvents.GLASS_BREAK, 0.45F, 1.6F + hit * 0.02F);
+            }
         }
         if (elapsed == FREEZE) {
+            cast.visual(ZenithRiftPacket.Stage.FREEZE);
             sound(cast, SoundEvents.AMETHYST_BLOCK_RESONATE, 1.2F, 0.5F);
             sound(cast, SoundEvents.BEACON_DEACTIVATE, 0.8F, 1.6F);
         }
-        if (elapsed == SHEATH) sound(cast, SoundEvents.CHAIN_PLACE, 1.2F, 1.7F);
+        if (elapsed == SHEATH) {
+            cast.visual(ZenithRiftPacket.Stage.SHEATH);
+            sound(cast, SoundEvents.CHAIN_PLACE, 0.66F, 1.7F);
+        }
         if (elapsed == SHATTER) {
+            cast.visual(ZenithRiftPacket.Stage.SHATTER);
             for (LivingEntity target : targets) damage(cast, target, FINISH_PHYSICAL, FINISH_MAGIC);
             sound(cast, SoundEvents.GLASS_BREAK, 1.5F, 0.6F);
             sound(cast, SoundEvents.AMETHYST_BLOCK_BREAK, 1.5F, 0.5F);

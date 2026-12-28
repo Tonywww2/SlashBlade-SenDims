@@ -3,6 +3,7 @@ package com.tonywww.slashblade_sendims;
 import com.mojang.logging.LogUtils;
 import com.tonywww.slashblade_sendims.config.SenDimsConfig;
 import com.tonywww.slashblade_sendims.network.HolySwordVisualPacket;
+import com.tonywww.slashblade_sendims.network.UseEstusPacket;
 import net.minecraftforge.network.NetworkDirection;
 import java.util.Optional;
 import com.tonywww.slashblade_sendims.kubejs.SBSDPlugin;
@@ -38,7 +39,7 @@ public class SenDims {
 
     public static ServerScheduler serverScheduler;
 
-    private static final String PROTOCOL_VERSION = "14";
+    private static final String PROTOCOL_VERSION = "17";
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
             prefix("main"),
             () -> PROTOCOL_VERSION,
@@ -130,6 +131,9 @@ public class SenDims {
         NETWORK.registerMessage(12, AstralTrialPacket.class,
                 AstralTrialPacket::encode, AstralTrialPacket::decode,
                 AstralTrialPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        NETWORK.registerMessage(13, UseEstusPacket.class,
+                UseEstusPacket::encode, UseEstusPacket::decode,
+                UseEstusPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     static {

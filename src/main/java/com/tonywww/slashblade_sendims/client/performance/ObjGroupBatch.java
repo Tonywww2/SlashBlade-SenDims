@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.client.performance;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.tonywww.slashblade_sendims.client.compat.ShaderPackState;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -50,7 +51,7 @@ public final class ObjGroupBatch {
             try {
                 Class<?> formats = Class.forName("net.irisshaders.iris.vertices.IrisVertexFormats");
                 return (VertexFormat) formats.getField("ENTITY").get(null);
-            } catch (ReflectiveOperationException | LinkageError | ClassCastException unavailable) {
+            } catch (ReflectiveOperationException | LinkageError | RuntimeException unavailable) {
                 return null;
             }
         }
@@ -61,7 +62,7 @@ public final class ObjGroupBatch {
     }
 
     public static boolean eligible(GroupObject group, VertexConsumer consumer) {
-        if (!RenderSystem.isOnRenderThread() || drawing || group.getClass() != GroupObject.class
+        if (ShaderPackState.VULKAN || !RenderSystem.isOnRenderThread() || drawing || group.getClass() != GroupObject.class
                 || Face.alphaOverride != Face.alphaNoOverride || !(group.faces instanceof RandomAccess)
                 || group.faces.size() < 24 || group.faces.size() > 8192) return false;
         if (ClientPerformanceOptions.diagnostics) RenderOptimizationCounters.objGroupCalls++;
@@ -133,7 +134,8 @@ public final class ObjGroupBatch {
         BufferBuilder builder = (BufferBuilder) unwrap(consumer);
         Sink sink = (Sink) builder;
         VertexFormat format = sink.sdbf$triangleFormat();
-        if (format == null || (format != DefaultVertexFormat.NEW_ENTITY && format != Iris.ENTITY)) return false;
+        if (format == null || (format != DefaultVertexFormat.NEW_ENTITY
+                && (!ShaderPackState.packInUse() || format != Iris.ENTITY))) return false;
         int stride = format.getVertexSize();
         if (stride < 1 || stride > 128) return false;
         long generation = RenderResourceEpoch.current();

@@ -1,13 +1,12 @@
 package com.tonywww.slashblade_sendims.worldgen.mega;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** All the guards of one point, boss or Leader first. Changes in party size never reroll a room. */
+/** One ordered roster per encounter. The party and approach only affect the first draw. */
 final class MegaCombatWaves {
     static final String APOTH = "apoth";
     static final String HARBINGER = "cataclysm:the_harbinger";
@@ -18,12 +17,19 @@ final class MegaCombatWaves {
     static final String SAMURAI = "final_samurai:samurai";
     static final String ENDER = "cataclysm:ender_guardian";
 
-    private static final String ZOMBIE = "minecraft:zombie", ARCHER = "minecraft:skeleton";
     static final String CRAWLER = "ad_astra:star_crawler", LUNAR = "ad_astra:corrupted_lunarian";
-    private static final String DROWNED = "minecraft:drowned", RAIDER = "minecraft:pillager";
-    private static final String ROT = "undergarden:rotling", WALKER = "undergarden:rotwalker", BRUTE = "undergarden:brute";
-    private static final String SLIME = "the_bumblezone:honey_slime", ROOT = "the_bumblezone:rootmin";
-    private static final String CREW = "cataclysm:draugr", ELITE = "cataclysm:elite_draugr";
+
+    // Every site needs a grounded captain, mobile front line and pressure on the back line.
+    private record Unit(String close, String ranged, String flanker, String captain) {}
+    private static final Map<String, Unit> TEAMS = Map.of(
+            "well", new Unit("confluence:undead_miner", "minecraft:skeleton", "confluence:goblin_peon", "confluence:goblin_warrior"),
+            "port", new Unit(LUNAR, "minecraft:pillager", CRAWLER, LUNAR),
+            "tide", new Unit("minecraft:drowned", "minecraft:pillager", "minecraft:vindicator", "cataclysm:deepling_brute"),
+            "rain", new Unit("undergarden:rotwalker", "minecraft:skeleton", "undergarden:rotling", "undergarden:brute"),
+            "wax", new Unit("the_bumblezone:honey_slime", "the_bumblezone:rootmin", "the_bumblezone:honey_slime", "the_bumblezone:rootmin"),
+            "ring", new Unit(CRAWLER, "minecraft:pillager", CRAWLER, LUNAR),
+            "dock", new Unit("cataclysm:draugr", "minecraft:stray", "cataclysm:draugr", "cataclysm:royal_draugr")
+    );
 
     private MegaCombatWaves() {}
 
@@ -31,72 +37,76 @@ final class MegaCombatWaves {
         return level.getSeed() ^ room.id() ^ (room.slot() + 1L) * 0x9E3779B97F4A7C15L ^ room.kind().hashCode();
     }
 
+    static boolean battle(MegaRoom room, MegaRun run) {
+        return room.airside() ? AirfieldWaves.battle(room, run) : room.battle() || switch (room.role()) {
+            case "fight", "core", "arena" -> true;
+            default -> false;
+        };
+    }
+
+    static boolean minor(String unit) {
+        return unit.startsWith("Minor");
+    }
+
+    static int rank(String unit) {
+        if (unit.equals("Leader") || unit.equals("Boss")) return 0;
+        if (minor(unit)) return unit.equals("Minor") ? 1 : 2;
+        return Integer.parseInt(unit);
+    }
+
+    static int tier(String unit) {
+        if (unit.equals("Boss")) return 3;
+        if (unit.equals("Leader")) return 2;
+        return minor(unit) ? 1 : 0;
+    }
+
     static Map<String, String> plan(ServerLevel level, MegaRoom room, MegaRun run, boolean party) {
-        if (room.battle()) return ExpanseCombat.plan(room, run, party);
+        int phase = room.battle() ? run.number("wave" + room.slot()) : 0;
+        RandomSource random = RandomSource.create(seed(level, room) + phase * 0xCA5A826395121157L);
+        if (room.airside()) return AirfieldWaves.plan(room, run, random, party);
         Map<String, String> squad = new LinkedHashMap<>();
-        RandomSource random = RandomSource.create(seed(level, room));
-        if (room.airside()) return AirfieldWaves.plan(room,run,random,party);
-        if (room.role().equals("arena") && validBoss(room)) {
-            add(squad, room.boss());
-            if (room.site().equals("wax") && run.has("alternate")) add(squad, SLIME, ROOT, SLIME);
-        } else if (room.role().equals("fight")) {
-            boolean reinforce = party && random.nextBoolean();
-            switch (room.site()) {
-                case "well" -> {
-                    CompoundTag rooms = run.data().getCompound("Combat");
-                    if (rooms.getAllKeys().stream().noneMatch(k -> !rooms.getCompound(k).getBoolean("Major"))) {
-                        add(squad, ZOMBIE, ZOMBIE);
-                    } else add(squad, ZOMBIE, ARCHER, ZOMBIE);
-                }
-                case "port" -> add(squad, LUNAR, CRAWLER, random.nextBoolean() ? CRAWLER : LUNAR);
-                case "tide" -> add(squad, DROWNED, RAIDER, random.nextBoolean() ? RAIDER : DROWNED);
-                case "rain" -> add(squad, ROT, WALKER, random.nextBoolean() ? ROT : BRUTE);
-                case "wax" -> add(squad, SLIME, ROOT, random.nextBoolean() ? ROOT : SLIME);
-                case "ring" -> {
-                    if (random.nextBoolean()) add(squad, CRAWLER, CRAWLER, CRAWLER);
-                    else add(squad, CRAWLER, CRAWLER);
-                }
-                case "dock" -> add(squad, CREW, ELITE, random.nextBoolean() ? CREW : ELITE);
-                default -> add(squad, ZOMBIE, ZOMBIE);
-            }
-            if (reinforce && !room.site().equals("well")) add(squad, squad.get("0"), squad.get("1"));
-        } else {
-            switch (room.site()) {
-                case "well" -> {
-                    leader(squad, ZOMBIE);
-                    add(squad, ARCHER, ARCHER);
-                    if (party) add(squad, ZOMBIE, ZOMBIE);
-                }
-                case "port" -> {
-                    leader(squad, LUNAR, CRAWLER);
-                    add(squad, CRAWLER, LUNAR, CRAWLER);
-                    if (party) add(squad, LUNAR, LUNAR);
-                }
-                case "tide" -> {
-                    leader(squad, DROWNED, RAIDER, RAIDER);
-                    if (party) add(squad, DROWNED, DROWNED);
-                }
-                case "rain" -> {
-                    leader(squad, BRUTE, WALKER);
-                    if (run.has("isolate_crops")) add(squad, BRUTE, ROT, WALKER);
-                    if (party) add(squad, ROT, WALKER);
-                }
-                case "wax" -> {
-                    leader(squad, ROOT, SLIME);
-                    if (run.has("alternate")) add(squad, SLIME, ROOT, SLIME);
-                    if (party) add(squad, ROOT, SLIME);
-                }
-                case "ring" -> {
-                    leader(squad, CRAWLER, CRAWLER);
-                    add(squad, CRAWLER, CRAWLER);
-                    if (party) add(squad, CRAWLER, CRAWLER, CRAWLER);
-                }
-                case "dock" -> {
-                    leader(squad, ELITE);
-                    add(squad, CREW, ELITE, ELITE, CREW, party ? ELITE : CREW);
-                }
-                default -> leader(squad, ZOMBIE);
-            }
+        Unit u = TEAMS.get(room.site());
+        String role = room.role();
+        if (!battle(room, run)) {
+            if (random.nextInt(4) != 0) squad.put("Minor", random.nextBoolean() ? u.close : u.flanker);
+            int rank = 6 + random.nextInt(4) + (party ? 2 : 0);
+            for (int i = 0; i < rank; i++)
+                add(squad, i % 4 == 2 ? u.ranged : random.nextBoolean() ? u.flanker : u.close);
+            return squad;
+        }
+
+        boolean arena = role.equals("arena") && validBoss(room);
+        boolean mythic = role.equals("vault") && room.site().equals("well") && phase == 1;
+        if (arena) squad.put("Boss", room.boss());
+        else if (mythic) squad.put("Boss", APOTH);
+        else leader(squad, room.finale() && room.site().equals("dock") ? "cataclysm:elite_draugr" : u.captain);
+        squad.put("Minor", role.equals("crossfire") ? u.ranged : u.flanker);
+        if (role.equals("elite") || room.finale() || phase > 0) squad.put("Minor2", u.close);
+        int count = switch (role) {
+            case "ambush" -> 13;
+            case "crossfire", "arena" -> 14;
+            case "elite" -> 16;
+            case "hold" -> 9 + phase;
+            case "vault" -> 10 + phase * 2;
+            case "core" -> 18;
+            default -> 12;
+        };
+        count += random.nextInt(3) + (party ? 2 : 0);
+        for (int i = 0; i < count; i++) {
+            // Let the named boss take the first engagement before its lieutenant joins.
+            if (arena && i == 6) leader(squad, u.captain);
+            String guard = switch (role) {
+                case "crossfire" -> i % 3 == 0 || i == 1 ? u.ranged : i % 2 == 0 ? u.flanker : u.close;
+                case "ambush" -> i % 6 == 5 ? u.ranged : i % 3 == 2 ? u.close : u.flanker;
+                case "hold" -> (i + phase) % 4 == 2 ? u.ranged : phase == 0 ? u.close : u.flanker;
+                case "vault" -> (i + room.zone() + phase) % 3 == 0 ? u.ranged : i % 2 == 0 ? u.flanker : u.close;
+                default -> i % 4 == 3 ? u.ranged : random.nextBoolean() ? u.flanker : u.close;
+            };
+            add(squad, guard);
+        }
+        if (room.finale()) {
+            if (room.site().equals("wax") && run.has("alternate")) add(squad, u.close, u.ranged, u.close);
+            if (room.site().equals("rain") && run.has("isolate_crops")) add(squad, u.captain, u.flanker, u.close);
         }
         return squad;
     }

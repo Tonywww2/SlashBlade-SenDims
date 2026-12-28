@@ -5,6 +5,7 @@ import cofh.lib.common.inventory.ItemStorageCoFH;
 import cofh.thermal.expansion.common.block.entity.machine.MachineCentrifugeBlockEntity;
 import cofh.thermal.lib.common.block.entity.MachineBlockEntity;
 import com.tonywww.slashblade_sendims.compat.thermal.CombCentrifugeRecipe;
+import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.function.Predicate;
+
 @Mixin(value = MachineCentrifugeBlockEntity.class, remap = false)
 public abstract class MachineCentrifugeBlockEntityMixin extends MachineBlockEntity {
     @Shadow protected ItemStorageCoFH inputSlot;
@@ -25,13 +28,25 @@ public abstract class MachineCentrifugeBlockEntityMixin extends MachineBlockEnti
         super(type, pos, state);
     }
 
+    // Both the GUI slots and right-click installation use this validator.
+    @Override
+    protected Predicate<ItemStack> augValidator() {
+        Predicate<ItemStack> thermal = super.augValidator();
+        return stack -> stack.m_150930_(SBSDItems.HEATED_COMB_AUGMENT.get())
+                ? !sendims$hasHeatedCombAugment() : thermal.test(stack);
+    }
+
     @Unique
-    private boolean sendims$allowed(ItemStack input) {
-        if (!CombCentrifugeRecipe.isCombBlock(input)) return true;
+    private boolean sendims$hasHeatedCombAugment() {
         for (ItemStorageCoFH slot : augments) {
-            if (!slot.isEmpty() && slot.getItemStack().m_150930_(CombCentrifugeRecipe.sieve())) return true;
+            if (slot.getItemStack().m_150930_(SBSDItems.HEATED_COMB_AUGMENT.get())) return true;
         }
         return false;
+    }
+
+    @Unique
+    private boolean sendims$allowed(ItemStack input) {
+        return !CombCentrifugeRecipe.isCombBlock(input) || sendims$hasHeatedCombAugment();
     }
 
     // Shared by the GUI, capabilities and the machine's automatic input transfer.
@@ -40,7 +55,7 @@ public abstract class MachineCentrifugeBlockEntityMixin extends MachineBlockEnti
         if (!sendims$allowed(input)) cir.setReturnValue(false);
     }
 
-    // The input slot may already contain a block when the sieve is removed or the chunk reloads.
+    // The input slot may already contain a block when the augment is removed or the chunk reloads.
     @Inject(method = "cacheRecipe", at = @At("HEAD"), cancellable = true)
     private void sendims$checkProcessing(CallbackInfoReturnable<Boolean> cir) {
         if (!sendims$allowed(inputSlot.getItemStack())) {

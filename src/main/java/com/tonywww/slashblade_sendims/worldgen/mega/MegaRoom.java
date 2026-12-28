@@ -7,8 +7,14 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** Only the interior of a real piece belongs to the level. Positions are in world space. */
 public record MegaRoom(String site, String role, String kind, String boss, long id, int slot, BlockPos center,
-                       BlockPos entry, BoundingBox box, Direction facing, int ports, int trail,
+                       BlockPos entry, BoundingBox box, Direction facing, int ports, int trail, int union,
                        ExpanseBridge.Span approach) {
+    public MegaRoom(String site, String role, String kind, String boss, long id, int slot, BlockPos center,
+                    BlockPos entry, BoundingBox box, Direction facing, int ports, int trail,
+                    ExpanseBridge.Span approach) {
+        this(site, role, kind, boss, id, slot, center, entry, box, facing, ports, trail, 0, approach);
+    }
+
     public MegaRoom(String site, String role, String kind, String boss, long id, int slot, BlockPos center,
                     BlockPos entry, BoundingBox box, Direction facing, int ports, int trail) {
         this(site, role, kind, boss, id, slot, center, entry, box, facing, ports, trail, null);
@@ -23,6 +29,13 @@ public record MegaRoom(String site, String role, String kind, String boss, long 
         };
     }
 
+    // Joined faces belong to a single building. They are a subset of the actual open sockets.
+    MegaRoom joined(int mask) {
+        if ((mask & ~ports) != 0) throw new IllegalArgumentException("Join across sealed face in " + kind);
+        return new MegaRoom(site,role,kind,boss,id,slot,center,entry,box,facing,ports,trail,mask,approach);
+    }
+
+    boolean sharedBay() { return kind.startsWith("district/bay_"); }
     boolean district() { return kind.startsWith("district/"); }
     int zone() { return trail & 15; }
     boolean hub() { return role.equals("hub"); }
@@ -45,7 +58,7 @@ public record MegaRoom(String site, String role, String kind, String boss, long 
     }
 
     MegaRoom atHeight(int y) {
-        return new MegaRoom(site,role,kind,boss,id,slot,center.above(y),entry.above(y),box.moved(0,y,0),facing,ports,trail);
+        return new MegaRoom(site,role,kind,boss,id,slot,center.above(y),entry.above(y),box.moved(0,y,0),facing,ports,trail,union,approach);
     }
 
     CompoundTag encode() {
@@ -62,6 +75,7 @@ public record MegaRoom(String site, String role, String kind, String boss, long 
         t.putByte("Face",(byte)facing.get2DDataValue());
         t.putByte("Open",(byte)ports);
         if(trail!=0)t.putByte("Trail",(byte)trail);
+        if (union != 0) t.putByte("Union", (byte)union);
         if (approach != null) t.putIntArray("Approach", approach.save());
         return t;
     }
@@ -73,6 +87,6 @@ public record MegaRoom(String site, String role, String kind, String boss, long 
         var span = tag.contains("Approach") ? ExpanseBridge.Span.read(tag.getIntArray("Approach"), id, face) : null;
         return new MegaRoom(tag.getString("Site"),tag.getString("Role"),tag.getString("Room"),tag.getString("Boss"),
             id,tag.getInt("Slot"),BlockPos.of(tag.getLong("Floor")),BlockPos.of(tag.getLong("Door")),
-            new BoundingBox(a[0],a[1],a[2],a[3],a[4],a[5]),face, tag.getByte("Open") & 255, tag.getByte("Trail") & 255, span);
+            new BoundingBox(a[0],a[1],a[2],a[3],a[4],a[5]),face, tag.getByte("Open") & 255, tag.getByte("Trail") & 255, tag.getByte("Union") & 255, span);
     }
 }

@@ -23,5 +23,327 @@
         "preload": true
       }
     ]
+  },
+  "arts.void_0": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_0"
+      }
+    ]
+  },
+  "arts.void_0_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_0_self"
+      }
+    ]
+  },
+  "arts.void_1": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_1"
+      }
+    ]
+  },
+  "arts.void_1_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_1_self"
+      }
+    ]
+  },
+  "arts.void_2": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_2"
+      }
+    ]
+  },
+  "arts.void_2_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_2_self"
+      }
+    ]
+  },
+  "arts.void_3": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_3"
+      }
+    ]
+  },
+  "arts.void_3_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_3_self"
+      }
+    ]
+  },
+  "arts.void_4": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_4"
+      }
+    ]
+  },
+  "arts.void_4_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_4_self"
+      }
+    ]
+  },
+  "arts.void_5": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_5"
+      }
+    ]
+  },
+  "arts.void_5_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_5_self"
+      }
+    ]
+  },
+  "arts.void_6": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_6"
+      }
+    ]
+  },
+  "arts.void_6_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/void_6_self"
+      }
+    ]
+  },
+  "arts.shrine_0": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_0"
+      }
+    ]
+  },
+  "arts.shrine_0_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_0_self"
+      }
+    ]
+  },
+  "arts.shrine_1": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_1"
+      }
+    ]
+  },
+  "arts.shrine_1_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_1_self"
+      }
+    ]
+  },
+  "arts.shrine_2": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_2"
+      }
+    ]
+  },
+  "arts.shrine_2_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_2_self"
+      }
+    ]
+  },
+  "arts.shrine_3": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_3"
+      }
+    ]
+  },
+  "arts.shrine_3_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_3_self"
+      }
+    ]
+  },
+  "arts.shrine_4": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_4"
+      }
+    ]
+  },
+  "arts.shrine_4_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_4_self"
+      }
+    ]
+  },
+  "arts.shrine_5": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_5"
+      }
+    ]
+  },
+  "arts.shrine_5_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_5_self"
+      }
+    ]
+  },
+  "arts.shrine_6": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_6"
+      }
+    ]
+  },
+  "arts.shrine_6_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_6_self"
+      }
+    ]
+  },
+  "arts.shrine_7": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_7"
+      }
+    ]
+  },
+  "arts.shrine_7_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_7_self"
+      }
+    ]
+  },
+  "arts.shrine_8": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_8"
+      }
+    ]
+  },
+  "arts.shrine_8_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_8_self"
+      }
+    ]
+  },
+  "arts.shrine_9": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_9"
+      }
+    ]
+  },
+  "arts.shrine_9_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_9_self"
+      }
+    ]
+  },
+  "arts.shrine_10": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_10"
+      }
+    ]
+  },
+  "arts.shrine_10_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_10_self"
+      }
+    ]
+  },
+  "arts.shrine_11": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_11"
+      }
+    ]
+  },
+  "arts.shrine_11_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_11_self"
+      }
+    ]
+  },
+  "arts.shrine_12": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_12"
+      }
+    ]
+  },
+  "arts.shrine_12_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_12_self"
+      }
+    ]
+  },
+  "arts.shrine_13": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_13"
+      }
+    ]
+  },
+  "arts.shrine_13_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_13_self"
+      }
+    ]
+  },
+  "arts.shrine_14": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_14"
+      }
+    ]
+  },
+  "arts.shrine_14_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/shrine_14_self"
+      }
+    ]
+  },
+  "arts.cut_0": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/cut_0"
+      }
+    ]
+  },
+  "arts.cut_0_self": {
+    "sounds": [
+      {
+        "name": "slashblade_sendims:arts/cut_0_self"
+      }
+    ]
   }
 }

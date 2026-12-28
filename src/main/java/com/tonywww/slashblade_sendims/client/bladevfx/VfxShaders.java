@@ -2,14 +2,11 @@ package com.tonywww.slashblade_sendims.client.bladevfx;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.client.compat.ShaderPackState;
 import com.tonywww.slashblade_sendims.client.performance.IrisShadowPass;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
 
 /**
  * 光影（Oculus / Emberlens）下的处理。
@@ -22,35 +19,13 @@ import java.lang.invoke.MethodHandles;
  * 阴影阶段一律不画特效（不让刀光投影）。
  */
 public final class VfxShaders {
-    private static MethodHandle packInUse;
-    private static boolean initialized;
 
     private VfxShaders() {
     }
 
     /** 现在是否开着光影包。 */
     public static boolean packInUse() {
-        if (!initialized) {
-            initialized = true;
-            try {
-                Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-                Object instance = api.getMethod("getInstance").invoke(null);
-                packInUse = MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(instance);
-            } catch (ClassNotFoundException ignored) {
-                // 没装 Oculus
-            } catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
-                SenDims.LOGGER.warn("Could not resolve Iris shader-pack API; blade effects assume no shader pack", error);
-            }
-        }
-        if (packInUse == null) return false;
-        try {
-            return (boolean) packInUse.invokeExact();
-        } catch (Throwable error) {
-            if (error instanceof VirtualMachineError fatal) throw fatal;
-            packInUse = null;
-            SenDims.LOGGER.warn("Iris shader-pack API failed; blade effects assume no shader pack", error);
-            return false;
-        }
+        return ShaderPackState.packInUse();
     }
 
     /** 光影的阴影阶段。 */

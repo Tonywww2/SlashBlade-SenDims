@@ -5,6 +5,7 @@ import cofh.thermal.core.util.recipes.machine.CentrifugeRecipe;
 import cofh.thermal.expansion.compat.jei.machine.CentrifugeRecipeCategory;
 import com.tonywww.slashblade_sendims.compat.thermal.CombCentrifugeJei;
 import com.tonywww.slashblade_sendims.compat.thermal.CombCentrifugeRecipe;
+import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawableStatic;
@@ -29,7 +30,7 @@ public abstract class CentrifugeRecipeCategoryMixin {
         CombCentrifugeRecipe comb = display.recipe;
         builder.addSlot(RecipeIngredientRole.INPUT, 34, 15).addItemStack(comb.getInputItems().get(0));
         if (comb.block) {
-            builder.addSlot(RecipeIngredientRole.CATALYST, 66, 43).addItemStack(new ItemStack(CombCentrifugeRecipe.sieve()));
+            builder.addSlot(RecipeIngredientRole.CATALYST, 66, 43).addItemStack(new ItemStack(SBSDItems.HEATED_COMB_AUGMENT.get()));
         }
         for (int i = 0; i < comb.drops.size(); i++) {
             var drop = comb.drops.get(i);

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.JigsawBlock;
+import net.minecraft.world.level.block.Rotation;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -14,7 +15,9 @@ import java.util.WeakHashMap;
 /** Only the compiled column palette survives a placement. Vanilla's unbounded template
  * repository must not retain millions of individual BlockPos/StructureBlockInfo objects. */
 final class ExpanseTemplates {
-    private static final Map<ResourceManager, Cache<ResourceLocation, MegaBlocks>> CACHES = new WeakHashMap<>();
+    private record Shape(ResourceLocation key, int zone, int sides) {}
+    private static final Rotation[] TURNS = Rotation.values();
+    private static final Map<ResourceManager, Cache<Shape, MegaBlocks>> CACHES = new WeakHashMap<>();
     private ExpanseTemplates() {}
 
     // Seven rows between 41-block rooms on 48-block centres. Their cross-section
@@ -33,24 +36,41 @@ final class ExpanseTemplates {
     }
 
     static MegaBlocks get(ServerLevel level, MegaRoom room) {
-        return get(level, new ResourceLocation("sdbf", "mega/" + room.site() + "/" + room.kind()));
-    }
-
-    static MegaBlocks get(ServerLevel level, ResourceLocation id) {
-        Cache<ResourceLocation, MegaBlocks> cache;
+        var id = new ResourceLocation("sdbf", "mega/" + room.site() + "/" + room.kind());
+        Cache<Shape,MegaBlocks> cache;
         var pack = level.getServer().getResourceManager();
         synchronized (CACHES) {
-            cache = CACHES.computeIfAbsent(pack, ignored -> CacheBuilder.newBuilder().maximumSize(160).build());
+            cache = CACHES.computeIfAbsent(pack, ignored -> CacheBuilder.newBuilder().maximumSize(176).build());
         }
-        return cache.asMap().computeIfAbsent(id, key -> {
+        if (room.union() == 0) return read(level, cache, id, false);
+        int local = MegaBlocks.localMask(room.union(), TURNS[room.facing().get2DDataValue()]);
+        var key = new Shape(id, room.zone(), local);
+        MegaBlocks result = cache.getIfPresent(key);
+        if (result != null) return result;
+        // Resolve the two source keys outside the map update. Never nest cache loaders.
+        var original = read(level, cache, id, false);
+        var wing = read(level, cache, ExpanseHalls.wing(room.site(), room.zone()), true);
+        return cache.asMap().computeIfAbsent(key, ignored -> ExpanseHalls.merge(original, wing, local));
+    }
+
+    private static MegaBlocks read(ServerLevel level, Cache<Shape,MegaBlocks> cache,
+                                   ResourceLocation key, boolean wing) {
+        return cache.asMap().computeIfAbsent(new Shape(key, 0, 0), ignored -> {
             var templates = level.getStructureManager();
             var source = templates.get(key).orElseThrow(() -> new IllegalStateException("Missing district: " + key));
             var cooked = MegaBlocks.of(source);
             // These keys belong exclusively to the satellite Jigsaw pools.
             templates.remove(key);
             var sockets = cooked.jigsaws();
+            if (wing) {
+                if (!sockets.isEmpty() || cooked.width != 31 || cooked.depth != 21 || cooked.height != 24)
+                    throw new IllegalStateException("Invalid building wing: " + key);
+                return cooked;
+            }
             boolean bridge = cooked.depth == 7;
-            if (bridge && (cooked.width != 2 * HALF_SPAN + 1 || cooked.height < BELOW + ABOVE + 1
+            boolean bay = key.getPath().contains("/district/bay_");
+            if (bay ? !bridge || cooked.width != 31 || cooked.height != 24
+                    : bridge && (cooked.width != 2 * HALF_SPAN + 1 || cooked.height < BELOW + ABOVE + 1
                     || cooked.height > BELOW + ABOVE + LINK_CORNERS.length))
                 throw new IllegalStateException("Invalid district link dimensions: " + key);
             if (sockets.size() != (bridge ? 2 : 4)) throw new IllegalStateException("Unpaired sockets: " + key);

@@ -7,6 +7,7 @@ import com.tonywww.slashblade_sendims.guide.GuideNetwork;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -247,6 +248,7 @@ public final class GuideRuntime {
         lastInputTime = 0;
         SNAPSHOTS.clear();
         version++;
+        if (ModList.get().isLoaded("jei")) JeiGuideAdapter.enterStep();
         view++;
         GuideOverlay.reset();
         GuideWorldAnchor.reset();
@@ -265,6 +267,7 @@ public final class GuideRuntime {
         lastInputTime = 0;
         SNAPSHOTS.clear();
         version++;
+        if (ModList.get().isLoaded("jei")) JeiGuideAdapter.enterStep();
         if (report) GuideNetwork.sendToServer(new GuideNetwork.Progress(guide.id, step, GuideNetwork.RUNNING, replay));
     }
 
@@ -420,8 +423,14 @@ public final class GuideRuntime {
     public static void screenKey(ScreenEvent.KeyPressed.Pre event) {
         if (guide == null || AutoClient.frozen()) return;
         if (event.getScreen() instanceof net.minecraft.client.gui.screens.ChatScreen
-                || event.getScreen().getFocused() instanceof EditBox
                 || ModList.get().isLoaded("jei") && JeiGuideAdapter.typing()) return;
+        if (event.getScreen().getFocused() instanceof EditBox box) {
+            // The vanilla anvil keeps its name field focused even after clicking a slot.
+            // Only take an unmodified right arrow when it cannot move the caret or selection.
+            if (!(event.getScreen() instanceof AnvilScreen) || !guide.id.toString().equals("sdbf:anvil_refine")
+                    || !GuideKeys.isStepForward(event.getKeyCode()) || !showsNext() || event.getModifiers() != 0
+                    || !box.getHighlighted().isEmpty() || box.getCursorPosition() < box.getValue().length()) return;
+        }
         if (GuideKeys.isSkip(event.getKeyCode(), event.getScanCode())) {
             skip();
             event.setCanceled(true);
@@ -441,7 +450,7 @@ public final class GuideRuntime {
         InputConstants.Key pressed = InputConstants.getKey(key, event.getScanCode());
         remember(pressed);
         if (jeiStep()) JeiGuideAdapter.remember(pressed);
-        if (craftStep()) TetraGuideAdapter.cancelCraftAttempt();
+        if (craftStep()) TetraGuideAdapter.beforeInput();
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -477,11 +486,16 @@ public final class GuideRuntime {
     public static void screenMouse(ScreenEvent.MouseButtonPressed.Pre event) {
         if (guide == null || AutoClient.frozen()) return;
         if (jeiStep()) JeiGuideAdapter.remember(InputConstants.Type.MOUSE.getOrCreate(event.getButton()));
+        if (finished || reviewMode || reviewStep || !ModList.get().isLoaded("tetra")) return;
+        // The player can fill the last slot and click craft between two client ticks.
+        if (!guide.confirm && !isLastStep() && step().anchor("tetra:material/") != null
+                && guide.steps.get(step + 1).anchor("tetra:craft") != null
+                && (step().requires == null || step().requires.test()) && step().done != null && step().done.test()) {
+            complete(HOLD);
+        }
         if (craftStep()) {
-            TetraGuideAdapter.cancelCraftAttempt();
-            if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-                TetraGuideAdapter.craftClicked(event.getScreen(), event.getMouseX(), event.getMouseY());
-            }
+            TetraGuideAdapter.beforeInput();
+            TetraGuideAdapter.craftClicked(event.getScreen(), event.getMouseX(), event.getMouseY());
         }
     }
 

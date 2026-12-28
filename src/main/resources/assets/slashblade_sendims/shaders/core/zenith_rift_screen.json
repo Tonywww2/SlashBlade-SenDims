@@ -10,6 +10,9 @@
     },
     {
       "name": "LineSampler"
+    },
+    {
+      "name": "HiltSampler"
     }
   ],
   "uniforms": [
@@ -18,7 +21,7 @@
       "type": "float",
       "count": 1,
       "values": [
-        0.0
+        0
       ]
     },
     {
@@ -26,23 +29,7 @@
       "type": "float",
       "count": 1,
       "values": [
-        0.0
-      ]
-    },
-    {
-      "name": "Desaturate",
-      "type": "float",
-      "count": 1,
-      "values": [
-        0.0
-      ]
-    },
-    {
-      "name": "Cold",
-      "type": "float",
-      "count": 1,
-      "values": [
-        0.0
+        0
       ]
     },
     {
@@ -50,7 +37,7 @@
       "type": "float",
       "count": 1,
       "values": [
-        0.0
+        0
       ]
     },
     {
@@ -58,7 +45,56 @@
       "type": "float",
       "count": 1,
       "values": [
-        1.0
+        1
+      ]
+    },
+    {
+      "name": "Age",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Blur",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Invert",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Flash",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Insert",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Focus",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
       ]
     }
   ]

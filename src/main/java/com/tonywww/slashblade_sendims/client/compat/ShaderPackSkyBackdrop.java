@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.client.compat;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.logging.LogUtils;
 import net.irisshaders.iris.Iris;
 import org.lwjgl.opengl.GL11;
 
@@ -19,13 +20,14 @@ import java.util.List;
 public final class ShaderPackSkyBackdrop {
     private static final List<Runnable> PENDING = new ArrayList<>();
     private static boolean drawing;
+    private static boolean unavailable;
 
     private ShaderPackSkyBackdrop() {
     }
 
     /** 需要推迟时收下这次绘制并返回 true；返回 false 时由调用方照常绘制。 */
     public static boolean defer(Runnable backdrop) {
-        if (drawing || !ShaderPackBladeRendering.shaderPackInUse() || !texturedIsSeparateLayer()) return false;
+        if (drawing || unavailable || !ShaderPackState.packInUse() || !texturedIsSeparateLayer()) return false;
         PENDING.add(backdrop);
         return true;
     }
@@ -51,9 +53,15 @@ public final class ShaderPackSkyBackdrop {
 
     /** 当前维度的 gbuffers_textured 不写主颜色缓冲 colortex0，说明光影会把它单独叠加。 */
     private static boolean texturedIsSeparateLayer() {
-        return Iris.getCurrentPack()
-                .flatMap(pack -> pack.getProgramSet(Iris.getCurrentDimension()).getGbuffersTextured())
-                .map(program -> Arrays.stream(program.getDirectives().getDrawBuffers()).noneMatch(buffer -> buffer == 0))
-                .orElse(false);
+        try {
+            return Iris.getCurrentPack()
+                    .flatMap(pack -> pack.getProgramSet(Iris.getCurrentDimension()).getGbuffersTextured())
+                    .map(program -> Arrays.stream(program.getDirectives().getDrawBuffers()).noneMatch(buffer -> buffer == 0))
+                    .orElse(false);
+        } catch (RuntimeException | LinkageError failure) {
+            unavailable = true;
+            LogUtils.getLogger().warn("Cannot inspect Iris draw buffers, keeping normal sky order", failure);
+            return false;
+        }
     }
 }

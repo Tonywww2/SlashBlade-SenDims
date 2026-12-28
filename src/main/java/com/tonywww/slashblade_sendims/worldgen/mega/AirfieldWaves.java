@@ -2,6 +2,7 @@ package com.tonywww.slashblade_sendims.worldgen.mega;
 
 import com.tonywww.slashblade_sendims.worldgen.mega.airport.FlightRoute.Kind;
 import com.tonywww.slashblade_sendims.worldgen.mega.airport.FlightRoute.Mode;
+import com.tonywww.slashblade_sendims.worldgen.mega.airport.FlightRoute.Point;
 import net.minecraft.util.RandomSource;
 
 import java.util.LinkedHashMap;
@@ -9,65 +10,66 @@ import java.util.Map;
 
 import static com.tonywww.slashblade_sendims.worldgen.mega.MegaCombatWaves.*;
 
-/**
- * A sortie never introduces world bosses, raids or progression drops. The final
- * elite uses the same managed Leader AI and parry windows as the central level.
- */
+/** One ordered roster per floor objective or independent storeroom. */
 final class AirfieldWaves {
     private static final String BOW="minecraft:pillager";
     private static final String CUTLASS="minecraft:vindicator";
 
     private AirfieldWaves(){}
 
+    static boolean battle(MegaRoom room,MegaRun run) {
+        Point point=Airfield.point(room,run);
+        return point!=null&&point.node().mode().combat();
+    }
+
     static Map<String,String> plan(MegaRoom room,MegaRun run,RandomSource rng,boolean party) {
-        var point=run.course.points[room.slot()];
-        Kind kind=point.route().kind();
-        Mode mode=point.node().mode();
-        boolean narrow=point.node().radius()<=9;
+        Point point=Airfield.point(room,run);
+        Kind kind=point==null?Airfield.patrolKind(room):point.route().kind();
+        Mode mode=point==null?Mode.SEARCH:point.node().mode();
+        boolean narrow=point==null||point.node().radius()<=9;
         String raider=kind==Kind.CARGO || kind==Kind.SECURITY?CUTLASS:LUNAR;
         String light=kind==Kind.SCIENCE || kind==Kind.POWER?CRAWLER:LUNAR;
-        String second=rng.nextBoolean()?LUNAR:CRAWLER;
+        Map<String,String> squad=new LinkedHashMap<>();
+        if(!mode.combat()) {
+            // Guarding a relay never calls for backup or changes the route reward.
+            if(rng.nextInt(4)!=0)squad.put("Minor",raider);
+            int count=party?8+rng.nextInt(2):6+rng.nextInt(4);
+            for(int i=0;i<count;i++)
+                add(squad,i%3==0?light:rng.nextBoolean()?CRAWLER:LUNAR);
+            return squad;
+        }
+
+        boolean finale=point.finale();
         String lead=switch(kind){
             case PASSENGER, SCIENCE -> LUNAR;
             case CARGO, SECURITY -> CUTLASS;
             case MAINTENANCE, POWER -> rng.nextBoolean()?LUNAR:CUTLASS;
         };
-        Map<String,String> squad=new LinkedHashMap<>();
-        switch(mode) {
-            case SWARM -> {
-                add(squad,CRAWLER,second,light);
-                if(party||rng.nextInt(3)==0)add(squad,second,raider);
-            }
-            case CROSSFIRE -> {
-                add(squad,BOW,light,second);
-                if(party||!narrow)add(squad,raider,BOW);
-            }
-            case HOLD -> {
-                add(squad,light,second,CRAWLER,raider,second,narrow?CRAWLER:BOW);
-                if(party)add(squad,raider,light);
-            }
-            case SIEGE -> {
-                if(point.finale())leader(squad,lead,light,narrow?second:BOW);
-                else add(squad,light,second,raider);
-                add(squad,raider,second,narrow?LUNAR:BOW);
-                if(point.finale()||party)add(squad,light,CRAWLER,second);
-            }
-            case ELITE -> {
-                if(party&&!narrow)leader(squad,lead,BOW,second,light);
-                else leader(squad,lead,rng.nextBoolean()&&!narrow?BOW:second,light);
-                if(point.finale())add(squad,raider,second,light);
-            }
-            default -> throw new IllegalArgumentException("Noncombat airfield objective "+mode);
+        leader(squad,lead);
+        squad.put("Minor",mode==Mode.CROSSFIRE?BOW:raider);
+        if(finale)squad.put("Minor2",narrow?LUNAR:BOW);
+
+        // Reserve one ordinary slot for the first powered call. Cutting power first
+        // removes that guard, taking the fight first still earns the extra salvage.
+        boolean relay=!finale&&!run.has("HardRoute")&&point.route().nodes().stream()
+                .anyMatch(node -> node.mode()==Mode.RELAY);
+        int min=(finale?18:12)+(party?2:0), max=finale?22:relay?17:18;
+        int count=min+rng.nextInt(max-min+1);
+        for(int i=0;i<count;i++){
+            String second=rng.nextBoolean()?LUNAR:CRAWLER;
+            String unit=switch(mode){
+                case SWARM -> i%3==0?CRAWLER:i%3==1?light:second;
+                case CROSSFIRE -> i%(narrow?5:3)==0?BOW:i%2==0?raider:second;
+                case HOLD -> i%6==5&&!narrow?BOW:i%3==0?raider:second;
+                case SIEGE -> i%4==3&&!narrow?BOW:i%2==0?raider:second;
+                case ELITE -> i%5==4&&!narrow?BOW:i%3==0?light:second;
+                default -> throw new IllegalStateException("Unexpected airfield combat mode "+mode);
+            };
+            add(squad,unit);
         }
-        // Restoring the relay early shuts off one call for help. Taking the fight
-        // first keeps that patrol in the encounter and adds salvage at the depot.
-        if(!point.finale() && !run.has("HardRoute")){
-            boolean relay=false;
-            for(var node:run.course.points)if(node.node().mode()==Mode.RELAY){relay=true;break;}
-            if(relay&&!run.has("CutPower")){
-                add(squad,narrow?second:BOW);
-                run.flag("HardRoute");
-            }
+        if(relay&&!run.has("CutPower")){
+            add(squad,narrow?LUNAR:BOW);
+            run.flag("HardRoute");
         }
         return squad;
     }

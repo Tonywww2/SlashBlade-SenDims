@@ -61,10 +61,10 @@ final class ExpanseTerrain {
         return Math.max(open, last);
     }
 
-    // Only the sealed nine-wide tube owns its empty cells. The two open
+    // A common floor owns its full interior. On stairs only the sealed tube owns its voids. The open
     // wings carry sparse trusses, cables and eaves across natural terrain.
     static boolean openWing(MegaRoom room, MegaBlocks blocks, int u) {
-        return room.role().equals("passage") && Math.abs(u - blocks.width / 2) > 4;
+        return room.role().equals("passage") && !room.sharedBay() && Math.abs(u - blocks.width / 2) > 4;
     }
 
     /** Match the rotated footprint used by paint(). Allow a little headroom on ledges

@@ -11,7 +11,9 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class MegaRun {
     private final Data store;
     private final CompoundTag data;
-    // Only geometry is cached here. No reference to a level, chunk, entity or player.
+    // Transient room geometry and missing-guard grace periods. Neither holds a
+    // level, chunk, entity or player, and neither belongs in the world save.
+    it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<MegaCombat.Watch> checks;
     Airfield.Course course;
 
     private MegaRun(Data store, CompoundTag data) {

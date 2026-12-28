@@ -34,9 +34,8 @@
             "type": "all",
             "of": [
               {
-                "type": "slot_item",
-                "slot": 0,
-                "item": "*"
+                "type": "custom",
+                "name": "sdbf:anvil_blade"
               },
               {
                 "type": "slot_item",
@@ -63,8 +62,8 @@
         "en_us": "Check if the output's refine count increased. If it hits this tier's cap, switch to a higher-grade proudsoul."
       },
       "prompt": {
-        "zh_cn": "已核对可按 [→] 继续。",
-        "en_us": "Once checked, press [→] to continue."
+        "zh_cn": "核对后按 [→] 继续。若正在改名，先按 [End] 移至末尾。",
+        "en_us": "Press [→] to continue. If renaming, press [End] first to move to the end."
       },
       "done": {
         "type": "all",

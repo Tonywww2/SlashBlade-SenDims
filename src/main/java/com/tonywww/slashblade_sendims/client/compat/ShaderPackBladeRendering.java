@@ -1,11 +1,6 @@
 package com.tonywww.slashblade_sendims.client.compat;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.logging.LogUtils;
-import org.slf4j.Logger;
-
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
 
 /**
  * 开着光影包绘制世界时，拔刀剑的 OBJ 模型不交给 Accelerated Rendering 加速。
@@ -20,10 +15,7 @@ import java.lang.invoke.MethodHandles;
  * 只在绘制世界（含 Iris 的手持物和阴影通道）且正在使用光影包时生效；物品栏图标、不开光影时都不变。
  */
 public final class ShaderPackBladeRendering {
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static boolean renderingLevel;
-    private static MethodHandle packInUse;
-    private static boolean initialized;
 
     private ShaderPackBladeRendering() {
     }
@@ -49,28 +41,7 @@ public final class ShaderPackBladeRendering {
     }
 
     static boolean shaderPackInUse() {
-        if (!initialized) {
-            initialized = true;
-            try {
-                Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-                Object instance = api.getMethod("getInstance").invoke(null);
-                packInUse = MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(instance);
-            } catch (ClassNotFoundException ignored) {
-                // 没装 Oculus。
-            } catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
-                LOGGER.warn("Could not resolve Iris shader pack API; SlashBlade models keep Accelerated Rendering", error);
-            }
-        }
-        if (packInUse != null) {
-            try {
-                return (boolean) packInUse.invokeExact();
-            } catch (Throwable error) {
-                if (error instanceof VirtualMachineError fatal) throw fatal;
-                packInUse = null;
-                LOGGER.warn("Iris shader pack API failed; SlashBlade models keep Accelerated Rendering", error);
-            }
-        }
-        return false;
+        return ShaderPackState.packInUse();
     }
 
     /** 只转发顶点数据的普通实现；不实现任何加速接口，Accelerated Rendering 视为不可加速。 */

@@ -67,6 +67,10 @@
                 "item": "ad_astra:oil_bucket"
               },
               {
+                "type": "custom",
+                "name": "sdbf:bucket_returned"
+              },
+              {
                 "type": "key",
                 "key": "key.keyboard.right"
               }

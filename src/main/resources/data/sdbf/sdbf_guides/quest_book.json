@@ -23,8 +23,8 @@
     {
       "id": "zoom",
       "text": {
-        "zh_cn": "在地图空白处按住 [Ctrl] 并滚动 [滚轮] 缩放视图；若已到缩放极限，请反向滚动。",
-        "en_us": "Hold [Ctrl] and [Scroll] over the map to zoom. If already at a zoom limit, scroll the opposite way."
+        "zh_cn": "在章节地图空白处按住 [Ctrl] 滚动 [滚轮] 缩放。也可以按主键盘的 [-] 或 [=]。",
+        "en_us": "Hold [Ctrl] and [Scroll] over an empty part of the chapter map to zoom, or press [-] or [=] on the main keyboard."
       },
       "done": {
         "type": "all",

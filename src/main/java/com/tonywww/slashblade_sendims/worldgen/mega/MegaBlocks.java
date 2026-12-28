@@ -77,11 +77,62 @@ final class MegaBlocks {
                 if (s==0&&y==0) cells[ix]=states.computeIfAbsent(Blocks.POLISHED_DEEPSLATE.defaultBlockState(),k->states.size()).shortValue();
             }
         }
-        palette=new BlockState[4][states.size()];
+        palette=rotations(states);
+    }
+
+    // Compiled once per geometric variant and shared by generation, protection and clearance.
+    // A null column cell belongs to the terrain, explicit AIR is an authored cut.
+    static MegaBlocks fromStates(int width, int height, int depth, BlockState[] states) {
+        return new MegaBlocks(width, height, depth, states, null);
+    }
+
+    static MegaBlocks reshape(MegaBlocks source, BlockState[] states) {
+        return new MegaBlocks(source.width, source.height, source.depth, states, source);
+    }
+
+    private MegaBlocks(int width, int height, int depth, BlockState[] blocks, MegaBlocks source) {
+        if (width <= 0 || height <= 0 || depth <= 0 || (long) width*height*depth != blocks.length
+                || blocks.length > 500000) throw new IllegalArgumentException("Invalid building shape");
+        this.width=width; this.height=height; this.depth=depth;
+        jigsaws=source == null ? List.of() : source.jigsaws;
+        markers=source == null ? List.of() : source.markers;
+        portals=source == null ? null : source.portals;
+        cells=new short[blocks.length];
+        start=new int[width*depth]; end=new int[width*depth];
+        var states=new IdentityHashMap<BlockState,Integer>();
+        states.put(AIR,CLEAR);
+        for (int column = 0; column < start.length; column++) {
+            int first=height, last=-1;
+            for (int y=0, index=column*height; y<height; y++,index++) {
+                BlockState block=blocks[index];
+                if (block==null) {
+                    cells[index]=KEEP;
+                    continue;
+                }
+                first=Math.min(first,y);
+                last=y;
+                Integer key=states.get(block);
+                if (key==null) {
+                    if (block.hasBlockEntity() || states.size()>=Short.MAX_VALUE)
+                        throw new IllegalArgumentException("Invalid building material " + block);
+                    key=states.size();
+                    states.put(block,key);
+                }
+                cells[index]=key.shortValue();
+            }
+            start[column]=first;
+            end[column]=last;
+        }
+        palette=rotations(states);
+    }
+
+    private static BlockState[][] rotations(IdentityHashMap<BlockState,Integer> states) {
+        var palette=new BlockState[4][states.size()];
         for(var rotation:Rotation.values()) {
             var row=palette[rotation.ordinal()];
             states.forEach((state,id)->row[id]=state.rotate(rotation));
         }
+        return palette;
     }
 
     static int localMask(int mask,Rotation rotation) {

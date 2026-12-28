@@ -35,6 +35,7 @@ public abstract class WavefrontObjectMixin {
     }
 
     @Unique private VertexConsumer sdbf$batch(VertexConsumer sink, String[] names) {
+        if (sdbfDisableHandBatching && sdbfDisableWorldBatching) return sink;
         if (!"slashblade_sendims:model/zenith_final/zenith_final.obj".equals(fileName)) return sink;
         VertexConsumer delegate = unwrap(sink);
         if (delegate == sink) return sink;
@@ -46,7 +47,7 @@ public abstract class WavefrontObjectMixin {
             if (!sdbfDisableWorldBatching && names != null && names.length == 1 && sdbf$luminous(names[0])
                     && !CoreFeature.isRenderingHand() && !HandRenderer.INSTANCE.isActive()
                     && !ShadowRenderingState.areShadowsCurrentlyBeingRendered()) return delegate;
-        } catch (LinkageError missingRenderer) {
+        } catch (RuntimeException | LinkageError missingRenderer) {
             sdbfDisableWorldBatching = sdbfDisableHandBatching = true;
         }
         return sink;
@@ -66,7 +67,7 @@ public abstract class WavefrontObjectMixin {
             return "photon_v1.4_sdbf.zip".equals(Iris.getCurrentPackName()) && !CoreFeature.isRenderingHand()
                     && !HandRenderer.INSTANCE.isActive()
                     && (ShadowRenderingState.areShadowsCurrentlyBeingRendered() ? !sdbfDisableShadowPacking : plain);
-        } catch (LinkageError missingRenderer) {
+        } catch (RuntimeException | LinkageError missingRenderer) {
             sdbfDisablePackedVertices = true;
             return false;
         }

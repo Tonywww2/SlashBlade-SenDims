@@ -50,7 +50,7 @@
         "of": [
           {
             "type": "has_item",
-            "item": "ad_astra_giselle_addon:oxygen_can"
+            "item": "#ad_astra_giselle_addon:oxygen_cans"
           },
           {
             "type": "key",

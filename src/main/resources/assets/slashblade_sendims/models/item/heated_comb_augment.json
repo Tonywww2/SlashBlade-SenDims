@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thermal:item/augments/augment_base",
+    "layer1": "slashblade_sendims:item/heated_comb_augment"
+  }
+}

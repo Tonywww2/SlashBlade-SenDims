@@ -11,96 +11,59 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.Pillager;
 
-import static com.tonywww.slashblade_sendims.worldgen.mega.MegaCombatWaves.*;
-
-/** No chunk scans and no timers outside a player visit. Wave number, formation, two local
- * victories and the order of vault clears all belong to the same persistent instance. */
+/** Floor encounters use authored posts and export-time walking lanes. No world scans. */
 final class ExpanseCombat {
-    private record Unit(String close, String ranged, String flanker, String captain) {}
-    private static final Map<String, Unit> TEAMS = Map.of(
-            "well", new Unit("confluence:undead_miner", "minecraft:skeleton", "confluence:goblin_peon", "confluence:goblin_warrior"),
-            "tide", new Unit("minecraft:drowned", "minecraft:pillager", "minecraft:vindicator", "cataclysm:deepling_brute"),
-            "rain", new Unit("undergarden:rotwalker", "minecraft:skeleton", "undergarden:rotling", "undergarden:brute"),
-            "wax", new Unit("the_bumblezone:honey_slime", "the_bumblezone:rootmin", "the_bumblezone:honey_slime", "the_bumblezone:rootmin"),
-            "ring", new Unit(CRAWLER, "minecraft:pillager", CRAWLER, LUNAR),
-            "dock", new Unit("cataclysm:draugr", "cataclysm:elite_draugr", "minecraft:stray", "cataclysm:royal_draugr")
-    );
-
     private ExpanseCombat() {}
 
-    static boolean ready(ServerPlayer player, MegaRoom room, MegaRun run) {
-        if (room.role().equals("vault") && run.number("wins" + room.zone()) < 2) return false;
-        if (player.serverLevel().getGameTime() < run.data().getLong("rally" + room.slot())) return false;
-        double distance = player.position().distanceToSqr(Vec3.atCenterOf(room.center().above()));
-        int trigger = switch (room.role()) {
-            case "ambush" -> 9;
-            case "hold", "vault" -> 12;
-            case "crossfire" -> 18;
-            default -> 16;
-        };
-        return distance <= trigger * trigger && player.serverLevel().isPositionEntityTicking(room.center());
+    static boolean ready(ServerLevel level, MegaRoom room, MegaRun run) {
+        // Even a locked vault has an outer guard. The second rank and prize still need both victories.
+        if (room.role().equals("vault") && run.number("wins" + room.zone()) < 2
+                && (level.getDifficulty() == Difficulty.PEACEFUL || run.number("wave" + room.slot()) > 0))
+            return false;
+        return level.getGameTime() >= run.data().getLong("rally" + room.slot());
     }
 
-    static Map<String,String> plan(MegaRoom room, MegaRun run, boolean party) {
-        Unit u = TEAMS.get(room.site());
-        var squad = new LinkedHashMap<String,String>();
-        int phase = run.number("wave" + room.slot());
-        switch (room.role()) {
-            case "skirmish" -> add(squad, u.close, u.flanker, u.close);
-            case "crossfire" -> add(squad, u.ranged, u.ranged, u.close);
-            case "ambush" -> add(squad, u.flanker, u.flanker, u.close, u.flanker);
-            case "hold" -> {
-                if (phase == 0) add(squad, u.close, u.close, u.ranged);
-                else add(squad, u.flanker, u.ranged, u.flanker, u.close);
-            }
-            case "elite" -> leader(squad, u.captain, u.ranged, u.close);
-            case "vault" -> {
-                if (phase == 0) {
-                    if ((room.zone() & 1) == 0) add(squad, u.ranged, u.ranged, u.flanker, u.flanker);
-                    else add(squad, u.close, u.flanker, u.close, u.ranged);
-                } else if (room.site().equals("well")) {
-                    add(squad, APOTH, u.flanker, u.close);
-                } else {
-                    leader(squad, u.captain, u.flanker, u.ranged, u.close);
-                }
-            }
-            default -> throw new IllegalArgumentException("Not a district fight: " + room.role());
-        }
-        if (party) add(squad, u.flanker, u.close);
-        return squad;
-    }
-
-    /** The marked lanes, high platforms and blind corners are authored per room. In the
-     * first pass select a valid post by role; leave the ordinary ground fallback intact. */
     static boolean position(ServerLevel level, MegaRoom room, Mob mob, String unit, ServerPlayer player) {
-        int[] posts = ExpanseTemplates.points(ExpanseTemplates.get(level, room), "Posts");
-        int count = posts.length / 3;
-        var run = MegaRun.of(level, room.id());
-        int phase = run.number("wave" + room.slot());
-        boolean captain = unit.equals("Leader");
-        int rank = captain ? 0 : Integer.parseInt(unit);
-        int offset = (rank + phase * (count / 2)) % count;
-        boolean fire = room.role().equals("crossfire") && rank < 2;
+        MegaBlocks template = ExpanseTemplates.get(level, room);
+        int[] posts = ExpanseTemplates.points(template, "Posts");
+        int[] patrol = ExpanseTemplates.points(template, "Patrol");
+        int fixed = posts.length / 3, count = fixed + patrol.length / 3;
+        if (count == 0) return false;
+        int rank = MegaCombatWaves.rank(unit);
+        int phase = room.battle() ? MegaRun.of(level, room.id()).number("wave" + room.slot()) : 0;
+        int start = (rank * 7 + phase * (count / 2)) % count;
+        boolean fire = mob instanceof AbstractSkeleton || mob instanceof Pillager;
+        boolean ambush = room.role().equals("ambush");
+        boolean hold = room.role().equals("hold");
+        Vec3 look = player.getLookAngle();
         double best = -Double.MAX_VALUE;
         BlockPos landing = null;
         for (int k = 0; k < count; k++) {
-            int i = (offset + k) % count * 3;
-            var p = room.local(posts[i], posts[i + 1] + 1, posts[i + 2]);
-            double distance = player.distanceToSqr(Vec3.atBottomCenterOf(p));
-            if (distance < 16 || !level.isPositionEntityTicking(p)) continue;
-            double score = -k;
-            if (fire) score += 15 * posts[i + 1] + Math.min(distance, 600) * .025;
-            if (room.role().equals("ambush")) {
-                Vec3 delta = Vec3.atCenterOf(p).subtract(player.position()).normalize();
-                score -= 10 * player.getLookAngle().dot(delta) + distance * .012;
+            int n = (start + k) % count;
+            int[] row = n < fixed ? posts : patrol;
+            int i = (n < fixed ? n : n - fixed) * 3;
+            BlockPos p = room.local(row[i], row[i + 1] + 1, row[i + 2]);
+            double distance = player.distanceToSqr(p.getX()+.5, p.getY(), p.getZ()+.5);
+            if (distance < 16) continue;
+            // A player following the far wall should meet a front rank on that side,
+            // while marksmen occupy the original ledges overlooking the fight.
+            double score = (n < fixed ? 5.0 : 0.0) - k * .55;
+            if (fire) score += 8 * row[i+1] - Math.abs(distance - 210) * .030;
+            else {
+                score -= Math.abs(distance - (rank % 3 == 0 ? 48 : 104)) * .051 + row[i+1] * 2.5;
+                if (ambush) {
+                    Vec3 delta = Vec3.atCenterOf(p).subtract(player.position()).normalize();
+                    score -= 12 * look.dot(delta);
+                }
             }
-            if (room.role().equals("hold")) score += 10 * Integer.signum(posts[i + 2]) * (phase == 0 ? 1 : -1);
-            if (score <= best || !MegaBoss.fits(level, room, mob, p)) continue;
-            best = score;
-            landing = p;
+            if (hold) score += 9 * Integer.signum(row[i+2]) * (phase == 0 ? 1 : -1);
+            if (score > best && MegaBoss.fits(level, room, mob, p)) {
+                best = score;
+                landing = p;
+            }
         }
         if (landing == null) return false;
         float yaw = (float)Math.toDegrees(Math.atan2(player.getZ() - landing.getZ() - .5,
@@ -114,10 +77,12 @@ final class ExpanseCombat {
 
     static boolean rally(ServerLevel level, MegaRoom room, MegaRun run) {
         if ((!room.role().equals("hold") && !room.role().equals("vault"))
-                || level.getDifficulty() == Difficulty.PEACEFUL || run.number("wave" + room.slot()) != 0)
+                || run.number("wave" + room.slot()) != 0
+                || level.getDifficulty() == Difficulty.PEACEFUL
+                && (!room.role().equals("vault") || run.number("wins" + room.zone()) >= 2))
             return false;
         run.set("wave" + room.slot(), 1);
-        run.data().putLong("rally" + room.slot(), level.getGameTime() + 40);
+        run.data().putLong("rally" + room.slot(), level.getGameTime() + 24);
         run.data().getCompound("Combat").remove(Integer.toString(room.slot()));
         run.dirty();
         var p = room.center();

@@ -1,6 +1,10 @@
 package com.tonywww.slashblade_sendims.client;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.client.performance.IrisShadowPass;
+import com.tonywww.slashblade_sendims.client.zenith.ArtDirection;
+import com.tonywww.slashblade_sendims.client.zenith.ArtEdges;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.tonywww.slashblade_sendims.client.bladevfx.ArtCanvas;
 import com.tonywww.slashblade_sendims.client.bladevfx.VfxShaders;
 import com.tonywww.slashblade_sendims.network.SukunaVisualPacket;
@@ -29,11 +33,13 @@ import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid=SenDims.MOD_ID,value=Dist.CLIENT)
 public final class SukunaVisualClient {
-    private record Visual(SukunaVisualPacket packet,double began) {}
+    private record Visual(SukunaVisualPacket packet,double began,ShrineImprint imprint) {
+        Visual(SukunaVisualPacket packet,double began){this(packet,began,null);}
+    }
     private static final LinkedHashMap<UUID,Visual> DOMAINS=new LinkedHashMap<>();
     private static final ArrayDeque<Visual> CUTS=new ArrayDeque<>();
-    private static final MultiBufferSource.BufferSource BUFFERS=MultiBufferSource.immediate(
-            new com.mojang.blaze3d.vertex.BufferBuilder(262144));
+    private static final MultiBufferSource.BufferSource BUFFERS = MultiBufferSource.immediateWithBuffers(
+            java.util.Map.of(ArtEdges.TYPE, new BufferBuilder(16384)), new BufferBuilder(262144));
     private static final ResourceLocation TEXTURE=SenDims.prefix("textures/effect/holy_sword_light.png");
     private static final RenderType SHRINE=RenderType.entityCutoutNoCull(TEXTURE,false);
     private static final RenderType BODY=RenderType.entityTranslucent(TEXTURE);
@@ -52,7 +58,7 @@ public final class SukunaVisualClient {
         var mc = Minecraft.getInstance();
         Visual domain = DOMAINS.get(owner);
         if (domain == null || mc.level == null || mc.level != world) return -1;
-        return (float) (mc.level.getGameTime() - domain.began) + mc.getFrameTime();
+        return Math.min(domain.packet.age() + 9.999F, (float) (mc.level.getGameTime() - domain.began) + mc.getFrameTime());
     }
 
     public static void accept(SukunaVisualPacket p) {
@@ -60,38 +66,53 @@ public final class SukunaVisualClient {
         if(level==null || !p.valid() || !level.dimension().location().equals(p.dimension()))return;
         double now=level.getGameTime();
         if(p.stage()==SukunaVisualPacket.Stage.END) {
+            ArtDirection.end(ArtDirection.Art.SHRINE,p.id());
             var old=DOMAINS.get(p.owner());
             if(old!=null && old.packet.id()==p.id())DOMAINS.remove(p.owner());
         } else if(p.stage()==SukunaVisualPacket.Stage.DOMAIN) {
-            DOMAINS.put(p.owner(),new Visual(p,now-p.age()));
-            while(DOMAINS.size()>8)DOMAINS.remove(DOMAINS.keySet().iterator().next());
+            var prior=DOMAINS.get(p.owner());
+            if(p.age()>=150 || p.age()%10!=0 || prior!=null && prior.packet.id()==p.id() && prior.packet.age()>=p.age())return;
+            ArtDirection.accept(ArtDirection.Art.SHRINE,p.id(),p.owner(),p.origin(),p.forward(),p.age());
+            var imprint=prior!=null && prior.packet.id()==p.id()?prior.imprint:null;
+            if(imprint==null && p.origin().distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition())<48*48)
+                imprint=new ShrineImprint(level,p);
+            DOMAINS.put(p.owner(),new Visual(p,now-p.age(),imprint));
+            if (DOMAINS.size() > 8) {
+                var it = DOMAINS.keySet().iterator();
+                UUID key = it.next();
+                var player = Minecraft.getInstance().player;
+                DOMAINS.remove(player != null && key.equals(player.getUUID()) ? it.next() : key);
+            }
         } else {CUTS.addLast(new Visual(p,now));while(CUTS.size()>128)CUTS.removeFirst();}
     }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) {
         if(e.phase!=TickEvent.Phase.END)return;world();
         var level=Minecraft.getInstance().level;if(level==null)return;
         double now=level.getGameTime();
-        DOMAINS.values().removeIf(v->now-v.began>=150);
+        DOMAINS.values().removeIf(v -> now - v.began - v.packet.age() >= (v.packet.age() == 140 ? 10 : 50));
         CUTS.removeIf(v->now-v.began>=(v.packet.stage()==SukunaVisualPacket.Stage.WHEEL?16:6));
     }
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
-        if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;world();
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || IrisShadowPass.isActive()) return;
+        world();
         var mc=Minecraft.getInstance();if(mc.level==null || DOMAINS.isEmpty() && CUTS.isEmpty())return;
         Vec3 camera=e.getCamera().getPosition();double now=mc.level.getGameTime()+e.getPartialTick();
         for(Visual v:DOMAINS.values())draw(v,now,camera,e);
         for(Visual v:CUTS)draw(v,now,camera,e);
         BUFFERS.endBatch(SHRINE);BUFFERS.endBatch(BODY);BUFFERS.endBatch(MARK);BUFFERS.endBatch(LIGHT);
+        BUFFERS.endBatch(ArtEdges.TYPE);
     }
     private static void draw(Visual v,double now,Vec3 camera,RenderLevelStageEvent e) {
         var p=v.packet;double dist=p.origin().distanceToSqr(camera);
         if(dist>128*128 || !e.getFrustum().isVisible(new AABB(p.origin(),p.origin()).inflate(21,12,21)))return;
         float age=(float)(now-v.began);
+        if (p.stage()==SukunaVisualPacket.Stage.DOMAIN) age=Math.min(age,p.age()+9.999F);
         boolean pack=VfxShaders.packInUse();
         int light=pack?firelight(p.origin()):LightTexture.FULL_BRIGHT;
         if(p.stage()==SukunaVisualPacket.Stage.DOMAIN) {
             drawShrine(e,p,camera,SukunaGeometry.domainAlpha(age),pack,light);
         }
-        SukunaGeometry.draw(p,age,dist<48*48,(a,b,c,d,rgb,alpha,glow)->{
+        SukunaGeometry.Sink sink=(a,b,c,d,rgb,alpha,glow)->{
             if(alpha<=.005F)return;
             var type=glow?LIGHT:BODY;
             if(pack) {
@@ -106,7 +127,12 @@ public final class SukunaVisualClient {
             vertex(buffer,e.getPoseStack().last(),b.subtract(camera),normal,rgb,alpha,1,0,light);
             vertex(buffer,e.getPoseStack().last(),c.subtract(camera),normal,rgb,alpha,1,1,light);
             vertex(buffer,e.getPoseStack().last(),d.subtract(camera),normal,rgb,alpha,0,1,light);
-        });
+        };
+        if(v.imprint!=null && dist<48*48) v.imprint.draw(sink,age);
+        var pose = e.getPoseStack().last();
+        SukunaGeometry.draw(p, age, dist < 48 * 48, sink, (from, to, height, gain) ->
+                ArtEdges.stroke(BUFFERS.getBuffer(ArtEdges.TYPE), pose.pose(), pose.normal(), camera,
+                        from, to, ArtEdges.SHRINE, 1, height, gain));
     }
     private static int dim(int rgb,float k) {
         k=Math.min(1,k);

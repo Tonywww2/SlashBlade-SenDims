@@ -49,6 +49,10 @@
                     "type": "slot_item",
                     "slot": 1,
                     "item": "minecraft:charcoal"
+                  },
+                  {
+                    "type": "custom",
+                    "name": "sdbf:generator_burning"
                   }
                 ]
               },

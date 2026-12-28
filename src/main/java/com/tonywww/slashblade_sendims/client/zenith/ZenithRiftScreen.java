@@ -31,13 +31,12 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * 真·次元斩的屏幕层，由 GameRenderer Mixin 在 HUD 画完之后调用（隐藏界面时改在 renderLevel 之后），
- * 所以小地图、血条、快捷栏等 HUD 也会一起定格、碎裂；打开的界面（暂停菜单、背包、聊天）画在它上面，照常可用。
+ * 在世界最终合成之后、HUD 之前处理本地施术者的画面。
  * <ul>
- *   <li>0–40 tick：斩击只画在世界里（{@link ZenithRiftClient}）。屏幕层只加暗角、褪色，
- *       并把世界斩痕按镜头投影，在斩痕两侧做局部的反向错位：错位宽度和强度随距离透视缩放，近处的斩痕切开的空间更宽。</li>
- *   <li>40–60 tick：把当时的整帧画面（含 HUD）拷进定格图，此后显示定格图（褪色、偏冷）。
- *       收刀前（54–59 tick），裂纹从定格画面里的斩痕处沿斩痕方向向两端裂开，贯穿全屏。</li>
+ *   <li>0–40 tick：斩痕在世界里绘制（{@link ZenithRiftClient}）。屏幕层按镜头投影叠加刀芯、辉光和局部反向错位，
+ *       近处的斩痕切开的空间更宽。</li>
+ *   <li>40–60 tick：把当时的世界画面拷进定格图，此后显示定格图（褪色、偏冷）。
+ *       刀镡入画前，八道主裂纹已从裂心贯穿屏幕。副裂纹在入鞘时补完，沿同一组切线碎裂。</li>
  *   <li>60–80 tick：沿这些裂纹把屏幕切成凸多边形碎片，碎片带着定格画面飞散、坠落，
  *       碎片后面直接是实时画面（不画虚空底色，不黑屏），白光闪过。</li>
  * </ul>
@@ -46,11 +45,12 @@ import java.util.Random;
 public final class ZenithRiftScreen {
     /** 碎裂裂纹最多 24 条；定格画面里看得到的斩痕不足 10 条时（例如背对施放范围），用随机裂纹补足。 */
     private static final int MAX_CUTS = 24;
+    private static final int FOCUS_CUTS = 8;
     private static final int MIN_CUTS = 10;
     private static final int MAX_LINES = 64;
     private static final int MAX_WORLD_SEGMENTS = MAX_LINES - MAX_CUTS;
-    private static final double CRACK_START = 54.0;
-    private static final double CRACK_TIME = 5.0;
+    private static final double CRACK_START = 41.0;
+    private static final double SEAL_CRACK_TICKS = 3.0;
     private static final int MAX_SHARDS = 400;
     private static final float NEAR_W = 0.05F;
 
@@ -81,6 +81,9 @@ public final class ZenithRiftScreen {
     private static final Vector4f CLIP_B = new Vector4f();
     private static Vec3 camera = Vec3.ZERO;
 
+    private static TextureTarget domainCopy;
+    private static boolean domainFailed;
+    private static float focusX = .5F, focusY = .5F;
     private static TextureTarget copy;
     private static TextureTarget frozen;
     private static TextureTarget processed;
@@ -96,11 +99,13 @@ public final class ZenithRiftScreen {
 
     /** 一块碎片：屏幕 uv 下的凸多边形，加上飞散参数。 */
     private record Shard(float[] xs, float[] ys, float cx, float cy, float dirX, float dirY, float speed,
-            float spin, float gravity) {
+            float spin, float gravity, float roll, float depth) {
     }
 
     static void start(ZenithRiftClient.Rift next) {
         rift = next;
+        focusX = focusY = .5F;
+        HiltInsert.clear();
         frozenTaken = false;
         processedReady = false;
         frozenSegmentCount = 0;
@@ -123,6 +128,7 @@ public final class ZenithRiftScreen {
         frozenTaken = false;
         processedReady = false;
         if (!RenderSystem.isOnRenderThread()) return;
+        HiltInsert.clear();
         if (copy != null) copy.destroyBuffers();
         if (frozen != null) frozen.destroyBuffers();
         if (processed != null) processed.destroyBuffers();
@@ -135,21 +141,42 @@ public final class ZenithRiftScreen {
         camera = position;
     }
 
-    public static boolean active() {
-        return rift != null;
+    static void reloaded() {
+        failed = domainFailed = false;
+        if (!RenderSystem.isOnRenderThread()) return;
+        releaseDomain();
+        HiltInsert.clear();
     }
 
-    /** GameRenderer Mixin 调用。 */
+    static void disconnect() {
+        stop(null);
+        if (!RenderSystem.isOnRenderThread()) return;
+        releaseDomain();
+        if (lineTexture >= 0) GlStateManager._deleteTexture(lineTexture);
+        lineTexture = -1;
+        if (lineData != null) MemoryUtil.memFree(lineData);
+        lineData = null;
+    }
+
+    /** Invoked after the pack's composite, before any HUD draw calls. */
     public static void render(float partialTick) {
-        if (rift == null) return;
+        if (rift == null && domainCopy == null && ArtDirection.current() == null) return;
         Minecraft mc = Minecraft.getInstance();
+        ArtDirection.Track track = ArtDirection.current();
+        if (mc.screen != null || track==null || track.art==ArtDirection.Art.CUT) releaseDomain();
+        else {
+            if (rift!=null) stop(null);
+            drawDomain(mc,track,partialTick);
+            return;
+        }
+        if (rift==null) return;
         ShaderInstance shader = ZenithRiftShaders.screen;
-        if (mc.level == null || failed || shader == null || rift.ended || rift.level != mc.level
-                || !SenDimsConfig.ZENITH_ENABLED.get() || !SenDimsConfig.ZENITH_SCREEN_EFFECTS.get()) {
+        if (failed || shader==null || track==null || track.id!=rift.id || rift.ended || rift.level!=mc.level) {
             stop(null);
             return;
         }
-        double t = rift.time(partialTick);
+        if (mc.screen!=null) return;
+        double t = track.age(partialTick);
         if (t >= ZenithRiftArts.DURATION) {
             stop(null);
             return;
@@ -158,10 +185,72 @@ public final class ZenithRiftScreen {
             draw(mc, shader, t);
         } catch (RuntimeException error) {
             failed = true;
-            restoreState();
             stop(null);
             SenDims.LOGGER.warn("True Judgement Cut screen effect failed; screen effects are disabled for this session", error);
+        } finally {
+            restoreState();
         }
+    }
+
+    private static void releaseDomain() {
+        if (domainCopy!=null) domainCopy.destroyBuffers();
+        domainCopy=null;
+    }
+
+    private static boolean project(Vec3 v) {
+        CLIP_A.set((float)(v.x-camera.x),(float)(v.y-camera.y),(float)(v.z-camera.z),1);
+        VIEW.transform(CLIP_A);
+        PROJECTION.transform(CLIP_A);
+        return CLIP_A.w>NEAR_W;
+    }
+
+    private static void drawDomain(Minecraft mc, ArtDirection.Track a,float partial) {
+        var shader=ZenithRiftShaders.domain;
+        if(domainFailed || shader==null) return;
+        float age=a.age(partial);
+        boolean eye=a.art==ArtDirection.Art.VOID;
+        double distance=mc.player.position().distanceTo(a.origin);
+        float strength=(float)((1-ZenithRiftClient.smooth((distance-(eye?11:15))/4))
+                * Math.min(1,SenDimsConfig.BLADE_VFX_INTENSITY.get()));
+        if(strength<.002F) { releaseDomain(); return; }
+        RenderTarget main=mc.getMainRenderTarget();
+        try {
+            domainCopy=ensure(domainCopy,main.width,main.height);
+            blit(main,domainCopy);
+            main.bindWrite(true);
+            float fx=.5F,fy=.5F,r=.01F,visible=0;
+            if (eye && project(a.local(0,2.4,7.5))) {
+                fx=.5F+.5F*CLIP_A.x/CLIP_A.w;
+                fy=.5F+.5F*CLIP_A.y/CLIP_A.w;
+                r=Math.min(.47F, Math.abs(PROJECTION.m11())*.85F/CLIP_A.w);
+                visible=(float)(1-ZenithRiftClient.smooth((Math.max(Math.abs(fx-.5),Math.abs(fy-.5))-.42)/.31));
+                fx=Math.max(-.45F,Math.min(1.45F,fx));
+                fy=Math.max(-.45F,Math.min(1.45F,fy));
+            }
+            shader.setSampler("DiffuseSampler",domainCopy.getColorTextureId());
+            shader.safeGetUniform("Focus").set(fx,fy,r,visible);
+            set(shader,"Aspect",main.width/(float)Math.max(1,main.height));
+            set(shader,"Age",age);
+            set(shader,"Mode",eye?0:1);
+            set(shader,"Ground",mc.player.onGround()?1:0);
+            set(shader,"Intensity",strength);
+            ArtEdges.bind(shader);
+            controls(shader);
+            RenderSystem.disableBlend();
+            fullscreen(shader);
+        } catch (RuntimeException error) {
+            domainFailed=true;
+            releaseDomain();
+            SenDims.LOGGER.warn("Disabling domain post process until resource reload",error);
+        } finally {
+            restoreState();
+        }
+    }
+
+    private static void controls(ShaderInstance shader) {
+        set(shader,"Blur",SenDimsConfig.SA_BLUR.get().floatValue());
+        set(shader,"Invert",SenDimsConfig.SA_INVERSION.get().floatValue());
+        set(shader,"Flash",SenDimsConfig.ZENITH_FLASH_INTENSITY.get().floatValue());
     }
 
     private static void draw(Minecraft mc, ShaderInstance shader, double t) {
@@ -173,6 +262,14 @@ public final class ZenithRiftScreen {
             copy = ensure(copy, width, height);
             blit(main, copy);
         }
+        if (!frozenTaken && t < ZenithRiftArts.SHATTER) {
+            if (project(rift.focus)) {
+                focusX=Math.max(.28F,Math.min(.72F,.5F+.5F*CLIP_A.x/CLIP_A.w));
+                focusY=Math.max(.30F,Math.min(.70F,.5F+.5F*CLIP_A.y/CLIP_A.w));
+            } else {
+                focusX = focusY = .5F;
+            }
+        }
         if (t < ZenithRiftArts.FREEZE) {
             int count = fillLines(t, true);
             process(shader, copy, main, t, count, aspect);
@@ -180,16 +277,13 @@ public final class ZenithRiftScreen {
             freezeFrame(aspect);
             int count = fillLines(t, false);
             process(shader, frozen, main, t, count, aspect);
-            // 碎片的纹理是最后一帧处理过的定格画面：画完后从主缓冲拷一份（界面还没画）。
-            processed = ensure(processed, width, height);
-            blit(main, processed);
-            processedReady = true;
-            main.bindWrite(true);
         } else {
+            // Render the fully fractured world exactly once. Even a dropped return frame cannot
+            // accidentally bake the close-up, HUD or an open menu into flying shards.
             if (!processedReady) {
-                // 定格阶段一帧都没画到（例如窗口最小化），用当前画面当碎片。
                 processed = ensure(processed, width, height);
-                blit(main, processed);
+                if (frozenTaken) process(shader, frozen, processed, 59.99, fillLines(59.99,false), aspect);
+                else blit(main, processed);
                 processedReady = true;
                 main.bindWrite(true);
             }
@@ -197,7 +291,6 @@ public final class ZenithRiftScreen {
             shatter(main, t, width, height);
         }
         flash(t);
-        restoreState();
     }
 
     /** 定格：本帧的画面已经由乱斩阶段一直在用的拷贝缓冲接住，直接把它换成定格图，不另建缓冲再拷。 */
@@ -218,6 +311,11 @@ public final class ZenithRiftScreen {
     /** 裂纹取定格画面里屏幕上最长的斩痕，沿斩痕方向延长到贯穿全屏；不足时用随机裂纹补足。 */
     private static void buildCuts(float aspect) {
         cutCount = 0;
+        for (int i = 0; i < FOCUS_CUTS; i++) {
+            double a = i * Math.PI / FOCUS_CUTS + RANDOM_ANGLE[i] * .057;
+            addCut(focusX+(RANDOM_X[i]-.5F)*.065F,focusY+(RANDOM_Y[i]-.5F)*.067F,
+                    (float)Math.cos(a)/aspect,(float)Math.sin(a));
+        }
         Integer[] order = new Integer[frozenSegmentCount];
         float[] length = new float[frozenSegmentCount];
         for (int i = 0; i < frozenSegmentCount; i++) {
@@ -265,18 +363,29 @@ public final class ZenithRiftScreen {
         int count = 0;
         float[] row = ROW;
         if (!live && t >= CRACK_START) {
-            float r = (float) ZenithRiftClient.smooth((t - CRACK_START) / CRACK_TIME);
+            // 伸展距离与折射强度分开。主裂纹分两拍抵达屏幕边缘，保留入鞘时的最后一次错位。
+            double elapsed = t - CRACK_START;
+            float first = (float) ZenithRiftClient.smooth(elapsed / 7.0);
+            float second = (float) ZenithRiftClient.smooth((elapsed - .75) / 8.5);
+            float seal = (float) ZenithRiftClient.smooth((t - ZenithRiftArts.SHEATH) / SEAL_CRACK_TICKS);
+            float branches = .88F * (float) ZenithRiftClient.smooth((elapsed - 1.25) / 10.5) + .12F * seal;
+            float tension = .56F * (float) ZenithRiftClient.smooth(elapsed / 8.0) + .44F * seal;
             for (int i = 0; i < cutCount; i++) {
+                boolean primary = i < FOCUS_CUTS;
+                boolean leading = (i & 1) == 0;
+                float reach = primary ? (leading ? first : second) : branches;
                 float x = CUT_X[i];
                 float y = CUT_Y[i];
-                row[0] = x + (CUT_ENDS[i * 4] - x) * r;
-                row[1] = y + (CUT_ENDS[i * 4 + 1] - y) * r;
-                row[2] = x + (CUT_ENDS[i * 4 + 2] - x) * r;
-                row[3] = y + (CUT_ENDS[i * 4 + 3] - y) * r;
-                row[4] = r;
-                row[5] = 0.9F + 0.6F * r;
-                row[6] = CUT_AMP[i] * r;
-                row[7] = 0.0F;
+                row[0] = x + (CUT_ENDS[i * 4] - x) * reach;
+                row[1] = y + (CUT_ENDS[i * 4 + 1] - y) * reach;
+                row[2] = x + (CUT_ENDS[i * 4 + 2] - x) * reach;
+                row[3] = y + (CUT_ENDS[i * 4 + 3] - y) * reach;
+                row[4] = tension;
+                row[5] = .9F + .6F * tension;
+                row[6] = CUT_AMP[i] * tension;
+                // 正值留给世界刀痕的投影宽度。入鞘后逐步回到原有碎片边缘的细度。
+                float weight = primary ? (leading ? 1F : .72F) : .28F;
+                row[7] = -weight * reach * (1F - seal);
                 put(data, count++, row);
             }
         }
@@ -357,17 +466,17 @@ public final class ZenithRiftScreen {
             if (Math.max(ax, bx) < -0.1F || Math.min(ax, bx) > 1.1F || Math.max(ay, by) < -0.1F || Math.min(ay, by) > 1.1F) continue;
             if (Math.abs(bx - ax) + Math.abs(by - ay) < 0.004F) continue;
             float depth = Math.max(NEAR_W, (CLIP_A.w + CLIP_B.w) * 0.5F);
-            float width = (float) (slash.width() * PROJECTION.m11() / (2.0 * depth));
+            float width = (float) (slash.width() * Math.abs(PROJECTION.m11()) / (2.0 * depth));
             float strength = Math.min(1.0F, light);
             int o = count * 8;
             out[o] = ax;
             out[o + 1] = ay;
             out[o + 2] = bx;
             out[o + 3] = by;
-            out[o + 4] = 1.0F;
-            out[o + 5] = 0.12F * strength;
+            out[o + 4] = (float) slash.grownAt(t);
+            out[o + 5] = (slash.primary() ? 1F : .62F) * strength;
             out[o + 6] = Math.min(0.02F, Math.max(0.0015F, width * 1.5F)) * strength;
-            out[o + 7] = Math.min(0.02F, Math.max(0.0006F, width * 0.5F));
+            out[o + 7] = Math.min(.024F, Math.max(.0006F, width * .5F));
             count++;
         }
         return count;
@@ -386,7 +495,8 @@ public final class ZenithRiftScreen {
     }
 
     private static void upload(FloatBuffer data) {
-        if (lineTexture < 0) {
+        boolean allocate = lineTexture < 0;
+        if (allocate) {
             lineTexture = GlStateManager._genTexture();
             GlStateManager._bindTexture(lineTexture);
             GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
@@ -402,7 +512,11 @@ public final class ZenithRiftScreen {
         GlStateManager._pixelStore(GL11.GL_UNPACK_SKIP_ROWS, 0);
         GlStateManager._pixelStore(GL11.GL_UNPACK_ALIGNMENT, 4);
         data.clear();
-        GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL30.GL_RGBA32F, MAX_LINES, 2, 0, GL11.GL_RGBA, GL11.GL_FLOAT, data);
+        if (allocate) {
+            GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL30.GL_RGBA32F, MAX_LINES, 2, 0, GL11.GL_RGBA, GL11.GL_FLOAT, data);
+        } else {
+            GL11.glTexSubImage2D(GL11.GL_TEXTURE_2D, 0, 0, 0, MAX_LINES, 2, GL11.GL_RGBA, GL11.GL_FLOAT, data);
+        }
         GlStateManager._bindTexture(0);
     }
 
@@ -414,8 +528,6 @@ public final class ZenithRiftScreen {
         boolean frozenPhase = t >= ZenithRiftArts.FREEZE;
         double freezeIn = frozenPhase ? ZenithRiftClient.smooth((t - ZenithRiftArts.FREEZE) / 3.0) : 0.0;
         float darken = (float) (0.45 * ZenithRiftClient.smooth(t / ZenithRiftArts.SLASH_START) + 0.1 * freezeIn);
-        float desaturate = (float) (0.18 * ZenithRiftClient.smooth((t - 4.0) / 8.0) + 0.4 * freezeIn);
-        float cold = (float) (0.35 * ZenithRiftClient.smooth((t - 4.0) / 10.0) + 0.45 * freezeIn);
         float freeze = frozenPhase
                 ? (float) (0.5 * freezeIn + 1.2 * ZenithRiftClient.smooth((t - (ZenithRiftArts.SHEATH - 2.0)) / 5.0))
                 : 0.0F;
@@ -423,8 +535,17 @@ public final class ZenithRiftScreen {
         shader.setSampler("LineSampler", lineTexture);
         set(shader, "LineCount", count);
         set(shader, "Darken", darken);
-        set(shader, "Desaturate", desaturate);
-        set(shader, "Cold", cold);
+        ArtDirection.Track track=ArtDirection.current();
+        boolean macro = track!=null && !track.cancelledCamera && SenDimsConfig.SA_CINEMA.get()
+                && SenDimsConfig.SA_CAMERA.get() > 0
+                && Minecraft.getInstance().options.getCameraType()==net.minecraft.client.CameraType.THIRD_PERSON_BACK;
+        int insert = t>=50.8 && t<59 ? HiltInsert.render(t,aspect,macro) : -1;
+        target.bindWrite(true);
+        shader.setSampler("HiltSampler",insert<0?source.getColorTextureId():insert);
+        shader.safeGetUniform("Focus").set(focusX,focusY);
+        set(shader,"Insert",insert<0?0:macro?2:1);
+        set(shader,"Age",(float)t);
+        controls(shader);
         set(shader, "Freeze", freeze);
         set(shader, "Aspect", aspect);
         RenderSystem.disableBlend();
@@ -488,11 +609,14 @@ public final class ZenithRiftScreen {
             }
             cx /= n;
             cy /= n;
-            double angle = Math.atan2(cy - 0.5, (cx - 0.5) * aspect) + (random.nextDouble() - 0.5) * 1.2;
+            double angle = Math.atan2(cy - focusY, (cx - focusX) * aspect) + (random.nextDouble() - 0.5) * 1.2;
             out.add(new Shard(xs, ys, cx, cy, (float) Math.cos(angle), (float) Math.sin(angle),
-                    0.006F + random.nextFloat() * 0.014F, (random.nextFloat() - 0.5F) * 0.06F,
-                    0.0025F * (0.7F + random.nextFloat() * 0.6F)));
+                    0.014F + random.nextFloat() * 0.025F, (random.nextFloat() - 0.5F) * 0.112F,
+                    0.0025F * (0.7F + random.nextFloat() * 0.6F),
+                    (.055F + random.nextFloat() * .136F) * (random.nextBoolean() ? 1 : -1),
+                    random.nextFloat() * .66F - .22F));
         }
+        out.sort(java.util.Comparator.comparingDouble(Shard::depth));
         return out;
     }
 
@@ -549,11 +673,16 @@ public final class ZenithRiftScreen {
             RenderSystem.setShaderTexture(0, processed.getColorTextureId());
             BufferBuilder builder = Tesselator.getInstance().getBuilder();
             builder.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR);
-            int alpha = Math.round(shardAlpha * 255.0F);
+            float dispersion = (float) ZenithRiftClient.smooth(s / 5.0);
             float[] px = SHARD_X;
             float[] py = SHARD_Y;
             for (Shard shard : shards) {
                 int n = transform(shard, s, width, height, px, py);
+                // The centre opens first. Edge-on fragments catch a thin reflection before turning away.
+                float facing = Math.abs((float) Math.cos(shard.roll * s));
+                float centre = (float) Math.hypot((shard.cx - focusX) * width / height, shard.cy - focusY);
+                float clear = (float) (1 - ZenithRiftClient.smooth(centre / .33));
+                int alpha = Math.round(shardAlpha * 255 * (1 - dispersion * (.23F + .52F * clear + .2F * facing)));
                 for (int k = 1; k + 1 < n; k++) {
                     shardVertex(builder, px[0], py[0], shard.xs[0], shard.ys[0], width, height, alpha);
                     shardVertex(builder, px[k], py[k], shard.xs[k], shard.ys[k], width, height, alpha);
@@ -563,15 +692,16 @@ public final class ZenithRiftScreen {
             BufferUploader.drawWithShader(builder.end());
 
             float glow = (float) ((0.25 + 0.9 * Math.exp(-s / 5.0)) * shardAlpha);
-            float thickness = Math.max(1.0F, height / 720.0F);
+            float thickness = Math.max(.55F, height / 1350.0F);
             // 原版 position_color 着色器应用时会把混合方式改回普通透明混合（它的 JSON 自带 blend），
             // 叠加混合在这里不可靠，描边按透明度混合。
             RenderSystem.defaultBlendFunc();
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
             builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-            int edgeAlpha = Math.min(255, Math.round(glow * 255.0F));
             for (Shard shard : shards) {
                 int n = transform(shard, s, width, height, px, py);
+                float reflect = Math.abs((float) Math.sin(s * shard.roll));
+                int edgeAlpha = Math.min(255, Math.round(glow * (86 + 192 * reflect * reflect)));
                 for (int k = 0; k < n; k++) {
                     int j = (k + 1) % n;
                     edge(builder, px[k], py[k], px[j], py[j], thickness, width, height, edgeAlpha);
@@ -583,23 +713,30 @@ public final class ZenithRiftScreen {
         }
     }
 
-    /** 碎片在第 s tick 的像素坐标：沿方向飞出、受重力坠落、绕中心旋转并略微缩小。 */
+    /** Each pane pitches about its own in-plane axis, then recedes or approaches the camera. */
     private static int transform(Shard shard, float s, int width, int height, float[] px, float[] py) {
         int n = Math.min(shard.xs.length, px.length);
-        float travel = 0.006F + shard.speed * s;
+        float progress = s * (.62F + .064F * s);
+        float travel = shard.speed * progress;
         float ox = shard.dirX * travel * height;
-        float oy = (shard.dirY * travel - 0.5F * shard.gravity * s * s) * height;
-        float angle = shard.spin * s;
-        float cos = (float) Math.cos(angle);
-        float sin = (float) Math.sin(angle);
-        float scale = Math.max(0.5F, 0.985F - 0.005F * s);
+        float oy = (shard.dirY * travel - .5F * shard.gravity * s * s) * height;
+        float cos = (float) Math.cos(shard.spin * s);
+        float sin = (float) Math.sin(shard.spin * s);
+        float fold = (float) Math.cos(shard.roll * s);
+        float lift = (float) Math.sin(shard.roll * s);
         float cx = shard.cx * width;
         float cy = shard.cy * height;
+        float depth = 1 - shard.depth * s * .055F;
         for (int k = 0; k < n; k++) {
-            float rx = (shard.xs[k] * width - cx) * scale;
-            float ry = (shard.ys[k] * height - cy) * scale;
-            px[k] = cx + ox + rx * cos - ry * sin;
-            py[k] = cy + oy + rx * sin + ry * cos;
+            float rx = shard.xs[k] * width - cx;
+            float ry = shard.ys[k] * height - cy;
+            float along = rx * shard.dirX + ry * shard.dirY;
+            float shift = (fold - 1) * along;
+            rx += shift * shard.dirX;
+            ry += shift * shard.dirY;
+            float scale = 1 / Math.max(.45F, depth - lift * along / height * .58F);
+            px[k] = cx + ox + (rx * cos - ry * sin) * scale;
+            py[k] = cy + oy + (rx * sin + ry * cos) * scale;
         }
         return n;
     }
@@ -633,8 +770,8 @@ public final class ZenithRiftScreen {
     /** 定格时一下轻闪，碎裂时一下强闪。强度乘以配置的闪光强度。 */
     private static void flash(double t) {
         double f = 0.0;
-        if (t >= ZenithRiftArts.FREEZE) f += 0.3 * Math.exp(-(t - ZenithRiftArts.FREEZE) / 2.5);
-        if (t >= ZenithRiftArts.SHATTER) f += 0.95 * Math.exp(-(t - ZenithRiftArts.SHATTER) / 3.0);
+        if (t >= ZenithRiftArts.FREEZE) f += 0.12 * Math.exp(-(t - ZenithRiftArts.FREEZE) / 2.5);
+        if (t >= ZenithRiftArts.SHATTER) f += 0.28 * Math.exp(-(t - ZenithRiftArts.SHATTER) / 1.65);
         f *= SenDimsConfig.ZENITH_FLASH_INTENSITY.get();
         if (f <= 0.003) return;
         int c = Math.min(255, (int) Math.round(f * 255.0));
@@ -660,7 +797,7 @@ public final class ZenithRiftScreen {
     // ---------------------------------------------------------------- GL 状态
 
     /** 投影和模型视图都设为单位矩阵，顶点直接给 NDC 坐标。 */
-    private static void beginScreenSpace() {
+    static void beginScreenSpace() {
         RenderSystem.backupProjectionMatrix();
         RenderSystem.setProjectionMatrix(new Matrix4f(), VertexSorting.ORTHOGRAPHIC_Z);
         PoseStack modelView = RenderSystem.getModelViewStack();
@@ -672,7 +809,7 @@ public final class ZenithRiftScreen {
         RenderSystem.disableCull();
     }
 
-    private static void endScreenSpace() {
+    static void endScreenSpace() {
         RenderSystem.getModelViewStack().popPose();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();

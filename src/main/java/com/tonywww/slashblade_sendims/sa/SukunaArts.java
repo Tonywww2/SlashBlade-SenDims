@@ -11,8 +11,6 @@ import mods.flammpfeil.slashblade.slasharts.SlashArts;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -89,8 +87,6 @@ public final class SukunaArts {
         if(state==null || !ID.equals(state.getComboSeq())) return;
         Domain old=DOMAINS.remove(user.getUUID());if(old!=null) old.visual(SukunaVisualPacket.Stage.END,0);
         Domain domain=new Domain(user,level);DOMAINS.put(user.getUUID(),domain);
-        domain.visual(SukunaVisualPacket.Stage.DOMAIN,0);
-        level.playSound(null,user.blockPosition(),SoundEvents.WITHER_SPAWN,SoundSource.PLAYERS,.6F,.65F);
         tick(user);
     }
     public static void tick(LivingEntity user) {
@@ -109,11 +105,8 @@ public final class SukunaArts {
                     SukunaCombat.damage(user,target,domain.baseDamage.computeIfAbsent(target.getUUID(),
                             ignored->SukunaCombat.base(user,target)),.5F);
             }
-            domain.level.playSound(null,domain.origin.x,domain.origin.y,domain.origin.z,
-                    SoundEvents.PLAYER_ATTACK_SWEEP,SoundSource.PLAYERS,.6F,1.3F+domain.completed*.025F);
+            domain.visual(SukunaVisualPacket.Stage.DOMAIN,(domain.completed-1)*INTERVAL);
         }
-        if(elapsed>0 && elapsed<DURATION && elapsed%20==0)
-            domain.visual(SukunaVisualPacket.Stage.DOMAIN,(int)elapsed);
     }
     public static boolean active(LivingEntity user) {return DOMAINS.containsKey(user.getUUID());}
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {

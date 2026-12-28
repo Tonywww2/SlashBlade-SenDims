@@ -131,7 +131,7 @@ public final class ZenithRiftEffects {
         }
         ZenithRiftPacket.send(level, new ZenithRiftPacket(level.dimension().location(), ++sequence,
                 ZenithRiftPacket.Stage.CUT, player.getId(), origin.x, origin.y, origin.z, (float) RIFT_RADIUS,
-                level.getRandom().nextLong()));
+                level.getRandom().nextLong(), player.getYRot(), Vec3.ZERO));
         level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS,
                 0.6F, 1.5F + level.getRandom().nextFloat() * 0.2F);
     }

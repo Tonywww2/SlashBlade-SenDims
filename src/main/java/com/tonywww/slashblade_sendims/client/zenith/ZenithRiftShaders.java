@@ -21,6 +21,7 @@ public final class ZenithRiftShaders {
     private static final Logger LOGGER = LogUtils.getLogger();
     /** 真·次元斩屏幕层。 */
     static ShaderInstance screen;
+    static ShaderInstance domain;
     /** 天顶·裂空刀身、刀镡、刀鞘的发光画布。 */
     static ShaderInstance blade;
 
@@ -29,7 +30,9 @@ public final class ZenithRiftShaders {
 
     @SubscribeEvent
     public static void register(RegisterShadersEvent event) {
-        screen = blade = null;
+        screen = domain = blade = null;
+        ZenithRiftScreen.reloaded();
+        load(event, "domain_ink", shader -> domain = shader);
         load(event, "zenith_rift_screen", shader -> screen = shader);
         load(event, "zenith_rift_blade", shader -> {
             blade = shader;

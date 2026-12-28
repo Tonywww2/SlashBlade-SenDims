@@ -80,7 +80,6 @@ public final class MegaRewards {
                     goods.add(item("undergarden:regalium_crystal", rng.nextInt(2, 5)));
                 } else {
                     goods.add(item("nuclearcraft:radaway", 4));
-                    goods.add(item("confluence:greater_healing_potion", 4));
                 }
             }
             case "wax" -> {

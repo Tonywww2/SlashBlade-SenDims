@@ -81,11 +81,11 @@ public final class MegaPiece extends StructurePiece {
     boolean paint(WorldGenLevel level, BoundingBox clip) {
         boolean area=room.district();
         MegaBlocks blocks;
-        if (area) blocks=ExpanseTemplates.get(level.getLevel(),template);
+        if (area) blocks=ExpanseTemplates.get(level.getLevel(),room);
         else {
             var source=templates.get(template).orElse(null);
             if (source==null || source.getSize().getY()==0)return false;
-            blocks=MegaBlocks.of(source);
+            blocks=MegaInterior.adapt(room,MegaBlocks.of(source));
         }
         boolean outer=room.role().equals("scenery");
         boolean porch=room.role().equals("porch");

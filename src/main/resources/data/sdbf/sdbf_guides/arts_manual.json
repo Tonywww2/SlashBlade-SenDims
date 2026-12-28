@@ -68,9 +68,8 @@
             "screen": "minecraft:stonecutter"
           },
           {
-            "type": "slot_item",
-            "slot": 0,
-            "item": "slashblade:proudsoul_sphere"
+            "type": "custom",
+            "name": "sdbf:arts_sphere"
           }
         ]
       },

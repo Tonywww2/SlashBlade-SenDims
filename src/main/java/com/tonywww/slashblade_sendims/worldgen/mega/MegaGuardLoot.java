@@ -1,0 +1,89 @@
+package com.tonywww.slashblade_sendims.worldgen.mega;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.wrapper.PlayerMainInvWrapper;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.Map;
+
+import static mods.flammpfeil.slashblade.registry.SlashBladeItems.PROUDSOUL;
+import static mods.flammpfeil.slashblade.registry.SlashBladeItems.PROUDSOUL_TINY;
+
+/** MegaCombat.strike calls once for the credited kill after consuming the guard's roster entry. */
+final class MegaGuardLoot {
+    private MegaGuardLoot() {}
+
+    // Four tiny souls make one shard. Only the first two sites pay small elites in tiny souls.
+    private record Pay(RegistryObject<Item> smallItem, int small, int elite, int boss) {}
+
+    private static final Map<String, Pay> PAY = Map.of(
+            "well", new Pay(PROUDSOUL_TINY, 2, 1, 4),
+            "port", new Pay(PROUDSOUL_TINY, 3, 2, 5),
+            "tide", new Pay(PROUDSOUL,      1, 2, 6),
+            "rain", new Pay(PROUDSOUL,      1, 3, 7),
+            "wax",  new Pay(PROUDSOUL,      1, 3, 8),
+            "ring", new Pay(PROUDSOUL,      2, 4, 9),
+            "dock", new Pay(PROUDSOUL,      2, 5, 10)
+    );
+
+    static void award(ServerLevel level, Entity guard, ServerPlayer winner, int tier) {
+        if (tier < 1 || tier > 3) return;
+        String site = MegaCombat.mark(guard).getString("Site");
+        Pay pay = PAY.get(site);
+        if (pay == null) return;
+
+        var inventory = new PlayerMainInvWrapper(winner.getInventory());
+        if (tier == 1) {
+            give(level, winner, inventory, new ItemStack(pay.smallItem().get(), pay.small()));
+            return;
+        }
+        boolean boss = tier == 3;
+        give(level, winner, inventory, new ItemStack(PROUDSOUL.get(), boss ? pay.boss() : pay.elite()));
+        if (site.equals("well") || site.equals("port")) return;
+
+        // One workshop line advances from ingot to sphere to crystal. For a regular elite
+        // the odds fall with the 3:1 recipes, keeping the expected bonus at one shard.
+        int roll = boss ? 0 : level.getRandom().nextInt(36);
+        if (roll >= 9) return;
+        var progress = MegaRewardProgress.of(winner);
+        if (progress == null || progress.tier(site) == 0) return;
+        for (var batch : progress.workshop(site)) {
+            int count = switch (batch.item()) {
+                case "slashblade:proudsoul_ingot" -> boss ? 2 : 1;
+                case "slashblade:proudsoul_sphere" -> roll < 3 ? 1 : 0;
+                case "slashblade:proudsoul_crystal" -> roll == 0 ? 1 : 0;
+                // One local craft on a boss: blossoms through wax, refining supplies thereafter.
+                case "last_smith:sakura", "last_smith:sakura_full",
+                     "last_smith:sakura_steel_ingot", "last_smith:sakura_sphere" ->
+                        boss && !site.equals("ring") && !site.equals("dock") ? batch.min() : 0;
+                case "kubejs:soul_filter_matrix", "kubejs:charged_soul_filter",
+                     "kubejs:condensed_proudsoul_cake", "kubejs:compressed_proudsoul_cake" ->
+                        boss ? batch.min() : 0;
+                default -> 0;
+            };
+            if (count == 0) continue;
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(batch.item()));
+            if (item != null && item != Items.AIR) give(level, winner, inventory, new ItemStack(item, count));
+        }
+    }
+
+    private static void give(ServerLevel level, ServerPlayer winner, PlayerMainInvWrapper inventory, ItemStack stack) {
+        ItemStack left = ItemHandlerHelper.insertItemStacked(inventory, stack, false);
+        if (left.isEmpty()) return;
+
+        // Guard drops are suppressed. Keep just the overflow at the winner's feet, safe from combat.
+        var drop = new ItemEntity(level, winner.getX(), winner.getY() + .25, winner.getZ(), left, 0, 0, 0);
+        drop.setTarget(winner.getUUID());
+        drop.setInvulnerable(true);
+        level.addFreshEntity(drop);
+    }
+}

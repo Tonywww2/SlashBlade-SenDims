@@ -1,8 +1,12 @@
 package com.tonywww.slashblade_sendims.tutorial;
 
 import com.tonywww.slashblade_sendims.SenDims;
+import com.tonywww.slashblade_sendims.items.EstusFlask;
 import com.tonywww.slashblade_sendims.client.guide.GuideRuntime;
 import com.tonywww.slashblade_sendims.mixin.tutorial.NetworkView;
+import com.tonywww.slashblade_sendims.mixin.tutorial.NetworkSearch;
+import appeng.client.gui.me.common.RepoSlot;
+import earth.terrarium.adastra.common.blockentities.machines.CoalGeneratorBlockEntity;
 import com.tonywww.slashblade_sendims.guide.GuideApi;
 import dev.ftb.mods.ftblibrary.ui.ScreenWrapper;
 import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
@@ -15,6 +19,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +43,9 @@ import java.util.function.Predicate;
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class Lessons {
     private static int parryVersion = -1, artVersion = -1, markVersion = -1;
+    private static int zoomVersion = -1;
     public static void foundContainer() { markVersion = GuideRuntime.version(); }
+    public static void questZoomed() { zoomVersion = GuideRuntime.version(); }
     static void feedback(boolean parry) {
         if (parry) parryVersion = GuideRuntime.version();
         else artVersion = GuideRuntime.version();
@@ -149,6 +156,9 @@ public final class Lessons {
         // Wormhole also has a CoalGeneratorScreen, with a different slot layout.
         register("generator", p -> screen() != null && screen().getClass().getName()
             .equals("earth.terrarium.adastra.client.screens.machines.CoalGeneratorScreen"));
+        register("generator_burning", p -> screen() instanceof AbstractContainerScreen<?> gui
+                && gui.getMenu().slots.size() > 1 && gui.getMenu().getSlot(1).container instanceof CoalGeneratorBlockEntity generator
+                && generator.cookTime() > 0);
         window("electric_furnace", "EtrionicBlastFurnaceScreen");
         window("refinery", "FuelRefineryScreen");
         window("loader", "OxygenLoaderScreen");
@@ -160,6 +170,20 @@ public final class Lessons {
         window("astral", "AstralScreen");
         window("thermo_plant", "ThermopneumaticProcessingPlantScreen");
         window("mixer", "FluidMixerScreen");
+        // The loader/refinery may move a filled bucket straight to the empty-bucket output.
+        register("bucket_returned", new Change() {
+            long value(Player p) {
+                if (!(screen() instanceof AbstractContainerScreen<?> gui) || gui.getMenu().slots.size() <= 2)
+                    return Long.MIN_VALUE;
+                var output = gui.getMenu().getSlot(2).getItem();
+                return output.is(Items.BUCKET) ? output.getCount() : 0;
+            }
+            boolean changed(long now) {
+                boolean grew = now > before;
+                before = now;
+                return grew;
+            }
+        });
         machineInput("iron_input", "minecraft:iron_ingot"::equals);
         machineInput("carbon_input", item -> item.equals("minecraft:coal") || item.equals("minecraft:charcoal"));
         machineInput("logic_press", "ae2:logic_processor_press"::equals);
@@ -174,11 +198,35 @@ public final class Lessons {
         register("space_book_or_helmet", p -> hasSpaceGear(p, true));
         register("space_helmet_owned", p -> hasSpaceGear(p, false));
         register("space_helmet", p -> AutoRules.spaceBreathing(p.getItemBySlot(EquipmentSlot.HEAD)));
-        register("target_saved", p -> {
-            var stack = p.getMainHandItem();
-            String item = id(stack);
-            return (item.equals("wormhole:target_device") || item.equals("wormhole:advanced_target_device"))
-                && stack.hasTag() && stack.getTag().getInt("targetCount") > 0;
+        register("target_saved", new Predicate<>() {
+            private int version = -1;
+            private BlockPos position;
+            private String dimension;
+
+            @Override
+            public boolean test(Player p) {
+                if (version != GuideRuntime.version()) {
+                    version = GuideRuntime.version();
+                    position = p.blockPosition();
+                    dimension = p.level().dimension().location().toString();
+                }
+                if (screen() != null) return false;
+                return saved(p.getMainHandItem()) || saved(p.getOffhandItem());
+            }
+
+            private boolean saved(ItemStack stack) {
+                String item = id(stack);
+                if (!item.equals("wormhole:target_device") && !item.equals("wormhole:advanced_target_device")) return false;
+                var tag = stack.getTag();
+                if (tag == null) return false;
+                int count = Math.min(tag.size(), tag.getInt("targetCount"));
+                for (int i = 0; i < count; i++) {
+                    var target = tag.getCompound("target" + i);
+                    if (dimension.equals(target.getString("dimension")) && position.getX() == target.getInt("x")
+                            && position.getY() == target.getInt("y") && position.getZ() == target.getInt("z")) return true;
+                }
+                return false;
+            }
         });
         register("battery_change", new Change() {
             long value(Player p) {
@@ -284,16 +332,24 @@ public final class Lessons {
             });
             register("found", p -> markVersion == GuideRuntime.version());
             register("quest_book", p -> book() != null);
-            register("zoom", new Change() {
-                long value(Player p) { return book() == null ? Long.MIN_VALUE : book().getZoom(); }
-            });
+            // Certain Questing Additions animates the visible button size without updating getZoom().
+            // Keep the actual scale as a fallback for alternate zoom controls.
+            Change mapScale = new Change() {
+                long value(Player p) {
+                    QuestScreen map = book();
+                    return map == null || map.isViewingQuest() ? Long.MIN_VALUE
+                            : Double.doubleToLongBits(map.getQuestButtonSize());
+                }
+            };
+            register("zoom", p -> zoomVersion == GuideRuntime.version() || mapScale.test(p));
             register("trade", p -> screen() instanceof MerchantScreen);
             register("offers_changed", new Change() {
                 long value(Player p) {
                     if (!(screen() instanceof MerchantScreen trade)) return Long.MIN_VALUE;
                     var offers = trade.getMenu().getOffers();
                     if (offers.isEmpty()) return Long.MIN_VALUE;
-                    int hash = 1;
+                    // Trade Refresh reopens the menu even if the new offers are identical.
+                    int hash = trade.getMenu().containerId;
                     for (var offer : offers) {
                         hash = 31 * hash + offer.getBaseCostA().getCount();
                         hash = 31 * hash + offer.getResult().getItem().hashCode();
@@ -304,15 +360,15 @@ public final class Lessons {
             });
             window("ae", "MEStorageScreen");
             register("ae_sample", p -> {
-                if (!(screen() instanceof NetworkView terminal)) return false;
+                if (!(screen() instanceof AbstractContainerScreen<?> gui) || !(gui instanceof NetworkView terminal)) return false;
                 var repo = terminal.sdbf$getRepo();
                 if (repo == null || repo.getSearchString() == null || repo.getSearchString().isBlank()) return false;
-                // Inspect the filtered list, not the entire network or craftable-only entries.
-                int visible = Math.min(36, repo.size());
-                for (int i = 0; i < visible; i++) {
-                    var entry = repo.get(i);
-                    if (entry != null && entry.getStoredAmount() > 0 &&
-                        entry.getWhat() instanceof AEItemKey item && item.getItem() == Items.STICK) return true;
+                // Repo.size() excludes empty cells in the pinned row. Follow the actual powered viewport.
+                for (var slot : gui.getMenu().slots) {
+                    if (!(slot instanceof RepoSlot cell)) continue;
+                    var entry = cell.getEntry();
+                    if (entry != null && entry.getStoredAmount() > 0 && entry.getWhat() instanceof AEItemKey item
+                            && item.getItem() == Items.STICK && ((NetworkSearch) repo).sdbf$getSearch().matches(entry)) return true;
                 }
                 return false;
             });
@@ -361,18 +417,26 @@ public final class Lessons {
             certificate("rank");
             certificate("health_progress");
             certificate("damage_rate_progress");
-            register("flask", p -> id(p.getMainHandItem()).startsWith("slashblade_sendims:estus_flask_"));
+            register("flask", p -> EstusFlask.bestCarriedBy(p) != null);
             register("flask_used", new Change() {
                 long value(Player p) {
-                    var item = p.getMainHandItem();
-                    if (!id(item).startsWith("slashblade_sendims:estus_flask_")) return Long.MIN_VALUE;
-                    return p.getCooldowns().isOnCooldown(item.getItem()) ? 1 : 0;
+                    var flask = EstusFlask.bestCarriedBy(p);
+                    if (flask == null) return Long.MIN_VALUE;
+                    return p.getCooldowns().isOnCooldown(flask) ? 1 : 0;
                 }
                 boolean changed(long now) {
                     if (now == 0) before = 0;
                     return now == 1 && before == 0;
                 }
             });
+            register("arts_sphere", p -> {
+                if (!(screen() instanceof AbstractContainerScreen<?> gui) || gui.getMenu().slots.isEmpty()) return false;
+                var sphere = gui.getMenu().getSlot(0).getItem();
+                return id(sphere).equals("slashblade:proudsoul_sphere") && sphere.hasTag()
+                        && !sphere.getTag().getList("item_list", Tag.TAG_STRING).isEmpty();
+            });
+            register("anvil_blade", p -> screen() instanceof AbstractContainerScreen<?> gui
+                    && gui.getMenu() instanceof AnvilMenu menu && blade(menu.getSlot(0).getItem()) != null);
             register("refine_preview", p -> {
                 if (!(screen() instanceof AbstractContainerScreen<?> s && s.getMenu() instanceof AnvilMenu menu)) return false;
                 var from = blade(menu.getSlot(0).getItem());

@@ -4,8 +4,6 @@ import cofh.lib.common.fluid.FluidStorageCoFH;
 import cofh.lib.common.inventory.ItemStorageCoFH;
 import cofh.lib.util.crafting.ComparableItemStack;
 import cofh.lib.util.helpers.MathHelper;
-import cofh.thermal.core.ThermalCore;
-import cofh.thermal.core.util.managers.machine.CentrifugeRecipeManager;
 import cofh.thermal.lib.util.managers.AbstractManager;
 import cofh.thermal.lib.util.recipes.IMachineInventory;
 import cofh.thermal.lib.util.recipes.internal.IMachineRecipe;
@@ -29,6 +27,9 @@ import java.util.Map;
 
 /** Thermal's recipe map already keys by exact item + NBT. Rebuild alongside the native recipes on every reload. */
 public final class CombCentrifugeRecipe extends SimpleMachineRecipe {
+    private static final int COMB_ENERGY = 5_000;
+    private static final int COMB_BLOCK_ENERGY = 20_000;
+
     public record Drop(ItemStack item, int min, int max, int chance) {
         private int count(int rolls, float rate, boolean simulate) {
             if (simulate) return rolls * max * (int) Math.ceil(rate);
@@ -42,6 +43,7 @@ public final class CombCentrifugeRecipe extends SimpleMachineRecipe {
     }
 
     public final ResourceLocation id;
+    /** FE per operation before optional machine modifiers, also used by JEI. */
     public final int baseEnergy;
     public final int rolls;
     public final boolean block;
@@ -49,7 +51,7 @@ public final class CombCentrifugeRecipe extends SimpleMachineRecipe {
 
     private CombCentrifugeRecipe(ResourceLocation source, ItemStack input, boolean block, int rolls,
                                  List<Drop> drops, List<FluidStack> fluids, int baseEnergy) {
-        super((int) (baseEnergy * CentrifugeRecipeManager.instance().getDefaultScale()), 0,
+        super(baseEnergy, 0,
                 List.of(input.m_255036_(1)), List.of(), drops.stream().map(Drop::item).toList(),
                 drops.stream().map(d -> d.chance == 100 ? -1F : d.chance / 100F).toList(), fluids);
         this.id = ResourceLocation.fromNamespaceAndPath("slashblade_sendims", "centrifuge/" + source.m_135827_() + "/"
@@ -58,10 +60,6 @@ public final class CombCentrifugeRecipe extends SimpleMachineRecipe {
         this.rolls = rolls;
         this.block = block;
         this.drops = List.copyOf(drops);
-    }
-
-    public static Item sieve() {
-        return ThermalCore.ITEMS.get("machine_output_augment");
     }
 
     public static boolean isCombBlock(ItemStack input) {
@@ -109,7 +107,8 @@ public final class CombCentrifugeRecipe extends SimpleMachineRecipe {
         List<FluidStack> fluids = fluid == null || fluid.getFirst() == null || fluid.getSecond() <= 0
                 ? List.of() : List.of(new FluidStack(fluid.getFirst(), fluid.getSecond() * rolls));
         if (drops.isEmpty() && fluids.isEmpty() || drops.size() > 4) return;
-        int energy = CentrifugeRecipeManager.instance().getDefaultEnergy() * rolls;
+        // Direct block recipes may roll only once, but still consume one whole comb block.
+        int energy = block ? COMB_BLOCK_ENERGY : COMB_ENERGY;
         recipes.put(key, new CombCentrifugeRecipe(source.id, input, block, rolls, drops, fluids, energy));
     }
 
