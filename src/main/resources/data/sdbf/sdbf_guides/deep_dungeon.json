@@ -58,8 +58,8 @@
     {
       "id": "finish",
       "text": {
-        "zh_cn": "先在夜间找门楼前的老人解除诅咒，击败骷髅王后再沿竖井下行探索。",
-        "en_us": "Speak to the Old Man at night to lift the curse, and defeat Skeletron before descending the shaft."
+        "zh_cn": "与门楼前的老人对话，选择「诅咒」。击败骷髅王后再沿竖井下行探索。",
+        "en_us": "Speak to the Old Man at the gatehouse and choose “Curse”. Defeat Skeletron before descending the shaft."
       },
       "done": {
         "type": "timer",

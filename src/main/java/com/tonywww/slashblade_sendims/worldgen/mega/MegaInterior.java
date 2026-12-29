@@ -221,8 +221,7 @@ final class MegaInterior {
         };
     }
 
-    // Full contact with the eaves. Never use the legacy 11-high envelope:
-    // MegaProtection.roofY trims those thin bridges above their old skylights.
+    // Meet the eaves without extending thin bridges over the old skylights.
     private static int ceiling(String site) {
         return switch (site) {
             case "tide" -> 8;

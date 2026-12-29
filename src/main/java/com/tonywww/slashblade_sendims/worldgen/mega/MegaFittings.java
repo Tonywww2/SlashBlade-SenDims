@@ -159,9 +159,19 @@ final class MegaFittings {
         if(clip.isInside(p)&&!world.getBlockState(p).is(Blocks.BEDROCK))world.setBlock(p,b.defaultBlockState(),18);
     }
 
+    static boolean loaded(ServerLevel level, BlockPos pos) {
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+    }
+
     static void lit(ServerLevel level,MegaRoom room) {
         BlockPos p=room.center();
-        if(level.hasChunkAt(p))MegaProtectionBlocks.setSceneBlock(level,p,Blocks.SEA_LANTERN.defaultBlockState(),3);
+        if (!loaded(level, p)) return;
+        // Visitors may have mined or replaced a panel before completing the encounter.
+        var state = level.getBlockState(p);
+        if (state.is(Blocks.AMETHYST_BLOCK) || state.is(Blocks.RED_TERRACOTTA)
+                || state.is(Blocks.RED_GLAZED_TERRACOTTA) || state.is(Blocks.OCHRE_FROGLIGHT)
+                || (room.site().equals("tide") && room.role().equals("switch") && state.is(tenon(0))))
+            level.setBlock(p,Blocks.SEA_LANTERN.defaultBlockState(),3);
     }
 
     static void unseal(ServerLevel level,MegaRoom room) {
@@ -170,11 +180,11 @@ final class MegaFittings {
         int z=gate?11:0,r=gate?2:3;
         for(int x=-r;x<=r;x++) {
             var p=room.local(x,1,z);
-            if(!level.hasChunkAt(p))continue;
+            if(!loaded(level,p))continue;
             for(int y=0;y<5;y++) {
                 BlockPos b=p.above(y);
                 if(level.getBlockState(b).is(Blocks.IRON_BARS))
-                    MegaProtectionBlocks.setSceneBlock(level,b,Blocks.AIR.defaultBlockState(),18);
+                    level.setBlock(b,Blocks.AIR.defaultBlockState(),18);
             }
         }
     }

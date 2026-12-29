@@ -86,7 +86,7 @@ final class ExpanseCombat {
         run.data().getCompound("Combat").remove(Integer.toString(room.slot()));
         run.dirty();
         var p = room.center();
-        if (MegaProtectionSafety.loaded(level, p)) {
+        if (MegaFittings.loaded(level, p)) {
             level.playSound(null, p, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1, .75F);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + .5, p.getY() + 1.2,
                     p.getZ() + .5, 28, 2.2, .3, 2.2, .03);
@@ -104,7 +104,7 @@ final class ExpanseCombat {
             if (run.number(count) < 2) run.set(count, run.number(count) + 1);
         }
         var p = room.center();
-        if (MegaProtectionSafety.loaded(level, p)) {
+        if (MegaFittings.loaded(level, p)) {
             var current = level.getBlockState(p);
             if (current.is(Blocks.RED_TERRACOTTA) || current.is(Blocks.RED_GLAZED_TERRACOTTA) || current.is(Blocks.AMETHYST_BLOCK))
                 MegaFittings.lit(level, room);

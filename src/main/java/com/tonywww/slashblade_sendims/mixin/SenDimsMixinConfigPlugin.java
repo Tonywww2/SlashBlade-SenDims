@@ -28,6 +28,7 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
                 || mixin.endsWith(".sketchrender.SketchIndirectChunkRendererMixin")
                 || mixin.endsWith(".sketchrender.SketchRegionMeshDataStorageMixin")
                 || mixin.endsWith(".sketchrender.SketchViewportMixin")
+                || mixin.contains(".sketchrender.SketchHiz")
                 || mixin.endsWith(".port.client.WavefrontObjectMixin")
                 || mixin.endsWith(".port.client.BufferPolygonsMixin")
                 || mixin.endsWith(".port.client.ShaderCompatMixin")
@@ -47,7 +48,8 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
             return false;
         }
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        if ((mixinClassName.endsWith(".SketchViewportMixin") || mixinClassName.endsWith(".OpalLightStageMixin"))
+        if ((mixinClassName.endsWith(".SketchViewportMixin") || mixinClassName.contains(".sketchrender.SketchHiz")
+                || mixinClassName.endsWith(".OpalLightStageMixin"))
                 && classLoader.getResource("com/maxim/resolutionscaler/render/WorldRenderHook.class") == null) {
             return false;
         }

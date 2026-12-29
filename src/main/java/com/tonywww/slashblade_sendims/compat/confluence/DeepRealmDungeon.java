@@ -31,7 +31,7 @@ public final class DeepRealmDungeon {
             ResourceKey.create(Registries.DIMENSION, new ResourceLocation("sdbf", "deep_realm_level_1"));
     private static final ResourceKey<NoiseGeneratorSettings> NOISE_SETTINGS =
             ResourceKey.create(Registries.NOISE_SETTINGS, new ResourceLocation("sdbf", "deep_realm_level_1"));
-    private static final ResourceKey<Structure> STRUCTURE =
+    public static final ResourceKey<Structure> STRUCTURE =
             ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("sdbf", "deep_realm_1/dungeon"));
 
     /**

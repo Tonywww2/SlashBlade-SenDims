@@ -19,25 +19,16 @@
     {
       "id": "when",
       "text": {
-        "zh_cn": "在门楼外清出宽敞的战斗场地，耐心等到夜间。",
-        "en_us": "Clear a spacious battle arena outside and wait for nightfall."
+        "zh_cn": "先在门楼外清出一片空地。深境一层随时可以挑战骷髅王。",
+        "en_us": "Clear an arena outside the gatehouse. You can challenge Skeletron at any time in Deep Realm I."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
         "en_us": "Once checked, press [→] to continue."
       },
       "done": {
-        "type": "any",
-        "of": [
-          {
-            "type": "custom",
-            "name": "sdbf:night"
-          },
-          {
-            "type": "key",
-            "key": "key.keyboard.right"
-          }
-        ]
+        "type": "key",
+        "key": "key.keyboard.right"
       }
     },
     {

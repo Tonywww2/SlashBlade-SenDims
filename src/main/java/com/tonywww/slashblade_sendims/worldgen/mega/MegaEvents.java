@@ -47,7 +47,7 @@ public final class MegaEvents {
             p.isSpectator()||!p.isAlive()||(p.tickCount%5)!=0) return;
         ServerLevel level=p.serverLevel();
         MegaRoom room=MegaIndex.at(level,p.blockPosition());
-        if(room==null||room.role().equals("porch")||!MegaProtection.admitted(p,room))return;
+        if(room==null||room.role().equals("porch"))return;
         MegaRun run=MegaRun.of(level,room.id());
         if (room.district()) {
             if (!room.role().equals("passage")) MegaCombat.visit(p,room,run);
@@ -116,7 +116,7 @@ public final class MegaEvents {
         ServerLevel level=p.serverLevel();
         BlockPos hit=event.getPos();
         MegaRoom room=MegaIndex.at(level,hit);
-        if(room==null||!room.box().isInside(p.blockPosition())||!MegaProtection.admitted(p,room))return;
+        if(room==null||!room.box().isInside(p.blockPosition()))return;
         if(p.distanceToSqr(hit.getX()+.5,hit.getY()+.5,hit.getZ()+.5)>49)return;
         String role=room.role();
         var delta=hit.subtract(room.center());
@@ -144,7 +144,9 @@ public final class MegaEvents {
             consume(event);
             if(run.has("cache"+room.slot()))return;
             if(MegaRewards.cache(p,room,run)) {
-                MegaProtectionBlocks.setSceneBlock(level,room.local(-3,0,2),Blocks.POLISHED_BLACKSTONE.defaultBlockState(),3);
+                var lamp=room.local(-3,0,2);
+                if(MegaFittings.loaded(level,lamp)&&level.getBlockState(lamp).is(Blocks.OCHRE_FROGLIGHT))
+                    level.setBlock(lamp,Blocks.POLISHED_BLACKSTONE.defaultBlockState(),3);
                 signal(level,hit,false);
             } else level.playSound(null,hit,SoundEvents.DISPENSER_FAIL,SoundSource.BLOCKS,.8F,1);
             return;

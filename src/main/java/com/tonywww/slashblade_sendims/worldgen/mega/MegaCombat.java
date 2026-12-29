@@ -25,7 +25,7 @@ public final class MegaCombat {
 
     static boolean participant(ServerPlayer player, MegaRoom room) {
         return player != null && !(player instanceof FakePlayer) && !player.isSpectator() && player.isAlive()
-                && room.box().isInside(player.blockPosition()) && (room.airside() || MegaProtection.admitted(player, room));
+                && room.box().isInside(player.blockPosition());
     }
 
     private static boolean relevant(MegaRoom room) {
@@ -233,9 +233,9 @@ public final class MegaCombat {
         run.dirty();
         if (winner == null) return;
         int tier = MegaCombatWaves.tier(tag.getString("Unit"));
-        if (tier != 0) MegaGuardLoot.award(level, guard, winner, tier);
-        MegaEvents.enroll(winner, run);
         MegaRoom room = home(level, guard);
+        if (tier != 0) MegaGuardLoot.award(level, guard, winner, tier, room, run);
+        MegaEvents.enroll(winner, run);
         if (room != null) settle(level, room, run, winner);
     }
 

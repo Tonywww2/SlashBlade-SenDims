@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.worldgen.mega;
 
+import com.tonywww.slashblade_sendims.kubejs.events.MegaGuardLootEventJS;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,11 +9,13 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.wrapper.PlayerMainInvWrapper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.List;
 import java.util.Map;
 
 import static mods.flammpfeil.slashblade.registry.SlashBladeItems.PROUDSOUL;
@@ -35,7 +38,7 @@ final class MegaGuardLoot {
             "dock", new Pay(PROUDSOUL,      2, 5, 10)
     );
 
-    static void award(ServerLevel level, Entity guard, ServerPlayer winner, int tier) {
+    static void award(ServerLevel level, Entity guard, ServerPlayer winner, int tier, MegaRoom room, MegaRun run) {
         if (tier < 1 || tier > 3) return;
         String site = MegaCombat.mark(guard).getString("Site");
         Pay pay = PAY.get(site);
@@ -48,6 +51,9 @@ final class MegaGuardLoot {
         }
         boolean boss = tier == 3;
         give(level, winner, inventory, new ItemStack(PROUDSOUL.get(), boss ? pay.boss() : pay.elite()));
+        if (room != null && ModList.get().isLoaded("kubejs")) {
+            for (var reward : rareLoot(level, room, run, boss)) give(level, winner, inventory, reward);
+        }
         if (site.equals("well") || site.equals("port")) return;
 
         // One workshop line advances from ingot to sphere to crystal. For a regular elite
@@ -74,6 +80,39 @@ final class MegaGuardLoot {
             Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(batch.item()));
             if (item != null && item != Items.AIR) give(level, winner, inventory, new ItemStack(item, count));
         }
+    }
+
+    // Only a registered Leader or Boss reaches this method. Ordinary reinforcements,
+    // children, missing guards, simulated peaceful victories and repeat deaths never roll.
+    private static List<ItemStack> rareLoot(ServerLevel level, MegaRoom room, MegaRun run, boolean boss) {
+        String encounter;
+        int rank = 0;
+        if (room.airside()) {
+            var point = Airfield.point(room, run);
+            if (point == null) return List.of();
+            encounter = point.finale() ? "finale" : "combat";
+        } else if (room.site().equals("port")) {
+            // A named arena boss also brings a lieutenant. Only the boss owns that room's roll.
+            if (room.role().equals("arena") && !boss) return List.of();
+            encounter = boss || room.finale() ? "finale" : "combat";
+        } else if (room.district()) {
+            if (room.role().equals("elite")) {
+                encounter = "elite";
+            } else if (room.role().equals("vault") && run.number("wave" + room.slot()) == 1) {
+                encounter = "vault";
+                // Rank by credited captain deaths, even when two parties fight in parallel.
+                // The previous districts counter covers sites partially cleared before the update.
+                rank = Math.max(run.number("vaultCaptains"), run.number("districts")) + 1;
+                run.set("vaultCaptains", rank);
+            } else return List.of();
+        } else {
+            // Replace the two hall barrels with two chances across the central encounters.
+            int used = run.number("hallCaptains");
+            if (used >= 2) return List.of();
+            run.set("hallCaptains", used + 1);
+            encounter = "hall";
+        }
+        return MegaGuardLootEventJS.roll(room.site(), encounter, rank, level.getRandom());
     }
 
     private static void give(ServerLevel level, ServerPlayer winner, PlayerMainInvWrapper inventory, ItemStack stack) {

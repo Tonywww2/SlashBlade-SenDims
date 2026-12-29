@@ -229,6 +229,7 @@ def confluenceJar = fileTree(tutorialMods) { include 'ConfluenceOtherworld-forge
 def extractTutorialApi = tasks.register('extractTutorialApi', Sync) {
     from({ zipTree(confluenceJar.singleFile) }) {
         include 'META-INF/jarjar/org.confluence.lib.confluence_magic_lib-*.jar'
+        include 'META-INF/jarjar/org.confluence.mod.TerraCurio-forge-*.jar'
         eachFile { path = name }
         includeEmptyDirs = false
     }

@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.worldgen.mega;
 
+import com.tonywww.slashblade_sendims.mixin.mega.MegaSupplyAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -131,11 +132,11 @@ final class ExpanseFittings {
         for (int i = 0; i < count(room); i++) {
             if ((paid & 1 << i) != 0) continue;
             var p = cargo(room, markers, i);
-            if (!MegaProtectionSafety.loaded(level, p)) continue;
+            if (!MegaFittings.loaded(level, p)) continue;
             var state = level.getBlockState(p);
-            // If a player has rebuilt after the central clearance, leave it intact.
+            // Do not overwrite a player replacement.
             if (!state.is(i == 0 ? SEAL : SEAL_KIT) && !state.isAir()) continue;
-            if (!MegaProtectionBlocks.setSceneBlock(level, p,
+            if (!level.setBlock(p,
                     Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), 2)) continue;
             if (!(level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity crate)) continue;
             crate.setLootTable(table(room, treasure(room, run, i)), seed(level.getSeed(), room, p));
@@ -154,8 +155,8 @@ final class ExpanseFittings {
         if (room.role().equals("vault")) {
             for (int i = 0; i < 2; i++) {
                 var pos = room.local(i == 0 ? -1 : 1, 0, 0);
-                if (matches > i && MegaProtectionSafety.loaded(level, pos) && level.getBlockState(pos).is(SEAL))
-                    MegaProtectionBlocks.setSceneBlock(level, pos, Blocks.OCHRE_FROGLIGHT.defaultBlockState(), 2);
+                if (matches > i && MegaFittings.loaded(level, pos) && level.getBlockState(pos).is(SEAL))
+                    level.setBlock(pos, Blocks.OCHRE_FROGLIGHT.defaultBlockState(), 2);
             }
         }
         boolean done = MegaCombat.done(run, room.slot());
@@ -164,8 +165,9 @@ final class ExpanseFittings {
             int[] cargo = ExpanseTemplates.points(ExpanseTemplates.get(level, room), "Cargo");
             for (int i = 0; i < count(room); i++) {
                 var p = cargo(room, cargo, i);
-                if (!MegaProtectionSafety.loaded(level, p) || !(level.getBlockEntity(p) instanceof MegaProtectionBlocks.Supply supply)
-                        || !supply.sendims$unopenedMegaSupply()) continue;
+                if (!MegaFittings.loaded(level, p) || !(level.getBlockEntity(p) instanceof MegaSupplyAccessor supply)) continue;
+                ResourceLocation loot = supply.sendims$lootTable();
+                if (loot == null || !loot.getNamespace().equals("sdbf") || !loot.getPath().startsWith("chests/mega/")) continue;
                 level.sendParticles(player, ParticleTypes.END_ROD, false, p.getX() + .5,
                         p.getY() + 1.35, p.getZ() + .5, 4, .15, .2, .15, .01);
             }

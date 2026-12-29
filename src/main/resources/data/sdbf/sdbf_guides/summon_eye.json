@@ -52,8 +52,8 @@
     {
       "id": "time",
       "text": {
-        "zh_cn": "召唤需在夜间进行，请等天黑后再行动。",
-        "en_us": "It can only be summoned at night—wait until dark."
+        "zh_cn": "在深境一层随时可以召唤。若在主世界空岛，请等到夜晚。",
+        "en_us": "You can summon the Eye at any time in Deep Realm I. On an Overworld sky island, wait until night."
       },
       "prompt": {
         "zh_cn": "已核对可按 [→] 继续。",
@@ -62,6 +62,10 @@
       "done": {
         "type": "any",
         "of": [
+          {
+            "type": "custom",
+            "name": "sdbf:deep_one"
+          },
           {
             "type": "custom",
             "name": "sdbf:night"

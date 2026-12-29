@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.items;
 
 import com.mojang.datafixers.util.Pair;
+import com.tonywww.slashblade_sendims.compat.confluence.DeepRealmDungeon;
 import com.tonywww.slashblade_sendims.registeries.SBSDItems;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
@@ -165,14 +166,23 @@ public class StructureQuill extends Item {
         tag.putBoolean(TAG_IS_SEARCHING, true);
         tag.putUUID(TAG_SEARCH_ID, searchId);
         ACTIVE_SEARCHES.add(searchId);
-        BlockPos startPos = getOrCreateStartPos(tag, player);
+        // 深一地牢只有三个共享落点。任务和旧羽毛笔仍带 skipKnown，但查找应与 /locate 一样允许重复定位。
+        // 在服务线程获取放置规则，环形坐标计算及区块等待留在搜索线程。
+        ConcentricRingsStructurePlacement dungeonRings = structureHolder.is(DeepRealmDungeon.STRUCTURE)
+                ? level.getChunkSource().getGeneratorState().getPlacementsForStructure(structureHolder).stream()
+                    .filter(ConcentricRingsStructurePlacement.class::isInstance)
+                    .map(ConcentricRingsStructurePlacement.class::cast).findFirst().orElse(null)
+                : null;
+        BlockPos startPos = dungeonRings != null ? player.blockPosition() : getOrCreateStartPos(tag, player);
         int searchRadius = getSearchRadius(tag);
         boolean skipKnown = getSkipKnown(tag);
 
         // 在异步线程中搜索
         EXECUTORS.submit(() -> {
             try {
-                var result = findNearestStructure(level, structureHolder, searchRadius, startPos, skipKnown);
+                var result = dungeonRings != null
+                        ? findDeepDungeon(level, structureHolder.value(), dungeonRings, startPos)
+                        : findNearestStructure(level, structureHolder, searchRadius, startPos, skipKnown);
 
                 // 在主线程中处理结果
                 level.getServer().execute(() -> {
@@ -286,6 +296,31 @@ public class StructureQuill extends Item {
         QuillMapTeleport.writeTarget(mapStack, level.dimension(), targetPos, structure);
 
         return mapStack;
+    }
+
+    /** 与原版同心环搜索使用相同的区块中心距离和标记位置，只对最近的有效起点取高度，不占用结构引用。 */
+    @Nullable
+    private static InteractionResultHolder<BlockPos> findDeepDungeon(ServerLevel level, Structure dungeon,
+                                                                     ConcentricRingsStructurePlacement rings, BlockPos center) {
+        ServerChunkCache chunks = level.getChunkSource();
+        List<ChunkPos> positions = chunks.getGeneratorState().getRingPositionsFor(rings);
+        if (positions == null) return null;
+
+        List<ChunkPos> nearestFirst = new ArrayList<>(positions);
+        nearestFirst.sort(Comparator.comparingDouble(pos -> center.distSqr(pos.getMiddleBlockPosition(32))));
+        for (ChunkPos pos : nearestFirst) {
+            // 逐个请求结构起点阶段。未来结果就绪后才在服务线程读结构，搜索线程负责等待。
+            BlockPos found = chunks.getChunkFuture(pos.x, pos.z, ChunkStatus.STRUCTURE_STARTS, true)
+                    .thenApplyAsync(result -> {
+                        ChunkAccess chunk = result.left().orElse(null);
+                        if (chunk == null) return null;
+                        StructureStart start = chunk.getStartForStructure(dungeon);
+                        if (start == null || !start.isValid()) return null;
+                        return rings.getLocatePos(pos).atY(start.getBoundingBox().getCenter().getY());
+                    }, level.getServer()).join();
+            if (found != null) return InteractionResultHolder.success(found);
+        }
+        return null;
     }
 
     @Nullable

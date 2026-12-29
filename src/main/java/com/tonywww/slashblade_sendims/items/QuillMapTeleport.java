@@ -1,7 +1,6 @@
 package com.tonywww.slashblade_sendims.items;
 
 import com.tonywww.slashblade_sendims.SenDims;
-import com.tonywww.slashblade_sendims.worldgen.mega.MegaProtection;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -185,8 +184,6 @@ public final class QuillMapTeleport {
                     continue;
                 }
                 BlockPos feet = new BlockPos(x, feetY, z);
-                BlockPos checked = MegaProtection.quillDestination(level, feet, breaker);
-                if (checked == null || !feet.equals(checked)) return checked;
                 BlockPos head = feet.above();
                 if (level.getBlockEntity(head) != null) {
                     continue;

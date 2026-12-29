@@ -13,6 +13,7 @@ import se.mickelus.tetra.module.schematic.OutcomeDefinition;
 public class MaterialOutcomeDefinitionMixin {
     @Inject(method = "combine", at = @At("RETURN"), remap = false)
     private void injectMaterialFactor(MaterialData materialData, CallbackInfoReturnable<OutcomeDefinition> cir) {
-        cir.getReturnValue().material.count = (int) (cir.getReturnValue().material.count * IMaterialData.cast(materialData).slashBlade_SenDims$getCountFactor());
+        OutcomeDefinition result = cir.getReturnValue();
+        result.material = IMaterialData.applyCountFactor(materialData, result.material);
     }
 }

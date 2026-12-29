@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.worldgen.mega.airport;
 
+import com.tonywww.slashblade_sendims.worldgen.mega.MegaStructure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
@@ -48,7 +49,7 @@ public final class MoonAirport {
         if(set==null||!(set.placement() instanceof RandomSpreadStructurePlacement grid)
                 ||grid.separation()<448||set.structures().size()!=1)return null;
         var hub=set.structures().get(0).structure();
-        if(!hub.is(ID))return null;
+        if(!hub.is(ID) || !(hub.value() instanceof MegaStructure mega))return null;
         var source=level.getChunkSource();
         var state=source.getGeneratorState();
         long seed=state.getLevelSeed();
@@ -66,13 +67,13 @@ public final class MoonAirport {
             if(minX>x+MoonField.EAST||maxX<x+MoonField.WEST
                     ||minZ>z+MoonField.SOUTH||maxZ<z+MoonField.NORTH)continue;
             if(Math.abs(x)>=29995500||Math.abs(z)>=29995500
-                    || !grid.isStructureChunk(state,start.x,start.z))continue;
+                    || !mega.allowsStart(seed,start) || !grid.isStructureChunk(state,start.x,start.z))continue;
             // Vanilla verifies the biome at the actual stub, which is one deck
             // below the intermodal plaza. Sample only noise, never the origin chunk.
             var biome=source.getGenerator().getBiomeSource().getNoiseBiome(
                     QuartPos.fromBlock(x),QuartPos.fromBlock(DECK-16),QuartPos.fromBlock(z),
                     state.randomState().sampler());
-            if(hub.value().biomes().contains(biome))return start;
+            if(mega.biomes().contains(biome))return start;
         }
         return null;
     }

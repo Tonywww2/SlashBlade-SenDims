@@ -1890,11 +1890,11 @@
     "items": [],
     "zh": [
       "骷髅王与地牢入口",
-      "在深境一层找到地牢门楼后先别下竖井，清出场地等到夜间，找门楼前老人选择「诅咒」击败骷髅王。"
+      "在深境一层的地牢门楼外清出一片空地，与老人对话并选择「诅咒」。击败骷髅王后再下竖井。"
     ],
     "en": [
       "Skeletron & the Gatehouse",
-      "Find a dungeon gatehouse in Deep Realm I and stay above the shaft; clear an arena, wait for night, and pick \"Curse\" with the Old Man."
+      "Clear an arena at the dungeon gatehouse in Deep Realm I. Choose \"Curse\" with the Old Man and defeat Skeletron before descending."
     ],
     "group": 3,
     "order": 85,
@@ -1934,11 +1934,11 @@
     ],
     "zh": [
       "克苏鲁之眼的召唤条件",
-      "在祭坛合成 [可疑眼球]，于夜间前往深境一层或主世界空岛，准备妥当后按 [右键] 即可召唤克苏鲁之眼。"
+      "在祭坛合成 [可疑眼球]，按 [右键] 召唤克苏鲁之眼。深境一层随时可用，主世界空岛仅限夜间。"
     ],
     "en": [
       "Summoning Eye of Cthulhu",
-      "Craft a [Suspicious Looking Eye] at an altar, wait for night in Deep Realm I or an Overworld sky island, and [Right-Click] to summon."
+      "Craft a [Suspicious Looking Eye] at an altar. [Right-Click] to summon the Eye at any time in Deep Realm I or at night on an Overworld sky island."
     ],
     "group": 3,
     "order": 87,
@@ -2049,7 +2049,7 @@
     ],
     "zh": [
       "从门楼到地牢",
-      "深境一层仅有三座地牢，距原点约 1,000～2,000 格；找到门楼后务必先在夜间击败骷髅王，再下竖井探索。"
+      "深境一层仅有三座地牢，距原点约 1,000～2,000 格。找到门楼后先击败骷髅王，再下竖井探索。"
     ],
     "en": [
       "From Gatehouse to Dungeon",
@@ -2524,11 +2524,11 @@
     ],
     "zh": [
       "毁灭者的召唤条件",
-      "在 [秘银砧] 或 [山铜砧] 合成 [地震锤]，于夜间前往深境二层的宽敞空地按 [右键] 即可召唤毁灭者。"
+      "在 [秘银砧] 或 [山铜砧] 合成 [地震锤]，在深境二层的宽敞空地上按 [右键] 即可召唤毁灭者。"
     ],
     "en": [
       "Summoning The Destroyer",
-      "Craft an [Earthshaker Device] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in a Deep Realm II clearing at night."
+      "Craft an [Earthshaker Device] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in a clearing in Deep Realm II."
     ],
     "group": 3,
     "order": 113,
@@ -2547,11 +2547,11 @@
     ],
     "zh": [
       "双子魔眼的召唤条件",
-      "在 [秘银砧] 或 [山铜砧] 合成 [“灯塔”装置]，于夜间前往深境二层开阔地带按 [右键] 即可召唤双子魔眼。"
+      "在 [秘银砧] 或 [山铜砧] 合成 [“灯塔”装置]，在深境二层的开阔地带按 [右键] 即可召唤双子魔眼。"
     ],
     "en": [
       "Summoning the Twins",
-      "Craft a [Dual Flash Lighthouse] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in an open Deep Realm II area at night."
+      "Craft a [Dual Flash Lighthouse] at a [Mythril Anvil] or [Orichalcum Anvil], then [Right-Click] in an open area in Deep Realm II."
     ],
     "group": 3,
     "order": 114,

@@ -13,7 +13,7 @@ import java.util.*;
 /**
  * Server-thread spatial index. Never follows a structure reference to the owning chunk.
  * The first clipped placement of a room publishes only that room, even if the start has
- * not reached FULL yet. A visited area remains protected after its owning chunk unloads.
+ * not reached FULL yet. Encounters remain indexed after their owning chunk unloads.
  */
 public final class MegaIndex extends SavedData {
     private final Long2ObjectOpenHashMap<List<MegaRoom>> byChunk = new Long2ObjectOpenHashMap<>();

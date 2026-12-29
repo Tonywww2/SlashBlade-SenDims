@@ -7,7 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.RandomSupport;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -30,6 +32,7 @@ public final class MegaStructure extends Structure {
         Codec.STRING.fieldOf("site").forGetter(s->s.site),
         Codec.intRange(64,800).fieldOf("radius").forGetter(s->s.radius),
         BlockPos.CODEC.fieldOf("dais").forGetter(s->s.dais),
+        Codec.floatRange(0,1).optionalFieldOf("generation_frequency",1.0F).forGetter(s->s.generationFrequency),
         Codec.intRange(0,100).fieldOf("chance").forGetter(s->s.chance),
         Codec.STRING.listOf().fieldOf("bosses").forGetter(s->s.bosses),
         Codec.STRING.listOf().fieldOf("normal").forGetter(s->s.normal),
@@ -40,6 +43,7 @@ public final class MegaStructure extends Structure {
 
     private final String site;
     private final int radius,chance;
+    private final float generationFrequency;
     private final BlockPos dais;
     private final List<String> bosses,normal,challenge;
     private final List<Frame> frames;
@@ -47,10 +51,11 @@ public final class MegaStructure extends Structure {
     int radius() { return radius; }
     ExpansePlan plan() { return expanse.orElse(null); }
 
-    private MegaStructure(StructureSettings settings,String site,int radius,BlockPos dais,int chance,
+    private MegaStructure(StructureSettings settings,String site,int radius,BlockPos dais,float generationFrequency,int chance,
                           List<String> bosses,List<String> normal,List<String> challenge,List<Frame> frames,Optional<ExpansePlan> expanse) {
         super(settings);
         this.site=site;this.radius=radius;this.dais=dais;this.chance=chance;
+        this.generationFrequency=generationFrequency;
         this.bosses=List.copyOf(bosses);this.normal=List.copyOf(normal);this.challenge=List.copyOf(challenge);
         this.frames=List.copyOf(frames);
         this.expanse=expanse;
@@ -64,7 +69,16 @@ public final class MegaStructure extends Structure {
     public String site() {return site;}
     @Override public StructureType<?> type(){return SaturnRingWorldGenRegistry.MEGA.get();}
 
+
+    /** Decide once per anchor, including outlying tiles, without consuming the layout RNG. */
+    public boolean allowsStart(long seed, ChunkPos start) {
+        if (generationFrequency >= 1.0F) return true;
+        long bits = RandomSupport.mixStafford13(seed ^ start.toLong() ^ (0x9E3779B97F4A7C15L * site.hashCode()));
+        return (bits >>> 40) * 0x1.0p-24F < generationFrequency;
+    }
+
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
+        if (!allowsStart(c.seed(), c.chunkPos())) return Optional.empty();
         if(plan()!=null&&!plan().eligible(c,radius))return Optional.empty();
         if (conflicts(c))return Optional.empty();
         BlockPos start=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
