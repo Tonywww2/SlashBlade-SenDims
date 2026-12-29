@@ -1,5 +1,6 @@
 package com.tonywww.slashblade_sendims.mixin.apothicattributes;
 
+import com.tonywww.slashblade_sendims.events.LifeStealHealing;
 import com.tonywww.slashblade_sendims.mixin.minecraft.LivingEntityStateAccessor;
 import dev.shadowsoffire.attributeslib.impl.AttributeEvents;
 import org.spongepowered.asm.mixin.Mixin;
@@ -112,13 +113,21 @@ public class AttributeEventsMixin {
 
     @Unique
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void sendims$onLivingDeathLifesteal(LivingDeathEvent e) {
-        if (e.getSource().getDirectEntity() instanceof LivingEntity attacker && AttributesUtil.isPhysicalDamage(e.getSource())) {
-            float lifesteal = (float) attacker.getAttributeValue(ALObjects.Attributes.LIFE_STEAL.get());
-            float amount = e.getEntity().getMaxHealth() * lifesteal;
-            if (amount > 0) {
-                attacker.heal(Math.min(1, amount));
-            }
+    public void sendims$onLivingDeathLifesteal(LivingDeathEvent event) {
+        LivingEntity victim = event.getEntity();
+        // Use the owner of the killing blow, including projectiles and elemental damage.
+        if (victim.level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity killer)
+                || killer == victim || !killer.isAlive() || killer.getHealth() >= killer.getMaxHealth()) {
+            return;
+        }
+        var lifeSteal = killer.getAttribute(ALObjects.Attributes.LIFE_STEAL.get());
+        if (lifeSteal == null) return;
+        double ratio = lifeSteal.getValue();
+        if (ratio <= 0.0) return;
+
+        float amount = (float) (victim.getMaxHealth() * ratio);
+        if (amount > 0.0F && Float.isFinite(amount)) {
+            LifeStealHealing.apply(killer, amount);
         }
     }
 }
