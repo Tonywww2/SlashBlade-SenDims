@@ -16,14 +16,15 @@ import java.util.Set;
 /**
  * 本整合包的 Xaero 洞穴模式规则（2026-11-11）。
  * <p>
- * 世界地图里每个维度只有两档：
+ * 世界地图里每个维度有三档：
  * <ul>
  *     <li>普通（自动）：显示地表；保留 Xaero 原有的自动切换，周围头顶都有遮挡（进入地下）时自动进入洞穴视图；</li>
- *     <li>部分层级：始终是洞穴视图（相当于 Xaero 的"手动洞穴模式"，起始高度为"自动"）。</li>
+ *     <li>部分层级：始终是洞穴视图（相当于 Xaero 的"手动洞穴模式"，起始高度为"自动"）；</li>
+ *     <li>分层浏览：全屏地图可以自由选择要看的层级，但只显示到达过的地方，见 {@link XaeroLayerBrowse}；小地图和普通档相同。</li>
  * </ul>
- * 切片沿用 Xaero 原本的范围：顶端为头顶第一个遮挡方块，最高不超过脚下 +4；从顶端往下 30 层。
+ * 前两档的切片沿用 Xaero 原本的范围：顶端为头顶第一个遮挡方块，最高不超过脚下 +4；从顶端往下 30 层。
  * 起始高度、深度、自动检测的天花板尺寸都固定为 Xaero 默认值，不允许玩家调整；没有"完全"档。
- * 小地图和世界地图共用这一档位：世界地图的洞穴模式按钮和小地图的"手动洞穴模式"快捷键都在两档之间切换。
+ * 小地图和世界地图共用这一档位：世界地图的洞穴模式按钮在三档之间切换，小地图的"手动洞穴模式"快捷键只在前两档之间切换。
  * 进入世界时各维度一律回到普通（自动）。相关设置从设置界面移除。
  * <p>
  * Xaero 不是编译依赖，世界地图的类通过反射访问，找不到时小地图保持 Xaero 原逻辑。
@@ -31,6 +32,7 @@ import java.util.Set;
 public final class XaeroCaveMode {
     public static final int OFF = 0;
     public static final int LAYERED = 1;
+    public static final int BROWSE = 2;
     /** 洞穴深度：从切片顶端往下渲染的层数（Xaero 默认值） */
     public static final int CAVE_DEPTH = 30;
     /** 小地图自动洞穴模式的天花板尺寸（Xaero 默认值 2，即检测周围 3×3） */
@@ -50,6 +52,7 @@ public final class XaeroCaveMode {
     private static final String KEY_BUTTON = "gui.slashblade_sendims.xaero_cave_mode";
     private static final String KEY_NORMAL = "gui.slashblade_sendims.xaero_cave_mode.normal";
     private static final String KEY_LAYERED = "gui.slashblade_sendims.xaero_cave_mode.layered";
+    private static final String KEY_BROWSE = "gui.slashblade_sendims.xaero_cave_mode.browse";
 
     /** 从小地图和世界地图设置界面里移除的洞穴模式选项（Xaero 的配置项 id） */
     private static final Set<String> HIDDEN_OPTIONS = Set.of(
@@ -79,9 +82,7 @@ public final class XaeroCaveMode {
     private static Method mapProcessor;
     private static Method mapWorld;
     private static Method currentDimension;
-    private static Method toggleCaveModeType;
     private static Method saveDimensionConfig;
-    private static Field caveModeTypeField;
     private static Field uiSync;
     private static boolean settingsFilterFailed;
 
@@ -118,21 +119,28 @@ public final class XaeroCaveMode {
 
     /** 世界地图洞穴模式面板的档位按钮文字；面板还没有维度时返回 null，保留原文字。 */
     public static Component caveModeButtonLabel(Object caveModeOptions) {
-        resolveWorldMap();
-        if (!worldMapPresent) return null;
+        XaeroDimension dimension = panelDimension(caveModeOptions);
+        if (dimension == null) return null;
+        String mode = switch (dimension.sdbf$caveMode()) {
+            case LAYERED -> KEY_LAYERED;
+            case BROWSE -> KEY_BROWSE;
+            default -> KEY_NORMAL;
+        };
+        return Component.translatable(KEY_BUTTON, Component.translatable(mode));
+    }
+
+    /** 世界地图洞穴模式面板所属的维度，还没有时返回 null。 */
+    public static XaeroDimension panelDimension(Object caveModeOptions) {
         try {
             Field field = findField(caveModeOptions.getClass(), "dimension");
-            Object dimension = field == null ? null : field.get(caveModeOptions);
-            if (dimension == null) return null;
-            String mode = storedType(dimension) == LAYERED ? KEY_LAYERED : KEY_NORMAL;
-            return Component.translatable(KEY_BUTTON, Component.translatable(mode));
+            return field == null ? null : (XaeroDimension) field.get(caveModeOptions);
         } catch (ReflectiveOperationException | RuntimeException e) {
             return null;
         }
     }
 
     /**
-     * 小地图快捷键：在当前维度切换"普通（自动）/ 部分层级"，并在动作栏提示。
+     * 小地图快捷键：在当前维度切换"普通（自动）/ 部分层级"，并在动作栏提示；"分层浏览"只影响全屏地图，按下后回到普通。
      * 返回 false 表示没装世界地图，由调用方继续走 Xaero 原逻辑。
      */
     public static boolean toggleFromKey() {
@@ -146,9 +154,9 @@ public final class XaeroCaveMode {
             Object dimension = world == null ? null : currentDimension.invoke(world);
             if (dimension != null) {
                 synchronized (uiSync.get(processor)) {
-                    toggleCaveModeType.invoke(dimension, true);
+                    layered = storedType(dimension) == OFF;
+                    ((XaeroDimension) dimension).sdbf$setCaveMode(layered ? LAYERED : OFF);
                     saveDimensionConfig.invoke(dimension);
-                    layered = storedType(dimension) == LAYERED;
                 }
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
@@ -179,8 +187,8 @@ public final class XaeroCaveMode {
         }
     }
 
-    private static int storedType(Object dimension) throws IllegalAccessException {
-        return caveModeTypeField.getInt(dimension) == OFF ? OFF : LAYERED;
+    private static int storedType(Object dimension) {
+        return ((XaeroDimension) dimension).sdbf$caveMode();
     }
 
     private static boolean isHiddenOption(Object entry) throws ReflectiveOperationException {
@@ -234,10 +242,7 @@ public final class XaeroCaveMode {
                 mapProcessor = session.getMethod("getMapProcessor");
                 mapWorld = processor.getMethod("getMapWorld");
                 currentDimension = world.getMethod("getCurrentDimension");
-                toggleCaveModeType = dimension.getMethod("toggleCaveModeType", boolean.class);
                 saveDimensionConfig = dimension.getMethod("saveConfigUnsynced");
-                caveModeTypeField = dimension.getDeclaredField("caveModeType");
-                caveModeTypeField.setAccessible(true);
                 uiSync = processor.getField("uiSync");
                 worldMapPresent = true;
             } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {

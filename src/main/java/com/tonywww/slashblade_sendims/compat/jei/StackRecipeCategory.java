@@ -36,10 +36,10 @@ public class StackRecipeCategory extends AbstractRecipeCategory<StackData> {
         builder.addInputSlot(25, 5)
                 .addIngredients(recipe.putIngredient());
         builder.addInputSlot(5, 42)
-                .addItemStack(recipe.targetItem());
+                .addItemStacks(recipe.targetItems());
 
         builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT)
-                .addItemStack(recipe.targetItem());
+                .addItemStacks(recipe.results());
     }
 
     @Override

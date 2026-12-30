@@ -1,126 +1,215 @@
 package com.tonywww.slashblade_sendims.compat.confluence;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.DensityFunctions.BeardifierOrMarker;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
-
-import java.util.List;
+import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
 
 /**
- * 深境一层地牢的包裹岩体。地牢本体（y 4～105）立在硫酸海所在的大洞穴里，四面裸露；地形适应 bury 只在每个部分底面附近 6 格内加密度，包不住。
- * 这里在地牢放置之前，把地牢外框（向外最多 MARGIN 格）里从海底到门楼地面之间的空气、液体和发光地衣之类的空心方块填成深板岩，
- * 形成一整块从海底连到门楼所在洞穴地面的岩体；随后地牢的各个部分照常放置，房间和通道由地牢自己的方块挖空。
- * 外框以外的一圈边缘和顶面用二维噪声做出起伏，外框以内顶面与门楼地面齐平。只影响之后才装饰的区块。
+ * Local density contribution for the Deep One dungeon. Work in noise space before aquifers,
+ * surface rules and decorations. Never write blocks to an already decorated chunk.
  */
-public final class DeepRealmDungeonWalls {
-    private static final ResourceLocation STRUCTURE_ID = new ResourceLocation("sdbf", "deep_realm_1/dungeon");
-    /** 岩体最远超出地牢外框的格数。 */
-    public static final int MARGIN = 20;
-    /** 外框以外的边缘随噪声向内收的最大格数：岩体至少超出外框 MARGIN - EDGE_VARIATION 格。 */
-    private static final int EDGE_VARIATION = 12;
-    /** 外框以外的顶面随噪声最多比门楼地面低的格数。 */
-    private static final int TOP_VARIATION = 10;
-    /** Confluence 放门楼时向下埋 3 格。 */
-    private static final int GATE_SINK = 3;
-    /** 噪声格子边长。 */
-    private static final int NOISE_CELL = 24;
-    private static final BlockState FILL = Blocks.DEEPSLATE.defaultBlockState();
-
-    private DeepRealmDungeonWalls() {
-    }
+public final class DeepRealmDungeonWalls implements BeardifierOrMarker {
+    private static final ResourceLocation ROCK = ResourceLocation.fromNamespaceAndPath("sdbf", "dungeon_rock");
+    // Confluence 1.2.16 makes a 207-wide hall. Grid pieces share the shaft's maxY,
+    // so neither their tops nor the BURY-inflated structure box describe the roof.
+    private static final int WALL = 103;
+    private final BeardifierOrMarker vanilla;
+    private final Column[] columns = new Column[256];
 
     public static boolean isDungeon(RegistryAccess access, StructureStart start) {
-        if (start.getStructure().terrainAdaptation() != TerrainAdjustment.BURY) return false;
-        return STRUCTURE_ID.equals(access.registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()));
+        return DeepRealmDungeon.STRUCTURE.location().equals(
+                access.registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()));
     }
 
-    /** 建立区块引用时用的外框：向外扩 MARGIN 格，让岩体覆盖到的区块也会调用地牢的放置。 */
     public static BoundingBox referenceBox(BoundingBox box) {
-        return new BoundingBox(box.minX() - MARGIN, box.minY(), box.minZ() - MARGIN,
-                box.maxX() + MARGIN, box.maxY(), box.maxZ() + MARGIN);
+        // BURY already adds 12. Keep the existing reference envelope, not the mob spawning bounds.
+        return new BoundingBox(box.minX() - 20, box.minY(), box.minZ() - 20,
+                box.maxX() + 20, box.maxY(), box.maxZ() + 20);
     }
 
-    /** 在地牢放置之前调用，只改 chunkBox 以内的方块。 */
-    public static void fill(WorldGenLevel level, StructureStart start, BoundingBox chunkBox) {
-        List<StructurePiece> pieces = start.getPieces();
-        if (pieces.isEmpty()) return;
-        BoundingBox box = start.getBoundingBox();
-        // 门楼是位置最高的部分；它的底面往上 GATE_SINK 格是门楼所在的洞穴地面。
-        BoundingBox gate = pieces.get(0).getBoundingBox();
-        for (StructurePiece piece : pieces) {
-            if (piece.getBoundingBox().minY() > gate.minY()) gate = piece.getBoundingBox();
+    public static BeardifierOrMarker wrap(NoiseBasedChunkGenerator generator, ChunkAccess chunk,
+                                          StructureManager structures, RandomState random, BeardifierOrMarker original) {
+        if (!DeepRealmDungeon.isDeepRealm1(generator) || chunk.getAllReferences().isEmpty()) return original;
+        var type = structures.registryAccess().registryOrThrow(Registries.STRUCTURE).get(DeepRealmDungeon.STRUCTURE);
+        if (type == null || chunk.getReferencesForStructure(type).isEmpty()) return original;
+        for (var start : structures.startsForStructure(SectionPos.bottomOf(chunk), type)) {
+            Layout layout = ((Cache) (Object) start).sendims$dungeonLayout(generator, random);
+            if (layout != null) return new DeepRealmDungeonWalls(original, chunk, layout);
         }
-        int top = gate.minY() + GATE_SINK - 1;
-        int bottom = level.getMinBuildHeight();
-        if (top < bottom) return;
-        long seed = ((long) box.minX() << 32) ^ (box.minZ() & 0xFFFFFFFFL);
+        return original;
+    }
 
-        int minX = Math.max(chunkBox.minX(), box.minX() - MARGIN);
-        int maxX = Math.min(chunkBox.maxX(), box.maxX() + MARGIN);
-        int minZ = Math.max(chunkBox.minZ(), box.minZ() - MARGIN);
-        int maxZ = Math.min(chunkBox.maxZ(), box.maxZ() + MARGIN);
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int x = minX; x <= maxX; x++) {
-            for (int z = minZ; z <= maxZ; z++) {
-                int dx = Math.max(0, Math.max(box.minX() - x, x - box.maxX()));
-                int dz = Math.max(0, Math.max(box.minZ() - z, z - box.maxZ()));
-                int columnTop = top;
-                if (dx > 0 || dz > 0) {
-                    double reach = MARGIN - EDGE_VARIATION * noise(seed, x, z);
-                    if (dx * dx + dz * dz > reach * reach) continue;
-                    columnTop = top - (int) Math.round(TOP_VARIATION * noise(~seed, x, z));
-                }
-                for (int y = bottom; y <= columnTop; y++) {
-                    pos.set(x, y, z);
-                    if (isHollow(level, pos, level.getBlockState(pos))) {
-                        level.setBlock(pos, FILL, 2);
-                    }
-                }
+    public interface Cache {
+        Layout sendims$dungeonLayout(NoiseBasedChunkGenerator generator, RandomState random);
+    }
+
+    public record Layout(int x, int z, int roof, BoundingBox gate, ImprovedNoise noise, Exit first, Exit second) {}
+    public record Exit(double x, double z, int length, int rise, int score) {}
+
+    /** Derive the same profile from the saved pieces on reload. The layout retains no chunk or level. */
+    public static Layout layout(StructureStart start, NoiseBasedChunkGenerator generator, RandomState random) {
+        BoundingBox gate = null;
+        int roof = 0;
+        for (var piece : start.getPieces()) {
+            BoundingBox box = piece.getBoundingBox();
+            int width = box.getXSpan(), depth = box.getZSpan();
+            if (box.getYSpan() == 27 && Math.max(width, depth) == 37 && Math.min(width, depth) == 30) gate = box;
+            if (width == 193 && depth == 193 && box.getYSpan() == 37) roof = box.minY() + 41 + 51;
+        }
+        if (gate == null || roof == 0) return null;
+        int x = start.getChunkPos().getMiddleBlockX(), z = start.getChunkPos().getMiddleBlockZ();
+        int floor = gate.minY() + 3;
+        var noise = new ImprovedNoise(random.getOrCreateRandomFactory(ROCK).at(x, 0, z));
+        Exit[] exits = new Exit[16];
+        Exit best = null, other = null;
+        for (int i = 0; i < exits.length; i++) {
+            double angle = i * Math.PI * 2 / exits.length;
+            Exit exit = findExit(generator, random, x, z, floor, angle, gate.getXSpan() > gate.getZSpan());
+            exits[i] = exit;
+            if (exit != null && (best == null || exit.score > best.score)) best = exit;
+        }
+        if (best != null) {
+            for (Exit exit : exits) {
+                if (exit != null && exit.x * best.x + exit.z * best.z < -0.35
+                        && (other == null || exit.score > other.score)) other = exit;
+            }
+        }
+        return new Layout(x, z, roof, gate, noise, best, other);
+    }
+
+    // Prefer nearby walkable ledges on the open ends of the gate. In a large void
+    // a rock shelf ending in open air is preferable to a tunnel ending in stone.
+    private static Exit findExit(NoiseBasedChunkGenerator generator, RandomState random, int x, int z,
+                                 int floor, double angle, boolean alongX) {
+        double ux = Math.cos(angle), uz = Math.sin(angle);
+        int alignment = (int) (14 * Math.abs(alongX ? ux : uz));
+        Exit best = null;
+        for (int length : new int[]{44, 68, 92}) {
+            var column = DeepRealmDungeon.sample(generator, random, x, z, angle, length);
+            int reach = (length - 27) / 3;
+            int clear = 0;
+            for (int y = floor + reach + 11; y >= Math.max(112, floor - reach); y--) {
+                clear = column.getBlock(y).isAir() ? clear + 1 : 0;
+                if (clear < 5 || y > floor + reach) continue;
+                var below = column.getBlock(y - 1);
+                int score = alignment + Math.min(clear, 12) * 2 - Math.abs(y - floor) * 2 - length / 3;
+                if (!below.isAir() && below.getFluidState().isEmpty()) score += 40;
+                if (best == null || score > best.score) best = new Exit(ux, uz, length, y - floor, score);
+            }
+            if (best != null && best.score > 30) break;
+        }
+        return best;
+    }
+
+    private DeepRealmDungeonWalls(BeardifierOrMarker vanilla, ChunkAccess chunk, Layout layout) {
+        this.vanilla = vanilla;
+        var pos = chunk.getPos();
+        for (int z = 0; z < 16; z++) {
+            for (int x = 0; x < 16; x++) {
+                columns[z * 16 + x] = new Column(layout, pos.getBlockX(x), pos.getBlockZ(z));
             }
         }
     }
 
-    /**
-     * 要填掉的方块：空气、液体，以及没有碰撞箱、不带方块实体的方块（发光地衣、藤蔓、草、孢子花等）。
-     * 后者留在岩体里会各自形成一个空腔。带方块实体的（箱子、刷怪笼等）和实心方块（矿石、岩石）不动。
-     */
-    private static boolean isHollow(WorldGenLevel level, BlockPos pos, BlockState state) {
-        if (state.isAir() || state.getBlock() instanceof LiquidBlock) return true;
-        return !state.hasBlockEntity() && state.getCollisionShape(level, pos).isEmpty();
+    @Override
+    public double compute(FunctionContext pos) {
+        double base = vanilla.compute(pos);
+        int y = pos.blockY();
+        if (y < 4 || y > 215) return base;
+        return columns[(pos.blockZ() & 15) * 16 + (pos.blockX() & 15)].adjust(base, y);
     }
 
-    /** 0～1 的二维值噪声，角点值由坐标散列得到，平滑插值。 */
-    private static double noise(long seed, int x, int z) {
-        int cx = Math.floorDiv(x, NOISE_CELL);
-        int cz = Math.floorDiv(z, NOISE_CELL);
-        double fx = smooth((x - cx * NOISE_CELL) / (double) NOISE_CELL);
-        double fz = smooth((z - cz * NOISE_CELL) / (double) NOISE_CELL);
-        double a = hash(seed, cx, cz);
-        double b = hash(seed, cx + 1, cz);
-        double c = hash(seed, cx, cz + 1);
-        double d = hash(seed, cx + 1, cz + 1);
-        return Mth.lerp(fz, Mth.lerp(fx, a, b), Mth.lerp(fx, c, d));
-    }
+    @Override public double minValue() { return Math.min(vanilla.minValue(), -1.5); }
+    @Override public double maxValue() { return vanilla.maxValue() + 2.5; }
 
     private static double smooth(double t) {
-        return t * t * (3.0 - 2.0 * t);
+        t = Mth.clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
     }
 
-    private static double hash(long seed, int x, int z) {
-        long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL);
-        h = (h ^ (h >>> 30)) * 0xBF58476D1CE4E5B9L;
-        h = (h ^ (h >>> 27)) * 0x94D049BB133111EBL;
-        h ^= h >>> 31;
-        return (h >>> 11) * 0x1.0p-53;
+    /** Horizontal shape and noise samples are shared by every block in a column. */
+    private static final class Column {
+        private final double edge, foot, waist, shoulder, cover, core;
+        private double floor, ceiling, opening;
+
+        Column(Layout p, int x, int z) {
+            double dx = x - p.x, dz = z - p.z;
+            double r = Math.sqrt(dx * dx + dz * dz);
+            var noise = p.noise;
+            double broad = noise.noise(x / 44.0, 0, z / 44.0);
+            double detail = noise.noise(x / 13.0, 0, z / 13.0);
+            double ox = Math.max(0, Math.abs(dx) - WALL), oz = Math.max(0, Math.abs(dz) - WALL);
+            // Signed distance: the narrowing outer face must not clip the hill beneath the
+            // gate. Clamping interior distance to zero creates sheer drops next to the plinth.
+            edge = Math.sqrt(ox * ox + oz * oz) + Math.min(0, Math.max(Math.abs(dx), Math.abs(dz)) - WALL);
+            // A flared foot, recessed middle and broken shoulders. End strictly within
+            // the vanilla +/-8 chunk reference radius, even at positive chunk edges.
+            foot = Mth.clamp(23 + 14 * broad + 5 * detail, 12, 30);
+            waist = Mth.clamp(14 + 16 * noise.noise(x / 29.0, 17, z / 29.0) + 6 * detail, 7, 26);
+            shoulder = Mth.clamp(12 + 12 * noise.noise(x / 35.0, 37, z / 35.0) + 5 * detail, 7, 25);
+            core = p.roof + 6;
+            double height = p.gate.minY() + 2.5;
+            double hills = broad * 16 + detail * 5;
+            double slope = smooth((r - 24 + broad * 9) / 68);
+            double ridge = p.roof + Math.max(9, 15 + hills) - Math.max(edge, 0) * 0.6;
+            cover = Mth.lerp(slope, height, ridge) + hills * (1 - slope) * smooth((r - 24) / 22);
+            floor = cover;
+
+            // Follow the rotated, off-centre template. Give the whole plinth solid footing
+            // and open an irregular vault above it instead of carving a rectangular pocket.
+            double sx = Math.max(0, Math.max(p.gate.minX() - x, x - p.gate.maxX()));
+            double sz = Math.max(0, Math.max(p.gate.minZ() - z, z - p.gate.maxZ()));
+            double gap = Math.sqrt(sx * sx + sz * sz);
+            double reach = 15 + broad * 6 + detail * 3;
+            opening = smooth((reach - gap) / 8);
+            floor = Mth.lerp(smooth(gap / 14), height, cover);
+            ceiling = height + 32 + broad * 6 + detail * 3 - gap * 1.35;
+            if (gap < 3) ceiling = Math.max(ceiling, height + 28);
+            if (p.first != null) approach(p.first, dx, dz, height, broad, detail);
+            if (p.second != null) approach(p.second, dx, dz, height, broad, detail);
+        }
+
+        private void approach(Exit exit, double dx, double dz, double height, double broad, double detail) {
+            double along = dx * exit.x + dz * exit.z;
+            if (along < 0 || along > exit.length + 9) return;
+            double progress = smooth((along - 25) / (exit.length - 25));
+            double bend = 12 * broad * progress * (1 - progress);
+            double across = Math.abs(dx * exit.z - dz * exit.x - bend);
+            double width = 9 + broad * 3 + detail * 2;
+            double weight = smooth((width - across) / 5) * smooth((exit.length + 9 - along) / 7);
+            if (weight <= 0) return;
+            double path = height + exit.rise * progress;
+            floor = Mth.lerp(weight, floor, path);
+            double arch = path + 10 + detail * 3 - across * across * 0.085;
+            ceiling = Math.max(ceiling, Mth.lerp(weight, floor, arch));
+            opening = Math.max(opening, weight);
+        }
+
+        double adjust(double base, int y) {
+            if (edge >= 30 || y > Math.max(Math.max(cover, core), Math.max(floor, ceiling + 6))) return base;
+            double reach = y < 54 ? Mth.lerp(smooth((y - 8) / 46.0), foot, waist)
+                    : Mth.lerp(smooth((y - 54) / 42.0), waist, shoulder);
+            double side = reach - edge - Math.max(0, y - core + 9) * 0.30;
+            double surface = Mth.lerp(opening, cover, floor);
+            double rock = Math.max(0, Math.min(side, surface - y) * 0.13);
+            // Cover the actual hall even where natural cave density is very negative.
+            double shell = Math.min(6 - edge, core - y);
+            double filled = base + Mth.clamp(Math.max(rock, shell), 0, 2.5);
+            if (opening == 0) return filled;
+            // The terrain below the plinth also wraps the shaft. Attenuate above the
+            // arch to merge with the cave ceiling, including the original BURY contribution.
+            double cleared = y < floor ? 2.5 : -1.5;
+            return Mth.lerp(opening * smooth((ceiling + 6 - y) / 6), filled, cleared);
+        }
     }
 }

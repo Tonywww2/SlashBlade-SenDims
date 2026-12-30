@@ -5,6 +5,8 @@ import com.tonywww.slashblade_sendims.kubejs.DifficultyRules;
 import dev.latvian.mods.kubejs.stages.Stages;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -158,15 +160,33 @@ public final class AchievementRules {
         return changed;
     }
 
-    private String routeDetail(CompoundTag state) {
+    // Keep the plain detail for older clients. Structured progress is display-only.
+    private String routeDetail(CompoundTag state, CompoundTag progress, boolean earned) {
         if (state.getInt("routeVersion") != book.routeVersion) return "本轮使用了旧版路线";
-        if (state.contains("routeFailure")) return "路线失效 · " + state.getString("routeFailure");
         int index = state.getInt("routeStep");
-        if (index == book.route.size()) return "路线已完成";
-        if (index < 0 || index > book.route.size()) return "无法验证";
+        int total = book.route.size();
+        if (index < 0 || index > total || total == 0) return "无法验证";
+        if (earned && index != total) return "路线已完成";
+        progress.putInt("completed", index);
+        progress.putInt("total", total);
+        if (earned) return "路线已完成";
+
+        String failure = state.getString("routeFailure");
+        if (failure.isEmpty() && state.getBoolean("finished")) failure = "首次通关时未达成";
+        if (!failure.isEmpty()) progress.putString("failure", failure);
+        if (index == total) return failure.isEmpty() ? "路线已完成" : "路线失效 · " + failure;
+
         var done = state.getCompound("stepGoals");
-        return "第 " + (index + 1) + " / " + book.route.size() + " 步 · " + book.route.get(index).stream()
-                .filter(g -> !done.getBoolean(g.key())).map(Goal::label).collect(Collectors.joining("、"));
+        var step = book.route.get(index);
+        var pending = new ListTag();
+        for (var goal : step) {
+            if (!done.getBoolean(goal.key())) pending.add(StringTag.valueOf(goal.label));
+        }
+        progress.putInt("stepSize", step.size());
+        progress.put("pending", pending);
+        if (!failure.isEmpty()) return "路线失效 · " + failure;
+        return "第 " + (index + 1) + " / " + total + " 步 · " + pending.stream()
+                .map(Tag::getAsString).collect(Collectors.joining("、"));
     }
 
     private static String lockDetail(CompoundTag state, int rank) {
@@ -190,8 +210,9 @@ public final class AchievementRules {
             } else if ((c.route || c.earlyLock) && !state.getBoolean("knownStart")) {
                 row.putString("detailKey", "info.kubejs.achievement.unverifiable");
                 row.putString("detail", "无法验证");
-            } else if (c.route) row.putString("detail", routeDetail(state));
-            else if (c.earlyLock) row.putString("detail", lockDetail(state, c.minLevel));
+            } else if (c.route) {
+                row.putString("detail", routeDetail(state, child(row, "route"), awards.contains(entry.id)));
+            } else if (c.earlyLock) row.putString("detail", lockDetail(state, c.minLevel));
             else if (c.noDeaths) row.putString("detail", "死亡次数 · " +
                     (state.getBoolean("finished") ? state.getInt("deathsAtVictory") : deaths(player)));
             packet.put(entry.id, row);

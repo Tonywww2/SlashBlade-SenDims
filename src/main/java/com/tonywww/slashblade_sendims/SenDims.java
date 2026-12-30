@@ -1,6 +1,8 @@
 package com.tonywww.slashblade_sendims;
 
 import com.mojang.logging.LogUtils;
+import com.tonywww.slashblade_sendims.astralgem.AstralGems;
+import com.tonywww.slashblade_sendims.astralgem.GemStatePacket;
 import com.tonywww.slashblade_sendims.config.SenDimsConfig;
 import com.tonywww.slashblade_sendims.network.HolySwordVisualPacket;
 import com.tonywww.slashblade_sendims.network.UseEstusPacket;
@@ -39,7 +41,7 @@ public class SenDims {
 
     public static ServerScheduler serverScheduler;
 
-    private static final String PROTOCOL_VERSION = "17";
+    private static final String PROTOCOL_VERSION = "18";
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
             prefix("main"),
             () -> PROTOCOL_VERSION,
@@ -53,6 +55,9 @@ public class SenDims {
         MinecraftForge.EVENT_BUS.register(serverScheduler = new ServerScheduler());
         if (net.minecraftforge.fml.ModList.get().isLoaded("gateways")) {
             MinecraftForge.EVENT_BUS.register(AstralTrials.class);
+        }
+        if (ModList.get().isLoaded("deeprealm_4th")) {
+            AstralGems.init(modEventBus);
         }
 
         SBSDPlugin.register(modEventBus);
@@ -134,6 +139,9 @@ public class SenDims {
         NETWORK.registerMessage(13, UseEstusPacket.class,
                 UseEstusPacket::encode, UseEstusPacket::decode,
                 UseEstusPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        NETWORK.registerMessage(14, GemStatePacket.class,
+                GemStatePacket::encode, GemStatePacket::decode,
+                GemStatePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     static {

@@ -15,6 +15,7 @@ import net.minecraftforge.items.wrapper.PlayerMainInvWrapper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -50,6 +51,12 @@ final class MegaGuardLoot {
             return;
         }
         boolean boss = tier == 3;
+        // A failed mythic spawn can be replaced by a normal miner in the same roster slot.
+        if (boss && room != null && room.role().equals("arena")
+                && (MegaCombatWaves.APOTH.equals(room.boss()) ? guard.getPersistentData().getBoolean("apoth.boss")
+                        : room.boss().equals(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(guard.getType()))))) {
+            run.flag("arenaBossDefeated");
+        }
         give(level, winner, inventory, new ItemStack(PROUDSOUL.get(), boss ? pay.boss() : pay.elite()));
         if (room != null && ModList.get().isLoaded("kubejs")) {
             for (var reward : rareLoot(level, room, run, boss)) give(level, winner, inventory, reward);
@@ -87,6 +94,7 @@ final class MegaGuardLoot {
     private static List<ItemStack> rareLoot(ServerLevel level, MegaRoom room, MegaRun run, boolean boss) {
         String encounter;
         int rank = 0;
+        int materialRank = 0;
         if (room.airside()) {
             var point = Airfield.point(room, run);
             if (point == null) return List.of();
@@ -104,6 +112,9 @@ final class MegaGuardLoot {
                 // The previous districts counter covers sites partially cleared before the update.
                 rank = Math.max(run.number("vaultCaptains"), run.number("districts")) + 1;
                 run.set("vaultCaptains", rank);
+                // Legacy district completions can include peaceful clears. Count only credited kills here.
+                materialRank = run.number("materialCaptains") + 1;
+                run.set("materialCaptains", materialRank);
             } else return List.of();
         } else {
             // Replace the two hall barrels with two chances across the central encounters.
@@ -112,7 +123,40 @@ final class MegaGuardLoot {
             run.set("hallCaptains", used + 1);
             encounter = "hall";
         }
-        return MegaGuardLootEventJS.roll(room.site(), encounter, rank, level.getRandom());
+        var legacy = MegaGuardLootEventJS.roll(room.site(), encounter, rank, level.getRandom());
+        if (room.site().equals("port")) {
+            if (!room.airside() || !encounter.equals("finale")) return legacy;
+            encounter = "captain";
+        }
+        var extra = materials(level, room, encounter, materialRank);
+        if (extra.isEmpty()) return legacy;
+        var rewards = new ArrayList<>(legacy);
+        rewards.addAll(extra);
+        return rewards;
+    }
+
+    static void search(ServerPlayer player, MegaRoom room) {
+        var level = player.serverLevel();
+        var loot = materials(level, room, "search", 0);
+        if (loot.isEmpty()) return;
+        var inventory = new PlayerMainInvWrapper(player.getInventory());
+        for (var stack : loot) give(level, player, inventory, stack);
+    }
+
+    static void addMaterials(List<ItemStack> goods, ServerPlayer player, MegaRoom room, MegaRun run) {
+        var level = player.serverLevel();
+        if (room.finale()) goods.addAll(materials(level, room, "core", 0));
+        if (room.role().equals("arena") && run.has("arenaBossDefeated"))
+            goods.addAll(materials(level, room, "bonus", 0));
+    }
+
+    // A separate stream keeps existing rolls intact and makes inventory retries deterministic.
+    private static List<ItemStack> materials(ServerLevel level, MegaRoom room, String encounter, int rank) {
+        if (!ModList.get().isLoaded("kubejs")) return List.of();
+        long seed = level.getSeed() ^ room.id() ^ (room.slot() + 1L) * 0x9E3779B97F4A7C15L
+                ^ encounter.hashCode() * 0xD1B54A32D192ED03L ^ rank;
+        return MegaGuardLootEventJS.materials(room.site(), encounter, rank,
+                room.airside() ? room.kind() : "", room.slot(), seed);
     }
 
     private static void give(ServerLevel level, ServerPlayer winner, PlayerMainInvWrapper inventory, ItemStack stack) {

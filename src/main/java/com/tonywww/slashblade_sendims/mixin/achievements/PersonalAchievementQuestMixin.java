@@ -13,6 +13,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = Quest.class, remap = false)
 public abstract class PersonalAchievementQuestMixin {
+    // FTB uses the subtitle both on the chapter map and above every description page.
+    @Inject(method = "getSubtitle", at = @At("RETURN"), cancellable = true)
+    private void sendims$routeSummary(CallbackInfoReturnable<Component> cir) {
+        Quest quest = (Quest) (Object) this;
+        if (quest.getQuestFile().isServerSide()) return;
+        var status = PersonalAchievementView.status(quest.getId());
+        if (status != null && status.route() != null) {
+            cir.setReturnValue(status.route().summary());
+        }
+    }
+
     @Inject(method = "getDescription", at = @At("RETURN"), cancellable = true)
     private void sendims$personalDetails(CallbackInfoReturnable<List<Component>> cir) {
         Quest quest = (Quest) (Object) this;
@@ -25,6 +36,11 @@ public abstract class PersonalAchievementQuestMixin {
         }
         List<Component> text = new ArrayList<>(cir.getReturnValue());
         if (text.isEmpty() || !text.get(0).getString().equals("正在读取个人成就…")) {
+            return;
+        }
+        if (status.route() != null) {
+            status.route().describe(text);
+            cir.setReturnValue(text);
             return;
         }
         var line = Component.literal(status.earned() ? "已达成" : "尚未达成")

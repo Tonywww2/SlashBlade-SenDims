@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
         "org.confluence.mod.common.entity.boss.EyeOfCthulhu",
         "org.confluence.mod.common.entity.boss.AbstractTwinEye",
         "org.confluence.mod.common.entity.boss.Skeletron",
+        "org.confluence.mod.common.entity.boss.TheDestroyer",
         "org.confluence.mod.common.entity.boss.SkeletronPrime",
         "org.confluence.mod.common.entity.boss.Plantera"
 }, remap = false)

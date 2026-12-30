@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** 深境一层地牢的区块引用按向外扩过的外框建立，让包裹岩体（DeepRealmDungeonWalls）覆盖到的区块也会放置地牢。 */
+/** 深境一层地牢的区块引用按向外扩过的外框建立，让外围岩层过渡区在生成噪声时也能找到地牢。 */
 @Mixin(ChunkGenerator.class)
 public abstract class ChunkGeneratorDungeonReferencesMixin {
     @Redirect(method = "createReferences", at = @At(value = "INVOKE",

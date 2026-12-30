@@ -13,7 +13,8 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 
 import java.util.List;
 
-public record StackData(String lang, Ingredient putIngredient, ItemStack targetItem) {
+/** targetItems 是格子里被右键的物品，results 只用于按产物查找；列表里有多个物品时轮流显示。 */
+public record StackData(String lang, Ingredient putIngredient, List<ItemStack> targetItems, List<ItemStack> results) {
     public static List<StackData> AllData = new ObjectArrayList<>();
 
     static {
@@ -41,6 +42,6 @@ public record StackData(String lang, Ingredient putIngredient, ItemStack targetI
     }
 
     public static void register(String lang, Ingredient putItem, ItemStack targetItem) {
-        register(new StackData(lang, putItem, targetItem));
+        register(new StackData(lang, putItem, List.of(targetItem), List.of(targetItem)));
     }
 }

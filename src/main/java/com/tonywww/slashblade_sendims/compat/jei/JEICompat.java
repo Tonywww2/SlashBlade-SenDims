@@ -36,6 +36,9 @@ public class JEICompat implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(StackRecipeCategory.stackDataRecipeType, StackData.AllData);
+        if (ModList.get().isLoaded("deeprealm_4th")) {
+            registration.addRecipes(StackRecipeCategory.stackDataRecipeType, GemDisplays.all());
+        }
     }
 
     @Override

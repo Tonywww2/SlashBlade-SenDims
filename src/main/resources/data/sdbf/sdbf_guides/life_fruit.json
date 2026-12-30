@@ -8,8 +8,8 @@
     {
       "id": "boss",
       "text": {
-        "zh_cn": "先用满 15 颗 [生命水晶]，并确认当前世界已击败毁灭者或双子魔眼。",
-        "en_us": "First use 15 [Life Crystals], and make sure the Destroyer or the Twins have been defeated."
+        "zh_cn": "先用满 15 颗 [生命水晶]，并确认当前世界已击败任意一位机械首领。",
+        "en_us": "First use 15 [Life Crystals], and make sure at least one mechanical boss has been defeated."
       },
       "prompt": {
         "zh_cn": "确认后按 [→] 继续。",

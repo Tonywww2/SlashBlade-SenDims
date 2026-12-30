@@ -4,7 +4,8 @@ import com.tonywww.slashblade_sendims.compat.confluence.DeepRealmDungeon;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.resources.ResourceKey;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -17,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
-import java.util.function.Predicate;
 
 /**
  * Confluence 地牢在深境一层的生成和查找，主世界的地牢不受影响。见 {@link DeepRealmDungeon}。
@@ -33,7 +33,7 @@ public abstract class DungeonStructureMixin {
             "lambda$findGenerationPoint$0(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;"
                     + "Lnet/minecraft/world/level/ChunkPos;ILnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;)V";
     private static final String ITERATE_DUNGEON =
-            "iterateDungeon(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ChunkPos;Ljava/util/function/Predicate;)Z";
+            "iterateDungeon(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ChunkPos;ZLjava/util/function/Predicate;)Z";
 
     @Inject(method = {FIND_GENERATION_POINT, FIND_GENERATION_POINT_DEV}, at = @At("HEAD"), remap = false)
     private void sendims$enterFindGenerationPoint(Structure.GenerationContext context,
@@ -84,12 +84,10 @@ public abstract class DungeonStructureMixin {
         return DeepRealmDungeon.current() != null ? DeepRealmDungeon.HALL_CENTER_MAX_Y : original;
     }
 
-    /** 在深境一层查找地牢时改查 sdbf:deep_realm_1/dungeon。 */
-    @Inject(method = ITERATE_DUNGEON, at = @At("HEAD"), cancellable = true, remap = false)
-    private static void sendims$iterateDeepRealmDungeon(ServerLevel level, ChunkPos chunkPos, Predicate<StructureStart> predicate,
-            CallbackInfoReturnable<Boolean> cir) {
-        if (DeepRealmDungeon.DIMENSION.equals(level.dimension())) {
-            cir.setReturnValue(DeepRealmDungeon.iterate(level, chunkPos, predicate));
-        }
+    /** 普通查询和 NPC 住房共用此入口。只换结构键，保留上游 loadedOnly 的区块加载限制。 */
+    @ModifyExpressionValue(method = ITERATE_DUNGEON, require = 1, allow = 1, at = @At(value = "FIELD",
+            target = "Lorg/confluence/mod/common/init/ModStructures$Keys;DUNGEON:Lnet/minecraft/resources/ResourceKey;"))
+    private static ResourceKey<Structure> sendims$dungeonKey(ResourceKey<Structure> original, ServerLevel level) {
+        return DeepRealmDungeon.DIMENSION.equals(level.dimension()) ? DeepRealmDungeon.STRUCTURE : original;
     }
 }

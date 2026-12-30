@@ -23,8 +23,20 @@ public final class ConfluenceClientAssets {
     private ConfluenceClientAssets() {}
 
     public static void blade(AssetJsonGenerator assets, String legacy, String current) {
-        var oldId = new ResourceLocation("confluence", "textures/item/projectile/zenith/" + legacy + ".png");
-        var texture = new ResourceLocation("confluence", "textures/item/sword/" + current + ".png");
+        var texture = new ResourceLocation("confluence", "textures/item/weapon/melee/" + current + ".png");
+        String directory = switch (current) {
+            case "green_phaseblade_item" -> "phaseblade";
+            case "green_phasesaber_item" -> "phasesaber";
+            default -> "sword";
+        };
+        alias(assets, "textures/item/" + directory + "/" + current + ".png", texture);
+        if (!legacy.isEmpty()) {
+            alias(assets, "textures/item/projectile/zenith/" + legacy + ".png", texture);
+        }
+    }
+
+    private static void alias(AssetJsonGenerator assets, String path, ResourceLocation texture) {
+        var oldId = new ResourceLocation("confluence", path);
         // Resolve lazily so the selected resource pack wins, including on F3+T.
         assets.add(oldId, () -> {
             try (var stream = Minecraft.getInstance().getResourceManager().open(texture)) {

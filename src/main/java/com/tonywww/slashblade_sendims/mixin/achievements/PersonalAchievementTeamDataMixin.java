@@ -28,11 +28,20 @@ public abstract class PersonalAchievementTeamDataMixin {
         }
     }
 
+    // FTB only shows the percentage in the quest tooltip for started quests.
+    @Inject(method = "isStarted", at = @At("HEAD"), cancellable = true)
+    private void sendims$routeStarted(QuestObject object, CallbackInfoReturnable<Boolean> cir) {
+        var status = PersonalAchievementView.status((TeamData) (Object) this, object.getId());
+        if (status != null && status.route() != null && status.route().completed() > 0) {
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "getRelativeProgress", at = @At("HEAD"), cancellable = true)
     private void sendims$personalRelativeProgress(QuestObject object, CallbackInfoReturnable<Integer> cir) {
         var status = PersonalAchievementView.status((TeamData) (Object) this, object.getId());
         if (status != null) {
-            cir.setReturnValue(status.earned() ? 100 : 0);
+            cir.setReturnValue(status.percentage());
         }
     }
 

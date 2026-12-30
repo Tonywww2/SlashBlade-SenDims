@@ -5,6 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.TierSortingRegistry;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 方块需要的挖掘等级，用于物品说明和 Jade。只对需要正确工具才有掉落的方块显示。
+ * 工具和方块共用的挖掘等级，用于物品说明和 Jade。
  * 按 Forge 的等级排序表判定：从高到低找第一个标签里有这个方块的档；都没有时，排序表里最低一档（木）就够。
  * 档名和数字见《挖掘等级重设计》第 2 节；表里没有的档（其他模组注册、标签里没有方块的）显示注册名。
  */
@@ -41,7 +42,29 @@ public final class MiningLevels {
     @Nullable
     public static Component describe(BlockState state) {
         if (!state.requiresCorrectToolForDrops()) return null;
-        Tier tier = requiredTier(state);
+        return describe(requiredTier(state));
+    }
+
+    /** Modded tiers can sit between two of the pack's named levels. Never round up. */
+    public static Tier toolTier(Tier tier) {
+        ResourceLocation name = TierSortingRegistry.getName(tier);
+        if (name == null) {
+            // Forge's unregistered tier fallback checks only the three vanilla harvest tags.
+            int level = tier.getLevel();
+            return level >= 3 ? Tiers.DIAMOND : level == 2 ? Tiers.IRON : level == 1 ? Tiers.STONE : Tiers.WOOD;
+        }
+        if (LEVELS.containsKey(name)) return tier;
+        List<Tier> sorted = TierSortingRegistry.getSortedTiers();
+        for (int i = sorted.indexOf(tier) - 1; i >= 0; i--) {
+            Tier candidate = sorted.get(i);
+            ResourceLocation id = TierSortingRegistry.getName(candidate);
+            if (id != null && LEVELS.containsKey(id)) return candidate;
+        }
+        return tier;
+    }
+
+    @Nullable
+    public static Component describe(@Nullable Tier tier) {
         if (tier == null) return null;
         ResourceLocation name = TierSortingRegistry.getName(tier);
         Level level = name == null ? null : LEVELS.get(name);
@@ -56,7 +79,7 @@ public final class MiningLevels {
     }
 
     @Nullable
-    private static Tier requiredTier(BlockState state) {
+    public static Tier requiredTier(BlockState state) {
         List<Tier> sorted = TierSortingRegistry.getSortedTiers();
         for (int i = sorted.size() - 1; i >= 0; i--) {
             TagKey<Block> tag = sorted.get(i).getTag();

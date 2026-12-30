@@ -71,6 +71,10 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
                 && classLoader.getResource("org/violetmoon/quark/content/management/module/ItemSharingModule.class") == null) {
             return false;
         }
+        if (mixinClassName.endsWith(".GemNameMixin")
+                && classLoader.getResource("com/tonywww/deeprealm4th/astral/AstralFillers.class") == null) {
+            return false;
+        }
         if (mixinClassName.endsWith(".SimplifiedBladeLayerMixin")
                 && targetClassName.endsWith(".LayerMainBlade")
                 && classLoader.getResource("mods/flammpfeil/slashblade/client/renderer/layers/LayerSlashBlade.class") != null) {

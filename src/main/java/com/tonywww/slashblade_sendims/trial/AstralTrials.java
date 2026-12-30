@@ -59,6 +59,9 @@ public final class AstralTrials {
     private static final ResourceLocation FOURTH = loc("deeprealm_4th:fourth_layer");
     private static final int CHARGE = 120, STUN = 100, WARNING = 60;
     private static final int PAIR_LIMIT = 300, PERFECT_PAIR = 160;
+    private static final float BREAK_HEALTH_FRACTION = 0.20F, SURVIVOR_HEAL_FRACTION = 0.80F;
+    private static final int MOON_BONUS = 35, MOON_PENALTY = 50;
+    private static final String MOON_RIGHT = "+" + MOON_BONUS + "%", MOON_WRONG = "−" + MOON_PENALTY + "%";
     private static final double RADIUS = 48, RADIUS_SQR = RADIUS * RADIUS;
     private static final UUID HEALTH = UUID.fromString("f1d4c69e-9d84-4b7d-b8c3-51971ddc8240");
     private static final UUID SPEED = UUID.fromString("f1d4c69e-9d84-4b7d-b8c3-51971ddc8241");
@@ -248,6 +251,11 @@ public final class AstralTrials {
         return d2 <= 225 && ((d2 > 36) == wave.getBoolean("Outer"));
     }
 
+    // Hit events, direct health changes and the action bar share one target, including inherited charges.
+    private static float breakTarget(LivingEntity boss) {
+        return boss.getMaxHealth() * BREAK_HEALTH_FRACTION;
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void damage(LivingDamageEvent event) {
         LivingEntity mob = event.getEntity();
@@ -262,14 +270,16 @@ public final class AstralTrials {
         int now = gate.getTicksActive();
         ServerPlayer player = attacker(event.getSource().getEntity());
         float amount = event.getAmount();
-        if (player != null && wave.getBoolean(MOON)) amount *= onMoon(player, gate, wave) ? 1.35F : 0.65F;
+        if (player != null && wave.getBoolean(MOON)) {
+            amount *= onMoon(player, gate, wave) ? 1 + MOON_BONUS / 100F : 1 - MOON_PENALTY / 100F;
+        }
         if (BOSS.equals(mob.getPersistentData().getString(ROLE))) {
             if (wave.getBoolean(SAND)) amount *= 1 - 0.25F * Math.min(3, wave.getInt("Guards"));
             if (wave.getInt("StunEnd") > now) amount *= 1.5F;
             if (wave.contains("ChargeEnd")) {
                 // LivingDamageEvent is after mitigation and absorption. Only count damage actually applicable.
                 wave.putFloat("Break", wave.getFloat("Break") + Math.min(amount, mob.getHealth()));
-                if (wave.getFloat("Break") >= 0.08F * mob.getMaxHealth() && amount < mob.getHealth()) {
+                if (wave.getFloat("Break") >= breakTarget(mob) && amount < mob.getHealth()) {
                     interrupt(gate, wave, mob, now);
                 }
             }
@@ -336,10 +346,10 @@ public final class AstralTrials {
         int dead = wave.getBoolean(SAND) ? 3 - wave.getInt("Guards") : 0;
         int heat = wave.getInt("Heat");
         boolean last = wave.getBoolean("Rage") && BOSS.equals(wave.getString("Survivor"));
-        double atk = dead * 0.12 + heat * 0.2 + (last ? 0.5 : 0)
-                + (wave.getBoolean("Frenzy") ? 0.15 : 0) + (wave.getBoolean("Collapse") ? 0.15 : 0);
-        double speed = dead * 0.08 + heat * 0.1 + (last ? 0.2 : 0)
-                + (wave.getBoolean("Frenzy") ? 0.2 : 0) + (wave.getBoolean("Collapse") ? 0.15 : 0);
+        double atk = dead * 0.20 + heat * 0.2 + (last ? 0.5 : 0)
+                + (wave.getBoolean("Frenzy") ? 0.15 : 0) + (wave.getBoolean("Collapse") ? 0.30 : 0);
+        double speed = dead * 0.10 + heat * 0.1 + (last ? 0.2 : 0)
+                + (wave.getBoolean("Frenzy") ? 0.2 : 0) + (wave.getBoolean("Collapse") ? 0.20 : 0);
         modifier(boss, Attributes.ATTACK_DAMAGE, POWER, atk, MULTIPLY_BASE);
         modifier(boss, Attributes.MOVEMENT_SPEED, HASTE, speed, MULTIPLY_TOTAL);
     }
@@ -432,7 +442,7 @@ public final class AstralTrials {
             // Some modded attacks write health directly. Never add that delta a second time.
             float lost = Math.max(wave.getFloat("Break"), wave.getFloat("Initial") - boss.getHealth());
             wave.putFloat("Break", lost);
-            if (lost >= boss.getMaxHealth() * 0.08F) {
+            if (lost >= breakTarget(boss)) {
                 interrupt(gate, wave, boss, now);
             } else if (now >= wave.getInt("ChargeEnd")) {
                 wave.remove("ChargeEnd");
@@ -487,7 +497,7 @@ public final class AstralTrials {
         LivingEntity survivor = living(gate, wave, wave.getString("Survivor"));
         if (survivor == null) return;
         wave.putBoolean("Rage", true);
-        survivor.heal(survivor.getMaxHealth() * 0.4F);
+        survivor.heal(survivor.getMaxHealth() * SURVIVOR_HEAL_FRACTION);
         if (BOSS.equals(wave.getString("Survivor"))) refresh(gate, wave);
         else {
             modifier(survivor, Attributes.ATTACK_DAMAGE, POWER, 0.5, MULTIPLY_BASE);
@@ -570,7 +580,7 @@ public final class AstralTrials {
         }
         if (boss != null && wave.getBoolean(FIRE)) {
             if (wave.contains("ChargeEnd")) {
-                int percent = Math.min(100, (int) (1250 * wave.getFloat("Break") / boss.getMaxHealth()));
+                int percent = Math.min(100, (int) (100.0 * wave.getFloat("Break") / breakTarget(boss)));
                 line.append(msg("break", percent, seconds(wave.getInt("ChargeEnd") - now)).withStyle(ChatFormatting.RED));
             } else if (wave.contains("StunEnd")) {
                 line.append(msg("stun", seconds(wave.getInt("StunEnd") - now)).withStyle(ChatFormatting.GREEN));
@@ -580,6 +590,7 @@ public final class AstralTrials {
         }
         if (wave.contains("Survivor") && !wave.getBoolean("Rage")) {
             int age = now - wave.getInt("DrownedAt");
+            if (!line.getSiblings().isEmpty()) line.append("  ");
             line.append(msg("tide", seconds(PERFECT_PAIR - age), seconds(interval(wave, PAIR_LIMIT) - age)).withStyle(ChatFormatting.AQUA));
         }
         for (ServerPlayer p : level(gate).players()) {
@@ -588,9 +599,10 @@ public final class AstralTrials {
             if (wave.getBoolean(MOON)) {
                 boolean out = wave.getBoolean("Outer"), right = onMoon(p, gate, wave);
                 int left = wave.getInt("Shift") - now;
-                view.append(msg("moon", msg(out ? "outer" : "inner"), right ? "+35%" : "−35%", seconds(left))
+                if (!view.getSiblings().isEmpty()) view.append("  ");
+                view.append(msg("moon", msg(out ? "outer" : "inner"), right ? MOON_RIGHT : MOON_WRONG, seconds(left))
                         .withStyle(right ? ChatFormatting.GREEN : ChatFormatting.RED));
-                if (left <= WARNING) view.append(msg("next", msg(out ? "inner" : "outer")).withStyle(ChatFormatting.YELLOW));
+                if (left <= WARNING) view.append(" ").append(msg("next", msg(out ? "inner" : "outer")).withStyle(ChatFormatting.YELLOW));
             }
             if (!view.getSiblings().isEmpty()) p.displayClientMessage(view, true);
         }

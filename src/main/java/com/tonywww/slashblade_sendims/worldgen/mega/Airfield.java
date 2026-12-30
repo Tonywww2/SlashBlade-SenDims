@@ -350,7 +350,9 @@ public final class Airfield {
         run.set(FOUND,found|bit);
         if(point.node().mode()==Mode.RELAY)run.flag("CutPower");
         Course course=run.course;
-        BlockPos here=course.rooms[point.slot()].center();
+        MegaRoom room=course.rooms[point.slot()];
+        if(point.node().mode()==Mode.SEARCH)MegaGuardLoot.search(player,room);
+        BlockPos here=room.center();
         FlightSignals.solved(player.serverLevel(),here,point.finale());
         if(point.finale()){
             run.flag("cleared");

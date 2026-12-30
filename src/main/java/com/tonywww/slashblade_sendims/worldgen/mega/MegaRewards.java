@@ -121,6 +121,7 @@ public final class MegaRewards {
             if (!addStandard(goods, room.id(), tier, roll)) return false;
         }
         addWorkshop(goods, room, progress, 1, 2);
+        MegaGuardLoot.addMaterials(goods, player, room, run);
         if (!addEgg(goods, room, progress, tier) || !deliver(player, goods)) return false;
         run.flag("claimed");
         return true;
@@ -223,6 +224,7 @@ public final class MegaRewards {
             var goods = new ArrayList<ItemStack>(5);
             if (tier == 0 || !addStandard(goods, room.id(), tier, SIDE_ROLL)) return;
             addWorkshop(goods, room, progress, SIDE_ROLL, 2);
+            MegaGuardLoot.addMaterials(goods, player, room, run);
             paid = deliver(player, goods);
         } finally {
             if (paid) {
