@@ -59,8 +59,6 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.DoubleValue XAERO_WORLD_MAP_WRITE_RATE;
     public static final ForgeConfigSpec.BooleanValue CLASSIC_BAR_HUD;
     public static final ForgeConfigSpec.BooleanValue CLASSIC_BAR_MOTION;
-    public static final ForgeConfigSpec.BooleanValue QUEST_BACKGROUND;
-    public static final ForgeConfigSpec.BooleanValue QUEST_TEXT;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_ENERGY_CORE_BOUNDS;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_TRANSPARENT_PASS;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_MODEL_GEOMETRY;
@@ -138,10 +136,6 @@ public final class SenDimsConfig {
                 .define("classicBarHud", true);
         CLASSIC_BAR_MOTION = builder.comment("Animate damage trails, warning rims and food previews. False keeps the cues static.")
                 .define("classicBarMotion", true);
-        QUEST_BACKGROUND = builder.comment("Batch UIQuest background slices; preserve the original stepped gradient and text/item ordering.")
-                .define("questBackgroundBatching", true);
-        QUEST_TEXT = builder.comment("Cache immutable trimmed quest text by font, resource generation and width. Quest progress is never cached.")
-                .define("questTrimmedTextCache", true);
         builder.pop(2);
 
         builder.push("holySwordVisuals");

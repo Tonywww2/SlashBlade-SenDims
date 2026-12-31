@@ -19,8 +19,6 @@ public final class ClientPerformanceConfig {
     public static final ForgeConfigSpec.IntValue CAMPFIRE_SMOKE_DISTANCE = SenDimsConfig.CAMPFIRE_SMOKE_DISTANCE;
     public static final ForgeConfigSpec.IntValue SPAWNER_CLIENT_TICK_DISTANCE = SenDimsConfig.SPAWNER_CLIENT_TICK_DISTANCE;
     public static final ForgeConfigSpec.DoubleValue XAERO_WORLD_MAP_WRITE_RATE = SenDimsConfig.XAERO_WORLD_MAP_WRITE_RATE;
-    public static final ForgeConfigSpec.BooleanValue QUEST_BACKGROUND = SenDimsConfig.QUEST_BACKGROUND;
-    public static final ForgeConfigSpec.BooleanValue QUEST_TEXT = SenDimsConfig.QUEST_TEXT;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_ENERGY_CORE_BOUNDS = SenDimsConfig.DRACONIC_ENERGY_CORE_BOUNDS;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_TRANSPARENT_PASS = SenDimsConfig.DRACONIC_TRANSPARENT_PASS;
     public static final ForgeConfigSpec.BooleanValue DRACONIC_MODEL_GEOMETRY = SenDimsConfig.DRACONIC_MODEL_GEOMETRY;

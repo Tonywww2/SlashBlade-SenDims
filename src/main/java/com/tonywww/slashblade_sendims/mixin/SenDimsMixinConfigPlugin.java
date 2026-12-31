@@ -58,7 +58,7 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
                 || classLoader.getResource("org/embeddedt/modernfix/world/gen/FlatClimateTree.class") == null)) {
             return false;
         }
-        if ((mixinClassName.endsWith(".CosmicCrystalDamageMixin") || mixinClassName.endsWith(".PlayerPortDamageMixin"))
+        if (mixinClassName.endsWith(".CosmicCrystalDamageMixin")
                 && (classLoader.getResource("org/mesdag/portlib/diff/IPortLivingEntity.class") == null
                 || classLoader.getResource("org/mesdag/portlib/wrapper/common/damagesource/PortDamageContainer.class") == null)) {
             return false;

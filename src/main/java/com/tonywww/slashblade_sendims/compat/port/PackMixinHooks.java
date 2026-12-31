@@ -42,10 +42,6 @@ public final class PackMixinHooks {
                 if (Thread.currentThread().getContextClassLoader().getResource("mcjty/theoneprobe/api/IProbeInfo.class") == null)
                     target.methods.removeIf(m -> m.name.equals("addProbeInfo") && m.desc.contains("Lmcjty/theoneprobe/api/ProbeMode;"));
             }
-            case "TerraNpcMixin" -> {
-                if (dedicated()) target.fields.removeIf(f -> f.name.equals("textureTarget") &&
-                        f.desc.equals("Lcom/mojang/blaze3d/pipeline/TextureTarget;"));
-            }
             case "MultiblockSchematicBlockMixin" -> {
                 if (dedicated()) target.methods.removeIf(m -> (m.name.startsWith("spawnParticle") || m.name.startsWith("lambda$spawnParticles$"))
                         && m.desc.contains("Lnet/minecraft/client/multiplayer/ClientLevel;"));

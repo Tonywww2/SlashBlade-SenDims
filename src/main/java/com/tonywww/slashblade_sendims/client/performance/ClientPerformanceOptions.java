@@ -17,8 +17,6 @@ public final class ClientPerformanceOptions {
     public static volatile boolean grinderGeometry = true;
     public static volatile boolean slashbladeObj = true;
     public static volatile boolean slashbladeBatches = true;
-    public static volatile boolean questBackground = true;
-    public static volatile boolean questText = true;
     public static volatile boolean draconicEnergyCoreBounds = true;
     public static volatile boolean draconicTransparentPass = true;
     public static volatile boolean draconicModelGeometry = true;
@@ -40,8 +38,6 @@ public final class ClientPerformanceOptions {
         grinderGeometry = ClientPerformanceConfig.GRINDER_GEOMETRY.get();
         slashbladeObj = ClientPerformanceConfig.SLASHBLADE_OBJ.get();
         slashbladeBatches = ClientPerformanceConfig.SLASHBLADE_BATCHES.get();
-        questBackground = ClientPerformanceConfig.QUEST_BACKGROUND.get();
-        questText = ClientPerformanceConfig.QUEST_TEXT.get();
         draconicEnergyCoreBounds = ClientPerformanceConfig.DRACONIC_ENERGY_CORE_BOUNDS.get();
         draconicTransparentPass = ClientPerformanceConfig.DRACONIC_TRANSPARENT_PASS.get();
         draconicModelGeometry = ClientPerformanceConfig.DRACONIC_MODEL_GEOMETRY.get();

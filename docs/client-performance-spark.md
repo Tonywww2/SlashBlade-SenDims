@@ -25,8 +25,6 @@ Prism `instance.cfg` 已设置最小堆 6 GiB、最大堆 12 GiB、`-XX:SoftMaxH
 | `performance.rendering.draconicGrinderGeometry` | 磨粉机剑模型几何缓存与统一提交 |
 | `performance.rendering.grinderCacheMiB` | 几何数组预算，当前 2 MiB；0 强制回退，范围 0–16 |
 | `performance.rendering.slashbladeObjSubmission` | SlashBlade Face 数学临时对象复用 |
-| `performance.hud.questBackgroundBatching` | UIQuest 背景渐变切片批量提交 |
-| `performance.hud.questTrimmedTextCache` | UIQuest 不可变裁剪文本缓存 |
 | `performance.rendering.draconicEnergyCoreBounds` | 能量核心有限渲染范围（建造指引保持无限） |
 | `performance.rendering.draconicTransparentPass` | Brandon's Core 透明通道先判渲染器类型再算范围 |
 | `performance.rendering.draconicModelGeometry` | 能量核心／稳定器／能量塔 CCL 网格直写，能量塔外壳渲染类型复用 |

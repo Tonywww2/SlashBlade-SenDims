@@ -10,12 +10,10 @@ public final class RenderOptimizationCounters {
     public static long objBatchHits;
     public static long objBatchCaptures;
     public static long objBatchFaces;
-    public static long backgroundSlices;
-    public static long trimmedTextHits;
 
     private RenderOptimizationCounters() {}
 
     public static long[] snapshot() {
-        return new long[]{grinderIdle, grinderAnimated, objFaces, backgroundSlices, trimmedTextHits};
+        return new long[]{grinderIdle, grinderAnimated, objFaces};
     }
 }
