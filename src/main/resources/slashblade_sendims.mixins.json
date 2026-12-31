@@ -279,6 +279,7 @@
     "slashblade.SummonedSwordHitMixin",
     "slashblade.SlashBladeSmithingRecipeMixin",
     "slashblade.SlashBladeDefinitionMixin",
+    "slashblade.SlashBladeStateMixin",
     "slashblade.ComboStateRegistryMixin",
     "slashblade.EnemyStepMixin",
     "slashblade.EntityAbstractSummonedSwordAccessor",

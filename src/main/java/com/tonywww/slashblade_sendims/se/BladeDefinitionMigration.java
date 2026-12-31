@@ -32,6 +32,7 @@ import java.util.stream.Collectors;
  * 按当前定义新生成的刀在生成时直接打上标记（见 SlashBladeDefinitionMixin），不会被重复处理。
  * 版本 1 补 SE、耐久与附魔（{@link #RULES}）；版本 2 换基础攻击与 SA（{@link #BEFORE}）；
  * 版本 3 换 2.x～4.x 的基础攻击（{@link #BEFORE_MID}）。
+ * 耐久上限丢失的刀不看版本标记，见 {@link #restoreDurability}。
  */
 @Mod.EventBusSubscriber(modid = SenDims.MOD_ID)
 public final class BladeDefinitionMigration {
@@ -328,9 +329,25 @@ public final class BladeDefinitionMigration {
         }
     }
 
+    /**
+     * 损耗为负的刀曾被存成耐久上限 0（见 SlashBladeStateMixin），原来的上限没有留下，
+     * 按“定义上限 + 锻造次数（最多算 200）”估算补回。
+     */
+    private static void restoreDurability(ItemStack blade, ISlashBladeState state, Level level) {
+        if (state.getMaxDamage() > 0 || state.isEmpty() || !state.getTranslationKey().startsWith("item.")
+                || blade.getItem() instanceof IModularItem
+                || blade.hasTag() && blade.getTag().getBoolean("Unbreakable")) return;
+        SlashBladeDefinition definition = SlashBlade.getSlashBladeDefinitionRegistry(level)
+                .get(ItemSlashBlade.parseBladeID(state.getTranslationKey()));
+        if (definition == null || definition.getStateDefinition().getMaxDamage() <= 0) return;
+        state.setMaxDamage(definition.getStateDefinition().getMaxDamage() + Mth.clamp(state.getRefine(), 0, 200));
+        state.setDamage(0);
+    }
+
     @SubscribeEvent
     public static void onUpdate(SlashBladeEvent.UpdateEvent event) {
         if (event.getLevel() == null || event.getLevel().isClientSide() || !(event.getEntity() instanceof Player)) return;
+        restoreDurability(event.getBlade(), event.getSlashBladeState(), event.getLevel());
         migrate(event.getBlade(), event.getSlashBladeState(), event.getLevel());
     }
 }
