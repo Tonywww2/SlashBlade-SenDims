@@ -260,6 +260,7 @@ dependencies {
         include 'ftb-library-forge-*.jar', 'appliedenergistics2-forge-*.jar', 'findme-*-forge.jar', 'emberbium-*.jar', 'emberlens-*.jar', 'ExtraHoloPage-*.jar'
     }
     compileOnly fileTree(tutorialMods) { include 'SkyblockBuilder-1.20.1-*.jar' }
+    compileOnly fileTree(tutorialMods) { include 'AdvancedLootInfo-forge-*.jar', 'AdvancedCoreInfo-forge-*.jar' }
     compileOnly fileTree(tutorialMods) { include 'GatewaysToEternity-1.20.1-*.jar' }
     compileOnly fileTree(tutorialMods) { include 'deeprealm_4th-*.jar' }
     compileOnly confluenceJar

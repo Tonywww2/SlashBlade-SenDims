@@ -1,10 +1,9 @@
 package com.tonywww.slashblade_sendims.mixin.apotheosis;
 
-import com.tonywww.slashblade_sendims.SBSDValues;
+import com.tonywww.slashblade_sendims.compat.apotheosis.GemCuttingCosts;
 
 import dev.shadowsoffire.apotheosis.adventure.client.AdventureContainerScreen;
 import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
-import dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.cutting.GemCuttingMenu;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.cutting.GemCuttingScreen;
@@ -32,20 +31,17 @@ public abstract class GemCuttingScreenMixin extends AdventureContainerScreen<Gem
     }
 
     @Shadow
-    protected abstract void addMatTooltip(DynamicHolder<LootRarity> rarity, int cost, List<Component> list);
-
-    @Shadow
     protected ItemStack displayMat;
 
     /**
      * 修改更新按钮状态时的幽灵材料显示为高级材料
      */
-    @Inject(method = "updateBtnStatus", at = @At("TAIL"), remap = false)
+    @Inject(method = "updateBtnStatus", at = @At("RETURN"), remap = false)
     private void afterUpdateBtnStatus(CallbackInfo ci) {
         ItemStack gemStack = this.getMenu().getSlot(0).getItem();
         GemInstance gem = GemInstance.unsocketed(gemStack);
         if (gem.isValidUnsocketed() && !gem.isMaxRarity()) {
-            this.displayMat = new ItemStack(RarityRegistry.next(gem.rarity()).get().getMaterial());
+            this.displayMat = GemCuttingCosts.material(gem.rarity().get());
         } else {
             this.displayMat = ItemStack.EMPTY;
         }
@@ -66,7 +62,7 @@ public abstract class GemCuttingScreenMixin extends AdventureContainerScreen<Gem
             int dust = screen.getMenu().getSlot(1).getItem().getCount();
             DynamicHolder<LootRarity> rarity = gem.rarity();
 
-            if (rarity == RarityRegistry.getMaxRarity()) {
+            if (gem.isMaxRarity()) {
                 list.add(Component.translatable("text.apotheosis.no_upgrade").withStyle(ChatFormatting.GOLD, ChatFormatting.UNDERLINE));
             } else {
                 list.add(Component.translatable("text.apotheosis.cut_cost").withStyle(ChatFormatting.GOLD, ChatFormatting.UNDERLINE));
@@ -80,8 +76,11 @@ public abstract class GemCuttingScreenMixin extends AdventureContainerScreen<Gem
                 boolean hasGem2 = secondary.isValidUnsocketed() && gem.gem() == secondary.gem() && rarity == secondary.rarity();
                 list.add(Component.translatable("text.apotheosis.cost", 1, gemStack.getHoverName().getString()).withStyle(hasGem2 ? ChatFormatting.GREEN : ChatFormatting.RED));
 
-                list.add(Component.translatable("text.apotheosis.one_rarity_mat").withStyle(ChatFormatting.GRAY));
-                this.addMatTooltip(RarityRegistry.next(rarity), SBSDValues.GEM_UPGRADE_COST, list);
+                ItemStack material = GemCuttingCosts.material(rarity.get());
+                ItemStack supplied = screen.getMenu().getSlot(3).getItem();
+                boolean enough = supplied.is(material.getItem()) && supplied.getCount() >= material.getCount();
+                list.add(Component.translatable("text.apotheosis.cost", material.getCount(), material.getHoverName())
+                        .withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
         }
 

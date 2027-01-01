@@ -1,8 +1,9 @@
 package com.tonywww.slashblade_sendims.mixin.apotheosis;
 
 import com.tonywww.slashblade_sendims.SBSDValues;
+import com.tonywww.slashblade_sendims.compat.apotheosis.GemCuttingCosts;
+import dev.shadowsoffire.apotheosis.adventure.Adventure;
 import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
-import dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.cutting.GemCuttingMenu;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
@@ -25,29 +26,11 @@ public class GemCuttingRarityUpgradeMixin {
         GemInstance g = GemInstance.unsocketed(gem);
         GemInstance g2 = GemInstance.unsocketed(bot);
 
-        // 基本校验（逻辑参考原版）
-        if (!g.isValidUnsocketed() || !g2.isValidUnsocketed() || g.gem() != g2.gem() || g.rarity() != g2.rarity())
-            return;
-        if (g.isMaxRarity()) return;
-
-        // 校验粉末成本（使用原版静态方法保证一致性）
-        if (left.getItem() != dev.shadowsoffire.apotheosis.adventure.Adventure.Items.GEM_DUST.get()
-                || left.getCount() < GemCuttingMenu.getDustCost(g.rarity().get())) {
-            cir.setReturnValue(false);
-            return;
-        }
-
-        if (!RarityRegistry.isMaterial(right.getItem())) return;
-
-        DynamicHolder<LootRarity> matRarity = RarityRegistry.getMaterialRarity(right.getItem());
-        DynamicHolder<LootRarity> gemRarity = g.rarity();
-
-        // 核心修改：只允许下一级材料 (Next Rarity)，且数量要求为 2
-        if (matRarity == RarityRegistry.next(gemRarity)) {
-            cir.setReturnValue(right.getCount() >= SBSDValues.GEM_UPGRADE_COST);
-        } else {
-            cir.setReturnValue(false);
-        }
+        cir.setReturnValue(GemCuttingCosts.accepts(g, right)
+                && right.getCount() >= SBSDValues.GEM_UPGRADE_COST
+                && g2.isValidUnsocketed() && g.gem() == g2.gem() && g.rarity() == g2.rarity()
+                && left.is(Adventure.Items.GEM_DUST.get())
+                && left.getCount() >= GemCuttingMenu.getDustCost(g.rarity().get()));
     }
 
     /**

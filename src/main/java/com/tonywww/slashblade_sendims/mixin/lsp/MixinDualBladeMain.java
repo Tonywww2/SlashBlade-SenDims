@@ -2,6 +2,7 @@ package com.tonywww.slashblade_sendims.mixin.lsp;
 
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.registry.specialeffects.SpecialEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -14,7 +15,17 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = DualBladeMain.class, remap = false)
-public class MixinDualBladeMain {
+public abstract class MixinDualBladeMain extends SpecialEffect {
+    protected MixinDualBladeMain(int requestLevel) {
+        super(requestLevel);
+    }
+
+    // The blade stand and JEI both read this flag. Leave isRemovable unchanged.
+    @Override
+    public boolean isCopiable() {
+        return true;
+    }
+
     @Inject(method = "onSlashBladeHit", at = @At("HEAD"), cancellable = true, remap = false)
     private static void sendims$attackBasedAccumulation(SlashBladeEvent.HitEvent event, CallbackInfo ci) {
         ci.cancel();

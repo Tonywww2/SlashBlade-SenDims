@@ -1,4 +1,10 @@
 {
+  "info.slashblade_sendims.gem_loot.gem": "宝石",
+  "info.slashblade_sendims.gem_loot.open": "不限",
+  "info.slashblade_sendims.gem_loot.range": "宝石品质范围为 %s 至 %s",
+  "info.slashblade_sendims.gem_loot.pool": "随机获得其中一颗宝石。各项概率按幸运值为 0 时计算。",
+  "info.slashblade_sendims.gem_loot.dynamic": "需要玩家参与。随机宝石的种类和品质取决于维度、进度与幸运值。",
+  "info.slashblade_sendims.gem_loot.dimension": "宝石品质受所在维度限制。",
   "achievement.slashblade_sendims.route.failed": "路线失效",
   "achievement.slashblade_sendims.route.complete": "已达成 · 全部步骤已完成",
   "achievement.slashblade_sendims.route.valid": "顺序正确",

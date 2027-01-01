@@ -1,4 +1,10 @@
 {
+  "info.slashblade_sendims.gem_loot.gem": "Gem",
+  "info.slashblade_sendims.gem_loot.open": "Any",
+  "info.slashblade_sendims.gem_loot.range": "Gem quality ranges from %s to %s.",
+  "info.slashblade_sendims.gem_loot.pool": "One of these gems is chosen. Chances assume zero luck.",
+  "info.slashblade_sendims.gem_loot.dynamic": "Requires a player. Gem type and quality depend on dimension, progression and luck.",
+  "info.slashblade_sendims.gem_loot.dimension": "The dimension determines the gem quality limits.",
   "achievement.slashblade_sendims.route.failed": "Route failed",
   "achievement.slashblade_sendims.route.complete": "Earned · All steps complete",
   "achievement.slashblade_sendims.route.valid": "On track",
