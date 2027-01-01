@@ -19,7 +19,7 @@ abstract class OpalLightStageMixin {
         OpalFrameLighting.beginView(OpalLightStageMixin::onRenderLevelStage);
     }
 
-    // With frame generation inactive no early copy occurs. Keep the normal AFTER_LEVEL draw.
+    // Keep the normal AFTER_LEVEL draw unless the scene resolve or frame capture already drew it.
     @Inject(method = "onRenderLevelStage", at = @At("HEAD"), cancellable = true)
     private static void sendims$skipDuplicate(RenderLevelStageEvent event, CallbackInfo ci) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL && OpalFrameLighting.consumeDrawn()) {

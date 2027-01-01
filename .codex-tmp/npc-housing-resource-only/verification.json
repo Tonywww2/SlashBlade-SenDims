@@ -1,0 +1,75 @@
+{
+  "base_path": "C:\\Users\\Tony\\AppData\\Roaming\\PrismLauncher\\instances\\SenDimsBanForges\\minecraft\\mods\\slashblade_sendims-1.2.5.jar",
+  "base_sha256": "9f1d4dabdf7287a2d6fdb1287f14d43726a9623c93e55156924eb893f9ed55cf",
+  "base_size": 16372762,
+  "candidate_path": "D:\\EX-Migrated\\ForgeDev\\SlashBlade-SenDims\\.codex-tmp\\npc-housing-resource-only\\slashblade_sendims-1.2.5-housing-resource-only.jar",
+  "candidate_sha256": "f1069919c526cf0419ee28213fe5e43d2d01bb440e65399708d98ca5e7b1a904",
+  "candidate_size": 16373088,
+  "zip_crc_integrity": "pass",
+  "unchanged_uncompressed_payloads": 2469,
+  "changed_resources": {
+    "assets/sdbf_guide/auto.json": {
+      "before_sha256": "9272cad4c87e5b6ef601f45326d97e249dc433394ed0a7af6ea9e8209d9b3564",
+      "after_sha256": "3f327aafe3d45829421ada7d158d8995bcaf61e35b6e93fbc4a079b7f7fc145e",
+      "before_crc32": "fcb7efc6",
+      "after_crc32": "1ac74326"
+    },
+    "assets/sdbf_guide/lang/en_us.json": {
+      "before_sha256": "3264221aadd799d63e73a3cc898e958bee68199b6ae005802f9d0436d7464758",
+      "after_sha256": "9a7780d338b7496001af0f45460db90282a16972d85f8cb8fa8120fd1f2eb966",
+      "before_crc32": "8608e23c",
+      "after_crc32": "83a69b73"
+    },
+    "assets/sdbf_guide/lang/zh_cn.json": {
+      "before_sha256": "0062b59b486176ac9dd1882d429bd2b35601ba1959461ac59ba2431344cc3f9a",
+      "after_sha256": "3d6abaf60df5e679c0779d141fc37772dcacb5798e746430af524d4617b105f6",
+      "before_crc32": "6db15a14",
+      "after_crc32": "f29c4fd9"
+    },
+    "assets/sdbf_guide/ponder/housing.nbt": {
+      "before_sha256": "1ee3947fd0eab28e3bb8669f22248fd13df278db863a370c348aa5657b879b79",
+      "after_sha256": "f359f64d1727f2455c5ea39d67846aa813dac2f6ef1c7d09102cfae050f3605a",
+      "before_crc32": "4ae42180",
+      "after_crc32": "374bb041"
+    },
+    "assets/sdbf_guide/scenes.json": {
+      "before_sha256": "0353e445a145cc2c5f6672245b6a6dd01f46bdd652b15cc97fea31605a9ec592",
+      "after_sha256": "84b880a764ae2aafdc6a9544556fd3312d4c19db68467134421fe7096d65fe09",
+      "before_crc32": "8792d287",
+      "after_crc32": "8afdc60c"
+    },
+    "data/sdbf/sdbf_guides/town_guide.json": {
+      "before_sha256": "22a1399e3473c91f74cb68cf3e34c09fa8ac0f1dc379c40f533212508ed23c63",
+      "after_sha256": "b442824358e4a03beecc47304811867b7e3b45a00ca24a5d45b54fe9f90155f5",
+      "before_crc32": "da52ee8c",
+      "after_crc32": "e11d6e90"
+    },
+    "data/sdbf/sdbf_guides/vacant_room.json": {
+      "before_sha256": "c7023702bbefd3ec885932a3c080e77f628e9c40183ebd37dd4b032cbb88415a",
+      "after_sha256": "cc98752c26073cfe766463761e295dcf88bb2188a000f2b23e07b932b080af05",
+      "before_crc32": "87aa5bf3",
+      "after_crc32": "873cb18b"
+    }
+  },
+  "entry_count": 2476,
+  "manifest_sha256": "c2563208d2121f1f7d0e2a8279ffa8dca7b367e02f591faab13d477e77d89438",
+  "entry_names_and_order": "identical",
+  "archive_comment": "identical",
+  "compared_entry_metadata_fields": [
+    "date_time",
+    "comment",
+    "extra",
+    "create_system",
+    "create_version",
+    "extract_version",
+    "reserved",
+    "volume",
+    "external_attr",
+    "internal_attr",
+    "compress_type",
+    "flag_bits"
+  ],
+  "entry_metadata_variations": [],
+  "installed_jar_unchanged": true,
+  "install_status": "not installed; candidate only"
+}

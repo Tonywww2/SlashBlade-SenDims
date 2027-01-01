@@ -66,7 +66,33 @@ public final class SenDimsConfig {
     public static final ForgeConfigSpec.BooleanValue ID_CABLE_OVERLAY;
     public static final ForgeConfigSpec.BooleanValue YSM_PLAYER_SHADOWS;
     public static final ForgeConfigSpec.IntValue FULL_SHADOW_RADIUS;
+    public static final ForgeConfigSpec.BooleanValue STATIC_SHADOW_CACHE;
+    public static final ForgeConfigSpec.IntValue STATIC_SHADOW_TRAVEL;
+    public static final ForgeConfigSpec.IntValue STATIC_SHADOW_SUN_STEP;
+    public static final ForgeConfigSpec.IntValue STATIC_SHADOW_MIN_CASTERS;
     public static final ForgeConfigSpec.BooleanValue XAERO_SHADOW_BUDGET;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_TRANSPORT_RINGS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_TRADERS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_STARGATES;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_DRACONIC;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_MECHANICAL_ANVIL;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_INSCRIBER;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_DRACONIC_ITEMS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_PRODUCTIVE_BEES;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_BOTANIA_PYLONS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_TETRA_SCROLLS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_TETRA_RACKS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_AE_MACHINES;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_NETMUSIC;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_SIGNS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_CHESTS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_FLOWERS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_SCENES;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_MOTION;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_GEO;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_DISPLAYS;
+    public static final ForgeConfigSpec.BooleanValue FLYWHEEL_SNAPSHOTS;
+    public static final ForgeConfigSpec.BooleanValue SKIP_EMPTY_RENDERERS;
     public static final ForgeConfigSpec.BooleanValue TF_CASTLE_PORTAL;
     public static final ForgeConfigSpec.ConfigValue<String> TF_PEDESTAL_ADVANCEMENT;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> TF_BOSS_SPAWNER_GATES;
@@ -128,8 +154,60 @@ public final class SenDimsConfig {
                 .define("ysmPlayerShadows", false);
         FULL_SHADOW_RADIUS = builder.comment("Keep full shadows within this many blocks. Selected distant models cast lower-detail shadows. Zero keeps full detail everywhere.")
                 .defineInRange("fullShadowRadius", 16, 0, 256);
+        STATIC_SHADOW_CACHE = builder.comment("Cache stable block entity shadows in the two SDBF shader packs. Experimental.")
+                .define("staticShadowCache", false);
+        STATIC_SHADOW_TRAVEL = builder.comment("Maximum camera travel in blocks per shadow anchor.")
+                .defineInRange("staticShadowTravel", 4, 1, 8);
+        STATIC_SHADOW_SUN_STEP = builder.comment("Rebuild once the light turns by this many hundredths of a degree.")
+                .defineInRange("staticShadowSunStep", 35, 1, 100);
+        STATIC_SHADOW_MIN_CASTERS = builder.comment("Minimum number of eligible stable block entities for a shadow layer.")
+                .defineInRange("staticShadowMinCasters", 12, 1, 512);
         XAERO_SHADOW_BUDGET = builder.comment("Limit the world map write budget on shadow update frames. Large map changes can take longer to appear.")
                 .define("xaeroShadowBudget", true);
+        FLYWHEEL_TRANSPORT_RINGS = builder.comment("Draw Stargate Journey transport rings as Flywheel instances. False, or a Flywheel backend that is off, uses the original renderer.")
+                .define("flywheelTransportRings", true);
+        FLYWHEEL_TRADERS = builder.comment("Draw the villager and workstation inside Easy Villagers traders and auto traders as Flywheel instances. False, or a Flywheel backend that is off, uses the original renderer.")
+                .define("flywheelTraders", true);
+        FLYWHEEL_STARGATES = builder.comment("Draw the ring, dial, symbols and chevrons of Milky Way stargates as Flywheel instances. Wormhole, iris and cover blocks keep the original renderer. False, or a Flywheel backend that is off, uses it for everything.")
+                .define("flywheelStargates", true);
+        FLYWHEEL_DRACONIC = builder.comment("Draw Draconic Evolution's large stabilizers, energy pylons and the inner energy core as Flywheel instances. The core's shell and beams keep the original renderer. False, or a Flywheel backend that is off, uses it for everything.")
+                .define("flywheelDraconic", true);
+        FLYWHEEL_MECHANICAL_ANVIL = builder.comment("Draw Cataclysm's mechanical fusion anvil frame and three moving gears as Flywheel instances.")
+                .define("flywheelMechanicalAnvil", true);
+        FLYWHEEL_INSCRIBER = builder.comment("Draw AE2 inscriber presses and supported items using Flywheel and Vanillin.")
+                .define("flywheelInscriber", true);
+        FLYWHEEL_DRACONIC_ITEMS = builder.comment("Use Flywheel and Vanillin for placed items, fusion injectors and fusion core items. Special item renderers keep their original path.")
+                .define("flywheelDraconicItems", true);
+        FLYWHEEL_PRODUCTIVE_BEES = builder.comment("Instance Productive Bees feeding slabs, food and both centrifuge comb displays. Special items keep their original renderer.")
+                .define("flywheelProductiveBees", true);
+        FLYWHEEL_BOTANIA_PYLONS = builder.comment("Instance the rotating rings on Mana, Natura and Gaia pylons. Keep Botania crystal shaders and effects.")
+                .define("flywheelBotaniaPylons", true);
+        FLYWHEEL_TETRA_SCROLLS = builder.comment("Instance Tetra scrolls, glyphs and ribbons. Keep the original labels.")
+                .define("flywheelTetraScrolls", true);
+        FLYWHEEL_TETRA_RACKS = builder.comment("Instance ordinary items on Tetra racks. Modular tools and SlashBlades keep their original display.")
+                .define("flywheelTetraRacks", true);
+        FLYWHEEL_AE_MACHINES = builder.comment("Instance AE2 assemblers, storage indicators and cranks.")
+                .define("flywheelAeMachines", true);
+        FLYWHEEL_NETMUSIC = builder.comment("Instance NetMusic players, moving records and speakers. Preserve lyrics.")
+                .define("flywheelNetMusic", true);
+        FLYWHEEL_SIGNS = builder.comment("Instance sign boards. Keep all native text and glow rendering.")
+                .define("flywheelSigns", true);
+        FLYWHEEL_CHESTS = builder.comment("Instance supported modded chest bodies and lids.")
+                .define("flywheelChests", true);
+        FLYWHEEL_FLOWERS = builder.comment("Instance Botania floating flowers and islands.")
+                .define("flywheelFlowers", true);
+        FLYWHEEL_SCENES = builder.comment("Instance miniature villager scenes.")
+                .define("flywheelScenes", true);
+        FLYWHEEL_MOTION = builder.comment("Instance additional animated books, gates and mechanical parts.")
+                .define("flywheelMotion", true);
+        FLYWHEEL_GEO = builder.comment("Instance compatible GeckoLib block geometry.")
+                .define("flywheelGeo", true);
+        FLYWHEEL_DISPLAYS = builder.comment("Instance supported moving item displays.")
+                .define("flywheelDisplays", true);
+        FLYWHEEL_SNAPSHOTS = builder.comment("Cache only matching stable geometry from listed block renderers. Keep unsupported layers live.")
+                .define("flywheelSnapshots", true);
+        SKIP_EMPTY_RENDERERS = builder.comment("Leave Integrated Dynamics cables, AE2 cable buses and PneumaticCraft pressure tubes out of block entity rendering while they carry no part that uses it.")
+                .define("skipEmptyRenderers", true);
         builder.pop();
         builder.push("hud");
         CLASSIC_BAR_HUD = builder.comment("Client only. Use SenDims blade gauges for ClassicBar's seven vanilla bars. False keeps ClassicBar's renderer.")

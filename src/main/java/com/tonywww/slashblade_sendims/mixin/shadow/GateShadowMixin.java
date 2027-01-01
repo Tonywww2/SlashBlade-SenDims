@@ -1,6 +1,7 @@
 package com.tonywww.slashblade_sendims.mixin.shadow;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.tonywww.slashblade_sendims.client.flywheel.SdbfVisuals;
 import com.tonywww.slashblade_sendims.client.performance.DistantShadow;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,7 +20,7 @@ public abstract class GateShadowMixin {
             at = @At("HEAD"), cancellable = true, require = 0)
     private void sdbf$gate(@Coerce BlockEntity gate, @Coerce Object variant, float tick, PoseStack pose,
                            MultiBufferSource buffers, int light, int overlay, CallbackInfo ci) {
-        if (!DistantShadow.use(gate)) return;
+        if (SdbfVisuals.draws(gate) || !DistantShadow.use(gate)) return;
         DistantShadow.gate(pose, buffers, light);
         ci.cancel();
     }

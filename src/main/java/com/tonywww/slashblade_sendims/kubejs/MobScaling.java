@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import com.google.gson.JsonParser;
 import com.tonywww.slashblade_sendims.registeries.SBSDAttributes;
+import com.tonywww.slashblade_sendims.seed.EarlyInvasion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -197,7 +198,7 @@ public final class MobScaling {
         var data = mob.getPersistentData();
         if (data.getInt(VERSION) == REVISION && (attacker == null || !data.getBoolean(FALLBACK) || data.getBoolean(REBOUND)))
             return false;
-        String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
+        String id = EarlyInvasion.sourceId(mob, String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType())));
         if (excluded.contains(id)) return false;
         String dimension = level.dimension().location().toString();
         var entry = mobs.get(id);
@@ -235,8 +236,8 @@ public final class MobScaling {
         Stats factor = scale.get(stage);
         if (factor == null) { factor = scale.get(BASE); fallback = true; }
         float ratio = preserve && mob.getMaxHealth() > 0 ? Math.max(0, Math.min(1, mob.getHealth() / mob.getMaxHealth())) : 1;
-        applyStat(mob, Attributes.ATTACK_DAMAGE, values.attack, factor.attack, 1, "attack", attackSpread);
-        applyStat(mob, Attributes.MAX_HEALTH, values.health, factor.health, context.axis().health() + context.health(), "health", healthSpread);
+        applyStat(mob, Attributes.ATTACK_DAMAGE, values.attack, factor.attack, EarlyInvasion.factor(mob, "attack"), "attack", attackSpread);
+        applyStat(mob, Attributes.MAX_HEALTH, values.health, factor.health, (context.axis().health() + context.health()) * EarlyInvasion.factor(mob, "health"), "health", healthSpread);
         mob.setHealth(mob.getMaxHealth() * ratio);
         applyStat(mob, Attributes.ARMOR, values.armor, factor.armor, context.axis().armor() + context.armor(), "armor", armorSpread);
         if (mob instanceof PhasedArmor phased) phased.sendims$onArmorScaled();

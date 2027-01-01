@@ -3,6 +3,7 @@ package com.tonywww.slashblade_sendims.mixin.draconicevolution;
 import com.brandon3055.brandonscore.client.BCClientEventHandler;
 import com.brandon3055.brandonscore.client.render.BlockEntityRendererTransparent;
 import com.tonywww.slashblade_sendims.client.performance.ClientPerformanceOptions;
+import com.tonywww.slashblade_sendims.client.performance.LazyRenderers;
 import com.tonywww.slashblade_sendims.mixin.minecraft.BlockEntityRenderDispatcherAccessor;
 import com.tonywww.slashblade_sendims.client.performance.TransparentPass;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -45,8 +46,8 @@ public abstract class BCTransparentPassMixin {
             target = "Lnet/minecraft/world/level/block/entity/BlockEntity;getRenderBoundingBox()Lnet/minecraft/world/phys/AABB;"))
     private AABB sdbf$boundsForTransparentOnly(BlockEntity tile) {
         if (ClientPerformanceOptions.draconicTransparentPass
-                && !(((BlockEntityRenderDispatcherAccessor) Minecraft.getInstance().getBlockEntityRenderDispatcher())
-                        .sdbf$renderers().get(tile.getType()) instanceof BlockEntityRendererTransparent<?>)) {
+                && !(LazyRenderers.unwrap(((BlockEntityRenderDispatcherAccessor) Minecraft.getInstance().getBlockEntityRenderDispatcher())
+                        .sdbf$renderers().get(tile.getType())) instanceof BlockEntityRendererTransparent<?>)) {
             return SDBF$NOT_TRANSPARENT;
         }
         return tile.getRenderBoundingBox();

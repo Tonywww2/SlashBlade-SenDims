@@ -18,6 +18,8 @@ public final class TransparentPass {
         // Forge replaces the immutable registry on resource reload. Recheck mutable replacements.
         if (table != lastRenderers) {
             allGlobal = true;
+            // Lightspeed's wrappers stay closed here, opening them would create every renderer at once.
+            // The reactor core has the only transparent renderer in this pack.
             for (var renderer : table.values()) {
                 if (renderer instanceof BlockEntityRendererTransparent<?> &&
                         !renderer.getClass().getName().equals("com.brandon3055.draconicevolution.client.render.tile.RenderTileReactorCore")) {

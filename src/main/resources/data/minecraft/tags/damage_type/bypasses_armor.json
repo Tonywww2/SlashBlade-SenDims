@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "slashblade_sendims:true_damage"
+    "slashblade_sendims:true_damage",
+    "slashblade_sendims:seed_affliction"
   ]
 }

@@ -413,11 +413,11 @@
     "items": [],
     "zh": [
       "检查 NPC 住房",
-      "检查地板、四壁、门与屋顶，留足 3×3 空间，并配好椅子或 [床]、桌子或 [工作台] 与照明。"
+      "检查地板、四壁、门与屋顶，室内长宽各至少 4 格，并配好椅子或 [床]、桌子或 [工作台] 与足够明亮的光源。"
     ],
     "en": [
       "Checking NPC Housing",
-      "Check the floor, walls, door, and roof for at least a 3×3 interior with a chair or [Bed], table or [Crafting Table], and light."
+      "Check that the floor, walls, door and roof enclose at least a 4×4 interior with a chair or [Bed], table or [Crafting Table], and a light source of level 10 or higher."
     ],
     "group": 0,
     "order": 18,
@@ -434,11 +434,11 @@
     "items": [],
     "zh": [
       "为城镇 NPC 搭建空房",
-      "先铺好地板，留出至少 3×3 的室内活动空间。"
+      "先铺出 6×6 的地板，室内长宽各留至少 4 格。"
     ],
     "en": [
       "Building a Home for Town NPCs",
-      "Start with a floor that leaves at least a 3×3 clear interior."
+      "Lay a 6×6 floor, leaving at least a 4×4 interior."
     ],
     "group": 0,
     "order": 19,

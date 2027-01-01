@@ -13,5 +13,6 @@ public final class ClientCacheLifecycleEvents {
     @SubscribeEvent
     public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         RenderResourceEpoch.invalidate();
+        StaticShadowCache.reset();
     }
 }

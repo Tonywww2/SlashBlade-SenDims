@@ -162,7 +162,7 @@ public class SenDims {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         event.enqueueWork(() -> {
             SBSDParticles.registerClient(bus);
-
+            com.tonywww.slashblade_sendims.client.flywheel.SdbfVisuals.init();
         });
 
     }

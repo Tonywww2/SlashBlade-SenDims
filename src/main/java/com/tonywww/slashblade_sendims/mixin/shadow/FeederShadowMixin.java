@@ -1,6 +1,8 @@
 package com.tonywww.slashblade_sendims.mixin.shadow;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.tonywww.slashblade_sendims.client.flywheel.SdbfVisuals;
+import com.tonywww.slashblade_sendims.client.flywheel.productivebees.BeeVisual;
 import com.tonywww.slashblade_sendims.client.performance.DistantShadow;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -14,12 +16,22 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Pseudo
 @Mixin(targets = "cy.jdkdigital.productivebees.client.render.block.FeederBlockEntityRenderer", remap = false)
 public abstract class FeederShadowMixin {
+    @Inject(method = "render(Lcy/jdkdigital/productivebees/common/block/entity/FeederBlockEntity;F"
+            + "Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At("HEAD"), cancellable = true)
+    private void sendims$drawFeeder(@Coerce BlockEntity tile, float partialTick, PoseStack pose,
+                                    MultiBufferSource buffers, int light, int overlay, CallbackInfo ci) {
+        if (SdbfVisuals.draws(tile) && BeeVisual.replaces(tile)) ci.cancel();
+    }
+
     // Keep the slab, its coverings and all item transforms. Only the expensive DE crystal gets a proxy.
     @Redirect(method = "lambda$render$0", require = 0, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V"))

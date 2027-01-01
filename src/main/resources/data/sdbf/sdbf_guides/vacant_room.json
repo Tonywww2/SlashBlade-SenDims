@@ -8,8 +8,8 @@
     {
       "id": "walls",
       "text": {
-        "zh_cn": "站在房间内检查地板、四壁、门与屋顶是否完整，并至少留出 3×3 的室内空间。",
-        "en_us": "Stand inside and check that the floor, walls, door, and roof are enclosed with at least a 3×3 interior."
+        "zh_cn": "检查地板、四壁、门和屋顶是否封闭。室内长宽各至少 4 格，建议内高 3 格（外廓 6×6）。",
+        "en_us": "Check that the floor, walls, door and roof enclose an interior at least 4×4. Three blocks of headroom is recommended (6×6 outer footprint)."
       },
       "prompt": {
         "zh_cn": "确认后按 [→] 继续。",
@@ -24,8 +24,8 @@
     {
       "id": "furniture",
       "text": {
-        "zh_cn": "确认室内放有椅子或 [床]、桌子或 [工作台]，并保证充足照明；别把可站立的地面塞满。",
-        "en_us": "Include a chair or [Bed], a table or [Crafting Table], and proper lighting—leave some walkable floor space too."
+        "zh_cn": "确认室内有椅子或 [床]、桌子或 [工作台]，至少一处光源自身亮度达到 10（如火把），并留出可站立空地。",
+        "en_us": "Include a chair or [Bed], a table or [Crafting Table], and a light source with an emission level of at least 10 (such as a torch). Leave walkable floor space."
       },
       "prompt": {
         "zh_cn": "确认后按 [→] 继续。",

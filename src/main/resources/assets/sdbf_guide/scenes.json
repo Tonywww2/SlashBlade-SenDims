@@ -978,8 +978,8 @@
     "id": "housing",
     "item": "confluence:guide_spawn_egg",
     "title": "Building a Home for Town NPCs",
-    "size": 7,
-    "scale": 0.76,
+    "size": 8,
+    "scale": 0.68,
     "shots": [
       {
         "at": [
@@ -987,15 +987,15 @@
           1,
           3
         ],
-        "text": "Start with a floor that leaves at least a 3×3 clear interior.",
+        "text": "Lay a 6×6 floor, leaving at least a 4×4 interior.",
         "show": [
           [
             1,
             1,
             1,
-            5,
+            6,
             1,
-            5
+            6
           ]
         ],
         "click": "",
@@ -1007,13 +1007,13 @@
           3,
           1
         ],
-        "text": "Build three walls first, leaving the front open while placing furniture.",
+        "text": "Build three walls three blocks high, leaving the front open while placing furniture.",
         "show": [
           [
             1,
             2,
             1,
-            5,
+            6,
             4,
             1
           ],
@@ -1023,15 +1023,15 @@
             2,
             1,
             4,
-            5
+            6
           ],
           [
-            5,
+            6,
             2,
             2,
-            5,
+            6,
             4,
-            5
+            6
           ]
         ],
         "click": "",
@@ -1051,10 +1051,10 @@
             2
           ],
           [
-            4,
+            5,
             2,
             2,
-            4,
+            5,
             2,
             3
           ]
@@ -1066,14 +1066,14 @@
         "at": [
           2,
           2,
-          4
+          5
         ],
-        "text": "Light the interior with a [Torch] or other light source, and keep standing space next to the furniture.",
+        "text": "Place a [Torch] or another light source with an emission level of at least 10. Keep standing space by the furniture.",
         "show": [
           [
             2,
             2,
-            4
+            5
           ]
         ],
         "click": "",
@@ -1083,25 +1083,25 @@
         "at": [
           3,
           2,
-          5
+          6
         ],
         "text": "Finish the [Door], front wall, and roof. Each incoming NPC needs their own vacant room and specific unlock condition.",
         "show": [
           [
             2,
             2,
+            6,
             5,
             4,
-            4,
-            5
+            6
           ],
           [
             1,
             5,
             1,
+            6,
             5,
-            5,
-            5
+            6
           ]
         ],
         "click": "",

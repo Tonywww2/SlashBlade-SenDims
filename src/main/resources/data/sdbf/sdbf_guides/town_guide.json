@@ -33,8 +33,8 @@
     {
       "id": "room",
       "text": {
-        "zh_cn": "要长期安置 NPC，需先搭建合格空房；参考住房演示，备好 [工作台]、[床]、照明与封闭空间。",
-        "en_us": "Permanent NPCs need a valid vacant room. Follow the housing scene and include a [Crafting Table], [Bed], lighting, and full walls."
+        "zh_cn": "要长期安置 NPC，需先搭建合格空房；参考住房演示，室内长宽各至少 4 格，备好 [工作台]、[床] 与火把等光源。",
+        "en_us": "Permanent NPCs need a valid vacant room. Follow the housing scene: enclose at least a 4×4 interior with a [Crafting Table], [Bed], and a torch or another suitable light source."
       },
       "prompt": {
         "zh_cn": "了解后按 [→] 结束。",

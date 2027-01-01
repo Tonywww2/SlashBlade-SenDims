@@ -48,6 +48,18 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
             return false;
         }
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        // World hooks can target vanilla classes even when the optional rendering backend is absent.
+        if ((mixinClassName.contains(".mixin.flywheel") || mixinClassName.contains(".mixin.ae2.Ae")
+                || mixinClassName.endsWith(".botania.FlowerIslandRendererMixin")
+                || mixinClassName.endsWith(".netmusic.MusicPlayerRendererMixin")
+                || mixinClassName.endsWith(".netmusic.BigMegaphoneRendererMixin"))
+                && classLoader.getResource("dev/engine_room/flywheel/api/visualization/VisualizerRegistry.class") == null) {
+            return false;
+        }
+        if (mixinClassName.contains(".mixin.flywheelgeo.")
+                && classLoader.getResource("software/bernie/geckolib/renderer/GeoBlockRenderer.class") == null) {
+            return false;
+        }
         if ((mixinClassName.endsWith(".SketchViewportMixin") || mixinClassName.contains(".sketchrender.SketchHiz")
                 || mixinClassName.endsWith(".OpalLightStageMixin"))
                 && classLoader.getResource("com/maxim/resolutionscaler/render/WorldRenderHook.class") == null) {
@@ -104,5 +116,28 @@ public final class SenDimsMixinConfigPlugin implements IMixinConfigPlugin {
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
         com.tonywww.slashblade_sendims.compat.port.PackMixinHooks.after(mixinClassName, targetClass);
+        // DE 3.1.2.621 tick() reuses one local for ClientLevel and ServerLevel. When the
+        // night guard transforms the class, ASM tries to load ClientLevel to merge them.
+        // On a physical server the client arm is unreachable. Keep the original server arm.
+        if (mixinClassName.endsWith(".confluence.seed.TimeWarpSeedMixin")
+                && net.minecraftforge.fml.loading.FMLLoader.getDist().isDedicatedServer()) {
+            for (var method : targetClass.methods) {
+                if (!method.name.equals("tick") || !method.desc.equals("()V")) continue;
+                for (var insn : method.instructions.toArray()) {
+                    if (!(insn instanceof org.objectweb.asm.tree.TypeInsnNode cast)
+                            || cast.getOpcode() != org.objectweb.asm.Opcodes.CHECKCAST
+                            || !cast.desc.equals("net/minecraft/client/multiplayer/ClientLevel")) continue;
+                    var prev = insn.getPrevious();
+                    while (prev != null && !(prev instanceof org.objectweb.asm.tree.JumpInsnNode)) prev = prev.getPrevious();
+                    if (prev instanceof org.objectweb.asm.tree.JumpInsnNode branch
+                            && branch.getOpcode() == org.objectweb.asm.Opcodes.IFEQ
+                            && branch.getPrevious() instanceof org.objectweb.asm.tree.FieldInsnNode field
+                            && field.owner.equals("net/minecraft/world/level/Level") && field.desc.equals("Z")) {
+                        method.instructions.insertBefore(branch, new org.objectweb.asm.tree.InsnNode(org.objectweb.asm.Opcodes.POP));
+                        branch.setOpcode(org.objectweb.asm.Opcodes.GOTO);
+                    }
+                }
+            }
+        }
     }
 }

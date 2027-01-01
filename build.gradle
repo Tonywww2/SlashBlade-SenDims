@@ -235,7 +235,24 @@ def extractTutorialApi = tasks.register('extractTutorialApi', Sync) {
     }
     into layout.buildDirectory.dir('tutorial-api')
 }
-tasks.named('compileJava') { dependsOn extractTutorialApi }
+// Flywheel ships inside Vanillin.
+def vanillinJar = fileTree(tutorialMods) { include 'vanillin-forge-*.jar' }
+def productiveBeesJar = fileTree(tutorialMods) { include 'productivebees-*.jar' }
+def extractFlywheelApi = tasks.register('extractFlywheelApi', Sync) {
+    from({ zipTree(vanillinJar.singleFile) }) {
+        include 'META-INF/jars/flywheel-forge-*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    // The centrifuge API inherits ProductiveLib interfaces from a nested jar.
+    from({ productiveBeesJar.collect { zipTree(it) } }) {
+        include 'META-INF/jarjar/productivelib-*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('flywheel-api')
+}
+tasks.named('compileJava') { dependsOn extractTutorialApi, extractFlywheelApi }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -246,7 +263,19 @@ dependencies {
     compileOnly fileTree(tutorialMods) { include 'GatewaysToEternity-1.20.1-*.jar' }
     compileOnly fileTree(tutorialMods) { include 'deeprealm_4th-*.jar' }
     compileOnly confluenceJar
+    compileOnly vanillinJar
+    compileOnly productiveBeesJar
     compileOnly files(extractTutorialApi.map { it.destinationDir }).asFileTree.matching { include '*.jar' }
+    compileOnly files(extractFlywheelApi.map { it.destinationDir }).asFileTree.matching { include '*.jar' }
+    compileOnly fileTree(tutorialMods) { include 'easy-villagers-forge-*.jar' }
+    compileOnly fileTree(tutorialMods) { include 'pneumaticcraft-repressurized-*.jar' }
+    compileOnly fileTree(tutorialMods) { include 'lightspeed-1.20.1-*.jar' }
+    compileOnly fileTree(tutorialMods) {
+        include 'YungsCaveBiomes-1.20.1-Forge-*.jar'
+        include 'sophisticatedstorage-1.20.1-*.jar'
+        include 'sophisticatedcore-1.20.1-*.jar'
+        include 'netmusic-*-forge+mc1.20.1.jar'
+    }
 
     if (project.hasProperty('bumblezoneJar')) {
         compileOnly fg.deobf(files(project.property('bumblezoneJar')))

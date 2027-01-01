@@ -19,6 +19,7 @@ public final class PackMixinHooks {
         if ("SbtDedicatedIngredientMixin".equals(simple(name))
                 && (!dedicated() || loader.getResource("com/bawnorton/mixinsquared/api/MixinCanceller.class") == null)) return false;
         if ("SbtRegistryMixin".equals(simple(name)) && dedicated()) return false;
+        if ("RecipeTransferManagerMixin".equals(simple(name)) && !hasLegacyJeiTransferCache(loader)) return false;
         String dependency = switch (simple(name)) {
             case "CinematicRendererMixin" -> "net/unusual/block_factorys_bosses/mixins/client/CinematicEntitiesMixin";
             case "ChunkAutoSaveMixin" -> "com/ishland/c2me/opts/scheduling/common/idle_tasks/IThreadedAnvilChunkStorage";
@@ -31,6 +32,23 @@ public final class PackMixinHooks {
         if ("CinematicRendererMixin".equals(simple(name)) &&
                 loader.getResource("com/ccr4ft3r/lightspeed/client/renderer/LazyBlockEntityRenderer.class") == null) return false;
         return dependency == null || loader.getResource(dependency + ".class") != null;
+    }
+
+    // JEI 15.75 removed the unsupported-menu cache; only patch versions that still own it.
+    private static boolean hasLegacyJeiTransferCache(ClassLoader loader) {
+        String path = "mezz/jei/library/recipes/RecipeTransferManager.class";
+        try (var input = loader.getResourceAsStream(path)) {
+            if (input == null) return false;
+            ClassNode node = new ClassNode();
+            new ClassReader(input).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            for (FieldNode field : node.fields) {
+                if (field.name.equals("unsupportedContainers") && field.desc.equals("Ljava/util/Set;")
+                        && (field.access & (ACC_STATIC | ACC_FINAL)) == ACC_FINAL) return true;
+            }
+            return false;
+        } catch (java.io.IOException | RuntimeException e) {
+            return false;
+        }
     }
 
     private static String simple(String name) { return name.substring(name.lastIndexOf('.') + 1); }
